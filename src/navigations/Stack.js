@@ -3,20 +3,33 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Login from '../screens/user/Login';
 import Signup from '../screens/user/Signup';
 import Otp from '../screens/user/Otp';
-import HomeScreen from '../screens/HomeScreen';
-import ProfileScreen from '../screens/profile/Profile';
+import Drawer from './Drawer';
+import { useSelector } from 'react-redux'
+import { selectIsAuthenticated } from '../store/userSlice';
 
 const StackNavigation = createNativeStackNavigator();
-// const StackNavigation = createStackNavigator();
 
 const Stack = () => {
+    const isLoggedIn = useSelector(selectIsAuthenticated);
+    if (isLoggedIn === null) return null;
+
     return (
         <StackNavigation.Navigator>
-            <StackNavigation.Screen name="Login" component={Login} options={{ headerShown: false }} />
-            <StackNavigation.Screen name="Signup" component={Signup} options={{ headerShown: false }} />
-            <StackNavigation.Screen name="OTP" component={Otp} />
-            <StackNavigation.Screen name="ProfileScreen" component={ProfileScreen} options={{ headerShown: false }} />
-            <StackNavigation.Screen name="HomeScreen" component={HomeScreen} options={{ headerShown: false }} />
+            {isLoggedIn ?
+                (
+                    <>
+                        <StackNavigation.Screen name="Drawer" component={Drawer} options={{ headerShown: false }} />
+                    </>
+                )
+                :
+                (
+                    <>
+                        <StackNavigation.Screen name="Login" component={Login} options={{ headerShown: false }} />
+                        <StackNavigation.Screen name="Signup" component={Signup} options={{ headerShown: false }} />
+                        <StackNavigation.Screen name="OTP" component={Otp} />
+                    </>
+                )
+            }
         </StackNavigation.Navigator>
     )
 }

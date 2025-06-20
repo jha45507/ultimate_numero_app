@@ -1,5 +1,5 @@
-import { KeyboardAvoidingView, StyleSheet, View } from 'react-native'
 import React from 'react'
+import { KeyboardAvoidingView, StyleSheet, View } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { scale, verticalScale } from 'react-native-size-matters';

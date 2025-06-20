@@ -9,7 +9,6 @@ import { selectUser } from '../../store/userSlice';
 
 const ProfileScreen = () => {
     const userDetails = useSelector(selectUser)
-    console.log(userDetails)
     const [editMode, setEditMode] = useState(false);
     const [loading, setLoading] = useState(false);
 

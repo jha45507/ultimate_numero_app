@@ -15,7 +15,6 @@ export const userSlice = createSlice({
   reducers: {
     setUser: (state, action) => {
       state.user = action.payload;
-      console.log("From Slice " + !!action.payload)
       state.isAuthenticated = !!action.payload;
     },
     setToken: (state, action) => {

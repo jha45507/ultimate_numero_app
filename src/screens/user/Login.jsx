@@ -4,12 +4,13 @@ import { scale, verticalScale } from 'react-native-size-matters';
 import { Button, LinkText, Loading } from '../../common/input';
 import Phone_Number from '../../common/Phone_Number';
 import Wrap from '../Wrap';
-import { useSelector } from 'react-redux'
-import { selectIsAuthenticated } from '../../store/userSlice'
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../../utils/api';
+import { useDispatch } from 'react-redux'
+import { setUser } from '../../store/userSlice'
 
 export default function Login({ navigation }) {
-    const isAuthenticated = useSelector(selectIsAuthenticated);
+    const dispatch = useDispatch()
     const [loading, setLoading] = useState(false);
     const [phoneNumber, setPhoneNumber] = useState('');
     const [countryCode, setCountryCode] = useState('+91');
@@ -36,10 +37,17 @@ export default function Login({ navigation }) {
         }
     };
 
-    useEffect(() => {
-        if (isAuthenticated) {
-            navigate('HomeScreen');
+    const authenticate = async () => {
+        let token = await AsyncStorage.getItem('token');
+        if (!token) return navigation.navigate('Login')
+        const ckeck = await api.post('user/auth', { token })
+        if (ckeck.data.success === true) {
+            dispatch(setUser(ckeck.data.user))
         }
+    }
+
+    useEffect(() => {
+        authenticate()
     }, []);
 
     return (

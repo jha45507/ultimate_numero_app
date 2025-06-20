@@ -25,7 +25,7 @@ export const Dropdown_List = ({ data, fontSize, color, placeholder, setSelected 
 
 export const UserScreenImage = ({ source }) => {
     return (
-        <Image source={source} resizeMode="contain" style={{ width: '100%', height: 250 }} />
+        <Image source={source} resizeMode="contain" style={{ width: '100%', height: verticalScale(180) }} />
     )
 }
 

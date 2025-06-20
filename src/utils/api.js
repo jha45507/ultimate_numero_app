@@ -10,8 +10,8 @@ export const authApi = axios.create({
     baseURL: process.env.API,
 });
 
-authApi.interceptors.request.use(config => {
-    config.headers['authorization'] = `Bearer ${AsyncStorage.getItem("token")}`
+authApi.interceptors.request.use(async (config) => {
+    config.headers['authorization'] = `Bearer ${await AsyncStorage.getItem("token")}`
     return config
 }, error => {
     return Promise.reject(error)
