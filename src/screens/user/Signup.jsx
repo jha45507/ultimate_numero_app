@@ -62,7 +62,7 @@ export default function Signup({ navigation }) {
                 {error && <Text style={styles.errorText}>{error}</Text>}
                 {loading ? <Loading /> : <Button text="SEND OTP" onPress={handleSendOtp} />}
 
-                <LinkText text="Already have an account?" text1="Login" onPress={() => navigation.navigate('')} />
+                <LinkText text="Already have an account?" text1="Login" onPress={() => navigation.navigate('Login')} />
             </View>
         </Wrap>
     );

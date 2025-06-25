@@ -1,25 +1,26 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
-import { useSelector } from 'react-redux';
-import { moderateScale, scale, verticalScale } from 'react-native-size-matters';
-import { selectNumeroInsights } from '../../store/numeroInsightsSlice';
+import { FlatList, Text, View } from 'react-native'
+import React from 'react'
+import Wrapper from '../Wrapper'
 import { selectUser } from '../../store/userSlice';
-import InsightLayout from './InsightLayout'; // Assume this is wrapped correctly for React Native
-import NumberInCircle from '../../components/utils/NumberInCircle';
-import ContentCard from '../../components/utils/ContentCard';
+import { useSelector } from 'react-redux';
+import { selectNumeroInsights } from '../../store/numeroInsightsSlice';
+import Icon from '../../common/icons';
+import { moderateScale, scale } from 'react-native-size-matters';
+import { Colors } from '../../common/color';
+import { Circle, Number } from '../../common/input';
+import { H2, Para } from '../../common/TestTag';
 import { formatDate } from '../../utils/dateCalculationFunction';
 
-export default function Knowabout() {
+const Knowabout = () => {
     const insights = useSelector(selectNumeroInsights);
     const user = useSelector(selectUser);
-
     const nameNumber = user?.userDetails?.nameNumber;
     const psychicNumber = user?.userDetails?.psychicNumber;
     const destinyNumber = user?.userDetails?.destinyNumber;
-
     const psychicNumberCharacteristics = insights?.psychicCharacteristics || {};
     const rulingPlanets = insights?.rulingPlanets || {};
 
+    // Hardcoded example data for demonstration
     const vitalNumbers = {
         psychicNumber: insights?.psychicNumber || 1,
         destinyNumber: insights?.destinyNumber || 4,
@@ -28,161 +29,134 @@ export default function Knowabout() {
     };
 
     return (
-        <InsightLayout title="Your Numerology Profile">
-            <ScrollView contentContainerStyle={styles.container}>
-                {/* User Info Section */}
-                <View style={styles.infoRow}>
-                    <View style={styles.infoItem}>
-                        <View style={styles.iconCircle}><Text style={styles.iconText}>📝</Text></View>
-                        <View>
-                            <Text style={styles.label}>Full Name</Text>
-                            <Text style={styles.value}>{user?.fullName || 'Unknown'}</Text>
-                        </View>
+        <Wrapper>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ backgroundColor: Colors.primary, padding: moderateScale(10), borderRadius: moderateScale(25) }}>
+                        <Icon color={Colors.secondary} name="user-large" size={scale(20)} style="" type="FontAwesome6" />
                     </View>
-
-                    <View style={styles.infoItem}>
-                        <View style={styles.iconCircle}><Text style={styles.iconText}>🗓️</Text></View>
-                        <View>
-                            <Text style={styles.label}>Date of Birth</Text>
-                            <Text style={styles.value}>{formatDate(user?.userDetails?.dob)}</Text>
-                        </View>
+                    <View style={{ marginLeft: moderateScale(10) }}>
+                        <Text style={{ fontSize: scale(12), fontWeight: 500, color: Colors.text }}>Full Name</Text>
+                        <Text style={{ fontSize: scale(14), fontWeight: 'bold', color: Colors.heading }}>{user?.fullName}</Text>
                     </View>
                 </View>
-
-                {/* Psychic Number Section */}
-                <ContentCard heading="Psychic Number">
-                    <Text style={styles.para}>
-                        Psychic Number is Single Number of date of birth of a person...
-                    </Text>
-
-                    <View style={{ marginTop: verticalScale(10) }}>
-                        <NumberInCircle number={psychicNumber} size={50} titleStyle={styles.circleTitle} />
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ backgroundColor: Colors.primary, padding: moderateScale(10), borderRadius: moderateScale(25) }}>
+                        <Icon color={Colors.secondary} name="calendar" size={scale(20)} style="" type="Ionicons" />
                     </View>
-
-                    <Text style={styles.para}>
-                        Your psychic number is <Text style={styles.boldText}>{psychicNumber}</Text>, which is ruled by <Text style={styles.boldText}>{rulingPlanets[psychicNumber]?.name}</Text>.
-                    </Text>
-                    <Text style={styles.para}>
-                        {rulingPlanets[psychicNumber]?.description}
-                    </Text>
-                </ContentCard>
-
-                {/* Destiny Number Section */}
-                <ContentCard heading="Destiny Number/Life Path Number">
-                    <Text style={styles.para}>
-                        Destiny Number is sum total of single number of Date number, Month Number & Year Number...
-                    </Text>
-
-                    <View style={{ marginTop: verticalScale(10) }}>
-                        <NumberInCircle number={destinyNumber} size={50} titleStyle={styles.circleTitle} />
+                    <View style={{ marginLeft: moderateScale(10) }}>
+                        <Text style={{ fontSize: scale(12), fontWeight: 500, color: Colors.text }}>Date of Birth</Text>
+                        <Text style={{ fontSize: scale(14), fontWeight: 'bold', color: Colors.heading }}>{formatDate(user?.userDetails?.dob)}</Text>
                     </View>
+                </View>
+            </View>
 
-                    <Text style={styles.para}>
-                        Your destiny number is <Text style={styles.boldText}>{destinyNumber}</Text>, which is ruled by <Text style={styles.boldText}>{rulingPlanets[destinyNumber]?.name}</Text>.
-                    </Text>
-                    <Text style={styles.para}>
-                        {rulingPlanets[destinyNumber]?.description}
-                    </Text>
-                </ContentCard>
+            <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
+                <H2 text="Psychic Number" style={{ textAlign: 'center' }} />
 
-                {/* Relationship Section */}
-                <ContentCard heading="Relationship Between Your Psychic Number and Destiny Number">
-                    <Text style={styles.para}>{insights?.remarkForDOBRelationship}</Text>
-                </ContentCard>
+                <Para text="Psychic Number is Single Number of date of birth of a person. Psychic Number is responsible for our day to day activities and short-term planning such as Going for Meeting, Starting Business for Short Duration, Taking home on rent for few years, etc. Psychic number is also known as Mulank Number or Birth Date Number. If the Date of Birth number is compound number i.e. made up of 2 digits then to find Psychic Number we add up these numbers and reduce into single digit, except 11 & 22 number which are considered as Master Numbers and are not reduced to single digit." />
 
-                {/* Strengths Section */}
-                <ContentCard heading="Your Strengths">
-                    {psychicNumberCharacteristics?.psychicStrength?.length > 0 ? (
-                        psychicNumberCharacteristics.psychicStrength.map((item, index) => (
-                            <View key={index} style={styles.bulletItem}>
-                                <Text style={styles.bullet}>✓</Text>
-                                <Text style={styles.para}>{item}</Text>
+                <Circle num={psychicNumber} />
+
+                <Text
+                    style={{
+                        fontSize: scale(14),
+                        fontWeight: 400,
+                        marginVertical: moderateScale(10),
+                        color: Colors.text,
+                        lineHeight: 25,
+                        textAlign: 'justify',
+                    }}
+                >
+                    Your psychic number is{' '}
+                    <Text style={{ fontWeight: 'bold' }}>{psychicNumber}</Text>
+                    , which is ruled by{' '}
+                    <Text style={{ fontWeight: 'bold' }}>{rulingPlanets[psychicNumber]?.name}</Text>
+                    .
+                </Text>
+
+                <Para text={rulingPlanets[destinyNumber]?.description} />
+            </View>
+
+            <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
+                <H2 text="Destiny Number/Life Path Number" style={{ textAlign: 'center' }} />
+
+                <Para text="Destiny Number is sum total of single number of Date number, Month Number & Year Number. Destiny Number is responsible for long term planning, such as Marriage, Buying a Home, Starting a Business for long term, etc. Destiny Number is also known as Conductor Number or Bhagyank number or Life Path Number of a  person. Your moral strength, your innate characteristics, and your predominating states of mind are revealed in the Destiny Number. Destiny does not always work the way one wants. Because destiny is more powerful after the age of thirty-five, one has to start compromising what one wants to have and achieve." />
+
+                <Circle num={destinyNumber} />
+
+                <Text
+                    style={{
+                        fontSize: scale(14),
+                        fontWeight: 400,
+                        marginVertical: moderateScale(10),
+                        color: Colors.text,
+                        lineHeight: 25,
+                        textAlign: 'justify',
+                    }}
+                >
+                    Your destiny number is{' '}
+                    <Text style={{ fontWeight: 'bold' }}>{destinyNumber}</Text>
+                    , which is ruled by{' '}
+                    <Text style={{ fontWeight: 'bold' }}>{rulingPlanets[destinyNumber]?.name}</Text>
+                    .
+                </Text>
+
+                <Para text={rulingPlanets[destinyNumber]?.description} />
+            </View>
+
+            <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
+                <H2 text="Relationship Between Your Psychic Number and Destiny Number" style={{ textAlign: 'center' }} />
+                <Para text={insights?.remarkForDOBRelationship} />
+            </View>
+
+            <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
+                <H2 text="Your Strengths" />
+                {psychicNumberCharacteristics?.psychicStrength?.length > 0 ? (
+                    <FlatList
+                        data={psychicNumberCharacteristics.psychicStrength}
+                        keyExtractor={(_, index) => index.toString()}
+                        renderItem={({ item }) => (
+                            <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: moderateScale(5), flexWrap: 'wrap' }}>
+                                <Text style={{ color: "green", fontWeight: '900', fontSize: 20 }}>✓</Text>
+                                <View style={{ flex: 1, marginLeft: moderateScale(10) }}>
+                                    <Para text={item} />
+                                </View>
                             </View>
-                        ))
-                    ) : (
-                        <Text style={styles.noData}>No characteristics available for your Psychic Number.</Text>
-                    )}
-                </ContentCard>
+                        )}
+                    />
+                ) : (
+                    <View style={{ marginTop: moderateScale(10) }}>
+                        <Text style={{ textAlign: 'center' }}>ℹ️</Text>
+                        <Para text="No characteristics available for your Psychic Number." />
+                    </View>
+                )}
+            </View>
 
-                {/* Areas to Work On */}
-                <ContentCard heading="Areas to Work On">
-                    {psychicNumberCharacteristics?.psychicAreaToFocus?.length > 0 ? (
-                        psychicNumberCharacteristics.psychicAreaToFocus.map((item, index) => (
-                            <View key={index} style={styles.bulletItem}>
-                                <Text style={styles.bullet}>✓</Text>
-                                <Text style={styles.para}>{item}</Text>
+            <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
+                <H2 text="Areas to Work On" />
+                {psychicNumberCharacteristics?.psychicAreaToFocus?.length > 0 ? (
+                    <FlatList
+                        data={psychicNumberCharacteristics.psychicAreaToFocus}
+                        keyExtractor={(_, index) => index.toString()}
+                        renderItem={({ item }) => (
+                            <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: moderateScale(5), flexWrap: 'wrap' }}>
+                                <Text style={{ color: "green", fontWeight: '900', fontSize: 20 }}>✓</Text>
+                                <View style={{ flex: 1, marginLeft: moderateScale(10) }}>
+                                    <Para text={item} />
+                                </View>
                             </View>
-                        ))
-                    ) : (
-                        <Text style={styles.noData}>No characteristics available for your Psychic Number.</Text>
-                    )}
-                </ContentCard>
-            </ScrollView>
-        </InsightLayout>
-    );
+                        )}
+                    />
+                ) : (
+                    <View style={{ marginTop: moderateScale(10) }}>
+                        <Text style={{ textAlign: 'center' }}>ℹ️</Text>
+                        <Para text="No characteristics available for your Psychic Number." />
+                    </View>
+                )}
+            </View>
+        </Wrapper>
+    )
 }
 
-const styles = StyleSheet.create({
-    container: {
-        padding: scale(16),
-    },
-    infoRow: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        marginBottom: verticalScale(16),
-    },
-    infoItem: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        width: '48%',
-    },
-    iconCircle: {
-        width: scale(28),
-        height: scale(28),
-        borderRadius: scale(14),
-        backgroundColor: '#FF6B6B',
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginRight: scale(8),
-    },
-    iconText: {
-        color: '#fff',
-        fontSize: moderateScale(14),
-    },
-    label: {
-        fontSize: moderateScale(12),
-        color: '#888',
-    },
-    value: {
-        fontSize: moderateScale(14),
-        fontWeight: '600',
-    },
-    para: {
-        fontSize: moderateScale(13),
-        textAlign: 'justify',
-        marginTop: verticalScale(8),
-    },
-    boldText: {
-        color: '#D97706',
-        fontWeight: 'bold',
-    },
-    bulletItem: {
-        flexDirection: 'row',
-        alignItems: 'flex-start',
-        marginTop: verticalScale(8),
-    },
-    bullet: {
-        color: 'green',
-        fontSize: moderateScale(16),
-        marginRight: scale(6),
-    },
-    noData: {
-        color: '#888',
-        marginTop: verticalScale(10),
-        fontSize: moderateScale(12),
-    },
-    circleTitle: {
-        fontSize: moderateScale(12),
-        textAlign: 'center',
-    },
-});
+export default Knowabout

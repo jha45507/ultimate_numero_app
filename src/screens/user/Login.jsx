@@ -31,9 +31,13 @@ export default function Login({ navigation }) {
                 setLoading(false)
                 navigation.navigate('OTP', { type: "login", countryCode: countryCode, phone: phoneNumber, })
             }
+            else {
+                setError('User not found!');
+                return setLoading(false)
+            }
         } catch (error) {
-            setLoading(false)
             console.log(error)
+            setLoading(false)
         }
     };
 

@@ -27,7 +27,6 @@ export const Style = StyleSheet.create({
     input: {
         color: 'black',
         borderBottomWidth: 1,
-        paddingHorizontal: 100,
         marginVertical: 25,
         paddingHorizontal: 10,
         fontSize: 20,
@@ -38,7 +37,6 @@ export const Style = StyleSheet.create({
     phone_input: {
         // borderBottomColor: Colors.gray,
         borderBottomWidth: 1,
-        paddingHorizontal: 100,
         marginVertical: 25,
         paddingHorizontal: 10,
         fontSize: 18,

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import ProfileScreen from '../screens/profile/Profile';
 import Contact from '../screens/profile/Contact';
@@ -12,6 +12,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import Icon from '../common/icons';
 import LinearGradient from 'react-native-linear-gradient';
 import { verticalScale } from 'react-native-size-matters';
+import { AuthContext } from '../functions/AuthContext';
 
 const DrawerNavigation = createDrawerNavigator();
 
@@ -28,7 +29,7 @@ const DrawerButton = ({ title, onPress, type, name }) => {
 }
 
 const Drawer = () => {
-    const logout = async () => { }
+    const { logout } = useContext(AuthContext);
     return (
         <DrawerNavigation.Navigator
             drawerContent={(props) => (
@@ -39,7 +40,7 @@ const Drawer = () => {
                                 <Text style={{ color: "white", fontSize: 20, fontWeight: 600, textAlign: 'center', paddingVertical: verticalScale(20) }}>Ultimate Nummerology App</Text>
                             </LinearGradient>
                             <DrawerButton onPress={() => props.navigation.navigate('ProfileScreen')} title="Profile" name="user" type="FontAwesome6" />
-                            <DrawerButton onPress={() => props.navigation.navigate('Contact')} title="Contact Us" name="contact-page" type="MaterialIcons" />
+                            {/* <DrawerButton onPress={() => props.navigation.navigate('Contact')} title="Contact Us" name="contact-page" type="MaterialIcons" /> */}
                             <Button text="Sign Out" onPress={logout} />
                         </ScrollView>
                     </SafeAreaView>
@@ -50,7 +51,7 @@ const Drawer = () => {
                 name="Tabs"
                 component={Bottom}
                 options={({ route }) => {
-                    const routeName = getFocusedRouteNameFromRoute(route) ?? 'HomeScreen';
+                    const routeName = getFocusedRouteNameFromRoute(route) ?? 'Home';
                     return {
                         title: routeName,
                     };

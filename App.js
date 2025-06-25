@@ -5,6 +5,7 @@ import Stack from './src/navigations/Stack';
 import { NavigationContainer } from '@react-navigation/native';
 import { Provider } from 'react-redux'
 import store from './src/store';
+import { AuthProvider } from './src/functions/AuthContext';
 
 export default function App() {
   useEffect(() => {
@@ -16,9 +17,11 @@ export default function App() {
   return (
     <GestureHandlerRootView>
       <Provider store={store}>
-        <NavigationContainer>
-          <Stack />
-        </NavigationContainer>
+        <AuthProvider>
+          <NavigationContainer>
+            <Stack />
+          </NavigationContainer>
+        </AuthProvider>
       </Provider>
     </GestureHandlerRootView>
   )

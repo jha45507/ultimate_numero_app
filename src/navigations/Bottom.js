@@ -25,14 +25,21 @@ const Bottom = () => {
     return (
         <Tab.Navigator screenOptions={{ headerShown: false }}>
             <Tab.Screen
-
+                name="HomeScreen"
+                component={HomeScreen}
+                options={{
+                    ...Iconstyle('FontAwesome6', 'house', 'Home'),
+                    title: 'Home', // Header title
+                }}
+            />
+            {/* <Tab.Screen
                 name="HomeScreen"
                 component={HomeScreen}
                 options={
                     Iconstyle('FontAwesome6', 'house', 'Home')
                 }
-            />
-            <Tab.Screen
+            /> */}
+            {/* <Tab.Screen
                 name="Services"
                 component={Services}
                 options={Iconstyle('MaterialIcons', 'question-answer', 'Services')}
@@ -41,7 +48,7 @@ const Bottom = () => {
                 name="Learn"
                 component={Learn}
                 options={Iconstyle('FontAwesome6', 'book-open-reader', 'Learn')}
-            />
+            /> */}
         </Tab.Navigator>
     )
 }

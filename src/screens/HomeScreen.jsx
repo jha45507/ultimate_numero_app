@@ -3,28 +3,52 @@ import { Image, KeyboardAvoidingView, StyleSheet, Text, TouchableOpacity, View, 
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '../common/color';
 import { moderateScale, scale, verticalScale } from 'react-native-size-matters';
-import { bg1, user } from '../common/images';
+import { bg1, user, numbers, dates, losu1, prediction, month, yearly } from '../common/images';
 import CircularProgress from 'react-native-circular-progress-indicator';
 import api, { authApi } from '../utils/api';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectNumeroData, setNumeroData } from '../store/numeroDataSlice';
-import { selectNumeroInsights, setNumeroInsights } from '../store/numeroInsightsSlice';
-import LinearGradient from 'react-native-linear-gradient';
+import { setNumeroData } from '../store/numeroDataSlice';
+import { setNumeroInsights, } from '../store/numeroInsightsSlice';
+import { ScreenButton, Number } from '../common/input';
+import { H2 } from '../common/TestTag';
+import { selectUser } from '../store/userSlice';
+import { calculateCompletionPercentage, updateProfileCompletionPercentage } from '../store/profileSlice';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const HomeScreen = ({ navigation }) => {
     const dispatch = useDispatch();
 
     const getUserData = async () => {
         const [response, numeroData] = await Promise.all([
-            authApi(`/numero-insights/query`),
-            api('/numero-data')
+            await authApi(`/numero-insights/query`),
+            await api('/numero-data')
         ]);
         dispatch(setNumeroInsights(response?.data?.data));
         dispatch(setNumeroData(numeroData?.data?.data));
     };
 
-    const userData = useSelector(selectNumeroInsights);
-    const infoData = useSelector(selectNumeroData);
+    const userData = useSelector(selectUser);
+    const percentage = calculateCompletionPercentage(userData);
+
+    const dob = userData?.userDetails.dob.split('-').reverse().join('-')
+
+    const { profileCompletionPercentage } = useSelector((state) => state.profile);
+
+    useEffect(() => {
+        dispatch(updateProfileCompletionPercentage(percentage));
+    }, [percentage])
+
+    const authenticate = async () => {
+        let token = await AsyncStorage.getItem('token');
+        const ckeck = await api.post('user/auth', { token })
+        if (ckeck.data.success === true) {
+            dispatch(setUser(ckeck.data.user))
+        }
+    }
+
+    useEffect(() => {
+        authenticate()
+    }, []);
 
     useEffect(() => {
         getUserData();
@@ -47,48 +71,60 @@ const HomeScreen = ({ navigation }) => {
 
                         <View style={[styles.innerView, { marginTop: verticalScale(-25) }]}>
                             <Text style={styles.helloText}>Hello,</Text>
-                            <Text style={styles.nameText}>Rahul Jha</Text>
+                            <Text style={styles.nameText}>{userData?.fullName}</Text>
+                            <Text
+                                style={{
+                                    fontSize: scale(16),
+                                    fontWeight: '900',
+                                    color: Colors.primary,
+                                }}
+                            >
+                                Your Date of Birth: {dob}
+                            </Text>
                             <Text style={styles.subText}>Your Personal Ultimate Numerology App</Text>
                         </View>
 
-                        <TouchableOpacity
-                            onPress={() => navigation.navigate('ProfileScreen')}
-                            style={{ padding: moderateScale(15) }}
-                        >
-                            <View style={styles.profileContainer}>
-                                <Text style={styles.profileText}>Your Profile is completed</Text>
-                                <CircularProgress
-                                    value={100}
-                                    activeStrokeColor={Colors.primary}
-                                    activeStrokeSecondaryColor={Colors.secondary}
-                                    activeStrokeWidth={moderateScale(10)}
-                                    inActiveStrokeWidth={moderateScale(10)}
-                                    inActiveStrokeOpacity={0.2}
-                                    radius={moderateScale(30)}
-                                />
-                            </View>
-                        </TouchableOpacity>
+                        {!profileCompletionPercentage === 100 && (
+                            <TouchableOpacity
+                                onPress={() => navigation.navigate('ProfileScreen')}
+                                style={{ padding: moderateScale(15) }}
+                            >
+                                <View style={styles.profileContainer}>
+                                    <Text style={styles.profileText}>Your Profile is completed</Text>
+                                    <CircularProgress
+                                        value={profileCompletionPercentage}
+                                        activeStrokeColor={Colors.primary}
+                                        activeStrokeSecondaryColor={Colors.secondary}
+                                        activeStrokeWidth={moderateScale(10)}
+                                        inActiveStrokeWidth={moderateScale(10)}
+                                        inActiveStrokeOpacity={0.2}
+                                        radius={moderateScale(30)}
+                                    />
+                                </View>
+                            </TouchableOpacity>
+                        )}
 
                         <View style={{ padding: moderateScale(15) }}>
                             <View style={styles.numberContainer}>
-                                <Number num="1" text={`Psychic \n Number`} />
-                                <Number num="2" text={`Destiny \n Number`} />
-                                <Number num="3" text={`Name \n Number`} />
+                                <Number num={userData?.userDetails.psychicNumber} text={`Psychic \n Number`} />
+                                <Number num={userData?.userDetails.destinyNumber} text={`Destiny \n Number`} />
+                                <Number num={userData?.userDetails.nameNumber} text={`Name \n Number`} />
                             </View>
                         </View>
 
                         <View style={{ padding: moderateScale(15), borderRadius: moderateScale(15) }}>
                             <View style={styles.insightsContainer}>
-                                <Text style={styles.insightsTitle}>Numerology Insights</Text>
+                                <H2 text="Numerology Insights" />
+                                {/* <Text style={styles.insightsTitle}>Numerology Insights</Text> */}
                                 <View style={styles.insightsGrid}>
-                                    <ScreenButton source={user} text={`About yourself`} />
-                                    <ScreenButton source={user} text={`lucky number`} />
-                                    <ScreenButton source={user} text={`lucky color`} />
-                                    <ScreenButton source={user} text={`Lo Shu grid`} />
-                                    <ScreenButton source={user} text={`Name Compatibility`} />
-                                    <ScreenButton source={user} text={`Today's prediction`} />
-                                    <ScreenButton source={user} text={`This month prediction`} />
-                                    <ScreenButton source={user} text={`This year prediction`} />
+                                    <ScreenButton onPress={() => navigation.navigate('Knowabout')} source={user} text={`About yourself`} />
+                                    <ScreenButton onPress={() => navigation.navigate('LuckyNumber')} source={numbers} text={`lucky number`} />
+                                    <ScreenButton onPress={() => navigation.navigate('LuckyColor')} source={dates} text={`lucky color`} />
+                                    <ScreenButton onPress={() => navigation.navigate('')} source={losu1} text={`Lo Shu grid`} />
+                                    <ScreenButton onPress={() => navigation.navigate('NameComaptibility')} source={user} text={`Name Compatibility`} />
+                                    <ScreenButton onPress={() => navigation.navigate('TodayPrediction')} source={prediction} text={`Today's prediction`} />
+                                    <ScreenButton onPress={() => navigation.navigate('MonthlyPrediction')} source={month} text={`This month prediction`} />
+                                    <ScreenButton onPress={() => navigation.navigate('YearlyPrediction')} source={yearly} text={`This year prediction`} />
                                 </View>
                             </View>
                         </View>
@@ -96,31 +132,6 @@ const HomeScreen = ({ navigation }) => {
                 </KeyboardAvoidingView>
             </SafeAreaView>
         </SafeAreaProvider>
-    );
-};
-
-const ScreenButton = ({ source, text }) => {
-    return (
-        <View style={{ alignItems: 'center', width: '25%', marginVertical: verticalScale(10), }}>
-            <Image source={source} style={{ width: scale(43), height: verticalScale(41) }} />
-            <Text style={{ textAlign: 'center', fontSize: scale(11), marginTop: verticalScale(5), color: Colors.primary, fontWeight: 500 }}>{text}</Text>
-        </View>
-    );
-};
-
-const Number = ({ num, text }) => {
-    return (
-        <LinearGradient
-            colors={[Colors.primary, Colors.secondary]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-            style={{ padding: moderateScale(3), borderRadius: moderateScale(5), marginBottom: moderateScale(10), width: '30%' }}
-        >
-            <View style={{ backgroundColor: 'white', padding: moderateScale(5), borderRadius: moderateScale(5) }}>
-                <Text style={styles.numberText}>{num}</Text>
-                <Text style={styles.numberLabel}>{text}</Text>
-            </View>
-        </LinearGradient>
     );
 };
 

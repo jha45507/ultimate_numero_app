@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { scale, verticalScale, moderateScale } from 'react-native-size-matters';
 
-export default function LoginWith() {
+export default function LoginWith({ text }) {
     return (
         <View style={{ marginTop: verticalScale(20) }}>
             {/* Divider with Text */}

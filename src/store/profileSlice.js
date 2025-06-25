@@ -9,7 +9,7 @@ export const profileSlice = createSlice({
   initialState,
   reducers: {
     updateProfileCompletionPercentage: (state, action) => {
-      state.profileCompletionPercentage = action.payload;
+      state.profileCompletionPercentage = action.payload;0
     },
   },
 });
@@ -37,8 +37,6 @@ export const calculateCompletionPercentage = (user) => {
   userDetailsFields.forEach(field => {
     if (user?.userDetails[field]) completedFields++;
   });
-  
-
 
   const totalRequired = userFields.length + userDetailsFields.length;
   const totalCompleted = completedFields;

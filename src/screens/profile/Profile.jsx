@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Wrap from '../Wrap';
 import { Number_Input } from '../../common/Number_Input';
 import { Button } from '../../common/input';
@@ -6,34 +6,42 @@ import { View, ActivityIndicator } from 'react-native';
 import { verticalScale } from 'react-native-size-matters';
 import { useSelector } from 'react-redux'
 import { selectUser } from '../../store/userSlice';
+import { authApi } from '../../utils/api';
 
-const ProfileScreen = () => {
+const ProfileScreen = ({ navigation }) => {
     const userDetails = useSelector(selectUser)
     const [editMode, setEditMode] = useState(false);
     const [loading, setLoading] = useState(false);
 
     const [formData, setFormData] = useState({
-        name: userDetails.fullName || "",
+        fullName: userDetails.fullName || "",
         dob: userDetails.dob || "",
         gender: userDetails.gender || "",
-        mobile1: userDetails.phone || "",
-        mobile2: userDetails.phone2 || "",
+        phone: userDetails.phone || "",
+        phone2: userDetails.phone2 || "",
         email: userDetails.email || "",
         // adhar: userDetails || "",
         // passport: userDetails || "",
-        house: userDetails.houseNumber || "",
-        house_statue: userDetails.housingStatus || "",
+        houseNumber: userDetails.houseNumber || "",
+        housingStatus: userDetails.housingStatus || "",
         spouseName: userDetails.spouseName || "",
-        spouseDob: userDetails.spouseDOB || "",
-        dom: userDetails.dateOfMarriage || ""
+        spouseDOB: userDetails.spouseDOB || "",
+        dateOfMarriage: userDetails.dateOfMarriage || ""
     });
 
     const enableInput = () => setEditMode(true);
 
     const saveInfo = async () => {
-        console.log("Saving data:", formData);
-        setEditMode(false);
-        // Your save logic here...
+        try {
+            const res = await authApi.put('/user/details/update', { formData })
+            if (res.data.success === true) {
+                navigation.navigate('Tabs', {
+                    params: 'HomeScreen'
+                })
+            }
+        } catch (error) {
+            console.log(error)
+        }
     };
 
     if (loading) return <ActivityIndicator size="large" style={{ marginTop: 50 }} />;
@@ -51,9 +59,9 @@ const ProfileScreen = () => {
                     label="Full Name"
                     placeholder="Enter Your Full Name"
                     type='text'
-                    value={formData.name}
+                    value={formData.fullName}
                     editable={editMode}
-                    onChangeNumber={(val) => setFormData({ ...formData, name: val })}
+                    onChangeNumber={(val) => setFormData({ ...formData, fullName: val })}
                 />
 
                 <Number_Input
@@ -69,18 +77,18 @@ const ProfileScreen = () => {
                     label="Mobile Number"
                     placeholder="Mobile Number 1"
                     type='number'
-                    value={formData.mobile1}
+                    value={formData.phone}
                     editable={editMode}
-                    onChangeNumber={(val) => setFormData({ ...formData, mobile1: val })}
+                    onChangeNumber={(val) => setFormData({ ...formData, phone: val })}
                 />
 
                 <Number_Input
                     label="Alternative Mobile Number"
                     placeholder="Mobile Number 2"
                     type='number'
-                    value={formData.mobile2}
+                    value={formData.phone2}
                     editable={editMode}
-                    onChangeNumber={(val) => setFormData({ ...formData, mobile2: val })}
+                    onChangeNumber={(val) => setFormData({ ...formData, phone2: val })}
                 />
 
                 <Number_Input
@@ -123,18 +131,18 @@ const ProfileScreen = () => {
                     label="House Number"
                     placeholder="House Number"
                     type='text'
-                    value={formData.house}
+                    value={formData.houseNumber}
                     editable={editMode}
-                    onChangeNumber={(val) => setFormData({ ...formData, house: val })}
+                    onChangeNumber={(val) => setFormData({ ...formData, houseNumber: val })}
                 />
 
                 <Number_Input
                     label="Housing Status"
                     placeholder="Housing Status"
                     type='text'
-                    value={formData.house_statue}
+                    value={formData.housingStatus}
                     editable={editMode}
-                    onChangeNumber={(val) => setFormData({ ...formData, house_statue: val })}
+                    onChangeNumber={(val) => setFormData({ ...formData, housingStatus: val })}
                 />
 
                 <Number_Input
@@ -150,18 +158,18 @@ const ProfileScreen = () => {
                     label="Spouse Date of Birth"
                     placeholder="Spouse Actual Date of Birth"
                     type='dob'
-                    value={formData.spouseDob}
+                    value={formData.spouseDOB}
                     editable={editMode}
-                    onChangeNumber={(val) => setFormData({ ...formData, spouseDob: val })}
+                    onChangeNumber={(val) => setFormData({ ...formData, spouseDOB: val })}
                 />
 
                 <Number_Input
                     label="Date of Marriage (Even if Divorced)"
                     placeholder="Date of Marriage (Even if Divorced)"
                     type='dob'
-                    value={formData.dom}
+                    value={formData.dateOfMarriage}
                     editable={editMode}
-                    onChangeNumber={(val) => setFormData({ ...formData, dom: val })}
+                    onChangeNumber={(val) => setFormData({ ...formData, dateOfMarriage: val })}
                 />
             </View>
 

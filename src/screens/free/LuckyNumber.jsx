@@ -1,183 +1,155 @@
-import React from 'react';
-import { useSelector } from 'react-redux';
-import { View, Text, FlatList } from 'react-native';
-import { moderateScale, verticalScale, scale } from 'react-native-size-matters';
-import { selectNumeroInsights } from '../../store/numeroInsightsSlice';
-import InsightLayout from './InsightLayout';
-import ContentCard from '../../components/utils/ContentCard';
-import NumberInCircle from '../../components/utils/NumberInCircle';
-import { sortDatesList } from '../../utils/helper';
+import { StyleSheet, Text, View } from 'react-native'
+import React from 'react'
+import Wrapper from '../Wrapper'
+import { H2, Para } from '../../common/TestTag'
+import { moderateScale, scale } from 'react-native-size-matters'
+import { useSelector } from 'react-redux'
+import { sortDatesList } from '../../utils/helper'
+import { selectNumeroInsights } from '../../store/numeroInsightsSlice'
+import { Circle } from '../../common/input'
+import { Colors } from '../../common/color'
+import Icon from '../../common/icons'
 
-export default function LuckyNumber() {
+const LuckyNumber = () => {
     const insights = useSelector(selectNumeroInsights);
     const sortedLuckyNumbers = sortDatesList(insights?.luckyNumbers);
     const sortedFriendlyShortTerm = sortDatesList(insights?.friendlyShortTerm);
     const sortedFriendlyLongTerm = sortDatesList(insights?.friendlyLongTerm);
     const sortedAntiNumbers = sortDatesList(insights?.antiNumbers);
 
-    const renderNumberSeries = (num) => (
-        <Text style={{ fontWeight: '500', color: '#2c3e50' }}>
-            {num}, {num + 9}, {num + 18}, {num + 27}, {num + 36}...
-        </Text>
-    );
-
-    const renderNumberBlock = (num, index, bgColor = '#ecfdf5') => (
-        <View key={index} style={{ flexDirection: 'row', marginBottom: verticalScale(10), gap: scale(10) }}>
-            <View
-                style={{
-                    backgroundColor: bgColor,
-                    borderRadius: 50,
-                    minWidth: scale(40),
-                    height: scale(40),
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                }}>
-                <Text style={{ fontWeight: 'bold' }}>{num}</Text>
-            </View>
-            <View>
-                {renderNumberSeries(num)}
-                <Text style={{ fontSize: moderateScale(12), color: '#6b7280' }}>
-                    For finding more numbers in this series, go on adding 9
-                </Text>
-            </View>
-        </View>
-    );
-
-    const renderListItems = (items) =>
-        items?.map((num, index) => (
-            <View key={index} style={{ flexDirection: 'row', alignItems: 'flex-start', marginBottom: verticalScale(8) }}>
-                <Text style={{ color: 'green', marginRight: scale(5) }}>✓</Text>
-                <Text style={{ fontSize: moderateScale(13), textAlign: 'justify', flex: 1 }}>{num}</Text>
-            </View>
-        ));
-
     return (
-        <InsightLayout title="Lucky Numbers & Days">
-            <View style={{ paddingBottom: verticalScale(20) }}>
+        <Wrapper>
+            <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
+                <H2 text="Your Lucky Numbers" style={{ textAlign: 'center' }} />
+                <Para text="These dates are lucky for you in every way as they vibrate nicely with Psychic Number as well as with your Destiny Number. You can use them for anything—whether it's a short task or a big life decision. They support you overall. For example: signing a deal, launching something, traveling, or even getting married." />
 
-                {/* Lucky Numbers Section */}
-                <ContentCard heading="Your Lucky Numbers">
-                    <Text style={{ fontSize: moderateScale(13), textAlign: 'justify' }}>
-                        These dates are lucky for you...getting married.
-                    </Text>
-
-                    <View style={{ marginTop: verticalScale(12) }}>
-                        {sortedLuckyNumbers?.length > 0 ? (
-                            sortedLuckyNumbers.map((num, index) => (
-                                <View key={index} style={{ flexDirection: 'row', marginBottom: verticalScale(10) }}>
-                                    <NumberInCircle number={num} size={scale(48)} />
-                                    <View style={{ marginLeft: scale(10) }}>
-                                        {renderNumberSeries(num)}
-                                        <Text style={{ fontSize: moderateScale(12), color: '#6b7280' }}>
-                                            For finding more numbers in this series, go on adding 9
-                                        </Text>
-                                    </View>
-                                </View>
-                            ))
-                        ) : (
-                            <Text style={{ color: '#6b7280' }}>No lucky numbers available</Text>
-                        )}
-                    </View>
-
-                    <Text style={{ fontWeight: '500', marginTop: verticalScale(10), textAlign: 'justify' }}>
-                        Use these dates freely for any purpose. They support your energy.
-                    </Text>
-
-                    <View style={{ marginTop: verticalScale(10) }}>
-                        {renderListItems([
-                            'Schedule launches, interviews, investments, and travel on lucky dates.',
-                            'Use lucky numbers for critical codes, IDs, and decisions.',
-                            'Be observant - when the numbers appear unexpectedly, they often signal green lights from the universe.',
-                            'Numbers aren\'t random. They\'re codes - aligned or misaligned...',
-                        ])}
-                    </View>
-                </ContentCard>
-
-                {/* Friendly with Psychic */}
-                {sortedFriendlyShortTerm?.length > 0 && (
-                    <ContentCard heading="Numbers Friendly With Psychic Number">
-                        <Text style={{ fontSize: moderateScale(13), textAlign: 'justify', marginBottom: verticalScale(10) }}>
-                            ...Temporary work, like short meetings...
-                        </Text>
-                        {sortedFriendlyShortTerm.map((num, index) => renderNumberBlock(num, index))}
-                    </ContentCard>
-                )}
-
-                {/* Friendly with Destiny */}
-                {sortedFriendlyLongTerm?.length > 0 && (
-                    <ContentCard heading="Numbers Friendly With Destiny Number">
-                        <Text style={{ fontSize: moderateScale(13), textAlign: 'justify', marginBottom: verticalScale(10) }}>
-                            ...plan big decisions like marriage, buying property...
-                        </Text>
-                        {sortedFriendlyLongTerm.map((num, index) => renderNumberBlock(num, index))}
-                        <Text style={{ fontSize: moderateScale(13), fontWeight: '500', marginTop: verticalScale(8) }}>
-                            Use these dates/numbers for life-changing or long-term decisions.
-                        </Text>
-                    </ContentCard>
-                )}
-
-                {/* Anti Numbers */}
-                {sortedAntiNumbers?.length > 0 && (
-                    <ContentCard heading="Numbers Not Aligned With You">
-                        <Text style={{ fontSize: moderateScale(13), textAlign: 'justify', marginBottom: verticalScale(10) }}>
-                            These dates not favorable for you...
-                        </Text>
-                        {sortedAntiNumbers.map((num, index) => renderNumberBlock(num, index, '#fef2f2'))}
-                    </ContentCard>
-                )}
-
-                {/* Lucky Days */}
-                <ContentCard heading="Your Lucky Days">
-                    <Text style={{ fontSize: moderateScale(13), textAlign: 'justify', marginBottom: verticalScale(10) }}>
-                        Lucky days align with your personal vibration...
-                    </Text>
-
-                    <View
-                        style={{
-                            backgroundColor: '#fff',
-                            padding: scale(12),
-                            borderRadius: scale(8),
-                            borderWidth: 1,
-                            borderColor: '#f3f4f6',
-                            marginBottom: verticalScale(10),
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                        }}>
-                        <View
-                            style={{
-                                width: scale(40),
-                                height: scale(40),
-                                borderRadius: scale(20),
-                                backgroundColor: '#6366f1',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                marginRight: scale(10),
-                            }}>
-                            <Text style={{ color: 'white', fontSize: scale(18) }}>📅</Text>
+                {sortedLuckyNumbers?.map((num, index) => (
+                    <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' }}>
+                        <Circle num={num} />
+                        <View style={{ marginLeft: moderateScale(15), flex: 1 }}>
+                            <Text style={{ fontSize: scale(14), color: Colors.text, fontWeight: 'bold', marginBottom: moderateScale(5) }}>{num}, {num + 9}, {num + 18}, {num + 27}, {num + 36}...</Text>
+                            <Text style={{ fontSize: scale(12), color: Colors.text }}>For finding more numbers in this series, go on adding 9</Text>
                         </View>
-                        <View>
-                            <Text style={{ fontSize: moderateScale(12), color: '#6b7280' }}>
-                                Most favorable day(s) of the week
-                            </Text>
-                            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: scale(6), marginTop: verticalScale(4) }}>
-                                {Array.isArray(insights?.luckyDay) && insights?.luckyDay.length > 0 ? (
-                                    insights.luckyDay.map((day, index) => (
-                                        <Text key={index} style={{ fontWeight: '500', color: '#2563eb' }}>
-                                            {day}
-                                        </Text>
-                                    ))
-                                ) : (
-                                    <Text style={{ color: '#6b7280' }}>Not available</Text>
-                                )}
+                    </View>
+                )) || <Para text="No lucky numbers available" />}
+
+                <Text style={{ fontSize: scale(14), color: Colors.text, fontWeight: 500, marginBottom: moderateScale(5), marginTop: moderateScale(20) }}>Use these dates freely for any purpose. They support your energy.</Text>
+
+                <View style={{ flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap' }}>
+                    <Text style={{ color: "green", fontWeight: '900', fontSize: 20 }}>✓</Text>
+                    <View style={{ flex: 1, marginLeft: moderateScale(10) }}>
+                        <Para text="Schedule launches, interviews, investments, and travel on lucky dates." />
+                    </View>
+                </View>
+
+                <View style={{ flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap' }}>
+                    <Text style={{ color: "green", fontWeight: '900', fontSize: 20 }}>✓</Text>
+                    <View style={{ flex: 1, marginLeft: moderateScale(10) }}>
+                        <Para text="Use lucky numbers for critical codes, IDs, and decisions." />
+                    </View>
+                </View>
+
+                <View style={{ flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap' }}>
+                    <Text style={{ color: "green", fontWeight: '900', fontSize: 20 }}>✓</Text>
+                    <View style={{ flex: 1, marginLeft: moderateScale(10) }}>
+                        <Para text="Be observant - when the numbers appear unexpectedly, they often signal green lights from the universe." />
+                    </View>
+                </View>
+
+                <View style={{ flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap' }}>
+                    <Text style={{ color: "green", fontWeight: '900', fontSize: 20 }}>✓</Text>
+                    <View style={{ flex: 1, marginLeft: moderateScale(10) }}>
+                        <Para text="Numbers aren't random. They're codes - aligned or misaligned. When you operate within your numerical zone of power, resistance drops and results accelerate." />
+                    </View>
+                </View>
+            </View>
+
+            {sortedFriendlyShortTerm && sortedFriendlyShortTerm.length > 0 && (
+                <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
+                    <H2 text="Numbers Friendly With Psychic Number" style={{ textAlign: 'center' }} />
+                    <Para text="In addition to the above mentioned Overall lucky dates, you can use these dates for your Day-to-Day planning, Routine Daily Work or for short-term actions or Temporary work, like short meetings, temporary projects, or taking a place on rent." />
+
+                    {sortedFriendlyShortTerm?.map((num, index) => (
+                        <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' }}>
+                            <Circle num={num} style1={{ backgroundColor: Colors.done }} />
+                            <View style={{ marginLeft: moderateScale(15), flex: 1 }}>
+                                <Text style={{ fontSize: scale(14), color: Colors.text, fontWeight: 'bold', marginBottom: moderateScale(5) }}>{num}, {num + 9}, {num + 18}, {num + 27}, {num + 36}...</Text>
+                                <Text style={{ fontSize: scale(12), color: Colors.text }}>For finding more numbers in this series, go on adding 9</Text>
                             </View>
                         </View>
+                    )) || <Para text="No lucky numbers available" />}
+                </View>
+            )}
+
+            {sortedFriendlyLongTerm && sortedFriendlyLongTerm.length > 0 && (
+                <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
+                    <H2 text="Numbers Friendly With Destiny Number" style={{ textAlign: 'center' }} />
+                    <Para text="In addition to the above-mentioned Overall lucky dates, you can also use these dates for long-term goals. You can plan big decisions like marriage, buying property, or starting a long-term business on these dates" />
+
+                    {sortedFriendlyLongTerm?.map((num, index) => (
+                        <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' }}>
+                            <Circle num={num} style1={{ backgroundColor: Colors.done }} />
+                            <View style={{ marginLeft: moderateScale(15), flex: 1 }}>
+                                <Text style={{ fontSize: scale(14), color: Colors.text, fontWeight: 'bold', marginBottom: moderateScale(5) }}>{num}, {num + 9}, {num + 18}, {num + 27}, {num + 36}...</Text>
+                                <Text style={{ fontSize: scale(12), color: Colors.text }}>For finding more numbers in this series, go on adding 9</Text>
+                            </View>
+                        </View>
+                    )) || <Para text="No lucky numbers available" />}
+
+                    <Text style={{ fontSize: scale(14), color: Colors.text, fontWeight: 500, marginBottom: moderateScale(5), marginTop: moderateScale(20), textAlign: 'justify' }}>Use these dates/numbers for life-changing or long-term decisions.</Text>
+                </View>
+            )}
+
+            {sortedAntiNumbers && sortedAntiNumbers.length > 0 && (
+                <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
+                    <H2 text="Numbers Not Alligned with You" style={{ textAlign: 'center' }} />
+                    <Para text="These dates not favorable for you as they are unfriendly with both your Psychic and Destiny numbers.  They may lead to confusion, delay, or struggle. Try to Avoid using these dates/numbers for any decision or action." />
+
+                    {sortedAntiNumbers?.map((num, index) => (
+                        <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' }}>
+                            <Circle num={num} style1={{ backgroundColor: Colors.error }} />
+                            <View style={{ marginLeft: moderateScale(15), flex: 1 }}>
+                                <Text style={{ fontSize: scale(14), color: Colors.text, fontWeight: 'bold', marginBottom: moderateScale(5) }}>{num}, {num + 9}, {num + 18}, {num + 27}, {num + 36}...</Text>
+                                <Text style={{ fontSize: scale(12), color: Colors.text }}>For finding more numbers in this series, go on adding 9</Text>
+                            </View>
+                        </View>
+                    )) || <Para text="No lucky numbers available" />}
+                </View>
+            )}
+
+            <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
+                <H2 text="Your Lucky Days" style={{ textAlign: 'center' }} />
+                <Para text="Lucky days align with your personal vibration and planetary influences. Activities and decisions
+            made on these days have a higher chance of success and positive outcomes." />
+
+                <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginVertical: moderateScale(10) }}>
+                    {/* Icon Circle */}
+                    <View style={{ backgroundColor: Colors.primary, padding: moderateScale(10), borderRadius: moderateScale(25) }}>
+                        <Icon
+                            color={Colors.secondary}
+                            name="calendar"
+                            size={scale(20)}
+                            type="Ionicons"
+                        />
                     </View>
 
-                    <Text style={{ fontSize: moderateScale(13), textAlign: 'justify' }}>
-                        Ideal for key decisions, presentations, meetings, and new beginnings.
-                    </Text>
-                </ContentCard>
+                    {/* Text Block */}
+                    <View style={{ marginLeft: moderateScale(15), flex: 1 }}>
+                        <Para text="Most favorable day(s) of the week" />
+                        {Array.isArray(insights?.luckyDay) && insights?.luckyDay.length > 0 ? (
+                            insights.luckyDay.map((day, index) => (
+                                <Text key={index} style={{ fontSize: scale(14), fontWeight: 500, color: Colors.heading }}> {day}</Text>
+                            ))
+                        ) : (
+                            <Para text="No lucky Days available" />
+                        )}
+                    </View>
+                </View>
+
+                <Text style={{ fontSize: scale(14), color: Colors.text, marginBottom: moderateScale(5), marginTop: moderateScale(20), textAlign: 'justify' }}>Ideal for key decisions, presentations, meetings, and new beginnings.</Text>
             </View>
-        </InsightLayout>
-    );
+        </Wrapper>
+    )
 }
+
+export default LuckyNumber

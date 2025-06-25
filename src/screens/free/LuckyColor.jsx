@@ -1,162 +1,121 @@
 import React from 'react';
-import { View, Text, FlatList, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { useSelector } from 'react-redux';
-import { moderateScale, scale, verticalScale } from 'react-native-size-matters';
-import { selectNumeroInsights } from '../../store/numeroInsightsSlice';
-import InsightLayout from './InsightLayout';
-import ContentCard from '../../components/utils/ContentCard';
+import { moderateScale, scale } from 'react-native-size-matters';
 
-export default function LuckyColor() {
+import Wrapper from '../Wrapper';
+import { selectNumeroInsights } from '../../store/numeroInsightsSlice';
+import { H2, Para } from '../../common/TestTag';
+import { Colors } from '../../common/color';
+
+const colorMap = {
+    Red: '#f44336',
+    Blue: '#2196f3',
+    'Light Blue': '#90caf9',
+    Green: '#4caf50',
+    'Light Green': '#a5d6a7',
+    Yellow: '#ffeb3b',
+    Orange: '#ff9800',
+    Purple: '#9c27b0',
+    Pink: '#f06292',
+    Brown: '#8d6e63',
+    White: '#f5f5f5',
+    Black: '#212121',
+    Gray: '#9e9e9e',
+    Golden: '#ffd700',
+    Silver: '#c0c0c0',
+    Turquoise: '#40e0d0',
+    'Light Brown': '#bcaaa4',
+    Khakhi: '#bdb76b',
+    'All Shades of Red': '#d32f2f',
+};
+
+const boxStyle = {
+    backgroundColor: 'white',
+    padding: moderateScale(15),
+    borderRadius: moderateScale(10),
+    elevation: 2,
+    marginTop: moderateScale(20),
+};
+
+const LuckyColor = () => {
     const insights = useSelector(selectNumeroInsights);
     const psychicNumber = insights?.psychicNumber || 0;
     const luckyColors = insights?.luckyColour || [];
-    const planetName = insights?.rulingPlanets?.[psychicNumber]?.name || '';
+    const { name: planetName } = insights?.rulingPlanets?.[psychicNumber] || {};
 
     return (
-        <InsightLayout title="Lucky Colors">
-            <View style={styles.container}>
-
-                {/* Intro Text */}
-                <ContentCard>
-                    <Text style={styles.para}>
-                        Based on your Psychic Number <Text style={styles.boldText}>{psychicNumber}</Text> (Ruled by <Text style={styles.boldText}>{planetName}</Text>), the
-                        following colors are calibrated to enhance your productivity, decision-making, and
-                        emotional alignment.
-                    </Text>
-                </ContentCard>
-
-                {/* Lucky Colors Section */}
-                <ContentCard heading="Your Lucky Colors">
-                    <Text style={styles.para}>
-                        Lucky colors are specific to your numerological profile and can enhance your energy vibration.
-                        These colors resonate with your personal frequency and can attract positive energies when used in
-                        your daily life.
-                    </Text>
-
-                    <View style={styles.colorWrap}>
-                        {luckyColors.length > 0 ? (
-                            luckyColors.map((color, index) => (
-                                <View key={index} style={styles.colorItem}>
-                                    <View
-                                        style={[
-                                            styles.colorCircle,
-                                            { backgroundColor: getColorValue(color) }
-                                        ]}
-                                    />
-                                    <Text style={styles.colorLabel}>{color}</Text>
-                                </View>
-                            ))
-                        ) : (
-                            <Text style={styles.noData}>No lucky colors available</Text>
-                        )}
-                    </View>
-                </ContentCard>
-
-                {/* Usage Tips Section */}
-                <ContentCard heading="How to Maximize Impact">
-                    {[
-                        'Align key activities with your lucky days.',
-                        'Wear or carry your power colours during crucial engagements.',
-                        'Avoid conflicting colours/days when clarity and confidence matter most.'
-                    ].map((item, index) => (
-                        <View key={index} style={styles.bulletRow}>
-                            <Text style={styles.bulletMark}>✓</Text>
-                            <Text style={styles.bulletText}>{item}</Text>
-                        </View>
-                    ))}
-                </ContentCard>
+        <Wrapper>
+            {/* Summary Card */}
+            <View style={boxStyle}>
+                <Text
+                    style={{
+                        fontSize: scale(14),
+                        color: Colors.text,
+                        lineHeight: 25,
+                        textAlign: 'justify',
+                        marginVertical: moderateScale(10),
+                    }}
+                >
+                    Based on your Psychic Number{' '}
+                    <Text style={{ fontWeight: 'bold' }}>{psychicNumber}</Text>{' '}
+                    (Ruled by <Text style={{ fontWeight: 'bold' }}>{planetName}</Text>), the
+                    following colors are calibrated to enhance your productivity,
+                    decision-making, and emotional alignment.
+                </Text>
             </View>
-        </InsightLayout>
-    );
-}
 
-// Helper: Maps color name to actual color value or fallback
-const getColorValue = (color) => {
-    const map = {
-        Red: '#EF4444',
-        Blue: '#3B82F6',
-        'Light Blue': '#93C5FD',
-        Green: '#22C55E',
-        'Light Green': '#86EFAC',
-        Yellow: '#FACC15',
-        Orange: '#FB923C',
-        Purple: '#A855F7',
-        Pink: '#F472B6',
-        Brown: '#92400E',
-        White: '#F3F4F6',
-        Black: '#1F2937',
-        Gray: '#6B7280',
-        Golden: '#D97706',
-        Silver: '#D1D5DB',
-        Turquoise: '#99F6E4',
-        'Light Brown': '#FBBF24',
-        Khakhi: '#B45309',
-        'All Shades of Red': '#DC2626',
-    };
-    return map[color] || color.toLowerCase();
+            {/* Lucky Colors Card */}
+            <View style={boxStyle}>
+                <H2 text="Your Lucky Number" />
+                <Para text="Lucky colors are specific to your numerological profile and can enhance your energy vibration. These colors resonate with your personal frequency and can attract positive energies when used in your daily life." />
+
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: moderateScale(10) }}>
+                    {luckyColors.length > 0 ? (
+                        luckyColors.map((color, index) => {
+                            const bgColor = colorMap[color] || color.toLowerCase();
+                            return (
+                                <View key={index} style={{ alignItems: 'center', marginRight: moderateScale(12), marginBottom: moderateScale(12) }}>
+                                    <View
+                                        style={{
+                                            width: moderateScale(64),
+                                            height: moderateScale(64),
+                                            borderRadius: moderateScale(32),
+                                            backgroundColor: bgColor,
+                                            shadowColor: '#000',
+                                            shadowOffset: { width: 0, height: 2 },
+                                            shadowOpacity: 0.2,
+                                            shadowRadius: 3,
+                                            elevation: 4,
+                                            marginBottom: moderateScale(6),
+                                        }}
+                                    />
+                                    <Text style={{ fontSize: moderateScale(12), fontWeight: '500', textAlign: 'center' }}>{color}</Text>
+                                </View>
+                            );
+                        })
+                    ) : (
+                        <Text style={{ fontSize: scale(13), color: '#999' }}>No lucky colors available</Text>
+                    )}
+                </View>
+            </View>
+
+            {/* Tips Card */}
+            <View style={boxStyle}>
+                <H2 text="How to Maximize Impact" />
+                {[
+                    'Align key activities with your lucky days.',
+                    'Wear or carry your power colours during crucial engagements.',
+                    'Avoid conflicting colours/days when clarity and confidence matter most.',
+                ].map((tip, i) => (
+                    <View key={i} style={{ flexDirection: 'row', alignItems: 'baseline', paddingRight: moderateScale(15) }}>
+                        <Text style={{ color: 'green', fontWeight: '900', fontSize: 20 }}>✓</Text>
+                        <Para text={tip} style={{ marginLeft: 10 }} />
+                    </View>
+                ))}
+            </View>
+        </Wrapper>
+    );
 };
 
-const styles = StyleSheet.create({
-    container: {
-        padding: scale(16),
-    },
-    para: {
-        fontSize: moderateScale(13),
-        textAlign: 'justify',
-        marginBottom: verticalScale(8),
-    },
-    boldText: {
-        fontWeight: 'bold',
-        color: '#D97706',
-    },
-    colorWrap: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        gap: scale(16),
-        justifyContent: 'flex-start',
-        marginTop: verticalScale(10),
-    },
-    colorItem: {
-        alignItems: 'center',
-        width: scale(80),
-        marginBottom: verticalScale(10),
-    },
-    colorCircle: {
-        width: scale(50),
-        height: scale(50),
-        borderRadius: scale(25),
-        borderWidth: 1,
-        borderColor: '#ccc',
-        shadowColor: '#000',
-        shadowOffset: { width: 1, height: 1 },
-        shadowOpacity: 0.15,
-        shadowRadius: 2,
-        elevation: 3,
-    },
-    colorLabel: {
-        marginTop: verticalScale(6),
-        fontSize: moderateScale(12),
-        textAlign: 'center',
-        fontWeight: '600',
-    },
-    noData: {
-        color: '#999',
-        fontSize: moderateScale(12),
-        marginTop: verticalScale(10),
-    },
-    bulletRow: {
-        flexDirection: 'row',
-        alignItems: 'flex-start',
-        marginTop: verticalScale(10),
-    },
-    bulletMark: {
-        color: 'green',
-        fontSize: moderateScale(16),
-        marginRight: scale(8),
-    },
-    bulletText: {
-        fontSize: moderateScale(13),
-        textAlign: 'justify',
-        flex: 1,
-    },
-});
+export default LuckyColor;

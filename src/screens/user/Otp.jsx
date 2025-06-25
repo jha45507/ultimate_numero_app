@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { View, Text, Alert, StyleSheet } from 'react-native';
 import { moderateVerticalScale, scale, verticalScale } from 'react-native-size-matters';
 import { Button, Loading } from '../../common/input';
@@ -8,12 +8,14 @@ import Wrap from '../Wrap';
 import api from '../../utils/api';
 import { useDispatch } from 'react-redux'
 import { setToken, setUser } from '../../store/userSlice'
+import { AuthContext } from '../../functions/AuthContext';
 
 export default function Otp({ route, navigation }) {
     const dispatch = useDispatch()
     const type = route.params.type
     const countryCode = route.params.countryCode
     const phone = route.params.phone
+    const { logedin } = useContext(AuthContext);
 
     const [loading, setLoading] = useState(false);
     const [otp, setOtp] = useState('');
@@ -30,9 +32,9 @@ export default function Otp({ route, navigation }) {
             if (type === "login") {
                 let login = await api.post('user/login-phone', { countryCode, phone, otp })
                 if (login.data.success === true) {
+                    await logedin(login.data.token)
                     dispatch(setToken(login.data.token))
                     dispatch(setUser(login.data.user))
-                    navigation.navigate('ProfileScreen')
                 }
             }
             else {
