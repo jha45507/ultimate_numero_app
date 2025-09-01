@@ -1,7 +1,9 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
 import Modal from 'react-native-modal';
-import { ScaledSheet, moderateScale } from 'react-native-size-matters';
+import { ScaledSheet, moderateScale, scale } from 'react-native-size-matters';
+import { Colors } from '../../../common/color';
+import { H2, H2C } from '../../../common/TestTag';
 
 const ContentModal = ({ isOpen, onClose, numeroData, frequency, number }) => {
     if (!isOpen || !numeroData) return null;
@@ -49,6 +51,9 @@ const ContentModal = ({ isOpen, onClose, numeroData, frequency, number }) => {
             isVisible={isOpen}
             onBackdropPress={onClose}
             useNativeDriver
+            backdropTransitionOutTiming={0}
+            animationIn="slideInUp"
+            animationOut="slideOutDown"
             style={styles.modal}
         >
             <View style={[styles.container, theme.background]}>
@@ -60,46 +65,53 @@ const ContentModal = ({ isOpen, onClose, numeroData, frequency, number }) => {
                     </TouchableOpacity>
                 </View>
 
-                {/* Content */}
+                {/* Scrollable Content */}
                 <ScrollView contentContainerStyle={styles.contentContainer}>
-                    {/* Number Details */}
+                    {/* Number Significance */}
                     <View style={styles.card}>
-                        <Text style={styles.sectionTitle}>Number Significance</Text>
-                        {contents?.map((text, index) => (
-                            <Text key={index} style={styles.paragraph}>{text}</Text>
-                        ))}
+                        <H2C text="Number Significance" />
+                        <View style={{ marginTop: moderateScale(15) }}>
+                            {contents?.map((text, index) => (
+                                <Text key={index} style={styles.paragraph}>{text}</Text>
+                            ))}
+                        </View>
                     </View>
 
                     {/* Remedies */}
                     {showRemedies && numeroData.remedies?.length > 0 && (
                         <View style={styles.card}>
-                            <Text style={styles.remedyTitle}>Remedies & Solutions</Text>
-                            {numeroData.remedies.map((remedy, index) => (
-                                <Text key={index} style={styles.paragraph}>{remedy}</Text>
-                            ))}
+                            <H2C text="Remedies & Solutions" color="#b91c1c" />
+                            {/* <Text style={styles.remedyTitle}>Remedies & Solutions</Text> */}
+                            <View style={{ marginTop: moderateScale(15) }}>
+                                {numeroData.remedies.map((remedy, index) => (
+                                    <Text key={index} style={styles.paragraph}>{remedy}</Text>
+                                ))}
+                            </View>
                         </View>
                     )}
 
-                    {/* Frequency Info */}
+                    {/* Frequency Explanation */}
                     {frequency !== 0 && (
                         <View style={styles.card}>
                             <View style={styles.freqHeader}>
-                                <Text style={styles.sectionTitle}>Frequency in Your Grid</Text>
+                                <H2C text="Frequency in Your Grid" />
                                 <Text style={[styles.freqBadge, theme.badge]}>
                                     {frequency === 0 ? 'Missing' : `Appears ${frequency} time${frequency > 1 ? 's' : ''}`}
                                 </Text>
                             </View>
-                            {repeatingContents?.map((text, index) => (
-                                <Text key={index} style={styles.paragraph}>{text}</Text>
-                            ))}
+                            <View style={{ marginTop: moderateScale(15) }}>
+                                {repeatingContents?.map((text, index) => (
+                                    <Text key={index} style={styles.paragraph}>{text}</Text>
+                                ))}
+                            </View>
                         </View>
                     )}
                 </ScrollView>
 
-                {/* Footer */}
-                <TouchableOpacity onPress={onClose} style={styles.footerBtn}>
+                {/* Footer Button */}
+                {/* <TouchableOpacity onPress={onClose} style={styles.footerBtn}>
                     <Text style={styles.footerBtnText}>Close</Text>
-                </TouchableOpacity>
+                </TouchableOpacity> */}
             </View>
         </Modal>
     );
@@ -107,13 +119,13 @@ const ContentModal = ({ isOpen, onClose, numeroData, frequency, number }) => {
 
 const styles = ScaledSheet.create({
     modal: {
-        justifyContent: 'center',
+        justifyContent: 'flex-end',
         margin: 0,
     },
     container: {
         backgroundColor: '#fff',
-        marginHorizontal: '20@s',
-        borderRadius: '16@s',
+        // marginHorizontal: '20@s',
+        // borderRadius: '16@s',
         overflow: 'hidden',
         maxHeight: '80%',
     },
@@ -148,10 +160,10 @@ const styles = ScaledSheet.create({
         marginBottom: '6@s',
     },
     paragraph: {
-        fontSize: '13@s',
-        color: '#333',
-        marginBottom: '6@s',
-        lineHeight: '18@s',
+        fontSize: scale(14),
+        color: Colors.text,
+        marginBottom: moderateScale(10),
+        lineHeight: 25,
     },
     remedyTitle: {
         fontWeight: '600',

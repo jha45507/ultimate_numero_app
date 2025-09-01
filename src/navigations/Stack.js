@@ -15,6 +15,8 @@ import NameCompatibility from '../screens/free/NameCompatibility';
 import LuckyColor from '../screens/free/LuckyColor';
 import Knowabout from '../screens/free/Knowabout';
 import LuckyNumber from '../screens/free/LuckyNumber';
+import LoshuGrid from '../screens/free/LoshuGrid';
+import AboutGrid from '../screens/free/loshugridComponents/AboutGrid';
 
 const StackNavigation = createNativeStackNavigator();
 
@@ -70,6 +72,17 @@ const Stack = () => {
                             options={{ title: "Lucky Number" }}
                             name="LuckyNumber"
                             component={LuckyNumber}
+                        />
+                        <StackNavigation.Screen
+                            options={{ title: "Lo Shu Grid" }}
+                            name="LoshuGrid"
+                            component={LoshuGrid}
+                        />
+
+                        <StackNavigation.Screen
+                            options={{ title: "About Lo Shu Grid" }}
+                            name="AboutGrid"
+                            component={AboutGrid}
                         />
                     </>
                 )

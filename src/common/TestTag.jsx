@@ -25,6 +25,17 @@ export const H2 = ({ text, style }) => <Text
     {text}
 </Text>
 
+export const H2C = ({ text, style, color }) => <Text
+    style={{
+        fontSize: scale(16),
+        fontWeight: 'bold',
+        color: color,
+        ...style
+    }}
+>
+    {text}
+</Text>
+
 export const Para = ({ text, style }) => <Text
     style={{
         fontSize: scale(14),
@@ -46,6 +57,16 @@ export const Spara = ({ text }) => <Text
         marginVertical: moderateScale(10),
         color: Colors.text,
         lineHeight: 25
+    }}
+>
+    {text}
+</Text>
+
+export const Sparac = ({ text, color }) => <Text
+    style={{
+        fontSize: scale(13),
+        fontWeight: 500,
+        color: color,
     }}
 >
     {text}
