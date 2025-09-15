@@ -32,6 +32,17 @@ const Drawer = () => {
     const { logout } = useContext(AuthContext);
     return (
         <DrawerNavigation.Navigator
+            screenOptions={{
+                headerStyle: {
+                    backgroundColor: 'ghostwhite',
+                    shadowOpacity: 0,
+                    elevation: 2,
+                },
+                drawerStyle: {
+                    width: '75%'
+                }
+            }}
+
             drawerContent={(props) => (
                 <SafeAreaProvider>
                     <SafeAreaView>

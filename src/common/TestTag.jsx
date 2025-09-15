@@ -1,73 +1,86 @@
-import { Text } from "react-native";
-import { moderateScale, scale } from "react-native-size-matters";
-import { Colors } from "./color";
+import { Text } from 'react-native';
+import { moderateScale, scale } from 'react-native-size-matters';
+import { Colors } from './color';
+import { fs } from './fontSize';
 
-export const H1 = ({ text }) => <Text
+export const H1 = ({ text }) => (
+  <Text
     style={{
-        fontSize: scale(26),
-        textAlign: 'center',
-        fontWeight: 'bold',
-        marginVertical: moderateScale(15),
-        color: Colors.black
+      fontSize: fs.xxl,
+      textAlign: 'center',
+      fontWeight: 400,
+      marginVertical: moderateScale(15),
+      color: Colors.black,
     }}
->
+  >
     {text}
-</Text>
+  </Text>
+);
 
-export const H2 = ({ text, style }) => <Text
+export const H2 = ({ text, style }) => (
+  <Text
     style={{
-        fontSize: scale(16),
-        fontWeight: 'bold',
-        color: Colors.heading,
-        ...style
+      fontSize: scale(16),
+      fontWeight: 'bold',
+      color: Colors.heading,
+      ...style,
     }}
->
+  >
     {text}
-</Text>
+  </Text>
+);
 
-export const H2C = ({ text, style, color }) => <Text
+export const H2C = ({ text, style, color }) => (
+  <Text
     style={{
-        fontSize: scale(16),
-        fontWeight: 'bold',
-        color: color,
-        ...style
+      fontSize: scale(16),
+      fontWeight: 'bold',
+      color: color,
+      ...style,
     }}
->
+  >
     {text}
-</Text>
+  </Text>
+);
 
-export const Para = ({ text, style }) => <Text
+export const Para = ({ text, style }) => (
+  <Text
     style={{
-        fontSize: scale(14),
-        fontWeight: 400,
-        marginVertical: moderateScale(10),
-        color: Colors.text,
-        lineHeight: 25,
-        textAlign: 'justify',
-        ...style
+      fontSize: scale(14),
+      fontWeight: 400,
+      marginVertical: moderateScale(10),
+      color: Colors.text,
+      lineHeight: 25,
+      textAlign: 'justify',
+      ...style,
     }}
->
+  >
     {text}
-</Text>
+  </Text>
+);
 
-export const Spara = ({ text }) => <Text
+export const Spara = ({ text }) => (
+  <Text
     style={{
-        fontSize: scale(11),
-        fontWeight: 400,
-        marginVertical: moderateScale(10),
-        color: Colors.text,
-        lineHeight: 25
+      fontSize: scale(11),
+      fontWeight: 400,
+      marginVertical: moderateScale(10),
+      color: Colors.text,
+      lineHeight: 25,
     }}
->
+  >
     {text}
-</Text>
+  </Text>
+);
 
-export const Sparac = ({ text, color }) => <Text
+export const Sparac = ({ text, color }) => (
+  <Text
     style={{
-        fontSize: scale(13),
-        fontWeight: 500,
-        color: color,
+      fontSize: scale(13),
+      fontWeight: 500,
+      color: color,
     }}
->
+  >
     {text}
-</Text>
+  </Text>
+);

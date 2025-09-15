@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const initialState = {
   user: null,
   isAuthenticated: false,
-  token: AsyncStorage.getItem('token') || null,    //Extract token from localStorage
+  token: null, //Extract token from localStorage
   loading: false,
   error: null,
 };
@@ -29,12 +29,12 @@ export const userSlice = createSlice({
     setError: (state, action) => {
       state.error = action.payload;
     },
-    logout: (state) => {
+    logout: state => {
       state.user = null;
       state.token = null;
       state.isAuthenticated = false;
       AsyncStorage.removeItem('token');
-    }
+    },
   },
 });
 
@@ -42,8 +42,8 @@ export const userSlice = createSlice({
 export const { setUser, setToken, setLoading, setError, logout } = userSlice.actions;
 
 // Selectors
-export const selectUser = (state) => state.user.user;
-export const selectIsAuthenticated = (state) => state.user.isAuthenticated;
-export const selectToken = (state) => state.user.token;
+export const selectUser = state => state.user.user;
+export const selectIsAuthenticated = state => state.user.isAuthenticated;
+export const selectToken = state => state.user.token;
 
 export default userSlice.reducer;

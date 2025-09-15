@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Wrap from '../Wrap';
 import { Number_Input } from '../../common/Number_Input';
 import { Button } from '../../common/input';
@@ -6,35 +6,36 @@ import { View, ActivityIndicator } from 'react-native';
 import { verticalScale } from 'react-native-size-matters';
 import { useSelector } from 'react-redux'
 import { selectUser } from '../../store/userSlice';
-import { authApi } from '../../utils/api';
+import axios from 'axios';
+import { API } from '@env'
 
 const ProfileScreen = ({ navigation }) => {
-    const userDetails = useSelector(selectUser)
+    const user = useSelector(selectUser)
     const [editMode, setEditMode] = useState(false);
     const [loading, setLoading] = useState(false);
 
     const [formData, setFormData] = useState({
-        fullName: userDetails.fullName || "",
-        dob: userDetails.dob || "",
-        gender: userDetails.gender || "",
-        phone: userDetails.phone || "",
-        phone2: userDetails.phone2 || "",
-        email: userDetails.email || "",
-        // adhar: userDetails || "",
-        // passport: userDetails || "",
-        houseNumber: userDetails.houseNumber || "",
-        housingStatus: userDetails.housingStatus || "",
-        spouseName: userDetails.spouseName || "",
-        spouseDOB: userDetails.spouseDOB || "",
-        dateOfMarriage: userDetails.dateOfMarriage || ""
+        fullName: user.fullName || "",
+        dob: user.userDetails.dob || "",
+        gender: user.userDetails.gender || "",
+        phone: user.phone || "",
+        phone2: user.phone2 || "",
+        email: user.email || "",
+        adhar: user.userDetails.adharNumber || "",
+        passport: user.userDetails.passportNumber || "",
+        houseNumber: user.userDetails.houseNumber || "",
+        housingStatus: user.userDetails.housingStatus || "",
+        spouseName: user.userDetails.spouseName || "",
+        spouseDOB: user.userDetails.spouseDOB || "",
+        dateOfMarriage: user.userDetails.dateOfMarriage || ""
     });
 
     const enableInput = () => setEditMode(true);
 
     const saveInfo = async () => {
         try {
-            const res = await authApi.put('/user/details/update', { formData })
-            if (res.data.success === true) {
+            const res = await axios.put(API + '/user/details/update', { formData })
+            if (res.data.success) {
                 navigation.navigate('Tabs', {
                     params: 'HomeScreen'
                 })
@@ -109,23 +110,23 @@ const ProfileScreen = ({ navigation }) => {
                     onChangeNumber={(val) => setFormData({ ...formData, gender: val })}
                 />
 
-                {/* <Number_Input
+                <Number_Input
                     label="Adhar Number"
                     placeholder="Adhar Number"
                     type='number'
                     value={formData.adhar}
                     editable={editMode}
                     onChangeNumber={(val) => setFormData({ ...formData, adhar: val })}
-                /> */}
+                />
 
-                {/* <Number_Input
+                <Number_Input
                     label="Passport Number"
                     placeholder="Passport Number"
                     type='text'
                     value={formData.passport}
                     editable={editMode}
                     onChangeNumber={(val) => setFormData({ ...formData, passport: val })}
-                /> */}
+                />
 
                 <Number_Input
                     label="House Number"

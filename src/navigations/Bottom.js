@@ -28,6 +28,7 @@ const Bottom = () => {
                 name="HomeScreen"
                 component={HomeScreen}
                 options={{
+                    headerTransparent: true,
                     ...Iconstyle('FontAwesome6', 'house', 'Home'),
                     title: 'Home', // Header title
                 }}
