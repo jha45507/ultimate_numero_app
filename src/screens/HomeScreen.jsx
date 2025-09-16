@@ -112,15 +112,11 @@ const HomeScreen = ({ navigation }) => {
             />
 
             <View style={[styles.innerView, { marginTop: verticalScale(-40) }]}>
-              {/* <View style={[styles.innerView]}> */}
               <Text style={styles.helloText}>Hello,</Text>
               <Text style={styles.nameText}>{userData?.fullName}</Text>
-              {/* <Text style={styles.subText}>
-                Your Personal Ultimate Numerology App
-              </Text> */}
             </View>
 
-            {!profileCompletionPercentage === 100 && (
+            {/* {!profileCompletionPercentage === 100 && (
               <TouchableOpacity
                 onPress={() => navigation.navigate('ProfileScreen')}
                 style={{ padding: moderateScale(15) }}
@@ -140,7 +136,7 @@ const HomeScreen = ({ navigation }) => {
                   />
                 </View>
               </TouchableOpacity>
-            )}
+            )} */}
 
             <View style={{ padding: moderateScale(15) }}>
               <View style={styles.numberContainer1}>
@@ -235,6 +231,11 @@ const HomeScreen = ({ navigation }) => {
                     source={yearly}
                     text={`Passport Number`}
                   />
+                  <ScreenButton
+                    onPress={() => navigation.navigate('Driving')}
+                    source={yearly}
+                    text={`Driving License`}
+                  />
                 </View>
               </View>
             </View>
@@ -250,9 +251,7 @@ export default HomeScreen;
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    // backgroundColor: 'white',
     backgroundColor: 'ghostwhite',
-    // backgroundColor: Colors.background,
   },
   scrollContainer: {
     flexGrow: 1,
@@ -317,8 +316,8 @@ const styles = StyleSheet.create({
   insightsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'flex-start',
-    // justifyContent: 'space-between',
+    // justifyContent: 'flex-start',
+    justifyContent: 'space-between',
     marginTop: verticalScale(10),
   },
   numberText: {

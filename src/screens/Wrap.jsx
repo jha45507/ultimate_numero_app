@@ -35,9 +35,11 @@ const Wrap = ({ children, heading, refreshControl }) => {
             showsVerticalScrollIndicator={false}
             refreshControl={refreshControl}
           >
+
             <UserScreenImage source={bg1} />
             <UserScreenImage1 source={profile} text={heading} />
             <View style={Styles.innerView}>{children}</View>
+
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>

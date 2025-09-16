@@ -9,7 +9,7 @@ import { ms, s, vs } from "react-native-size-matters";
 import { selectNumeroInsights } from "../../store/numeroInsightsSlice";
 import { selectUser } from "../../store/userSlice";
 import { useNavigation } from "@react-navigation/native";
-import { Button, Circle, Scircle } from "../../common/input";
+import { Button, Circle } from "../../common/input";
 import Wrapper from "../Wrapper";
 import { H2, Para, Spara, Sparac } from "../../common/TestTag";
 import { RightResult } from "../../common/UsingChaldeanSystemDisclaimer";
@@ -58,7 +58,6 @@ const Adhar = () => {
         totalSum,
         singleDigitSum,
         isDestinyCompatible,
-        isCompatible,
     } = adharAnalysis;
 
     return (
@@ -117,18 +116,18 @@ const Adhar = () => {
                     <View
                         style={[
                             styles.overallBadge,
-                            { backgroundColor: isCompatible ? "green" : "red" },
+                            { backgroundColor: isDestinyCompatible ? "green" : "red" },
                         ]}
                     >
                         <Text style={styles.overallBadgeText}>
-                            {isCompatible
+                            {isDestinyCompatible
                                 ? "Your Aadhaar Number is Compatible"
                                 : "Your Aadhaar Number is Not Compatible"}
                         </Text>
                     </View>
                 </View>
 
-                {isCompatible ? (
+                {isDestinyCompatible ? (
                     <RightResult text="✓ Compatible Result" text1="Your Aadhaar number is compatible with your destiny number. This alignment supports your personal identity, legal recognition, and life journey." />
                 ) : (
                     <>

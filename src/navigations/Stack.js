@@ -20,6 +20,7 @@ import AboutGrid from '../screens/free/loshugridComponents/AboutGrid';
 import Karmic from '../screens/free/Karmic';
 import Adhar from '../screens/free/Adhar';
 import Passport from '../screens/free/Passport';
+import Driving from '../screens/free/Driving';
 
 const StackNavigation = createNativeStackNavigator();
 
@@ -107,6 +108,12 @@ const Stack = () => {
             options={{ title: 'Passport Number Analysis' }}
             name="Passport"
             component={Passport}
+          />
+
+          <StackNavigation.Screen
+            options={{ title: 'Driving Number Analysis' }}
+            name="Driving"
+            component={Driving}
           />
         </>
       ) : (

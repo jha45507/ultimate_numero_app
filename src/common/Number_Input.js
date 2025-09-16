@@ -22,7 +22,7 @@ export const Number_Input = ({
   style = {},
   editable = true,
   error,
-  // disabled,
+  disabled,
   ...props
 }) => {
   const [secure, setSecure] = useState(type === 'password');
@@ -123,7 +123,7 @@ export const Number_Input = ({
       >
         <TextInput
           style={[
-            type === 'number' ? Styles.input : Styles.input1,
+            disabled === true ? Styles.input : Styles.input1,
             type === 'multiline' && Styles.multiline,
             type === 'password' && Styles.passwordInput,
             isFocused && Styles.inputFocused,

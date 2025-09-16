@@ -178,7 +178,8 @@ export const Styles = StyleSheet.create({
   // Wrap styles
   safeArea: {
     flex: 1,
-    backgroundColor: 'white',
+    backgroundColor: 'ghostwhite',
+    // backgroundColor: 'white',
     // backgroundColor: Colors.background || '#f8f9fa',
   },
   keyboardView: {

@@ -21,7 +21,7 @@ export const H2 = ({ text, style }) => (
   <Text
     style={{
       fontSize: scale(16),
-      fontWeight: 'bold',
+      fontWeight: '600',
       color: Colors.heading,
       ...style,
     }}

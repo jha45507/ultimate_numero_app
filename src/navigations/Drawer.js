@@ -11,8 +11,40 @@ import { Colors } from '../common/color';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Icon from '../common/icons';
 import LinearGradient from 'react-native-linear-gradient';
-import { verticalScale } from 'react-native-size-matters';
+import { ms, verticalScale } from 'react-native-size-matters';
 import { AuthContext } from '../functions/AuthContext';
+import { fs } from '../common/fontSize';
+
+// Custom header with back arrow
+const getScreenOptions = (navigation, route) => ({
+    headerTitleStyle: {
+        fontSize: fs.l,
+        color: 'black',
+        marginLeft: ms(20)
+    },
+    headerStyle: {
+        backgroundColor: "ghostwhite",
+        height: ms(95)
+    },
+    headerTintColor: Colors.white,
+    // Hide the default drawer toggle (hamburger menu)
+    headerLeft: () => (
+        <TouchableOpacity
+            onPress={() => navigation.goBack()}
+            style={{
+                marginLeft: ms(15),
+                padding: ms(5),
+            }}
+        >
+            <Icon
+                name="arrow-back"
+                type="Ionicons"
+                size={ms(24)}
+                color='black'
+            />
+        </TouchableOpacity>
+    ),
+});
 
 const DrawerNavigation = createDrawerNavigator();
 
@@ -37,10 +69,16 @@ const Drawer = () => {
                     backgroundColor: 'ghostwhite',
                     shadowOpacity: 0,
                     elevation: 2,
+                    height: ms(95)
                 },
                 drawerStyle: {
                     width: '75%'
-                }
+                },
+                headerTitleStyle: {
+                    fontSize: fs.l,
+                    color: 'black',
+                    marginLeft: ms(20)
+                },
             }}
 
             drawerContent={(props) => (
@@ -68,8 +106,23 @@ const Drawer = () => {
                     };
                 }}
             />
-            <DrawerNavigation.Screen name="ProfileScreen" component={ProfileScreen} options={{ title: 'Profile' }} />
-            <DrawerNavigation.Screen name="Contact" component={Contact} options={{ title: 'Contact Us' }} />
+            <DrawerNavigation.Screen
+                name="ProfileScreen"
+                component={ProfileScreen}
+                options={({ navigation }) => ({
+                    title: 'Profile',
+                    ...getScreenOptions(navigation)
+                })}
+            />
+
+            <DrawerNavigation.Screen
+                name="Contact"
+                component={Contact}
+                options={({ navigation }) => ({
+                    title: 'Contact Us',
+                    ...getScreenOptions(navigation)
+                })}
+            />
         </DrawerNavigation.Navigator>
     )
 }

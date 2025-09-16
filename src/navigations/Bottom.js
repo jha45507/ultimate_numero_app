@@ -5,6 +5,7 @@ import HomeScreen from '../screens/HomeScreen';
 import Services from '../screens/Services';
 import Learn from '../screens/Learn';
 import { Colors } from '../common/color';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const Iconstyle = (type, name, lebal) => {
     return {
@@ -22,8 +23,19 @@ const Iconstyle = (type, name, lebal) => {
 
 const Bottom = () => {
     const Tab = createBottomTabNavigator();
+    const insets = useSafeAreaInsets();
     return (
-        <Tab.Navigator screenOptions={{ headerShown: false }}>
+        <Tab.Navigator screenOptions={{
+            headerShown: false,
+            tabBarStyle: {
+                height: 60 + insets.bottom,
+                paddingBottom: insets.bottom,
+                backgroundColor: '#fff',
+                borderTopColor: '#ccc',
+                borderTopWidth: 0.5,
+            }
+        }}
+        >
             <Tab.Screen
                 name="HomeScreen"
                 component={HomeScreen}
@@ -33,14 +45,7 @@ const Bottom = () => {
                     title: 'Home', // Header title
                 }}
             />
-            {/* <Tab.Screen
-                name="HomeScreen"
-                component={HomeScreen}
-                options={
-                    Iconstyle('FontAwesome6', 'house', 'Home')
-                }
-            /> */}
-            {/* <Tab.Screen
+            <Tab.Screen
                 name="Services"
                 component={Services}
                 options={Iconstyle('MaterialIcons', 'question-answer', 'Services')}
@@ -49,7 +54,7 @@ const Bottom = () => {
                 name="Learn"
                 component={Learn}
                 options={Iconstyle('FontAwesome6', 'book-open-reader', 'Learn')}
-            /> */}
+            />
         </Tab.Navigator>
     )
 }

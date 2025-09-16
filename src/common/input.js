@@ -1,4 +1,4 @@
-import { Image, Text, TouchableOpacity, View } from 'react-native';
+import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { SelectList } from 'react-native-dropdown-select-list';
 
@@ -7,29 +7,33 @@ import { Colors } from './color';
 import { moderateScale, ms, scale, verticalScale } from 'react-native-size-matters';
 import { H1 } from './TestTag';
 import { fs } from './fontSize';
+import { Styles } from '../styles/styles';
+import Icon from './icons';
 
 export const Dropdown_List = ({
   data,
-  fontSize,
-  color,
   placeholder,
   setSelected,
+  label
 }) => {
   return (
-    <SelectList
-      setSelected={val => setSelected(val)}
-      data={data}
-      save="value"
-      search={false}
-      placeholder={placeholder}
-      boxStyles={{ borderWidth: 0, borderBottomWidth: 1, borderRadius: 0 }}
-      // boxStyles={{ borderWidth: 0, borderBottomWidth: 1, borderRadius: 0, borderColor: Colors.gray }}
-      dropdownStyles={[
-        { borderWidth: 0, elevation: 3, backgroundColor: 'white' },
-      ]}
-      dropdownTextStyles={{ fontSize: fontSize, color: color }}
-      inputStyles={{ fontSize: fontSize, width: '100%', color: color }}
-    />
+    <View style={[Styles.container]}>
+      {label && <Text style={Styles.label}>{label}</Text>}
+      <SelectList
+        setSelected={val => setSelected(val)}
+        data={data}
+        save="value"
+        search={false}
+        placeholder={placeholder}
+        boxStyles={{ borderWidth: 1, elevation: 1, backgroundColor: 'white', borderColor: '#ddd', }}
+        dropdownStyles={[{ borderWidth: 1, elevation: 1, backgroundColor: 'white', borderColor: '#ddd', }]}
+        dropdownTextStyles={{ fontSize: fs.sl, }}
+        inputStyles={{ fontSize: fs.sl, width: '100%' }}
+      // dropdownShown
+      // arrowicon={<Icon color="black" name="down" size={ms(15)} style={{ marginRight: ms(10) }} type="AntDesign" />}
+      // closeicon={ }
+      />
+    </View>
   );
 };
 
@@ -37,8 +41,9 @@ export const UserScreenImage = ({ source }) => {
   return (
     <Image
       source={source}
+      // resizeMode="cover"
       resizeMode="contain"
-      style={{ width: '100%', height: moderateScale(200) }}
+      style={{ width: '100%', height: moderateScale(200), margin: 'auto' }}
     />
   );
 };
@@ -177,7 +182,7 @@ export const ScreenButton = ({ source, text, onPress }) => {
         alignItems: 'center',
         width: '30%',
         marginVertical: ms(10),
-        marginHorizontal: ms(5),
+        // marginHorizontal: ms(5),
       }}
     >
       <Image

@@ -1,5 +1,5 @@
-// Login.js - Optimized with refresh functionality and better state management
-import React, { useContext, useEffect, useState, useCallback } from 'react';
+// Login.js - Optimized with better state management and validation
+import React, { useContext, useEffect, useState, useCallback, useMemo } from 'react';
 import {
   Text,
   TouchableOpacity,
@@ -29,14 +29,13 @@ export default function Login({ navigation }) {
   const dispatch = useDispatch();
   const { logedin } = useContext(AuthContext);
 
-  //Identity
-  const [title, setTitle] = useState('Login');
+  // Identity
+  const [title] = useState('Login or Register Here!');
 
   // Form states
   const [phoneNumber, setPhoneNumber] = useState('');
   const [countryCode, setCountryCode] = useState('+91');
   const [otp, setOtp] = useState('');
-
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [dob, setDob] = useState('');
@@ -53,7 +52,8 @@ export default function Login({ navigation }) {
   const [otpError, setOtpError] = useState('');
   const [userType, setUserType] = useState('');
 
-  const validatePhoneNumber = useCallback(phone => {
+  // Validation functions
+  const validatePhoneNumber = useCallback((phone) => {
     if (!phone || phone.length < 7) {
       setPhoneError('Phone number must be at least 7 digits');
       return false;
@@ -66,6 +66,27 @@ export default function Login({ navigation }) {
     return true;
   }, []);
 
+  const validateRegistrationFields = useCallback(() => {
+    const errors = [];
+
+    if (!fullName?.trim()) {
+      errors.push('Full name is required');
+    }
+
+    if (!email?.trim()) {
+      errors.push('Email is required');
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      errors.push('Please enter a valid email address');
+    }
+
+    if (!dob) {
+      errors.push('Date of birth is required');
+    }
+
+    return errors;
+  }, [fullName, email, dob]);
+
+  // API functions
   const handleSendOtp = useCallback(async () => {
     if (!validatePhoneNumber(phoneNumber)) return;
     if (!countryCode) {
@@ -86,7 +107,6 @@ export default function Login({ navigation }) {
         setUserType(response.data.type);
         setOtpSent(true);
         setSeconds(RESEND_TIMEOUT);
-        // Alert.alert('Success', 'OTP sent successfully');
       } else {
         throw new Error(response.data.message || 'Failed to send OTP');
       }
@@ -109,7 +129,6 @@ export default function Login({ navigation }) {
 
       const { data } = await axios.post(`${API}user/auth`, { token });
       if (data?.success) {
-        // console.log(data.user)
         dispatch(setUser(data.user));
         dispatch(setToken(token));
       }
@@ -119,7 +138,65 @@ export default function Login({ navigation }) {
     }
   }, [dispatch]);
 
-  // Submit Function
+  const handleLogin = useCallback(async () => {
+    try {
+      const response = await axios.post(`${API}user/login-phone`, {
+        countryCode: countryCode.replace('+', ''),
+        phone: phoneNumber,
+        otp: otp,
+      });
+
+      if (response.data.success) {
+        await logedin(response.data.token);
+        dispatch(setToken(response.data.token));
+        dispatch(setUser(response.data.user));
+        return true;
+      } else {
+        Alert.alert('Error', response.data.message || 'Login failed');
+        return false;
+      }
+    } catch (error) {
+      const errorMessage = error.response?.data?.message || 'Something went wrong';
+      Alert.alert('Error', errorMessage);
+      return false;
+    }
+  }, [countryCode, phoneNumber, otp, logedin, dispatch]);
+
+  const handleRegister = useCallback(async () => {
+    const validationErrors = validateRegistrationFields();
+
+    if (validationErrors.length > 0) {
+      Alert.alert('Validation Error', validationErrors.join('\n'));
+      return false;
+    }
+
+    try {
+      const response = await axios.post(`${API}user/register`, {
+        fullName: fullName.trim(),
+        email: email.trim(),
+        countryCode,
+        phone: phoneNumber,
+        otp,
+        dob: dob.apiDate,
+      });
+
+      if (response.data.success) {
+        await logedin(response.data.token);
+        dispatch(setToken(response.data.token));
+        dispatch(setUser(response.data.user));
+        return true;
+      } else {
+        Alert.alert('Error', response.data.message || 'Registration failed');
+        return false;
+      }
+    } catch (error) {
+      const errorMessage = error.response?.data?.message || 'Something went wrong';
+      Alert.alert('Error', errorMessage);
+      return false;
+    }
+  }, [fullName, email, phoneNumber, otp, dob, countryCode, logedin, dispatch, validateRegistrationFields]);
+
+  // Main submit function
   const submit = useCallback(async () => {
     if (!validatePhoneNumber(phoneNumber)) return;
     if (!countryCode) {
@@ -135,75 +212,59 @@ export default function Login({ navigation }) {
     setError('');
     setOtpError('');
 
+    let success = false;
+
     if (userType === 'login') {
-      try {
-        const response = await axios.post(`${API}user/login-phone`, {
-          countryCode: countryCode.replace('+', ''),
-          phone: phoneNumber,
-          otp: otp,
-        });
-        if (response.data.success) {
-          await logedin(response.data.token);
-          dispatch(setToken(response.data.token));
-          dispatch(setUser(response.data.user));
-        } else {
-          setLoading(false);
-          return Alert.alert(response.data.message);
-          // return Alert.alert('Something Went wrong');
-        }
-      } catch (error) {
-        setLoading(false);
-        return Alert.alert('Something Went wrong');
-        // return Alert.alert(error.response.data.message);
-      }
+      success = await handleLogin();
+    } else {
+      success = await handleRegister();
     }
-    else {
-      // Signup Function
-      if (!fullName || !email || !dob)
-        return Alert.alert('All Fields Are Required');
-      try {
-        const res = await axios.post(API + 'user/register', {
-          fullName,
-          email,
-          countryCode,
-          phone: phoneNumber,
-          otp,
-          dob: dob.apiDate,
-        });
 
-        if (res?.data.success) {
-          await logedin(res.data.token);
-          dispatch(setToken(res.data.token));
-          dispatch(setUser(res.data.user));
-        } else {
-          setLoading(false);
-          return Alert.alert('Something Went wrong');
-        }
-      } catch (error) {
-        setLoading(false);
-        return Alert.alert(error.response.data.message);
-      }
-    }
-  }, [phoneNumber, countryCode, otp, validatePhoneNumber, logedin, dispatch]);
+    setLoading(false);
+  }, [phoneNumber, countryCode, otp, userType, validatePhoneNumber, handleLogin, handleRegister]);
 
+  // Utility functions
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     setError('');
     setPhoneError('');
     setOtpError('');
-
-    // Reset form
     setOtpSent(false);
     setOtp('');
     setSeconds(0);
+    setFullName('');
+    setEmail('');
+    setDob('');
 
-    // Re-authenticate
     await authenticate();
-
     setRefreshing(false);
   }, [authenticate]);
 
-  // Timer effect
+  const handleEditNumber = useCallback(() => {
+    setOtpSent(false);
+    setOtp('');
+    setSeconds(0);
+    setError('');
+    setOtpError('');
+    setFullName('');
+    setEmail('');
+    setDob('');
+  }, []);
+
+  const handleOtpChange = useCallback((text) => {
+    setOtp(text);
+    if (otpError) setOtpError('');
+  }, [otpError]);
+
+  // Computed values
+  const buttonDisabled = useMemo(() => seconds > 0, [seconds]);
+  const isSubmitDisabled = useMemo(() => otp.length !== 6, [otp]);
+  const isSendOtpDisabled = useMemo(() =>
+    phoneNumber.length < 7 || phoneNumber.length > 15,
+    [phoneNumber]
+  );
+
+  // Effects
   useEffect(() => {
     let timer;
     if (seconds > 0) {
@@ -214,22 +275,16 @@ export default function Login({ navigation }) {
     return () => clearInterval(timer);
   }, [seconds]);
 
-  // Initial authentication
   useEffect(() => {
     authenticate();
   }, [authenticate]);
 
-  // Back handler for Android
   useEffect(() => {
     const backHandler = BackHandler.addEventListener(
       'hardwareBackPress',
       () => {
         if (otpSent) {
-          setOtpSent(false);
-          setOtp('');
-          setSeconds(0);
-          setError('');
-          setOtpError('');
+          handleEditNumber();
           return true;
         }
         return false;
@@ -237,9 +292,7 @@ export default function Login({ navigation }) {
     );
 
     return () => backHandler.remove();
-  }, [otpSent]);
-
-  const buttonDisabled = seconds > 0;
+  }, [otpSent, handleEditNumber]);
 
   return (
     <Wrap
@@ -256,18 +309,15 @@ export default function Login({ navigation }) {
             alignItems: 'center',
           }}
         >
-          <Text style={{ color: 'green', fontWeight: 500, fontSize: fs.s }}>
+          <Text style={{ color: 'green', fontWeight: '500', fontSize: fs.s }}>
             OTP Sent{'   '}
           </Text>
-          <TouchableOpacity
-            onPress={() => (setOtpSent(false), setOtp(''))}
-            style={{}}
-          >
+          <TouchableOpacity onPress={handleEditNumber} activeOpacity={0.7}>
             <Text
               style={{
                 color: Colors.primary,
                 fontSize: fs.s,
-                fontWeight: 500,
+                fontWeight: '500',
               }}
             >
               Edit Number
@@ -281,7 +331,7 @@ export default function Login({ navigation }) {
         onChangeNumber={setPhoneNumber}
         value={phoneNumber}
         error={phoneError}
-        disabled={otpSent ? false : true}
+        disabled={!otpSent}
       />
 
       {otpSent && (
@@ -289,10 +339,7 @@ export default function Login({ navigation }) {
           <OtpInput
             numberOfDigits={6}
             focusColor={Colors.primary}
-            onTextChange={text => {
-              setOtp(text);
-              setOtpError('');
-            }}
+            onTextChange={handleOtpChange}
             onFilled={setOtp}
             theme={{
               containerStyle: Styles.otpContainer,
@@ -334,12 +381,11 @@ export default function Login({ navigation }) {
                 type="email"
                 label="Email Address"
               />
-
               <Number_Input
                 placeholder="Enter Your Real Date Of Birth"
                 type="dob"
                 label="Date Of Birth"
-                value={dob.displayDate}
+                value={dob?.displayDate || ''}
                 onChangeNumber={setDob}
               />
             </>
@@ -352,26 +398,16 @@ export default function Login({ navigation }) {
       {loading ? (
         <Loading />
       ) : otpSent ? (
-        <Button text="LOGIN" onPress={submit} disabled={otp.length !== 6} />
+        <Button
+          text="LOGIN"
+          onPress={submit}
+          disabled={isSubmitDisabled}
+        />
       ) : (
         <Button
           text="SEND OTP"
-          disabled={phoneNumber.length < 7 || phoneNumber.length > 15}
+          disabled={isSendOtpDisabled}
           onPress={handleSendOtp}
-        />
-      )}
-
-      {title === 'Login' ? (
-        <LinkText
-          text="New here?"
-          text1="Create Account"
-          onPress={() => setTitle('Create Account')}
-        />
-      ) : (
-        <LinkText
-          text="Already have an account?"
-          text1="Login"
-          onPress={() => setTitle('Login')}
         />
       )}
     </Wrap>
