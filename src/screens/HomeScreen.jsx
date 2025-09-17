@@ -4,7 +4,7 @@ import {
   KeyboardAvoidingView,
   StyleSheet,
   Text,
-  TouchableOpacity,
+  // TouchableOpacity,
   View,
   Platform,
   ScrollView,
@@ -22,21 +22,22 @@ import {
   month,
   yearly,
 } from '../common/images';
-import CircularProgress from 'react-native-circular-progress-indicator';
+// import CircularProgress from 'react-native-circular-progress-indicator';
 import { useDispatch, useSelector } from 'react-redux';
 import { ScreenButton, Number } from '../common/input';
 import { H2 } from '../common/TestTag';
 import { selectUser } from '../store/userSlice';
-import {
-  calculateCompletionPercentage,
-  updateProfileCompletionPercentage,
-} from '../store/profileSlice';
+// import {
+//   calculateCompletionPercentage,
+//   updateProfileCompletionPercentage,
+// } from '../store/profileSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
 import { API } from '@env';
 import { fs } from '../common/fontSize';
 import { setNumeroInsights } from '../store/numeroInsightsSlice';
 import { setNumeroData } from '../store/numeroDataSlice';
+import dayjs from 'dayjs';
 
 const HomeScreen = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -54,29 +55,41 @@ const HomeScreen = ({ navigation }) => {
         await axios.get(`${API}numero-data`),
       ]);
 
-      dispatch(setNumeroInsights(response?.data?.data));
-      dispatch(setNumeroData(numeroData?.data?.data));
+      if (response?.data.success) {
+        dispatch(setNumeroInsights(response?.data?.data));
+      }
+
+      if (numeroData?.data.success) {
+        dispatch(setNumeroData(numeroData?.data?.data));
+      }
     } catch (error) {
-      console.log(error)
+      console.log(error.response)
     }
   };
 
   const userData = useSelector(selectUser);
-  const percentage = calculateCompletionPercentage(userData);
+  // console.log(userData)
+  // const percentage = calculateCompletionPercentage(userData);
 
-  const dob = userData?.userDetails.dob.split('-').reverse().join('-');
+  // const dob = userData?.userDetails.dob
+  // console.log(dob)
+  // const dob = userData?.userDetails.dob.split('-').reverse().join('-');
 
-  const { profileCompletionPercentage } = useSelector(state => state.profile);
+  // const { profileCompletionPercentage } = useSelector(state => state.profile);
 
-  useEffect(() => {
-    dispatch(updateProfileCompletionPercentage(percentage));
-  }, [percentage]);
+  // useEffect(() => {
+  //   dispatch(updateProfileCompletionPercentage(percentage));
+  // }, [percentage]);
 
   const authenticate = async () => {
-    let token = await AsyncStorage.getItem('token');
-    const ckeck = await axios.post(API + 'user/auth', { token });
-    if (ckeck.data.success) {
-      dispatch(setUser(ckeck.data.user));
+    try {
+      const token = await AsyncStorage.getItem('token');
+      const check = await axios.post(API + 'user/auth', { token });
+      if (check.data.success) {
+        dispatch(setUser(check.data.user));
+      }
+    } catch (error) {
+      console.log('Authentication failed:', error.response);
     }
   };
 
@@ -147,7 +160,7 @@ const HomeScreen = ({ navigation }) => {
                     color: Colors.primary,
                   }}
                 >
-                  Your Date of Birth: {dob}
+                  Your Date of Birth: {dayjs(userData?.userDetails.dob).format("DD-MM-YYYY")}
                 </Text>
                 <View style={styles.numberContainer}>
                   <Number
@@ -174,7 +187,6 @@ const HomeScreen = ({ navigation }) => {
             >
               <View style={styles.insightsContainer}>
                 <H2 text="Numerology Insights" />
-                {/* <Text style={styles.insightsTitle}>Numerology Insights</Text> */}
                 <View style={styles.insightsGrid}>
                   <ScreenButton
                     onPress={() => navigation.navigate('Knowabout')}

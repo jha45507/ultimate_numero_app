@@ -14,6 +14,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { ms, verticalScale } from 'react-native-size-matters';
 import { AuthContext } from '../functions/AuthContext';
 import { fs } from '../common/fontSize';
+import HomeScreen from '../screens/HomeScreen';
 
 // Custom header with back arrow
 const getScreenOptions = (navigation, route) => ({
@@ -115,14 +116,14 @@ const Drawer = () => {
                 })}
             />
 
-            <DrawerNavigation.Screen
+            {/* <DrawerNavigation.Screen
                 name="Contact"
                 component={Contact}
                 options={({ navigation }) => ({
                     title: 'Contact Us',
                     ...getScreenOptions(navigation)
                 })}
-            />
+            /> */}
         </DrawerNavigation.Navigator>
     )
 }

@@ -1,4 +1,4 @@
-import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Text, TouchableOpacity, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { SelectList } from 'react-native-dropdown-select-list';
 
@@ -9,33 +9,175 @@ import { H1 } from './TestTag';
 import { fs } from './fontSize';
 import { Styles } from '../styles/styles';
 import Icon from './icons';
+import { useState } from 'react';
 
 export const Dropdown_List = ({
   data,
   placeholder,
   setSelected,
-  label
+  label,
+  defaultValue, // Default selected value
+  disabled = false
 }) => {
+  const [selectedValue, setSelectedValue] = useState(defaultValue || '');
+
+  const handleSelection = (val) => {
+    if (disabled) return; // Prevent selection when disabled
+    setSelectedValue(val);
+    setSelected(val);
+  };
+
+  // Custom arrow icon with margin from right side
+  const renderArrowIcon = () => (
+    <View style={{ marginRight: ms(10) }}>
+      <Icon
+        color={disabled ? Colors.gray || "#999" : "black"}
+        name="down"
+        size={ms(15)}
+        type="AntDesign"
+      />
+    </View>
+  );
+
+  if (disabled) {
+    // Render a disabled version that looks like SelectList but isn't interactive
+    return (
+      <View style={[Styles.container]}>
+        {label && <Text style={Styles.label}>{label}</Text>}
+        <TouchableOpacity
+          style={[
+            {
+              borderWidth: 1,
+              elevation: 1,
+              backgroundColor: 'white',
+              borderColor: '#ddd',
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              paddingHorizontal: 12,
+              paddingVertical: 11,
+              borderRadius: ms(7)
+            }
+          ]}
+          disabled={true}
+          activeOpacity={1}
+        >
+          <Text style={{
+            fontSize: fs.sl,
+            flex: 1,
+            // color: Colors.gray || '#999'
+          }}>
+            {selectedValue || placeholder}
+          </Text>
+          {renderArrowIcon()}
+        </TouchableOpacity>
+      </View>
+    );
+  }
+
   return (
     <View style={[Styles.container]}>
       {label && <Text style={Styles.label}>{label}</Text>}
       <SelectList
-        setSelected={val => setSelected(val)}
+        setSelected={handleSelection}
         data={data}
         save="value"
         search={false}
         placeholder={placeholder}
-        boxStyles={{ borderWidth: 1, elevation: 1, backgroundColor: 'white', borderColor: '#ddd', }}
-        dropdownStyles={[{ borderWidth: 1, elevation: 1, backgroundColor: 'white', borderColor: '#ddd', }]}
-        dropdownTextStyles={{ fontSize: fs.sl, }}
-        inputStyles={{ fontSize: fs.sl, width: '100%' }}
-      // dropdownShown
-      // arrowicon={<Icon color="black" name="down" size={ms(15)} style={{ marginRight: ms(10) }} type="AntDesign" />}
-      // closeicon={ }
+        defaultOption={{ key: selectedValue, value: selectedValue }}
+        boxStyles={{
+          borderWidth: 1,
+          elevation: 1,
+          backgroundColor: 'white',
+          borderColor: '#ddd',
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+        dropdownStyles={[{
+          borderWidth: 1,
+          elevation: 1,
+          backgroundColor: 'white',
+          borderColor: '#ddd',
+        }]}
+        dropdownTextStyles={{
+          fontSize: fs.sl,
+        }}
+        inputStyles={{
+          fontSize: fs.sl,
+          flex: 1,
+        }}
+        arrowicon={renderArrowIcon()}
       />
     </View>
   );
 };
+
+// export const Dropdown_List = ({
+//   data,
+//   placeholder,
+//   setSelected,
+//   label,
+//   defaultValue, // Default selected value
+//   disabled
+// }) => {
+//   const [selectedValue, setSelectedValue] = useState(defaultValue || '');
+
+//   const handleSelection = (val) => {
+//     setSelectedValue(val);
+//     setSelected(val);
+//   };
+
+//   // Custom arrow icon with margin from right side
+//   const renderArrowIcon = () => (
+//     <View style={{ marginRight: ms(0) }}>
+//       <Icon
+//         color="black"
+//         name="down"
+//         size={ms(15)}
+//         type="AntDesign"
+//       />
+//     </View>
+//   );
+
+//   return (
+//     <View style={[Styles.container]}>
+//       {label && <Text style={Styles.label}>{label}</Text>}
+//       <SelectList
+//         setSelected={handleSelection}
+//         data={data}
+//         save="value"
+//         search={false}
+//         placeholder={placeholder}
+//         defaultOption={{ key: selectedValue, value: selectedValue }}
+//         boxStyles={{
+//           borderWidth: 1,
+//           elevation: 1,
+//           backgroundColor: 'white',
+//           borderColor: '#ddd',
+//           flexDirection: 'row',
+//           alignItems: 'center',
+//           justifyContent: 'space-between',
+//         }}
+//         dropdownStyles={[{
+//           borderWidth: 1,
+//           elevation: 1,
+//           backgroundColor: 'white',
+//           borderColor: '#ddd',
+//         }]}
+//         dropdownTextStyles={{
+//           fontSize: fs.sl,
+//         }}
+//         inputStyles={{
+//           fontSize: fs.sl,
+//           flex: 1,
+//         }}
+//         arrowicon={renderArrowIcon()}
+//         disabled={false}
+//       />
+//     </View>
+//   );
+// };
 
 export const UserScreenImage = ({ source }) => {
   return (

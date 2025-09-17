@@ -75,6 +75,10 @@ const LoshuGrid = ({ navigation }) => {
         setSelectedFrequency(0);
     }
 
+    console.log(loShuData.missingNumbers)
+    console.log(loShuData.missingNumbers.length > 0)
+    console.log(!loShuData?.uniqueSpouseNumbers?.length > 0)
+
     return (
         <Wrapper>
             <TouchableOpacity style={{ marginVertical: moderateScale(20) }} onPress={() => navigation.navigate('AboutGrid')} >
@@ -121,6 +125,7 @@ const LoshuGrid = ({ navigation }) => {
                     <Para text="Click on the above number to see the number details & remedies." />
                 </View>
 
+                {/* {loShuData.missingNumbers && loShuData.missingNumbers.length > 0 && !loShuData?.uniqueSpouseNumbers?.length > 0 && ( */}
                 {loShuData.missingNumbers.length > 0 && !loShuData?.uniqueSpouseNumbers?.length && (
                     <View style={styles.missingSection}>
                         <H2C text="Missing Numbers" color="#b91c1c" />

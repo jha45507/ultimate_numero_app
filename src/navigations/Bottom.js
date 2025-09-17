@@ -45,16 +45,16 @@ const Bottom = () => {
                     title: 'Home', // Header title
                 }}
             />
-            <Tab.Screen
+            {/* <Tab.Screen
                 name="Services"
                 component={Services}
                 options={Iconstyle('MaterialIcons', 'question-answer', 'Services')}
-            />
-            <Tab.Screen
+            /> */}
+            {/* <Tab.Screen
                 name="Learn"
                 component={Learn}
                 options={Iconstyle('FontAwesome6', 'book-open-reader', 'Learn')}
-            />
+            /> */}
         </Tab.Navigator>
     )
 }

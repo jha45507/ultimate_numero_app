@@ -12,6 +12,7 @@ import { moderateScale, ms } from 'react-native-size-matters';
 import { format } from 'date-fns';
 import Icon from 'react-native-vector-icons/Feather';
 import { Styles } from '../styles/styles';
+import { fs } from './fontSize';
 
 export const Number_Input = ({
   type = 'text',
@@ -84,9 +85,26 @@ export const Number_Input = ({
     const options = ['Male', 'Female', 'Other'];
 
     return (
-      <View style={[Styles.genderContainer, style]}>
+      <View style={[
+        Styles.genderContainer,
+      ]}>
         {label && <Text style={Styles.label}>{label}</Text>}
-        <View style={Styles.genderOptions}>
+        <View style={[
+          Styles.genderOptions,
+          {
+            borderWidth: 1,
+            borderColor: '#ddd',
+            elevation: 1,
+            shadowRadius: 2,
+            shadowOpacity: 0.1,
+            shadowOffset: { width: 0, height: 1 },
+            shadowColor: '#000',
+            backgroundColor: '#fff',
+            height: ms(45),
+            borderRadius: moderateScale(8),
+          }
+        ]}
+        >
           {options.map(option => (
             <TouchableOpacity
               key={option}
