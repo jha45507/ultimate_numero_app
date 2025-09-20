@@ -12,10 +12,13 @@ import CommonPlanes from './loshugridComponents/CommonPlanes'
 import { H2, H2C, Para } from '../../common/TestTag'
 import ContentModal from './loshugridComponents/ContentModal'
 import { findNumeroDataByNumber, getNumberByIndex } from '../../utils/helper'
+import { selectUser } from '../../store/userSlice'
+import { formatDate } from '../../utils/dateCalculationFunction'
 
 const LoshuGrid = ({ navigation }) => {
     const insights = useSelector(selectNumeroInsights);
     const numeroData = useSelector(selectNumeroData);
+    const user = useSelector(selectUser);
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedNumber, setSelectedNumber] = useState(null);
@@ -75,12 +78,36 @@ const LoshuGrid = ({ navigation }) => {
         setSelectedFrequency(0);
     }
 
-    console.log(loShuData.missingNumbers)
-    console.log(loShuData.missingNumbers.length > 0)
-    console.log(!loShuData?.uniqueSpouseNumbers?.length > 0)
+    // Example data for demonstration - replace with actual data in production
+    const fullName = user?.fullName || "John Doe"; // Placeholder
+    const dateOfBirth = user?.userDetails?.dob || "1st Jan 1900";
+
+    // console.log(loShuData?.uniqueSpouseNumbers)
+    // console.log(!loShuData?.uniqueSpouseNumbers?.length > 0)
 
     return (
         <Wrapper>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ backgroundColor: Colors.primary, padding: moderateScale(10), borderRadius: moderateScale(25) }}>
+                        <Icon color={Colors.secondary} name="user-large" size={scale(20)} style="" type="FontAwesome6" />
+                    </View>
+                    <View style={{ marginLeft: moderateScale(10) }}>
+                        <Text style={{ fontSize: scale(12), fontWeight: 500, color: Colors.text }}>Full Name</Text>
+                        <Text style={{ fontSize: scale(14), fontWeight: 'bold', color: Colors.heading }}>{fullName}</Text>
+                    </View>
+                </View>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ backgroundColor: Colors.primary, padding: moderateScale(10), borderRadius: moderateScale(25) }}>
+                        <Icon color={Colors.secondary} name="calendar" size={scale(20)} style="" type="Ionicons" />
+                    </View>
+                    <View style={{ marginLeft: moderateScale(10) }}>
+                        <Text style={{ fontSize: scale(12), fontWeight: 500, color: Colors.text }}>Date of Birth</Text>
+                        <Text style={{ fontSize: scale(14), fontWeight: 'bold', color: Colors.heading }}>{formatDate(dateOfBirth)}</Text>
+                    </View>
+                </View>
+            </View>
+
             <TouchableOpacity style={{ marginVertical: moderateScale(20) }} onPress={() => navigation.navigate('AboutGrid')} >
                 <LinearGradient
                     style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', paddingVertical: moderateScale(10), borderRadius: moderateScale(10) }}
@@ -100,22 +127,17 @@ const LoshuGrid = ({ navigation }) => {
                                 {row.map((cell, colIndex) => {
                                     const { backgroundColor, color } = getNumberColor(cell);
                                     const isEmpty = !cell;
-                                    const opacity = isEmpty ? 0.5 : 0.9;
                                     return (
                                         <TouchableOpacity
                                             key={`cell-${rowIndex}-${colIndex}`}
                                             onPress={() => handleCellClick(rowIndex, colIndex)}
                                             activeOpacity={0.8}
-                                            disabled={isEmpty}
+                                            style={[styles.cell, isEmpty ? { backgroundColor: 'gray', opacity: 0.5 } : { backgroundColor: Colors.primary }]}
+                                        // disabled={isEmpty}
                                         >
-                                            <LinearGradient
-                                                colors={[Colors.secondary, Colors.primary]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
-                                                style={[styles.cell, { backgroundColor, opacity }]}
-                                            >
-                                                <Text style={[styles.cellText, { color: 'white' }]}>
-                                                    {displayRepeatedNumbers(cell) || standardGrid[rowIndex][colIndex]}
-                                                </Text>
-                                            </LinearGradient>
+                                            <Text style={[styles.cellText, { color: 'white' }]}>
+                                                {displayRepeatedNumbers(cell) || standardGrid[rowIndex][colIndex]}
+                                            </Text>
                                         </TouchableOpacity>
                                     );
                                 })}
@@ -125,7 +147,6 @@ const LoshuGrid = ({ navigation }) => {
                     <Para text="Click on the above number to see the number details & remedies." />
                 </View>
 
-                {/* {loShuData.missingNumbers && loShuData.missingNumbers.length > 0 && !loShuData?.uniqueSpouseNumbers?.length > 0 && ( */}
                 {loShuData.missingNumbers.length > 0 && !loShuData?.uniqueSpouseNumbers?.length && (
                     <View style={styles.missingSection}>
                         <H2C text="Missing Numbers" color="#b91c1c" />
@@ -134,6 +155,33 @@ const LoshuGrid = ({ navigation }) => {
                         />
                         <View style={styles.missingNumbersContainer}>
                             {loShuData.missingNumbers.map(num => (
+                                <TouchableOpacity
+                                    key={`missing-${num}`}
+                                    onPress={() => {
+                                        const data = findNumeroDataByNumber(numeroData, num);
+                                        setSelectedNumber(num);
+                                        setSelectedNumeroData(data);
+                                        setSelectedFrequency(loShuData.numberFrequency[num] || 0);
+                                        setIsModalOpen(true);
+                                    }}
+                                    style={styles.missingNumberBadge}
+                                >
+                                    <Text style={styles.missingNumberText}>{num}</Text>
+                                </TouchableOpacity>
+                            ))}
+                        </View>
+                    </View>
+                )}
+
+                {loShuData.uniqueSpouseNumbers && loShuData.uniqueSpouseNumbers.length > 0 && (
+                    <View style={styles.missingSection}>
+                        <H2C text="Missing Numbers" color="#b91c1c" />
+                        <Para
+                            text={`You're missing the numbers ${loShuData.missingNumbers.join(', ')}. Since your spouse has ${loShuData?.uniqueSpouseNumbers?.join(", ")}, these gaps are partially balanced. You are actually missing these number(s).`}
+                        />
+
+                        <View style={styles.missingNumbersContainer}>
+                            {loShuData.missingNumbers?.filter(num => !loShuData.uniqueSpouseNumbers?.includes(num))?.map(num => (
                                 <TouchableOpacity
                                     key={`missing-${num}`}
                                     onPress={() => {
@@ -170,7 +218,7 @@ const LoshuGrid = ({ navigation }) => {
                 frequency={selectedFrequency}
                 number={selectedNumber}
             />
-        </Wrapper>
+        </Wrapper >
     )
 }
 

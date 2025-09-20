@@ -47,7 +47,7 @@ const MonthlyPrediction = () => {
     return (
         <Wrapper>
             <View>
-                <Text style={{ fontSize: scale(16), textAlign: 'right', marginVertical: verticalScale(20), fontWeight: 500, color: Colors.secondary }}>
+                <Text style={{ fontSize: scale(16), textAlign: 'center', marginBottom: verticalScale(20), fontWeight: 500, color: Colors.secondary }}>
                     {formate}
                 </Text>
                 <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10) }}>

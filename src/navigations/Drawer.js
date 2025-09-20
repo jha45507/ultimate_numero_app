@@ -70,26 +70,25 @@ const Drawer = () => {
                     backgroundColor: 'ghostwhite',
                     shadowOpacity: 0,
                     elevation: 2,
-                    height: ms(95)
+                    height: ms(90)
                 },
                 drawerStyle: {
                     width: '75%'
                 },
                 headerTitleStyle: {
-                    fontSize: fs.l,
+                    fontSize: fs.sl,
                     color: 'black',
                     marginLeft: ms(20)
                 },
             }}
-
             drawerContent={(props) => (
                 <SafeAreaProvider>
                     <SafeAreaView>
                         <ScrollView>
                             <LinearGradient colors={[Colors.primary, Colors.secondary]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
-                                <Text style={{ color: "white", fontSize: 20, fontWeight: 600, textAlign: 'center', paddingVertical: verticalScale(20) }}>Ultimate Nummerology App</Text>
+                                <Text style={{ color: "white", fontSize: fs.m, fontWeight: 400, textAlign: 'center', paddingVertical: verticalScale(10) }}>Ultimate Nummerology App</Text>
                             </LinearGradient>
-                            <DrawerButton onPress={() => props.navigation.navigate('ProfileScreen')} title="Profile" name="user" type="FontAwesome6" />
+                            {/* <DrawerButton onPress={() => props.navigation.navigate('ProfileScreen')} title="Profile" name="user" type="FontAwesome6" /> */}
                             {/* <DrawerButton onPress={() => props.navigation.navigate('Contact')} title="Contact Us" name="contact-page" type="MaterialIcons" /> */}
                             <Button text="Sign Out" onPress={logout} />
                         </ScrollView>
@@ -101,20 +100,30 @@ const Drawer = () => {
                 name="Tabs"
                 component={Bottom}
                 options={({ route }) => {
-                    const routeName = getFocusedRouteNameFromRoute(route) ?? 'Home';
-                    return {
-                        title: routeName,
-                    };
+                    const routeName = getFocusedRouteNameFromRoute(route) ?? 'HomeScreen';
+                    let title;
+                    switch (routeName) {
+                        case 'HomeScreen':
+                            title = 'Home';
+                            break;
+                        case 'ProfileScreen':
+                            title = 'Profile';
+                            break;
+                        default:
+                            title = routeName; // fallback title
+                    }
+                    return { title };
                 }}
             />
-            <DrawerNavigation.Screen
+
+            {/* <DrawerNavigation.Screen
                 name="ProfileScreen"
                 component={ProfileScreen}
                 options={({ navigation }) => ({
                     title: 'Profile',
                     ...getScreenOptions(navigation)
                 })}
-            />
+            /> */}
 
             {/* <DrawerNavigation.Screen
                 name="Contact"

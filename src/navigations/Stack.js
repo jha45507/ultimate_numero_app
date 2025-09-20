@@ -1,9 +1,6 @@
 import React, { useContext } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-// import { createStackNavigator } from '@react-navigation/stack';
 import Login from '../screens/user/Login';
-import Signup from '../screens/user/Signup';
-import Otp from '../screens/user/Otp';
 import Drawer from './Drawer';
 import { useSelector } from 'react-redux';
 import { selectIsAuthenticated } from '../store/userSlice';
@@ -21,6 +18,7 @@ import Karmic from '../screens/free/Karmic';
 import Adhar from '../screens/free/Adhar';
 import Passport from '../screens/free/Passport';
 import Driving from '../screens/free/Driving';
+import { fs } from '../common/fontSize';
 
 const StackNavigation = createNativeStackNavigator();
 
@@ -31,7 +29,11 @@ const Stack = () => {
   if (isLoggedInWithUser === null && isLoggedIn === undefined) return null;
 
   return (
-    <StackNavigation.Navigator>
+    <StackNavigation.Navigator
+      screenOptions={{
+        headerTitleStyle: { fontSize: fs.sl },  // custom font size
+      }}
+    >
       {isLoggedIn && isLoggedInWithUser ? (
         <>
           <StackNavigation.Screen

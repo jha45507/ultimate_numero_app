@@ -1,8 +1,8 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { Number_Input } from '../../common/Number_Input';
 import { Button, Dropdown_List } from '../../common/input';
-import { View, ActivityIndicator, ScrollView, KeyboardAvoidingView, StatusBar, Image, Text, TouchableOpacity } from 'react-native';
-import { moderateScale, ms, verticalScale } from 'react-native-size-matters';
+import { View, ActivityIndicator, ScrollView, KeyboardAvoidingView, StatusBar, Text, TouchableOpacity, Alert, Platform } from 'react-native';
+import { ms, s, verticalScale } from 'react-native-size-matters';
 import { useSelector, useDispatch } from 'react-redux';
 import { selectUser, setUser } from '../../store/userSlice';
 import axios from 'axios';
@@ -12,10 +12,48 @@ import dayjs from "dayjs";
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Styles } from '../../styles/styles';
 import { Colors } from '../../common/color';
-import { profile } from '../../common/images';
-import { H1 } from '../../common/TestTag';
-import LinearGradient from 'react-native-linear-gradient';
 import { fs } from '../../common/fontSize';
+import Icon from '../../common/icons';
+
+// Validation patterns using regex
+const VALIDATION_PATTERNS = {
+    fullName: {
+        pattern: /^[a-zA-Z\s]{2,100}$/,
+        message: 'Name must contain only letters and spaces (2-50 characters)'
+    },
+    email: {
+        pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+        message: 'Please enter a valid email address'
+    },
+    phone: {
+        pattern: /^[6-9]\d{9}$/,
+        message: 'Please enter a valid 10-digit mobile number'
+    },
+    phone2: {
+        pattern: /^[6-9]\d{9}$/,
+        message: 'Please enter a valid 10-digit mobile number'
+    },
+    adharNumber: {
+        pattern: /^\d{12}$/,
+        message: 'Aadhaar number must be 12 digits'
+    },
+    passportNumber: {
+        pattern: /^[A-Z]{1}[0-9]{7}$/,
+        message: 'Passport number format: A1234567'
+    },
+    drivingLicenseNumber: {
+        pattern: /^[A-Z]{2}[0-9]{2}[A-Z0-9]{11}$/,
+        message: 'Invalid driving license format'
+    },
+    houseNumber: {
+        pattern: /^[a-zA-Z0-9\s\-\/]{1,20}$/,
+        message: 'House number can contain letters, numbers, spaces, - and /'
+    },
+    spouseName: {
+        pattern: /^[a-zA-Z\s]{2,100}$/,
+        message: 'Spouse name must contain only letters and spaces (2-50 characters)'
+    }
+};
 
 const ProfileScreen = () => {
     const dispatch = useDispatch();
@@ -23,170 +61,370 @@ const ProfileScreen = () => {
 
     const [editMode, setEditMode] = useState(false);
     const [loading, setLoading] = useState(false);
-
-    const [verifyEmail, setVerifyEmail] = useState(false)
+    const [verifyEmail, setVerifyEmail] = useState(false);
+    const [status, setStatus] = useState(false);
+    const [fieldErrors, setFieldErrors] = useState({});
 
     const [formData, setFormData] = useState({
         fullName: user?.fullName || '',
         email: user?.email || '',
         phone: user?.phone || '',
         phone2: user?.phone2 || '',
-
         dob: user?.userDetails?.dob || '',
         gender: user?.userDetails?.gender || '',
         adharNumber: user?.userDetails?.adharNumber || '',
         passportNumber: user?.userDetails?.passportNumber || '',
         houseNumber: user?.userDetails?.houseNumber || '',
-        drivingLicenseNumber: user?.userDetails.drivingLicenseNumber || '',
+        drivingLicenseNumber: user?.userDetails?.drivingLicenseNumber || '',
         housingStatus: user?.userDetails?.housingStatus || '',
         spouseName: user?.userDetails?.spouseName || '',
         spouseDOB: user?.userDetails?.spouseDOB || '',
         dateOfMarriage: user?.userDetails?.dateOfMarriage || '',
+        maritalStatus: user?.userDetails?.maritalStatus || '',
     });
 
+    // Memoized dropdown options
+    const dropdownOptions = useMemo(() => ({
+        houseStatus: ['Rented House', 'Owned House'],
+        maritalStatus: ['Single', 'Married', 'Divorced', 'Widowed']
+    }), []);
+
+    // Validate individual field
+    const validateField = useCallback((fieldName, value) => {
+        if (!value && isRequiredField(fieldName)) {
+            return `${getFieldLabel(fieldName)} is required`;
+        }
+
+        if (value && VALIDATION_PATTERNS[fieldName]) {
+            const { pattern, message } = VALIDATION_PATTERNS[fieldName];
+            if (!pattern.test(value.toString().trim())) {
+                return message;
+            }
+        }
+
+        // Date validations
+        if (fieldName === 'dob' && value) {
+            const birthDate = dayjs(value);
+            const today = dayjs();
+            const age = today.diff(birthDate, 'year');
+
+            if (birthDate.isAfter(today)) {
+                return 'Date of birth cannot be in the future';
+            }
+            if (age > 120) {
+                return 'Please enter a valid date of birth';
+            }
+        }
+
+        if (fieldName === 'spouseDOB' && value) {
+            const spouseBirthDate = dayjs(value);
+            const today = dayjs();
+
+            if (spouseBirthDate.isAfter(today)) {
+                return 'Spouse date of birth cannot be in the future';
+            }
+        }
+
+        if (fieldName === 'dateOfMarriage' && value) {
+            const marriageDate = dayjs(value);
+            const today = dayjs();
+
+            if (marriageDate.isAfter(today)) {
+                return 'Date of marriage cannot be in the future';
+            }
+        }
+
+        return null;
+    }, []);
+
+    // Check if field is required
+    const isRequiredField = useCallback((fieldName) => {
+        const alwaysRequired = ['fullName', 'email', 'dob', 'phone'];
+        const marriageRequired = ['spouseName', 'spouseDOB', 'dateOfMarriage'];
+
+        if (alwaysRequired.includes(fieldName)) return true;
+        if (formData.maritalStatus !== 'Single' && marriageRequired.includes(fieldName)) return true;
+
+        return false;
+    }, [formData.maritalStatus]);
+
+    // Get field label for error messages
+    const getFieldLabel = useCallback((fieldName) => {
+        const labels = {
+            fullName: 'Full Name',
+            email: 'Email Address',
+            phone: 'Mobile Number',
+            phone2: 'Alternative Mobile Number',
+            dob: 'Date of Birth',
+            gender: 'Gender',
+            adharNumber: 'Aadhaar Number',
+            passportNumber: 'Passport Number',
+            houseNumber: 'House Number',
+            drivingLicenseNumber: 'Driving License Number',
+            housingStatus: 'Housing Status',
+            maritalStatus: 'Marital Status',
+            spouseName: 'Spouse Name',
+            spouseDOB: 'Spouse Date of Birth',
+            dateOfMarriage: 'Date of Marriage'
+        };
+        return labels[fieldName] || fieldName;
+    }, []);
+
+    // Validate all fields
+    const validateAllFields = useCallback(() => {
+        const errors = {};
+
+        Object.keys(formData).forEach(fieldName => {
+            const error = validateField(fieldName, formData[fieldName]);
+            if (error) {
+                errors[fieldName] = error;
+            }
+        });
+
+        setFieldErrors(errors);
+        return Object.keys(errors).length === 0;
+    }, [formData, validateField]);
+
+    // Handle field change with validation
+    const handleFieldChange = useCallback((fieldName, value) => {
+        setFormData(prev => ({ ...prev, [fieldName]: value }));
+
+        // Clear error for this field and validate
+        const error = validateField(fieldName, value);
+        setFieldErrors(prev => ({
+            ...prev,
+            [fieldName]: error
+        }));
+    }, [validateField]);
+
     const saveInfo = async () => {
+        if (!validateAllFields()) {
+            Alert.alert('Validation Error', 'Please fix all field errors before submitting.');
+            return;
+        }
+
         setLoading(true);
-        const token = await AsyncStorage.getItem('token');
+
         try {
+            const token = await AsyncStorage.getItem('token');
+
             const res = await axios.put(`${API}user/details/update`, formData, {
                 headers: { Authorization: `Bearer ${token}` },
             });
-            if (res?.data.success) {
-                setFormData({
-                    fullName: res.data.user?.fullName || '',
-                    email: res.data.user?.email || '',
-                    phone: res.data.user?.phone || '',
-                    phone2: res.data.user?.phone2 || '',
 
-                    dob: res.data.user.userDetails?.dob || '',
-                    gender: res.data.user.userDetails?.gender || '',
-                    adharNumber: res.data.user.userDetails?.adharNumber || '',
-                    passportNumber: res.data.user.userDetails?.passportNumber || '',
-                    houseNumber: res.data.user.userDetails?.houseNumber || '',
-                    drivingLicenseNumber: res.data.user.userDetails?.drivingLicenseNumber || '',
-                    housingStatus: res.data.user.userDetails?.housingStatus || '',
-                    spouseName: res.data.user.userDetails?.spouseName || '',
-                    spouseDOB: res.data.user.userDetails?.spouseDOB || '',
-                    dateOfMarriage: res.data.user.userDetails?.dateOfMarriage || '',
-                })
-                dispatch(setUser(res.data.user));
+            if (res?.data.success) {
+                const updatedUser = res.data.user;
+
+                setFormData({
+                    fullName: updatedUser?.fullName || '',
+                    email: updatedUser?.email || '',
+                    phone: updatedUser?.phone || '',
+                    phone2: updatedUser?.phone2 || '',
+                    dob: updatedUser.userDetails?.dob || '',
+                    gender: updatedUser.userDetails?.gender || '',
+                    adharNumber: updatedUser.userDetails?.adharNumber || '',
+                    passportNumber: updatedUser.userDetails?.passportNumber || '',
+                    houseNumber: updatedUser.userDetails?.houseNumber || '',
+                    drivingLicenseNumber: updatedUser.userDetails?.drivingLicenseNumber || '',
+                    housingStatus: updatedUser.userDetails?.housingStatus || '',
+                    spouseName: updatedUser.userDetails?.spouseName || '',
+                    spouseDOB: updatedUser.userDetails?.spouseDOB || '',
+                    dateOfMarriage: updatedUser.userDetails?.dateOfMarriage || '',
+                    maritalStatus: updatedUser.userDetails?.maritalStatus || '',
+                });
+
+                dispatch(setUser(updatedUser));
                 setEditMode(false);
+                setFieldErrors({});
+                setStatus("Profile updated successfully");
             }
         } catch (error) {
-            console.log(error?.response || error);
+            console.log('Save error:', error?.response || error);
+            Alert.alert('Error', 'Failed to update profile. Please try again.');
         } finally {
             setLoading(false);
         }
     };
 
-    const emailVerify = async () => { }
+    const emailVerify = async () => {
+        // Implement email verification logic
+    };
 
-    if (loading) return <ActivityIndicator size="large" style={{ marginTop: ms(50) }} />;
+    // Memoized field configuration
+    const fieldConfig = useMemo(() => [
+        { label: 'Full Name', key: 'fullName', type: 'text', placeholder: 'Enter Your Full Name', importent: true },
+        { label: 'Mobile Number', key: 'phone', type: 'number', placeholder: 'Mobile Number 1', importent: true },
+        { label: 'Email Address', key: 'email', type: 'email', placeholder: 'Email Address', importent: true },
+        { label: 'Date Of Birth', key: 'dob', type: 'dob', placeholder: 'Actual Date of Birth', importent: true },
+        { label: 'Alternative Mobile Number', key: 'phone2', type: 'number', placeholder: 'Mobile Number 2' },
+        { label: 'Gender', key: 'gender', type: 'gender', placeholder: 'Gender', importent: false },
+        { label: 'Aadhaar Number', key: 'adharNumber', type: 'number', placeholder: 'Aadhaar Number', importent: false },
+        { label: 'Passport Number', key: 'passportNumber', type: 'text', placeholder: 'Passport Number', importent: false },
+        { label: 'House Number', key: 'houseNumber', type: 'text', placeholder: 'House Number', importent: false },
+        { label: 'Driving License Number', key: 'drivingLicenseNumber', type: 'text', placeholder: 'Driving License Number', importent: false },
+        { label: 'Housing Status', key: 'housingStatus', type: 'dropdown', placeholder: 'Housing Status', importent: false },
+        { label: 'Marital Status', key: 'maritalStatus', type: 'dropdown', placeholder: 'Marital Status', importent: false },
+        ...(formData.maritalStatus !== 'Single' ? [
+            { label: 'Spouse Name', key: 'spouseName', type: 'text', placeholder: 'Spouse Name', importent: true },
+            { label: 'Spouse Date of Birth', key: 'spouseDOB', type: 'dob', placeholder: 'Spouse Actual Date of Birth', importent: true },
+            { label: 'Date of Marriage (Even if Divorced)', key: 'dateOfMarriage', type: 'dob', placeholder: 'Date of Marriage (Even if Divorced)', importent: true },
+        ] : [])
+    ], [formData.maritalStatus]);
+
+    if (loading) {
+        return (
+            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                <ActivityIndicator size="large" color={Colors.primary} />
+            </View>
+        );
+    }
+
+    if (status) {
+        setTimeout(() => {
+            setStatus(false);
+        }, 1500);
+    }
 
     return (
         <Wrap>
+            {status && (
+                <Text style={{
+                    textAlign: 'center',
+                    marginBottom: ms(20),
+                    borderWidth: ms(0.5),
+                    paddingVertical: ms(10),
+                    borderRadius: ms(5),
+                    borderColor: '#065f46',
+                    backgroundColor: '#c6f5e7ff',
+                    fontSize: fs.m
+                }}>
+                    {status}
+                </Text>
+            )}
+
+            <View style={{
+                backgroundColor: '#cce4f8ff',
+                padding: ms(10),
+                borderRadius: ms(5),
+                marginBottom: ms(20),
+                borderWidth: 1,
+                borderColor: '#689af8ff',
+                elevation: 2
+            }}>
+                <Text style={{
+                    fontSize: fs.m,
+                    color: '#795548',
+                    lineHeight: 25,
+                    textAlign: 'justify',
+                }}>
+                    <Text style={{ fontWeight: 'bold' }}>Note:</Text>{' '}
+                    Fill all the available details for more accurate numerology insights and predictions.
+                </Text>
+            </View>
+
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                <H1 text="Profile" />
                 {!editMode ? (
-                    <TouchableOpacity onPress={() => setEditMode(true)}>
-                        <LinearGradient
-                            style={{ paddingHorizontal: ms(15), paddingVertical: ms(5), borderRadius: ms(5) }}
-                            colors={[Colors.primary, Colors.secondary]}
-                            start={{ x: 0, y: 0 }}
-                            end={{ x: 1, y: 0 }}
-                        >
-                            <Text style={{
-                                color: 'white',
-                                fontSize: fs.sl,
-                                fontWeight: 'bold',
-                                letterSpacing: 3,
-                            }}>
-                                Edit
-                            </Text>
-                        </LinearGradient>
+                    <TouchableOpacity
+                        onPress={() => setEditMode(true)}
+                        style={{
+                            paddingHorizontal: ms(15),
+                            paddingVertical: ms(7),
+                            borderRadius: ms(3),
+                            backgroundColor: Colors.primary,
+                            flexDirection: 'row',
+                            alignItems: 'center'
+                        }}
+                    >
+                        <Icon type="Entypo" name="edit" size={ms(15)} color="white" />
+                        <Text style={{
+                            color: 'white',
+                            fontSize: fs.m,
+                            fontWeight: '500',
+                            letterSpacing: 3,
+                            marginLeft: ms(15)
+                        }}>
+                            Edit
+                        </Text>
                     </TouchableOpacity>
                 ) : (
                     <View style={{ flexDirection: 'row' }}>
-                        <TouchableOpacity onPress={() => setEditMode(false)}>
-                            <LinearGradient
-                                style={{ paddingHorizontal: ms(15), paddingVertical: ms(5), borderRadius: ms(5) }}
-                                colors={[Colors.primary, Colors.secondary]}
-                                start={{ x: 0, y: 0 }}
-                                end={{ x: 1, y: 0 }}
-                            >
-                                <Text style={{
-                                    color: 'white',
-                                    fontSize: fs.sl,
-                                    fontWeight: 'bold',
-                                    letterSpacing: 3,
-                                }}>
-                                    Cancel
-                                </Text>
-                            </LinearGradient>
+                        <TouchableOpacity
+                            onPress={() => {
+                                setEditMode(false);
+                                setFieldErrors({});
+                            }}
+                            style={{
+                                paddingHorizontal: ms(15),
+                                paddingVertical: ms(7),
+                                borderRadius: ms(3),
+                                backgroundColor: Colors.primary,
+                                flexDirection: 'row',
+                                alignItems: 'center'
+                            }}
+                        >
+                            <Icon type="MaterialIcons" name="cancel" size={ms(15)} color="white" />
+                            <Text style={{
+                                color: 'white',
+                                fontSize: fs.m,
+                                fontWeight: '500',
+                                letterSpacing: 3,
+                                marginLeft: ms(15)
+                            }}>
+                                Cancel
+                            </Text>
                         </TouchableOpacity>
 
-                        <TouchableOpacity onPress={saveInfo}>
-                            <LinearGradient
-                                style={{ paddingHorizontal: ms(15), paddingVertical: ms(5), borderRadius: ms(5), marginLeft: ms(10) }}
-                                colors={[Colors.primary, Colors.secondary]}
-                                start={{ x: 0, y: 0 }}
-                                end={{ x: 1, y: 0 }}
-                            >
-                                <Text style={{
-                                    color: 'white',
-                                    fontSize: fs.sl,
-                                    fontWeight: 'bold',
-                                    letterSpacing: 3,
-                                }}>
-                                    Update
-                                </Text>
-                            </LinearGradient>
+                        <TouchableOpacity
+                            onPress={saveInfo}
+                            style={{
+                                paddingHorizontal: ms(15),
+                                paddingVertical: ms(7),
+                                borderRadius: ms(3),
+                                backgroundColor: Colors.primary,
+                                flexDirection: 'row',
+                                alignItems: 'center',
+                                marginLeft: ms(15)
+                            }}
+                        >
+                            <Icon type="MaterialIcons" name="save" size={ms(15)} color="white" />
+                            <Text style={{
+                                color: 'white',
+                                fontSize: fs.m,
+                                fontWeight: '500',
+                                letterSpacing: 3,
+                                marginLeft: ms(15)
+                            }}>
+                                Update
+                            </Text>
                         </TouchableOpacity>
                     </View>
                 )}
             </View>
-            <LinearGradient
-                style={{ padding: ms(20), borderRadius: ms(5) }}
-                colors={[Colors.primary, Colors.secondary]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-            >
-                <View style={{ flexDirection: 'row' }}>
-                    <View>
-                        <Text style={{ color: 'white', fontWeight: '500', fontSize: fs.sl }}>{formData?.fullName}</Text>
-                        <Text style={{ color: 'white', fontWeight: '500', fontSize: fs.sl }}>{formData?.phone}</Text>
-                        <Text style={{ color: 'white', fontWeight: '500', fontSize: fs.sl }}>{formData.email}</Text>
-                    </View>
-                </View>
-            </LinearGradient>
+
             <View>
-                {[
-                    { label: 'Full Name', key: 'fullName', type: 'text', placeholder: 'Enter Your Full Name' },
-                    { label: 'Email Address', key: 'email', type: 'email', placeholder: 'Email Address' },
-                    // { label: 'Mobile Number', key: 'phone', type: 'number', placeholder: 'Mobile Number 1' },
-                    { label: 'Alternative Mobile Number', key: 'phone2', type: 'number', placeholder: 'Mobile Number 2' },
-                    { label: 'Date Of Birth', key: 'dob', type: 'dob', placeholder: 'Actual Date of Birth' },
-                    { label: 'Gender', key: 'gender', type: 'gender', placeholder: 'Gender' },
-                    { label: 'Adhar Number', key: 'adharNumber', type: 'number', placeholder: 'Adhar Number' },
-                    { label: 'Passport Number', key: 'passportNumber', type: 'text', placeholder: 'Passport Number' },
-                    { label: 'House Number', key: 'houseNumber', type: 'text', placeholder: 'House Number' },
-                    { label: 'Driving License Number', key: 'drivingLicenseNumber', type: 'text', placeholder: 'Driving License Number' },
-                    { label: 'Housing Status', key: 'housingStatus', type: 'dropdown', placeholder: 'Housing Status' },
-                    { label: 'Spouse Name', key: 'spouseName', type: 'text', placeholder: 'Spouse Name' },
-                    { label: 'Spouse Date of Birth', key: 'spouseDOB', type: 'dob', placeholder: 'Spouse Actual Date of Birth' },
-                    { label: 'Date of Marriage (Even if Divorced)', key: 'dateOfMarriage', type: 'dob', placeholder: 'Date of Marriage (Even if Divorced)' },
-                ].map((field) => (
-                    field.type === 'dropdown' ?
-                        <Dropdown_List
-                            key={field.key}
-                            data={['Rented House', 'Owned House']}
-                            placeholder="Select housing status"
-                            setSelected={(val) => setFormData({ ...formData, [field.key]: val })}
-                            label={field.label}
-                            defaultValue={formData.housingStatus}
-                            disabled={editMode ? false : true}
-                        />
-                        :
+                {fieldConfig.map((field) => (
+                    field.type === 'dropdown' ? (
+                        <View key={field.key}>
+                            <Dropdown_List
+                                data={field.key === 'maritalStatus' ? dropdownOptions.maritalStatus : dropdownOptions.houseStatus}
+                                placeholder={field.key === 'maritalStatus' ? "Select Marital status" : "Select housing status"}
+                                setSelected={(val) => handleFieldChange(field.key, val)}
+                                label={field.label}
+                                defaultValue={formData[field.key]}
+                                disabled={!editMode}
+                            />
+                            {fieldErrors[field.key] && (
+                                <Text style={{
+                                    color: 'red',
+                                    fontSize: fs.s,
+                                    marginTop: ms(2),
+                                    marginLeft: ms(5)
+                                }}>
+                                    {fieldErrors[field.key]}
+                                </Text>
+                            )}
+                        </View>
+                    ) : (
                         <View key={field.key}>
                             <Number_Input
                                 label={field.label}
@@ -196,25 +434,49 @@ const ProfileScreen = () => {
                                     field.type === 'dob'
                                         ? formData[field.key]
                                             ? dayjs(formData[field.key]).format("DD-MM-YYYY")
-                                            : "" // empty string if no value
+                                            : ""
                                         : formData[field.key] ?? ""
                                 }
-                                editable={editMode}
+                                editable={field.key === 'phone' ? false : editMode}
                                 onChangeNumber={(val) =>
-                                    setFormData({
-                                        ...formData,
-                                        [field.key]: field.type === 'dob' ? val?.apiDate || '' : val,
-                                    })
+                                    handleFieldChange(
+                                        field.key,
+                                        field.type === 'dob' ? val?.apiDate || '' : val
+                                    )
                                 }
+                                importent={field.importent}
+                                error={fieldErrors[field.key]}
+                                future={field.key === 'dateOfMarriage' ? true : false}
                             />
-                            {field.type === 'email' &&
-                                (<TouchableOpacity onPress={emailVerify}>
-                                    <Text style={{ textAlign: 'right', color: verifyEmail ? Colors.primary : 'red', fontWeight: 'bold' }}>Veify</Text>
-                                </TouchableOpacity>)
-                            }
+
+                            {field.type === 'email' && (
+                                <TouchableOpacity onPress={emailVerify}>
+                                    <Text style={{
+                                        textAlign: 'right',
+                                        color: verifyEmail ? Colors.primary : 'red',
+                                        fontWeight: 'bold',
+                                        fontSize: fs.es
+                                    }}>
+                                        Verify Email
+                                    </Text>
+                                </TouchableOpacity>
+                            )}
+
+                            {field.key === 'phone' && (
+                                <Text style={{
+                                    fontWeight: 'bold',
+                                    fontSize: fs.es,
+                                    color: 'gray',
+                                    marginTop: -ms(8)
+                                }}>
+                                    Mobile Number cannot be updated
+                                </Text>
+                            )}
                         </View>
+                    )
                 ))}
             </View>
+
             {editMode && (
                 <View style={{ marginBottom: verticalScale(25) }}>
                     <Button text="Update" onPress={saveInfo} />
@@ -226,6 +488,7 @@ const ProfileScreen = () => {
 
 export default ProfileScreen;
 
+// Wrap component remains the same
 const Wrap = ({ children, refreshControl }) => {
     return (
         <SafeAreaProvider>
@@ -251,11 +514,6 @@ const Wrap = ({ children, refreshControl }) => {
                         showsVerticalScrollIndicator={false}
                         refreshControl={refreshControl}
                     >
-                        <Image
-                            source={profile}
-                            resizeMode="contain"
-                            style={{ width: '100%', height: moderateScale(75), marginTop: ms(25) }}
-                        />
                         <View style={Styles.innerView}>{children}</View>
                     </ScrollView>
                 </KeyboardAvoidingView>

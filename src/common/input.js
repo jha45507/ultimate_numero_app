@@ -49,7 +49,8 @@ export const Dropdown_List = ({
             {
               borderWidth: 1,
               elevation: 1,
-              backgroundColor: 'white',
+              backgroundColor: disabled ? "#f3f3f3ff" : '#fff',
+              // backgroundColor: 'white',
               borderColor: '#ddd',
               flexDirection: 'row',
               alignItems: 'center',
@@ -112,72 +113,6 @@ export const Dropdown_List = ({
     </View>
   );
 };
-
-// export const Dropdown_List = ({
-//   data,
-//   placeholder,
-//   setSelected,
-//   label,
-//   defaultValue, // Default selected value
-//   disabled
-// }) => {
-//   const [selectedValue, setSelectedValue] = useState(defaultValue || '');
-
-//   const handleSelection = (val) => {
-//     setSelectedValue(val);
-//     setSelected(val);
-//   };
-
-//   // Custom arrow icon with margin from right side
-//   const renderArrowIcon = () => (
-//     <View style={{ marginRight: ms(0) }}>
-//       <Icon
-//         color="black"
-//         name="down"
-//         size={ms(15)}
-//         type="AntDesign"
-//       />
-//     </View>
-//   );
-
-//   return (
-//     <View style={[Styles.container]}>
-//       {label && <Text style={Styles.label}>{label}</Text>}
-//       <SelectList
-//         setSelected={handleSelection}
-//         data={data}
-//         save="value"
-//         search={false}
-//         placeholder={placeholder}
-//         defaultOption={{ key: selectedValue, value: selectedValue }}
-//         boxStyles={{
-//           borderWidth: 1,
-//           elevation: 1,
-//           backgroundColor: 'white',
-//           borderColor: '#ddd',
-//           flexDirection: 'row',
-//           alignItems: 'center',
-//           justifyContent: 'space-between',
-//         }}
-//         dropdownStyles={[{
-//           borderWidth: 1,
-//           elevation: 1,
-//           backgroundColor: 'white',
-//           borderColor: '#ddd',
-//         }]}
-//         dropdownTextStyles={{
-//           fontSize: fs.sl,
-//         }}
-//         inputStyles={{
-//           fontSize: fs.sl,
-//           flex: 1,
-//         }}
-//         arrowicon={renderArrowIcon()}
-//         disabled={false}
-//       />
-//     </View>
-//   );
-// };
 
 export const UserScreenImage = ({ source }) => {
   return (

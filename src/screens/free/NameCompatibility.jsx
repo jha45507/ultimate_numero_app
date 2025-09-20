@@ -5,11 +5,13 @@ import { selectUser } from '../../store/userSlice';
 import { useSelector } from 'react-redux';
 import { selectNumeroInsights } from '../../store/numeroInsightsSlice';
 import Icon from '../../common/icons';
-import { moderateScale, scale } from 'react-native-size-matters';
+import { moderateScale, ms, scale } from 'react-native-size-matters';
 import { Colors } from '../../common/color';
 import { Circle, Number } from '../../common/input';
 import { H2, Para } from '../../common/TestTag';
 import UsingChaldeanSystemDisclaimer from '../../common/UsingChaldeanSystemDisclaimer';
+import { fs } from '../../common/fontSize';
+import { formatDate } from '../../utils/dateCalculationFunction';
 
 const NameCompatibility = () => {
     const insights = useSelector(selectNumeroInsights);
@@ -54,12 +56,29 @@ const NameCompatibility = () => {
                     </View>
                     <View style={{ marginLeft: moderateScale(10) }}>
                         <Text style={{ fontSize: scale(12), fontWeight: 500, color: Colors.text }}>Date of Birth</Text>
-                        <Text style={{ fontSize: scale(14), fontWeight: 'bold', color: Colors.heading }}>{dateOfBirth}</Text>
+                        <Text style={{ fontSize: scale(14), fontWeight: 'bold', color: Colors.heading }}>{formatDate(dateOfBirth)}</Text>
                     </View>
                 </View>
             </View>
 
-            <View style={{ elevation: 2, backgroundColor: 'white', marginTop: moderateScale(20), borderRadius: moderateScale(15), paddingTop: moderateScale(8) }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: moderateScale(20), elevation: 2, backgroundColor: 'white', paddingBottom: ms(10), paddingHorizontal: ms(10), borderRadius: ms(10) }}>
+                <View>
+                    <Circle num={vitalNumbers.psychicNumber} />
+                    <Text style={{ fontSize: fs.s, fontWeight: 500 }}>Psychic Number</Text>
+                </View>
+
+                <View>
+                    <Circle num={vitalNumbers.destinyNumber} />
+                    <Text style={{ fontSize: fs.s, fontWeight: 500 }}>Destiny Number</Text>
+                </View>
+
+                <View>
+                    <Circle num={vitalNumbers.nameNumberChaldean} />
+                    <Text style={{ fontSize: fs.s, fontWeight: 500 }}><Text>Name Number</Text></Text>
+                </View>
+            </View>
+
+            {/* <View style={{ elevation: 2, backgroundColor: 'white', marginTop: moderateScale(20), borderRadius: moderateScale(15), paddingTop: moderateScale(8) }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', marginVertical: moderateScale(15) }}>
                     <Number num={vitalNumbers.psychicNumber} text="Psychic Number" />
                     <Number num={vitalNumbers.destinyNumber} text="Destiny Number" />
@@ -69,7 +88,7 @@ const NameCompatibility = () => {
                     <Number num={vitalNumbers.nameNumberChaldean} text="Name Number (Chaldean)" />
                     <Number num={vitalNumbers.nameNumberPythagorean} text="Name Number (Pythagorean)" />
                 </View>
-            </View>
+            </View> */}
 
             <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
                 <H2 text="What is Name Number?" />

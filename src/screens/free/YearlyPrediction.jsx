@@ -44,13 +44,13 @@ const YearlyPrediction = () => {
         <Text
           style={{
             fontSize: scale(16),
-            textAlign: 'right',
-            marginVertical: verticalScale(20),
+            textAlign: 'center',
+            marginBottom: verticalScale(20),
             fontWeight: 500,
             color: Colors.secondary,
           }}
         >
-          {currentYear}
+          {currentYear} {''} Prediction
         </Text>
         <View
           style={{

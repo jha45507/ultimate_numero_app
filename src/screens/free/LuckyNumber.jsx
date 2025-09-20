@@ -9,6 +9,8 @@ import { selectNumeroInsights } from '../../store/numeroInsightsSlice'
 import { Circle } from '../../common/input'
 import { Colors } from '../../common/color'
 import Icon from '../../common/icons'
+import { selectUser } from '../../store/userSlice'
+import { formatDate } from '../../utils/dateCalculationFunction'
 
 const LuckyNumber = () => {
     const insights = useSelector(selectNumeroInsights);
@@ -17,8 +19,35 @@ const LuckyNumber = () => {
     const sortedFriendlyLongTerm = sortDatesList(insights?.friendlyLongTerm);
     const sortedAntiNumbers = sortDatesList(insights?.antiNumbers);
 
+    const user = useSelector(selectUser);
+
+    // Example data for demonstration - replace with actual data in production
+    const fullName = user?.fullName || "John Doe"; // Placeholder
+    const dateOfBirth = user?.userDetails?.dob || "1st Jan 1900";
+
     return (
         <Wrapper>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ backgroundColor: Colors.primary, padding: moderateScale(10), borderRadius: moderateScale(25) }}>
+                        <Icon color={Colors.secondary} name="user-large" size={scale(20)} style="" type="FontAwesome6" />
+                    </View>
+                    <View style={{ marginLeft: moderateScale(10) }}>
+                        <Text style={{ fontSize: scale(12), fontWeight: 500, color: Colors.text }}>Full Name</Text>
+                        <Text style={{ fontSize: scale(14), fontWeight: 'bold', color: Colors.heading }}>{fullName}</Text>
+                    </View>
+                </View>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ backgroundColor: Colors.primary, padding: moderateScale(10), borderRadius: moderateScale(25) }}>
+                        <Icon color={Colors.secondary} name="calendar" size={scale(20)} style="" type="Ionicons" />
+                    </View>
+                    <View style={{ marginLeft: moderateScale(10) }}>
+                        <Text style={{ fontSize: scale(12), fontWeight: 500, color: Colors.text }}>Date of Birth</Text>
+                        <Text style={{ fontSize: scale(14), fontWeight: 'bold', color: Colors.heading }}>{formatDate(dateOfBirth)}</Text>
+                    </View>
+                </View>
+            </View>
+
             <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
                 <H2 text="Your Lucky Numbers" style={{ textAlign: 'center' }} />
                 <Para text="These dates are lucky for you in every way as they vibrate nicely with Psychic Number as well as with your Destiny Number. You can use them for anything—whether it's a short task or a big life decision. They support you overall. For example: signing a deal, launching something, traveling, or even getting married." />

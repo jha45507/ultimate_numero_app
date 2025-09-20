@@ -117,7 +117,7 @@ const HomeScreen = ({ navigation }) => {
               source={bg1}
               resizeMode="cover"
               style={{
-                width: '80%',
+                width: '85%',
                 height: ms(180),
                 marginLeft: 'auto',
                 marginTop: -ms(40)
@@ -236,7 +236,7 @@ const HomeScreen = ({ navigation }) => {
                   <ScreenButton
                     onPress={() => navigation.navigate('Adhar')}
                     source={yearly}
-                    text={`Adhar Card`}
+                    text={`Adhaar Card`}
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('Passport')}

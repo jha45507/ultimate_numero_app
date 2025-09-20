@@ -1,4 +1,4 @@
-// Login.js - Optimized with better state management and validation
+// Login.js - Corrected and Optimized with proper state management and validation
 import React, { useContext, useEffect, useState, useCallback, useMemo } from 'react';
 import {
   Text,
@@ -22,6 +22,18 @@ import { AuthContext } from '../../functions/AuthContext';
 import { Styles } from '../../styles/styles';
 import { fs } from '../../common/fontSize';
 import { Number_Input } from '../../common/Number_Input';
+import dayjs from 'dayjs';
+
+const VALIDATION_PATTERNS = {
+  fullName: {
+    pattern: /^[a-zA-Z\s]{2,100}$/,
+    message: 'Name must contain only letters and spaces (2-50 characters)'
+  },
+  email: {
+    pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+    message: 'Please enter a valid email address'
+  },
+};
 
 const RESEND_TIMEOUT = 60; // 60 seconds
 
@@ -36,9 +48,13 @@ export default function Login({ navigation }) {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [countryCode, setCountryCode] = useState('+91');
   const [otp, setOtp] = useState('');
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [dob, setDob] = useState('');
+
+  // Registration form data state
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    dob: null,
+  });
 
   // UI states
   const [loading, setLoading] = useState(false);
@@ -51,6 +67,84 @@ export default function Login({ navigation }) {
   const [phoneError, setPhoneError] = useState('');
   const [otpError, setOtpError] = useState('');
   const [userType, setUserType] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
+
+  // Check if field is required
+  const isRequiredField = useCallback((fieldName) => {
+    const required = ['fullName', 'email', 'dob'];
+    return required.includes(fieldName);
+  }, []);
+
+  // Get field label for error messages
+  const getFieldLabel = useCallback((fieldName) => {
+    const labels = {
+      fullName: 'Full Name',
+      email: 'Email Address',
+      dob: 'Date of Birth',
+    };
+    return labels[fieldName] || fieldName;
+  }, []);
+
+  // Validate individual field
+  const validateField = useCallback((fieldName, value) => {
+    if (!value && isRequiredField(fieldName)) {
+      return `${getFieldLabel(fieldName)} is required`;
+    }
+
+    if (value && VALIDATION_PATTERNS[fieldName]) {
+      const { pattern, message } = VALIDATION_PATTERNS[fieldName];
+      if (!pattern.test(value.toString().trim())) {
+        return message;
+      }
+    }
+
+    // Date validations
+    if (fieldName === 'dob' && value) {
+      const birthDate = dayjs(value);
+      const today = dayjs();
+      const age = today.diff(birthDate, 'year');
+
+      if (birthDate.isAfter(today)) {
+        return 'Date of birth cannot be in the future';
+      }
+      if (age > 120) {
+        return 'Please enter a valid date of birth';
+      }
+      // if (age < 18) {
+      //   return 'You must be at least 13 years old to register';
+      // }
+    }
+    return null;
+  }, [isRequiredField, getFieldLabel]);
+
+  // Validate all fields
+  const validateAllFields = useCallback(() => {
+    if (userType !== 'register') return true;
+
+    const errors = {};
+
+    Object.keys(formData).forEach(fieldName => {
+      const error = validateField(fieldName, formData[fieldName]);
+      if (error) {
+        errors[fieldName] = error;
+      }
+    });
+
+    setFieldErrors(errors);
+    return Object.keys(errors).length === 0;
+  }, [formData, validateField, userType]);
+
+  // Handle field change with validation
+  const handleFieldChange = useCallback((fieldName, value) => {
+    setFormData(prev => ({ ...prev, [fieldName]: value }));
+
+    // Clear error for this field and validate
+    const error = validateField(fieldName, value);
+    setFieldErrors(prev => ({
+      ...prev,
+      [fieldName]: error
+    }));
+  }, [validateField]);
 
   // Validation functions
   const validatePhoneNumber = useCallback((phone) => {
@@ -62,29 +156,14 @@ export default function Login({ navigation }) {
       setPhoneError('Phone number cannot exceed 15 digits');
       return false;
     }
+    // Additional validation for Indian mobile numbers if country code is +91
+    if (countryCode === '+91' && (!/^[6-9]\d{9}$/.test(phone))) {
+      setPhoneError('Please enter a valid Indian mobile number');
+      return false;
+    }
     setPhoneError('');
     return true;
-  }, []);
-
-  const validateRegistrationFields = useCallback(() => {
-    const errors = [];
-
-    if (!fullName?.trim()) {
-      errors.push('Full name is required');
-    }
-
-    if (!email?.trim()) {
-      errors.push('Email is required');
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      errors.push('Please enter a valid email address');
-    }
-
-    if (!dob) {
-      errors.push('Date of birth is required');
-    }
-
-    return errors;
-  }, [fullName, email, dob]);
+  }, [countryCode]);
 
   // API functions
   const handleSendOtp = useCallback(async () => {
@@ -104,9 +183,10 @@ export default function Login({ navigation }) {
       });
 
       if (response.data.success) {
-        setUserType(response.data.type);
+        setUserType(response.data.type || 'login');
         setOtpSent(true);
         setSeconds(RESEND_TIMEOUT);
+        Alert.alert('Success', 'OTP sent successfully!');
       } else {
         throw new Error(response.data.message || 'Failed to send OTP');
       }
@@ -150,6 +230,7 @@ export default function Login({ navigation }) {
         await logedin(response.data.token);
         dispatch(setToken(response.data.token));
         dispatch(setUser(response.data.user));
+        Alert.alert('Success', 'Login successful!');
         return true;
       } else {
         Alert.alert('Error', response.data.message || 'Login failed');
@@ -163,27 +244,26 @@ export default function Login({ navigation }) {
   }, [countryCode, phoneNumber, otp, logedin, dispatch]);
 
   const handleRegister = useCallback(async () => {
-    const validationErrors = validateRegistrationFields();
-
-    if (validationErrors.length > 0) {
-      Alert.alert('Validation Error', validationErrors.join('\n'));
+    if (!validateAllFields()) {
+      Alert.alert('Validation Error', 'Please fix all field errors before submitting.');
       return false;
     }
 
     try {
       const response = await axios.post(`${API}user/register`, {
-        fullName: fullName.trim(),
-        email: email.trim(),
+        fullName: formData.fullName.trim(),
+        email: formData.email.trim(),
         countryCode,
         phone: phoneNumber,
         otp,
-        dob: dob.apiDate,
+        dob: formData.dob?.apiDate || formData.dob,
       });
 
       if (response.data.success) {
         await logedin(response.data.token);
         dispatch(setToken(response.data.token));
         dispatch(setUser(response.data.user));
+        Alert.alert('Success', 'Registration successful!');
         return true;
       } else {
         Alert.alert('Error', response.data.message || 'Registration failed');
@@ -194,7 +274,7 @@ export default function Login({ navigation }) {
       Alert.alert('Error', errorMessage);
       return false;
     }
-  }, [fullName, email, phoneNumber, otp, dob, countryCode, logedin, dispatch, validateRegistrationFields]);
+  }, [formData, phoneNumber, otp, countryCode, logedin, dispatch, validateAllFields]);
 
   // Main submit function
   const submit = useCallback(async () => {
@@ -216,7 +296,7 @@ export default function Login({ navigation }) {
 
     if (userType === 'login') {
       success = await handleLogin();
-    } else {
+    } else if (userType === 'register') {
       success = await handleRegister();
     }
 
@@ -232,9 +312,13 @@ export default function Login({ navigation }) {
     setOtpSent(false);
     setOtp('');
     setSeconds(0);
-    setFullName('');
-    setEmail('');
-    setDob('');
+    setFormData({
+      fullName: '',
+      email: '',
+      dob: null,
+    });
+    setFieldErrors({});
+    setUserType('');
 
     await authenticate();
     setRefreshing(false);
@@ -246,9 +330,13 @@ export default function Login({ navigation }) {
     setSeconds(0);
     setError('');
     setOtpError('');
-    setFullName('');
-    setEmail('');
-    setDob('');
+    setFormData({
+      fullName: '',
+      email: '',
+      dob: null,
+    });
+    setFieldErrors({});
+    setUserType('');
   }, []);
 
   const handleOtpChange = useCallback((text) => {
@@ -256,12 +344,29 @@ export default function Login({ navigation }) {
     if (otpError) setOtpError('');
   }, [otpError]);
 
+  const handlePhoneChange = useCallback((phone) => {
+    setPhoneNumber(phone);
+    if (phoneError) setPhoneError('');
+  }, [phoneError]);
+
+  const handleCountryCodeChange = useCallback((code) => {
+    setCountryCode(code);
+    if (phoneError) setPhoneError('');
+  }, [phoneError]);
+
   // Computed values
   const buttonDisabled = useMemo(() => seconds > 0, [seconds]);
-  const isSubmitDisabled = useMemo(() => otp.length !== 6, [otp]);
+  const isSubmitDisabled = useMemo(() => {
+    if (otp.length !== 6) return true;
+    if (userType === 'register') {
+      return !formData.fullName || !formData.email || !formData.dob;
+    }
+    return false;
+  }, [otp, userType, formData]);
+
   const isSendOtpDisabled = useMemo(() =>
-    phoneNumber.length < 7 || phoneNumber.length > 15,
-    [phoneNumber]
+    phoneNumber.length < 7 || phoneNumber.length > 15 || loading,
+    [phoneNumber, loading]
   );
 
   // Effects
@@ -294,6 +399,17 @@ export default function Login({ navigation }) {
     return () => backHandler.remove();
   }, [otpSent, handleEditNumber]);
 
+  // Clear success message after some time
+  useEffect(() => {
+    let timer;
+    if (error && !error.toLowerCase().includes('error')) {
+      timer = setTimeout(() => {
+        setError('');
+      }, 3000);
+    }
+    return () => clearTimeout(timer);
+  }, [error]);
+
   return (
     <Wrap
       heading={title}
@@ -307,6 +423,7 @@ export default function Login({ navigation }) {
             flexDirection: 'row',
             justifyContent: 'flex-end',
             alignItems: 'center',
+            marginBottom: 10,
           }}
         >
           <Text style={{ color: 'green', fontWeight: '500', fontSize: fs.s }}>
@@ -327,11 +444,11 @@ export default function Login({ navigation }) {
       )}
 
       <Phone_Number
-        country={setCountryCode}
-        onChangeNumber={setPhoneNumber}
+        country={handleCountryCodeChange}
+        onChangeNumber={handlePhoneChange}
         value={phoneNumber}
         error={phoneError}
-        disabled={!otpSent}
+        disabled={otpSent ? false : true}
       />
 
       {otpSent && (
@@ -353,7 +470,12 @@ export default function Login({ navigation }) {
           <TouchableOpacity
             onPress={handleSendOtp}
             disabled={buttonDisabled}
-            style={Styles.resendButton}
+            style={[
+              Styles.resendButton,
+              {
+                opacity: buttonDisabled ? 0.5 : 1,
+              }
+            ]}
             activeOpacity={0.7}
           >
             <Text
@@ -369,37 +491,54 @@ export default function Login({ navigation }) {
           {userType === 'register' && (
             <>
               <Number_Input
-                onChangeNumber={setFullName}
+                onChangeNumber={(value) => handleFieldChange('fullName', value)}
                 placeholder="Enter Your Full Name"
-                value={fullName}
+                value={formData.fullName}
                 label="Full Name"
+                importent={true}
+                error={fieldErrors.fullName}
+                type="text"
               />
               <Number_Input
-                onChangeNumber={setEmail}
+                onChangeNumber={(value) => handleFieldChange('email', value)}
                 placeholder="Enter Your Email"
-                value={email}
+                value={formData.email}
                 type="email"
                 label="Email Address"
+                importent={true}
+                error={fieldErrors.email}
               />
               <Number_Input
                 placeholder="Enter Your Real Date Of Birth"
                 type="dob"
                 label="Date Of Birth"
-                value={dob?.displayDate || ''}
-                onChangeNumber={setDob}
+                value={formData.dob ? dayjs(formData.dob.apiDate || formData.dob).format("DD-MM-YYYY") : ''}
+                onChangeNumber={(value) => handleFieldChange('dob', value)}
+                importent={true}
+                error={fieldErrors.dob}
               />
             </>
           )}
         </>
       )}
 
-      {error && <Text style={Styles.errorText}>{error}</Text>}
+      {error && (
+        <Text style={[
+          Styles.errorText,
+          {
+            textAlign: 'center',
+            marginVertical: 10,
+          }
+        ]}>
+          {error}
+        </Text>
+      )}
 
       {loading ? (
         <Loading />
       ) : otpSent ? (
         <Button
-          text="LOGIN"
+          text={userType === 'register' ? 'REGISTER' : 'LOGIN'}
           onPress={submit}
           disabled={isSubmitDisabled}
         />

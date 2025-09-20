@@ -35,7 +35,8 @@ const boxStyle = {
     padding: moderateScale(15),
     borderRadius: moderateScale(10),
     elevation: 2,
-    marginTop: moderateScale(20),
+    marginBottom: moderateScale(20),
+    // marginTop: moderateScale(20),
 };
 
 const LuckyColor = () => {

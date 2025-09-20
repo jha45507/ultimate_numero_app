@@ -40,7 +40,7 @@ const Karmic = () => {
 
     return (
         <Wrapper onRefresh={onRefresh} refreshing={refreshing}>
-            <View style={{ elevation: 2, backgroundColor: 'white', padding: ms(15), borderRadius: ms(10), marginTop: ms(20) }}>
+            <View style={{ elevation: 2, backgroundColor: 'white', padding: ms(15), borderRadius: ms(10) }}>
                 <Para text="Karmic Debt Numbers (19, 16, 14, 13) indicate unfinished lessons from previous births. They reveal the areas where you’re here to correct past mistakes through humility, discipline, and positiveaction." />
                 {hasKarmicDebt ? (
                     <>

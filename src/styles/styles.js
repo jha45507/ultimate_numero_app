@@ -24,7 +24,8 @@ export const Styles = StyleSheet.create({
     marginBottom: verticalScale(5),
   },
   input: {
-    width: screenWidth * 0.64,
+    width: screenWidth * 0.63,
+    // width: screenWidth * 0.64,
     borderWidth: 1,
     borderColor: '#ddd',
     fontSize: fs.sl,

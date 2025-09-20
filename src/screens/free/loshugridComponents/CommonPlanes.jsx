@@ -29,7 +29,7 @@ const CommonPlanes = ({ horizontalPlanes = [], verticalPlanes = [], diagonalPlan
         }
     };
 
-    const renderNumbers = (values = [], present = []) => (
+    const renderNumbers = (values = [], present = [], planeNumber = []) => (
         <View style={styles.numbersRow}>
             {values.map((num, i) => (
                 <View
@@ -39,7 +39,7 @@ const CommonPlanes = ({ horizontalPlanes = [], verticalPlanes = [], diagonalPlan
                         present.includes(num) ? styles.presentNumber : styles.absentNumber
                     ]}
                 >
-                    <Text style={styles.numberText}>{num}</Text>
+                    <Text style={styles.numberText}>{planeNumber[i]}</Text>
                 </View>
             ))}
         </View>
@@ -56,7 +56,7 @@ const CommonPlanes = ({ horizontalPlanes = [], verticalPlanes = [], diagonalPlan
             <View key={key} style={[styles.card, bgStyle]}>
                 <View style={styles.headerRow}>
                     <H2C color={textStyle} text={title} />
-                    {renderNumbers(plane.values, plane.presentNumbers || [])}
+                    {renderNumbers(plane.values, plane.presentNumbers, plane.planeNumber || [])}
                 </View>
 
                 {status === 'complete' && plane.arrowData?.present?.length > 0 && (
@@ -93,9 +93,13 @@ const CommonPlanes = ({ horizontalPlanes = [], verticalPlanes = [], diagonalPlan
 
     return (
         <>
-            {completePlanes.length > 0 && renderSection(completePlanes, '✅ Positive in your LoShu Grid', 'complete')}
+            {completePlanes.length > 0 && renderSection(completePlanes, 'Positive in your LoShu Grid', 'complete')}
+            {missingPlanes.length > 0 && renderSection(missingPlanes, 'Negative in your LoShu Grid', 'missing')}
+            {partialPlanes.length > 0 && renderSection(partialPlanes, 'Partial in your LoShu Grid', 'partial')}
+
+            {/* {completePlanes.length > 0 && renderSection(completePlanes, '✅ Positive in your LoShu Grid', 'complete')}
             {missingPlanes.length > 0 && renderSection(missingPlanes, '❌ Negative in your LoShu Grid', 'missing')}
-            {partialPlanes.length > 0 && renderSection(partialPlanes, '🌓 Partial in your LoShu Grid', 'partial')}
+            {partialPlanes.length > 0 && renderSection(partialPlanes, '🌓 Partial in your LoShu Grid', 'partial')} */}
         </>
     );
 };
@@ -135,10 +139,11 @@ const styles = ScaledSheet.create({
         fontSize: ms(12)
     },
     presentNumber: {
-        backgroundColor: Colors.primary
+        backgroundColor: Colors.secondary
     },
     absentNumber: {
-        backgroundColor: Colors.secondary
+        backgroundColor: '#a5a5a5ff',
+        opacity: 0.6
     },
     completeBg: {
         backgroundColor: '#dcfce7'

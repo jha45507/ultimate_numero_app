@@ -9,5 +9,4 @@ export const Colors = {
   error: '#fcc6c2',
   done: '#cafcc2',
   green: 'green',
-  // text: "rgb(100, 100, 100)",
 };

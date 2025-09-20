@@ -1,5 +1,5 @@
 import { Text } from 'react-native';
-import { moderateScale, scale } from 'react-native-size-matters';
+import { moderateScale, ms, scale } from 'react-native-size-matters';
 import { Colors } from './color';
 import { fs } from './fontSize';
 
@@ -47,7 +47,9 @@ export const Para = ({ text, style }) => (
   <Text
     style={{
       fontSize: scale(14),
-      fontWeight: 400,
+      flex: 1,                     // allow text to expand naturally
+      flexShrink: 1,               // prevent overflow in rows
+      fontWeight: "400",
       marginVertical: moderateScale(10),
       color: Colors.text,
       lineHeight: 25,
