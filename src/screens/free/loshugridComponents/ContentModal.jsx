@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
 import Modal from 'react-native-modal';
-import { ScaledSheet, moderateScale, scale } from 'react-native-size-matters';
+import { ScaledSheet, moderateScale, ms, scale } from 'react-native-size-matters';
 import { Colors } from '../../../common/color';
 import { H2, H2C } from '../../../common/TestTag';
 
@@ -130,16 +130,22 @@ const styles = ScaledSheet.create({
         maxHeight: '80%',
     },
     header: {
-        padding: '12@s',
+        paddingHorizontal: '20@s',
+        // paddingVertical: '12@s',
         borderBottomWidth: 1,
         borderColor: '#e2e8f0',
         flexDirection: 'row',
+        // justifyContent: 'space-around',
         justifyContent: 'space-between',
         alignItems: 'center',
     },
     close: {
         fontSize: '18@s',
         color: '#888',
+        fontWeight: 'bold',
+        paddingHorizontal: ms(15),
+        paddingVertical: ms(10),
+        // backgroundColor: 'white'
     },
     title: {
         fontSize: '16@s',

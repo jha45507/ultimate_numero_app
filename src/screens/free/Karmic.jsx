@@ -68,8 +68,10 @@ const Karmic = () => {
                         <View style={{ elevation: 2, backgroundColor: 'white', padding: ms(15), borderRadius: ms(10), marginTop: ms(20) }}>
                             <H2 text="Life Challenges & Lessons" />
                             {debt.challenges.map((challenge, idx) => (
-                                <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: ms(5), flexWrap: 'wrap' }}>
-                                    <Text style={{ color: "red", fontWeight: '900', fontSize: 20 }}>⚠</Text>
+                                <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+                                    <Icon color='red' name="dot-fill" size={15} type="Octicons" />
+                                    {/* <Text style={{ fontWeight: '900', height: ms(7), width: ms(7), backgroundColor: 'red', borderRadius: ms(10) }}>.</Text> */}
+                                    {/* <Text style={{ color: "red", fontWeight: '900', fontSize: 20 }}>⚠</Text> */}
                                     <View style={{ flex: 1, marginLeft: ms(10) }}>
                                         <Para text={challenge} />
                                     </View>

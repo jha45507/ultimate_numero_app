@@ -68,7 +68,7 @@ const LuckyColor = () => {
 
             {/* Lucky Colors Card */}
             <View style={boxStyle}>
-                <H2 text="Your Lucky Number" />
+                <H2 text="Your Lucky Color" />
                 <Para text="Lucky colors are specific to your numerological profile and can enhance your energy vibration. These colors resonate with your personal frequency and can attract positive energies when used in your daily life." />
 
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: moderateScale(10) }}>

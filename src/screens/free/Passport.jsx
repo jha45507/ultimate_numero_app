@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
-import { useNavigation } from "@react-navigation/native";
 import { ms, s, vs } from "react-native-size-matters";
 import { selectNumeroInsights } from "../../store/numeroInsightsSlice";
 import { selectUser } from "../../store/userSlice";
@@ -19,11 +18,10 @@ const ContentCard = ({ heading, children, style }) => {
     );
 };
 
-const Passport = () => {
+const Passport = ({ navigation, route }) => {
     const [refreshing, setRefreshing] = useState(false);
     const insights = useSelector(selectNumeroInsights);
     const user = useSelector(selectUser);
-    const navigation = useNavigation();
 
     const passportAnalysis = insights?.passportNumberAnalysis || null;
     const destinyNumber = user?.userDetails?.destinyNumber;
@@ -44,8 +42,8 @@ const Passport = () => {
                         <Text style={styles.heading}>No Passport Number Found</Text>
                     </View>
                     <Para text="To get your Passport number analysis, please update your Passport number in your profile settings." />
-                    <Button text="Update Profile" onPress={() => navigation.navigate("Profile")} />
                 </ContentCard>
+                <Button text="Update Profile" onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'ProfileScreen' } })} />
             </Wrapper>
         );
     }

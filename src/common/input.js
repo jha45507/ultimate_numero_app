@@ -272,7 +272,7 @@ export const ScreenButton = ({ source, text, onPress }) => {
           textAlign: 'center',
           fontSize: fs.sm,
           marginTop: ms(5),
-          color: Colors.secondary,
+          color: Colors.primary,
           fontWeight: 500,
         }}
       >

@@ -8,7 +8,6 @@ import { useSelector } from "react-redux";
 import { ms, s, vs } from "react-native-size-matters";
 import { selectNumeroInsights } from "../../store/numeroInsightsSlice";
 import { selectUser } from "../../store/userSlice";
-import { useNavigation } from "@react-navigation/native";
 import { Button, Circle } from "../../common/input";
 import Wrapper from "../Wrapper";
 import { H2, Para, Spara, Sparac } from "../../common/TestTag";
@@ -23,32 +22,23 @@ const ContentCard = ({ heading, children, style }) => {
     );
 };
 
-const Driving = () => {
+const Driving = ({ navigation, route }) => {
     const insights = useSelector(selectNumeroInsights);
     const user = useSelector(selectUser);
     const drivingLicenseAnalysis = insights?.drivingLicenseNumberAnalysis || null;
     const destinyNumber = user?.userDetails?.destinyNumber;
-    const navigation = useNavigation();
-
-    const [refreshing, setRefreshing] = useState(false);
-
-    const onRefresh = useCallback(() => {
-        setRefreshing(true);
-        // simulate refresh or trigger API re-fetch
-        setTimeout(() => setRefreshing(false), 1200);
-    }, []);
 
     if (!drivingLicenseAnalysis) {
         return (
-            <Wrapper refreshing={refreshing} onRefresh={onRefresh}>
+            <Wrapper>
                 <ContentCard heading="Driving License Number Not Available">
                     <View style={styles.centeredBox}>
                         <Text style={styles.bigIcon}>📄</Text>
                         <Text style={styles.heading}>No Driving License Number Found</Text>
+                        <Para text="Your license number&apos;s vibration can tell whether you are likely to enjoy smooth rides, safe journeys, or if you may face delays, stress, or frequent driving-related issues." />
                     </View>
-                    <Para text="Your license number&apos;s vibration can tell whether you are likely to enjoy smooth rides, safe journeys, or if you may face delays, stress, or frequent driving-related issues." />
-                    <Button text="Update Profile" onPress={() => navigation.navigate("Profile")} />
                 </ContentCard>
+                <Button text="Update Profile" onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'ProfileScreen' } })} />
             </Wrapper>
         );
     }
@@ -62,7 +52,7 @@ const Driving = () => {
 
     return (
 
-        <Wrapper refreshing={refreshing} onRefresh={onRefresh}>
+        <Wrapper>
             {/* Driving License Number Display */}
             <ContentCard heading="Your Driving License Number">
                 <View style={styles.centeredBox}>

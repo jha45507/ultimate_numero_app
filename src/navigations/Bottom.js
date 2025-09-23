@@ -33,8 +33,8 @@ const Bottom = () => {
                 tabBarStyle: {
                     display:
                         route.name === 'HomeScreen' ||
-                            route.name === 'Services' ||
-                            route.name === 'Learn' ||
+                            // route.name === 'Services' ||
+                            // route.name === 'Learn' ||
                             route.name === 'ProfileScreen'
                             ? 'flex'
                             : 'none',

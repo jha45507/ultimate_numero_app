@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { Number_Input } from '../../common/Number_Input';
 import { Button, Dropdown_List } from '../../common/input';
 import { View, ActivityIndicator, ScrollView, KeyboardAvoidingView, StatusBar, Text, TouchableOpacity, Alert, Platform } from 'react-native';
@@ -14,6 +14,9 @@ import { Styles } from '../../styles/styles';
 import { Colors } from '../../common/color';
 import { fs } from '../../common/fontSize';
 import Icon from '../../common/icons';
+import { setNumeroData } from '../../store/numeroDataSlice';
+import { setNumeroInsights } from '../../store/numeroInsightsSlice';
+import { useFocusEffect } from '@react-navigation/native';
 
 // Validation patterns using regex
 const VALIDATION_PATTERNS = {
@@ -55,7 +58,7 @@ const VALIDATION_PATTERNS = {
     }
 };
 
-const ProfileScreen = () => {
+const ProfileScreen = ({ navigation, route }) => {
     const dispatch = useDispatch();
     const user = useSelector(selectUser);
 
@@ -197,6 +200,31 @@ const ProfileScreen = () => {
         }));
     }, [validateField]);
 
+    const getUserData = async () => {
+        try {
+            const token = await AsyncStorage.getItem('token');
+
+            const [response, numeroData] = await Promise.all([
+                axios.get(`${API}numero-insights/query`, {
+                    headers: {
+                        authorization: `Bearer ${token}`,
+                    },
+                }),
+                axios.get(`${API}numero-data`),
+            ]);
+
+            if (response?.data.success) {
+                dispatch(setNumeroInsights(response?.data?.data));
+            }
+
+            if (numeroData?.data.success) {
+                dispatch(setNumeroData(numeroData?.data?.data));
+            }
+        } catch (error) {
+            console.log(error.response)
+        }
+    };
+
     const saveInfo = async () => {
         if (!validateAllFields()) {
             Alert.alert('Validation Error', 'Please fix all field errors before submitting.');
@@ -232,10 +260,10 @@ const ProfileScreen = () => {
                     dateOfMarriage: updatedUser.userDetails?.dateOfMarriage || '',
                     maritalStatus: updatedUser.userDetails?.maritalStatus || '',
                 });
-
                 dispatch(setUser(updatedUser));
                 setEditMode(false);
                 setFieldErrors({});
+                getUserData()
                 setStatus("Profile updated successfully");
             }
         } catch (error) {
@@ -271,18 +299,46 @@ const ProfileScreen = () => {
         ] : [])
     ], [formData.maritalStatus]);
 
+    // Status effect - moved after all hooks
+    useEffect(() => {
+        if (status) {
+            const timer = setTimeout(() => setStatus(false), 1500);
+            return () => clearTimeout(timer);
+        }
+    }, [status]);
+
+    // Focus effect - moved after all hooks
+    useFocusEffect(
+        useCallback(() => {
+            setFormData({
+                fullName: user?.fullName || '',
+                email: user?.email || '',
+                phone: user?.phone || '',
+                phone2: user?.phone2 || '',
+                dob: user?.userDetails?.dob || '',
+                gender: user?.userDetails?.gender || '',
+                adharNumber: user?.userDetails?.adharNumber || '',
+                passportNumber: user?.userDetails?.passportNumber || '',
+                houseNumber: user?.userDetails?.houseNumber || '',
+                drivingLicenseNumber: user?.userDetails?.drivingLicenseNumber || '',
+                housingStatus: user?.userDetails?.housingStatus || '',
+                spouseName: user?.userDetails?.spouseName || '',
+                spouseDOB: user?.userDetails?.spouseDOB || '',
+                dateOfMarriage: user?.userDetails?.dateOfMarriage || '',
+                maritalStatus: user?.userDetails?.maritalStatus || '',
+            })
+            setEditMode(false)
+            setFieldErrors({})
+        }, [user, route.params])
+    );
+
+    // Loading state handled after all hooks are defined
     if (loading) {
         return (
             <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
                 <ActivityIndicator size="large" color={Colors.primary} />
             </View>
         );
-    }
-
-    if (status) {
-        setTimeout(() => {
-            setStatus(false);
-        }, 1500);
     }
 
     return (

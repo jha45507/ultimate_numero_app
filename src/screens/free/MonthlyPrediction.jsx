@@ -57,7 +57,8 @@ const MonthlyPrediction = () => {
                     <Para text={shortDescText} />
                     <Para text={title} />
                 </View>
-                <View style={{ marginTop: moderateScale(20) }}>
+
+                {/* <View style={{ marginTop: moderateScale(20) }}>
                     <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10) }}>
                         <H2 text="Lucky Dates" />
                         <Para text="These dates are specially aligned for this month." />
@@ -68,7 +69,7 @@ const MonthlyPrediction = () => {
                         </View>
                         <Para text="Mark these dates in your calendar for important activities and decisions." />
                     </View>
-                </View>
+                </View> */}
 
                 <View style={{ marginTop: moderateScale(20) }}>
                     <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10) }}>
