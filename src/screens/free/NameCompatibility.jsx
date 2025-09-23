@@ -63,6 +63,10 @@ const NameCompatibility = () => {
 
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: moderateScale(20), elevation: 2, backgroundColor: 'white', paddingBottom: ms(10), paddingHorizontal: ms(10), borderRadius: ms(10) }}>
                 <View>
+                    <Circle num={vitalNumbers.nameNumberChaldean} />
+                    <Text style={{ fontSize: fs.s, fontWeight: 500 }}><Text>Name Number</Text></Text>
+                </View>
+                <View>
                     <Circle num={vitalNumbers.psychicNumber} />
                     <Text style={{ fontSize: fs.s, fontWeight: 500 }}>Psychic Number</Text>
                 </View>
@@ -70,11 +74,6 @@ const NameCompatibility = () => {
                 <View>
                     <Circle num={vitalNumbers.destinyNumber} />
                     <Text style={{ fontSize: fs.s, fontWeight: 500 }}>Destiny Number</Text>
-                </View>
-
-                <View>
-                    <Circle num={vitalNumbers.nameNumberChaldean} />
-                    <Text style={{ fontSize: fs.s, fontWeight: 500 }}><Text>Name Number</Text></Text>
                 </View>
             </View>
 

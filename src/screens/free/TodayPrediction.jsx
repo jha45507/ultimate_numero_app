@@ -1,6 +1,6 @@
 import React from 'react'
 import { Text, View, FlatList } from 'react-native'
-import { moderateScale, scale, verticalScale } from 'react-native-size-matters'
+import { moderateScale, ms, scale, verticalScale } from 'react-native-size-matters'
 import { Colors } from '../../common/color'
 import { Circle } from '../../common/input'
 import { H2, Para } from '../../common/TestTag'
@@ -59,15 +59,16 @@ const TodayPrediction = () => {
             <View style={{ marginTop: moderateScale(20) }}>
                 <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10) }}>
                     <H2 text="Today's Predictions" />
-
                     {predictionPoints.length > 0 ? (
                         <FlatList
                             data={predictionPoints}
                             keyExtractor={(_, index) => index.toString()}
                             renderItem={({ item }) => (
-                                <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+                                <View style={{ flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap' }}>
                                     <Text style={{ color: "green", fontWeight: '900', fontSize: 20 }}>✓</Text>
-                                    <Para style={{ marginLeft: 10 }} text={item} />
+                                    <View style={{ flex: 1, marginLeft: moderateScale(10) }}>
+                                        <Para text={item} />
+                                    </View>
                                 </View>
                             )}
                             ItemSeparatorComponent={() => <View style={{ height: moderateScale(0) }} />}
