@@ -19,6 +19,41 @@ import Adhar from '../screens/free/Adhar';
 import Passport from '../screens/free/Passport';
 import Driving from '../screens/free/Driving';
 import { fs } from '../common/fontSize';
+import ChildNumerology from '../screens/premium/childNumerology/ChildNumerology';
+import LuckyName from '../screens/premium/luckyName/LuckyName';
+import NameCorrection from '../screens/premium/nameCorrection/NameCorrection';
+import CareerGuidance from '../screens/premium/careerGuidance/CareerGuidance';
+import MobileNumerology from '../screens/premium/mobileNumerology/MobileNumerology';
+import HouseNumerology from '../screens/premium/houseNumerology/HouseNumerology';
+import VehicleNumerology from '../screens/premium/vihicleNumerology/VehicleNumerology';
+import MerriageNumerology from '../screens/premium/merriageNumerology/MerriageNumerology';
+import BusinessNemerology from '../screens/premium/bussinessNumerology/BusinessNemerology';
+import FinancialNumerology from '../screens/premium/FinancialNumerology/FinancialNumerology';
+import HealthNumerology from '../screens/premium/healthNumerology/HealthNumerology';
+import Vastu from '../screens/premium/vastu/Vastu';
+import DateOfBirth from '../screens/premium/childNumerology/DateOfBirth';
+import ResultOfDateOfBirth from '../screens/premium/childNumerology/result/ResultOfDateOfBirth';
+import Alphabets from '../screens/premium/childNumerology/Alphabets';
+import CareerGuidanceChild from '../screens/premium/childNumerology/CareerGuidance';
+import NameCorrectionChild from '../screens/premium/childNumerology/NameCorrection';
+import ResultOfAlphabet from '../screens/premium/childNumerology/result/ResultOfAlphabet';
+import ResultOfCareerGuidance from '../screens/premium/childNumerology/result/ResultOfCareerGuidance';
+import ResultOfNameCorrection from '../screens/premium/childNumerology/result/ResultOfNameCorrection';
+import ChildLuckyName from '../screens/premium/childNumerology/ChildLuckyName';
+import ResultOfLuckyName from '../screens/premium/childNumerology/result/ResultOfLuckyName';
+import Single from '../screens/premium/bussinessNumerology/Single';
+import Partners from '../screens/premium/bussinessNumerology/Partners';
+
+import BrandName from '../screens/premium/bussinessNumerology/single/BrandName';
+import Address from '../screens/premium/bussinessNumerology/single/Address';
+import LauchDate from '../screens/premium/bussinessNumerology/single/LauchDate';
+import LogoColor from '../screens/premium/bussinessNumerology/single/LogoColor';
+import Hiring from '../screens/premium/bussinessNumerology/single/Hiring';
+
+import PBrandName from '../screens/premium/bussinessNumerology/partners/BrandName';
+import PAddress from '../screens/premium/bussinessNumerology/partners/Address';
+import PLauchDate from '../screens/premium/bussinessNumerology/partners/Launch';
+import PartnersComaptibility from '../screens/premium/bussinessNumerology/partners/PartnersComaptibility';
 
 const StackNavigation = createNativeStackNavigator();
 
@@ -42,82 +77,286 @@ const Stack = () => {
             options={{ headerShown: false }}
           />
 
-          <StackNavigation.Screen
-            options={{ title: "Today's Prediction" }}
-            name="TodayPrediction"
-            component={TodayPrediction}
-          />
-          <StackNavigation.Screen
-            options={{ title: 'Monthly Prediction' }}
-            name="MonthlyPrediction"
-            component={MonthlyPrediction}
-          />
+          {/* Numerology Insights Screens */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: "Today's Prediction" }}
+              name="TodayPrediction"
+              component={TodayPrediction}
+            />
+            <StackNavigation.Screen
+              options={{ title: 'Monthly Prediction' }}
+              name="MonthlyPrediction"
+              component={MonthlyPrediction}
+            />
 
-          <StackNavigation.Screen
-            options={{ title: 'Yearly Prediction' }}
-            name="YearlyPrediction"
-            component={YearlyPrediction}
-          />
+            <StackNavigation.Screen
+              options={{ title: 'Yearly Prediction' }}
+              name="YearlyPrediction"
+              component={YearlyPrediction}
+            />
 
-          <StackNavigation.Screen
-            options={{ title: 'Name Comaptibility' }}
-            name="NameComaptibility"
-            component={NameCompatibility}
-          />
+            <StackNavigation.Screen
+              options={{ title: 'Name Comaptibility' }}
+              name="NameComaptibility"
+              component={NameCompatibility}
+            />
 
-          <StackNavigation.Screen
-            options={{ title: 'Lucky Colors' }}
-            name="LuckyColor"
-            component={LuckyColor}
-          />
+            <StackNavigation.Screen
+              options={{ title: 'Lucky Colors' }}
+              name="LuckyColor"
+              component={LuckyColor}
+            />
 
-          <StackNavigation.Screen
-            options={{ title: 'About yourself' }}
-            name="Knowabout"
-            component={Knowabout}
-          />
+            <StackNavigation.Screen
+              options={{ title: 'About yourself' }}
+              name="Knowabout"
+              component={Knowabout}
+            />
 
-          <StackNavigation.Screen
-            options={{ title: 'Lucky Number' }}
-            name="LuckyNumber"
-            component={LuckyNumber}
-          />
-          <StackNavigation.Screen
-            options={{ title: 'Lo Shu Grid' }}
-            name="LoshuGrid"
-            component={LoshuGrid}
-          />
+            <StackNavigation.Screen
+              options={{ title: 'Lucky Number' }}
+              name="LuckyNumber"
+              component={LuckyNumber}
+            />
+            <StackNavigation.Screen
+              options={{ title: 'Lo Shu Grid' }}
+              name="LoshuGrid"
+              component={LoshuGrid}
+            />
 
-          <StackNavigation.Screen
-            options={{ title: 'About Lo Shu Grid' }}
-            name="AboutGrid"
-            component={AboutGrid}
-          />
+            <StackNavigation.Screen
+              options={{ title: 'About Lo Shu Grid' }}
+              name="AboutGrid"
+              component={AboutGrid}
+            />
 
-          <StackNavigation.Screen
-            options={{ title: 'Karmic Dept' }}
-            name="Karmic"
-            component={Karmic}
-          />
+            <StackNavigation.Screen
+              options={{ title: 'Karmic Dept' }}
+              name="Karmic"
+              component={Karmic}
+            />
 
-          <StackNavigation.Screen
-            options={{ title: 'Adhaar Number Analysis' }}
-            name="Adhar"
-            component={Adhar}
-          />
+            <StackNavigation.Screen
+              options={{ title: 'Adhaar Number Analysis' }}
+              name="Adhar"
+              component={Adhar}
+            />
 
-          <StackNavigation.Screen
-            options={{ title: 'Passport Number Analysis' }}
-            name="Passport"
-            component={Passport}
-          />
+            <StackNavigation.Screen
+              options={{ title: 'Passport Number Analysis' }}
+              name="Passport"
+              component={Passport}
+            />
 
-          <StackNavigation.Screen
-            options={{ title: 'Driving Number Analysis' }}
-            name="Driving"
-            component={Driving}
-          />
+            <StackNavigation.Screen
+              options={{ title: 'Driving Number Analysis' }}
+              name="Driving"
+              component={Driving}
+            />
+          </>
+
+          {/* Premium Services */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: "Child Numerology" }}
+              name="ChildNumerology"
+              component={ChildNumerology}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Lucky Name" }}
+              name="LuckyName"
+              component={LuckyName}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Name Correction" }}
+              name="NameCorrection"
+              component={NameCorrection}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Career GUidance" }}
+              name="CareerGyidance"
+              component={CareerGuidance}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Mobile Numerology" }}
+              name="MobileNumerology"
+              component={MobileNumerology}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "House Numerology" }}
+              name="HouseNumerology"
+              component={HouseNumerology}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Vehicle Numerology" }}
+              name="VehicleNumerology"
+              component={VehicleNumerology}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Merriage Numerology" }}
+              name="MerriageNumerology"
+              component={MerriageNumerology}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Business Nemerology" }}
+              name="BusinessNemerology"
+              component={BusinessNemerology}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Financial Numerology" }}
+              name="FinancialNumerology"
+              component={FinancialNumerology}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Health Numerology" }}
+              name="HealthNumerology"
+              component={HealthNumerology}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Vastu" }}
+              name="Vastu"
+              component={Vastu}
+            />
+          </>
+
+          {/* Child Numerology */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: "Find Lucky Date of Birth" }}
+              name="DateOfBirth"
+              component={DateOfBirth}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Find Lucky Alphabet Letters" }}
+              name="Alphabets"
+              component={Alphabets}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Career Guidance" }}
+              name="CareerGuidance"
+              component={CareerGuidanceChild}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Name Correction" }}
+              name="NameCorrectionChild"
+              component={NameCorrectionChild}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Know Lucky Name" }}
+              name="ChildLuckyName"
+              component={ChildLuckyName}
+            />
+          </>
+
+          <>
+            {/* Child Numerology Result */}
+            <StackNavigation.Screen
+              options={{ title: "Lucky Date Result" }}
+              name="ResultOfDateOfBirth"
+              component={ResultOfDateOfBirth}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Lucky Letters Results" }}
+              name="ResultOfAlphabet"
+              component={ResultOfAlphabet}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Career Guidance Results" }}
+              name="ResultOfCareerGuidance"
+              component={ResultOfCareerGuidance}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Know Child Lucky Name" }}
+              name="ResultOfNameCorrection"
+              component={ResultOfNameCorrection}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Name Compatibility Results" }}
+              name="ResultOfLuckyName"
+              component={ResultOfLuckyName}
+            />
+          </>
+
+          <>
+            {/* Business Numerology */}
+            <StackNavigation.Screen
+              options={{ title: "Single Business" }}
+              name="Single"
+              component={Single}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Partnership Business" }}
+              name="Partners"
+              component={Partners}
+            />
+          </>
+
+          <>
+            {/* Own Business */}
+            <StackNavigation.Screen
+              options={{ title: "Brand Name Comaptibility" }}
+              name="BrandName"
+              component={BrandName}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Business Address Analysis" }}
+              name="Address"
+              component={Address}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Business Launch Date" }}
+              name="LauchDate"
+              component={LauchDate}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Brand Logo Color Analysis" }}
+              name="LogoColor"
+              component={LogoColor}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Employee Hiring Analysis" }}
+              name="Hiring"
+              component={Hiring}
+            />
+          </>
+
+          <>
+            {/* Business in Partnership */}
+            <StackNavigation.Screen
+              options={{ title: "Brand Name Comaptibility" }}
+              name="BrandWithPartners"
+              component={PBrandName}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Business Address Analysis" }}
+              name="AddressBusiness"
+              component={PAddress}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Business Launch Date" }}
+              name="BusinessLaunch"
+              component={PLauchDate}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Business Partner Comaptibility" }}
+              name="Partnership"
+              component={PartnersComaptibility}
+            />
+          </>
         </>
+
       ) : (
         <StackNavigation.Screen
           name="Login"

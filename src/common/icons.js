@@ -10,8 +10,9 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
 import Octicons from 'react-native-vector-icons/Octicons';
+import Foundation from 'react-native-vector-icons/Foundation';
 
-const iconMap = { Ionicons, FontAwesome, MaterialIcons, AntDesign, Feather, FontAwesome6, Entypo, FontAwesome5, MaterialCommunityIcons, SimpleLineIcons, Octicons };
+const iconMap = { Ionicons, FontAwesome, MaterialIcons, AntDesign, Feather, FontAwesome6, Entypo, FontAwesome5, MaterialCommunityIcons, SimpleLineIcons, Octicons, Foundation };
 
 export default function Icon({ type, name, size, color, style }) {
     const VectorIcon = iconMap[type];

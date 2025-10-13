@@ -17,6 +17,7 @@ import Icon from '../../common/icons';
 import { setNumeroData } from '../../store/numeroDataSlice';
 import { setNumeroInsights } from '../../store/numeroInsightsSlice';
 import { useFocusEffect } from '@react-navigation/native';
+import { Information } from '../../common/UsingChaldeanSystemDisclaimer';
 
 // Validation patterns using regex
 const VALIDATION_PATTERNS = {
@@ -289,8 +290,10 @@ const ProfileScreen = ({ navigation, route }) => {
         { label: 'Aadhaar Number', key: 'adharNumber', type: 'number', placeholder: 'Aadhaar Number', importent: false },
         { label: 'Passport Number', key: 'passportNumber', type: 'text', placeholder: 'Passport Number', importent: false },
         { label: 'House Number', key: 'houseNumber', type: 'text', placeholder: 'House Number', importent: false },
+        // ...(formData.houseNumber ? [
+        //     { label: 'Housing Status', key: 'housingStatus', type: 'dropdown', placeholder: 'Housing Status', importent: false },
+        // ] : []),
         { label: 'Driving License Number', key: 'drivingLicenseNumber', type: 'text', placeholder: 'Driving License Number', importent: false },
-        { label: 'Housing Status', key: 'housingStatus', type: 'dropdown', placeholder: 'Housing Status', importent: false },
         { label: 'Marital Status', key: 'maritalStatus', type: 'dropdown', placeholder: 'Marital Status', importent: false },
         ...(formData.maritalStatus !== 'Single' ? [
             { label: 'Spouse Name', key: 'spouseName', type: 'text', placeholder: 'Spouse Name', importent: true },
@@ -358,25 +361,7 @@ const ProfileScreen = ({ navigation, route }) => {
                 </Text>
             )}
 
-            <View style={{
-                backgroundColor: '#cce4f8ff',
-                padding: ms(10),
-                borderRadius: ms(5),
-                marginBottom: ms(20),
-                borderWidth: 1,
-                borderColor: '#689af8ff',
-                elevation: 2
-            }}>
-                <Text style={{
-                    fontSize: fs.m,
-                    color: '#795548',
-                    lineHeight: 25,
-                    textAlign: 'justify',
-                }}>
-                    <Text style={{ fontWeight: 'bold' }}>Note:</Text>{' '}
-                    Fill all the available details for more accurate numerology insights and predictions.
-                </Text>
-            </View>
+            <Information text="Fill all the available details for more accurate numerology insights and predictions." />
 
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                 {!editMode ? (
@@ -503,6 +488,7 @@ const ProfileScreen = ({ navigation, route }) => {
                                 importent={field.importent}
                                 error={fieldErrors[field.key]}
                                 future={field.key === 'dateOfMarriage' ? true : false}
+                                max={field.type === 'dob' && true}
                             />
 
                             {field.type === 'email' && (

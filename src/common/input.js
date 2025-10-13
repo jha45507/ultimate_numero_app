@@ -10,6 +10,7 @@ import { fs } from './fontSize';
 import { Styles } from '../styles/styles';
 import Icon from './icons';
 import { useState } from 'react';
+import { Number_Input } from './Number_Input';
 
 export const Dropdown_List = ({
   data,
@@ -326,3 +327,140 @@ export const Number = ({ num, text }) => {
     </LinearGradient>
   );
 };
+
+export const Square = ({ text, source, onPress }) => {
+  return (
+    <TouchableOpacity
+      onPress={onPress}
+      style={{
+        alignItems: 'center',
+        width: '45%',
+        height: ms(140),
+        marginTop: ms(25),
+        elevation: 2,
+        backgroundColor: 'white',
+        padding: ms(20),
+        borderRadius: ms(7),
+      }}
+    >
+      <Image
+        source={source}
+        style={{ width: moderateScale(55), height: moderateScale(55) }}
+      />
+      <Text
+        style={{
+          textAlign: 'center',
+          fontSize: fs.m,
+          marginTop: ms(5),
+          color: Colors.primary,
+          fontWeight: 500,
+          marginTop: ms(10)
+        }}
+      >
+        {text}
+      </Text>
+    </TouchableOpacity>
+  )
+}
+
+export const PremiumText = ({ text }) => {
+  return (
+    <View style={{ backgroundColor: 'white', borderRadius: ms(5), elevation: 5, marginBottom: ms(15), borderRadius: ms(5) }}>
+      <LinearGradient
+        colors={[Colors.primary, Colors.secondary]}
+        start={{ x: 1, y: 0 }}
+        end={{ x: 0, y: 1 }}
+        style={{ borderRadius: ms(5) }}
+      >
+        <Text style={{ color: 'white', fontSize: fs.m, textAlign: 'justify', padding: ms(15), lineHeight: ms(22), fontWeight: 500 }}>
+          {text}
+        </Text>
+      </LinearGradient>
+    </View>
+  )
+}
+
+export const PremiumForm = ({ data, onPress, process }) => {
+  return (
+    <View style={{ elevation: 2, backgroundColor: 'white', padding: ms(20), borderRadius: ms(5) }}>
+      {data?.map((ele) =>
+        <Number_Input
+          key={ele.label}
+          label={ele.label}
+          placeholder={ele.placeholder}
+          type={ele.type}
+          onChangeNumber={ele.state}
+          value={ele.value}
+          importent={ele.importent}
+          error={ele.error}
+          editable={ele.editable}
+          onlyFutureDate={ele.onlyFutureDate}
+          max={ele.max}
+        />
+      )}
+      {process ? <Loading /> : <Button text="Submit" onPress={onPress} />}
+    </View>
+  )
+}
+
+export const ResultLuckyDate = ({ day, month, date, year }) => {
+  return (
+    <LinearGradient
+      colors={['#8aec8aff', '#f5f4adff']}
+      start={{ x: 1, y: 0 }}
+      end={{ x: 0, y: 1 }}
+      style={{ padding: ms(25), borderWidth: ms(2), borderColor: '#ffc977ff', elevation: 2, borderRadius: ms(5), marginBottom: ms(50) }}
+    >
+      <View style={{ position: 'relative' }}>
+        <Text
+          style={{
+            textAlign: 'right',
+            color: 'white',
+            fontWeight: '600',
+            fontSize: fs.m,
+            backgroundColor: '#ffc977ff',
+            position: 'absolute',
+            top: -ms(40),
+            right: -ms(10),
+            borderRadius: ms(25),
+            paddingVertical: ms(5),
+            paddingHorizontal: ms(15),
+          }}
+        >
+          Lucky
+        </Text>
+      </View>
+      <Text style={{ textAlign: 'left', fontSize: fs.sl, color: Colors.primary, fontWeight: '600', marginTop: ms(5) }}>{day}</Text>
+      <Text style={{ textAlign: 'left', fontSize: fs.sl, color: Colors.primary, fontWeight: '600', marginTop: ms(5) }}>{month}</Text>
+      <Text style={{ textAlign: 'left', fontSize: fs.sl, color: Colors.primary, fontWeight: '600', marginTop: ms(5) }}>{date}, {year}</Text>
+    </LinearGradient>
+  )
+}
+
+export const LuckyLatters = ({ l, c, b, bc }) => {
+  return (
+    <View
+      style={{
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: b,
+        width: ms(50),
+        height: ms(50),
+        elevation: 2,
+        borderWidth: 0.5,
+        borderColor: bc,
+        borderRadius: ms(5),
+        margin: ms(7)
+      }}
+    >
+      <Text
+        style={{
+          color: c,
+          fontSize: fs.sl,
+          fontWeight: '600'
+        }}
+      >{l}
+      </Text>
+    </View>
+  )
+}

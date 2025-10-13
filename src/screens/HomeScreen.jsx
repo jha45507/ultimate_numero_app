@@ -196,12 +196,12 @@ const HomeScreen = ({ navigation }) => {
                   <ScreenButton
                     onPress={() => navigation.navigate('LuckyNumber')}
                     source={numbers}
-                    text={`lucky number`}
+                    text={`Lucky number`}
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('LuckyColor')}
                     source={dates}
-                    text={`lucky color`}
+                    text={`Lucky color`}
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('LoshuGrid')}

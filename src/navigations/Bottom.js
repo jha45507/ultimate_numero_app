@@ -33,7 +33,7 @@ const Bottom = () => {
                 tabBarStyle: {
                     display:
                         route.name === 'HomeScreen' ||
-                            // route.name === 'Services' ||
+                            route.name === 'Services' ||
                             // route.name === 'Learn' ||
                             route.name === 'ProfileScreen'
                             ? 'flex'
@@ -53,16 +53,28 @@ const Bottom = () => {
                 options={Iconstyle('FontAwesome6', 'house', 'Home')}
             />
 
-            {/* <Tab.Screen
+            <Tab.Screen
                 name="Services"
                 component={Services}
                 options={Iconstyle('MaterialIcons', 'question-answer', 'Services')}
-            /> */}
+            />
 
             {/* <Tab.Screen
                 name="Learn"
                 component={Learn}
                 options={Iconstyle('FontAwesome6', 'book-open-reader', 'Learn')}
+            /> */}
+
+            {/* <Tab.Screen
+                name="Report"
+                component={Learn}
+                options={Iconstyle('FontAwesome6', 'book-open-reader', 'Report')}
+            /> */}
+
+            {/* <Tab.Screen
+                name="Pricing"
+                component={Learn}
+                options={Iconstyle('FontAwesome6', 'book-open-reader', 'Pricing')}
             /> */}
 
             <Tab.Screen

@@ -208,6 +208,7 @@ export default function Login({ navigation }) {
       if (!token) return;
 
       const { data } = await axios.post(`${API}user/auth`, { token });
+      console.log(data)
       if (data?.success) {
         dispatch(setUser(data.user));
         dispatch(setToken(token));
@@ -516,6 +517,7 @@ export default function Login({ navigation }) {
                 onChangeNumber={(value) => handleFieldChange('dob', value)}
                 importent={true}
                 error={fieldErrors.dob}
+                max={true}
               />
             </>
           )}

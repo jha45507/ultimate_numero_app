@@ -65,7 +65,7 @@ export const generateNumberRange = (numberArray, limit) => {
     if (numbers.length === 0) {
         return []; // Return empty array if no valid numbers
     }
-    
+
 
     return Array.from(new Set(numbers));
 }
@@ -140,6 +140,37 @@ export const findAddedLetters = (mainName, newName) => {
 
     return result;
 }
+
+
+export const formatNameByPart = (fullName, partNumber = 3) => {
+    if (typeof fullName !== 'string' || !fullName.trim()) return '';
+    const parts = fullName.trim().split(/\s+/);
+
+    // Helper to capitalize first letter
+    const capitalize = str => str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+
+    if (partNumber === 1) {
+        return parts[0] ? capitalize(parts[0]) : '';
+    } else if (partNumber === 2) {
+        if (parts.length === 1) {
+            return capitalize(parts[0]);
+        }
+        const first = parts[0] ? capitalize(parts[0]) : '';
+        const last = parts[parts.length - 1] ? capitalize(parts[parts.length - 1]) : '';
+        return [first, last].filter(Boolean).join(' ');
+    } else if (partNumber >= 3) {
+        let name = '';
+
+        for (let i = 0; i < parts.length; i++) {
+            const capsName = capitalize(parts[i]) + ' ';
+            name += capsName;
+        }
+        return name.trim();
+    }
+
+    // Add more cases if needed
+    return '';
+};
 
 // // Example usage:
 // console.log(findAddedLetters("Mohd Azkar", "moohd Azkarr"));

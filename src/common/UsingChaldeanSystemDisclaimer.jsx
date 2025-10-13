@@ -1,7 +1,8 @@
 import { Text, View } from 'react-native';
 import React from 'react';
-import { moderateScale, scale } from 'react-native-size-matters';
+import { moderateScale, ms, scale } from 'react-native-size-matters';
 import { H2, Para } from './TestTag';
+import { fs } from './fontSize';
 
 const UsingChaldeanSystemDisclaimer = () => {
     return (
@@ -36,7 +37,6 @@ const UsingChaldeanSystemDisclaimer = () => {
 };
 
 export default UsingChaldeanSystemDisclaimer;
-
 
 export const Disclaimer = () => {
     return (
@@ -126,7 +126,6 @@ export const Info = ({ text }) => {
     );
 };
 
-
 export const RightResult = ({ text, text1, color }) => {
     return (
         <View
@@ -140,18 +139,21 @@ export const RightResult = ({ text, text1, color }) => {
                 elevation: 2
             }}
         >
-            <Text
-                style={{
-                    fontSize: scale(14),
-                    color: '#795548', // brown text for contrast
-                    lineHeight: 25,
-                    textAlign: 'justify',
-                    marginTop: moderateScale(10),
-                    fontWeight: 'bold'
-                }}
-            >
-                {text}
-            </Text>
+
+            {text &&
+                <Text
+                    style={{
+                        fontSize: scale(14),
+                        color: '#795548', // brown text for contrast
+                        lineHeight: 25,
+                        textAlign: 'justify',
+                        marginTop: moderateScale(10),
+                        fontWeight: 'bold'
+                    }}
+                >
+                    {text}
+                </Text>
+            }
 
             <Text
                 style={{
@@ -167,3 +169,74 @@ export const RightResult = ({ text, text1, color }) => {
         </View>
     );
 };
+
+export const Information = ({ text }) => {
+    return (
+        <View style={{
+            backgroundColor: '#cce4f8ff',
+            padding: ms(10),
+            borderRadius: ms(5),
+            marginBottom: ms(20),
+            borderWidth: 1,
+            borderColor: '#689af8ff',
+            elevation: 2
+        }}>
+            <Text style={{
+                fontSize: fs.m,
+                color: '#795548',
+                lineHeight: 25,
+                textAlign: 'justify',
+            }}>
+                <Text style={{ fontWeight: 'bold' }}>Note:</Text>{' '}
+                {text}
+            </Text>
+        </View>
+    )
+}
+
+export const Warning = ({ text }) => {
+    return (
+        <View
+            style={{
+                backgroundColor: '#FFF9C4', // light yellow
+                padding: moderateScale(15),
+                borderRadius: moderateScale(10),
+                marginTop: moderateScale(20),
+                borderWidth: 1,
+                borderColor: '#FBC02D', // darker yellow border
+                elevation: 2
+            }}
+        >
+            {/* <H2 text="⚠️ Important Notice" /> */}
+            <Text
+                style={{
+                    fontSize: scale(14),
+                    color: '#795548', // brown text for contrast
+                    lineHeight: 25,
+                    textAlign: 'justify',
+                    marginTop: moderateScale(10),
+                }}
+            >
+                {/* Our application uses the{' '} */}
+                <Text style={{ fontWeight: 'bold' }}>ⓘ Important Note:</Text>{' '}
+                {text}
+            </Text>
+        </View>
+    );
+};
+
+export const LuckyAndAvoid = ({ h, i, t, c }) => {
+    return (
+        <View style={{}}>
+            <H2 text={h} />
+            {t.map((ele) =>
+                <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+                    <Text style={{ color: c, fontWeight: '900', fontSize: fs.m }}>{i}</Text>
+                    <View style={{ flex: 1, marginLeft: moderateScale(5) }}>
+                        <Para text={ele} />
+                    </View>
+                </View>
+            )}
+        </View>
+    )
+}

@@ -1,0 +1,42 @@
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import React from 'react'
+import Wrapper from '../../Wrapper'
+import { PremiumText } from '../../../common/input'
+import Icon from '../../../common/icons'
+import { ms } from 'react-native-size-matters'
+import { H2, Para } from '../../../common/TestTag'
+
+const BusinessNemerology = ({ navigation }) => {
+    return (
+        <Wrapper>
+            <PremiumText text="Choose your business structure to get personalized numerological guidance." />
+            <View style={{ alignItems: 'center', padding: ms(20) }}>
+                <TouchableOpacity
+                    onPress={() => navigation.navigate('Single')}
+                    style={{ backgroundColor: 'white', elevation: 4, borderRadius: ms(10), padding: ms(20) }}
+                >
+                    <View style={{ margin: 'auto', backgroundColor: 'lightblue', width: 75, height: 75, borderRadius: ms(50) }}>
+                        <Icon color='blue' name="user-large" size={ms(30)} type="FontAwesome6" style={{ margin: 'auto' }} />
+                    </View>
+                    <H2 text="Single Person" style={{ marginTop: ms(15), textAlign: 'center' }} />
+                    <Para text="Individual business ownership with sole decision-making authority" />
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                    onPress={() => navigation.navigate('Partners')}
+                    style={{ backgroundColor: 'white', elevation: 4, borderRadius: ms(10), padding: ms(20), marginTop: ms(35) }}
+                >
+                    <View style={{ margin: 'auto', backgroundColor: 'lightblue', width: 75, height: 75, borderRadius: ms(50) }}>
+                        <Icon color='blue' name="users" size={ms(30)} type="FontAwesome6" style={{ margin: 'auto' }} />
+                    </View>
+                    <H2 text="In Partnership" style={{ marginTop: ms(15), textAlign: 'center' }} />
+                    <Para text="Business with multiple partners sharing responsibilities and decision" />
+                </TouchableOpacity>
+            </View>
+        </Wrapper>
+    )
+}
+
+export default BusinessNemerology
+
+const styles = StyleSheet.create({})

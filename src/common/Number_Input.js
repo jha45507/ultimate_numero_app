@@ -24,6 +24,9 @@ export const Number_Input = ({
   disabled,
   importent,
   future,
+  max,
+  min,
+  onlyFutureDate,
   ...props
 }) => {
   const [secure, setSecure] = useState(type === 'password');
@@ -71,7 +74,7 @@ export const Number_Input = ({
             onChangeNumber(format(selectedDate, 'HH:mm'));
           }
         } catch (err) {
-          console.warn('Date formatting error:', err);
+          console.log('Date formatting error:', err);
         }
       }
     },
@@ -277,13 +280,24 @@ export const Number_Input = ({
 
       {/* Date/Time picker */}
       {showDatePicker && isPickerType && editable && (
+
         <DateTimePicker
           value={getCurrentDate()}
           mode={type === 'time' ? 'time' : 'date'}
+          maximumDate={
+            max
+              ? new Date()
+              : onlyFutureDate
+                ? new Date(
+                  new Date(onlyFutureDate).setDate(
+                    new Date(onlyFutureDate).getDate() + 10
+                  )
+                )
+                : undefined
+          }
+          // maximumDate={max ? new Date() : onlyFutureDate && new Date(new Date().setDate(new Date().getDate() + 10))}
           display="default"
-          maximumDate={type === 'dob' ? new Date() : undefined}
           onChange={handleDateChange}
-          min
           dateFormat="yyyy-MM-dd"
         />
       )}
