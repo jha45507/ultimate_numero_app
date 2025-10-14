@@ -6,8 +6,11 @@ import { H2 } from '../../../../common/TestTag'
 import { Number_Input } from '../../../../common/Number_Input'
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer'
 import { ms } from 'react-native-size-matters'
+import axios from 'axios'
+import { API } from '@env'
+import { userToken } from '../../../../utils/userToken'
 
-const Hiring = () => {
+const Hiring = ({ navigation }) => {
     const [dob, setDob] = useState();
     const [eDob, setEDob] = useState();
 
@@ -18,6 +21,25 @@ const Hiring = () => {
     const [error1, setError1] = useState();
     const [error2, setError2] = useState();
     const [error3, setError3] = useState();
+
+    const submit = async () => {
+        try {
+            if (!dob) return setError('Owner Date of Birth required')
+            if (!name) return setError1('Owner  required')
+            if (!address) return setError2('Owner Date of Birth required')
+            if (!eDob) return setError3('Owner Date of Birth required')
+            let headers = await userToken()
+            const res = await axios.post(API + 'business/businessHiring',
+                { ownerDob: dob.apiDate, brandName: name, employeeDob: eDob.apiDate, businessAddress: address },
+                { headers }
+            )
+            if (res?.data.success) {
+                navigation.navigate('', { data: res.data.data })
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    }
 
     return (
         <Wrapper>
@@ -33,6 +55,7 @@ const Hiring = () => {
                 type='dob'
                 placeholder="DD-MM-YYYY"
                 value={dob}
+                max={true}
             />
             <Number_Input
                 label="Brand/Company Name"
@@ -70,7 +93,7 @@ const Hiring = () => {
 
             <Warning text="This analysis will evalfuate the numerological compatibility between the employee, business owner, and the joining date to determine potential success and harmony in the workplace." />
 
-            <Button text="Employee Comaptibility" />
+            <Button text="Employee Comaptibility" onPress={submit} />
         </Wrapper>
     )
 }

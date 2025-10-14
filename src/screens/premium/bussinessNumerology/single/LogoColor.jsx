@@ -7,10 +7,26 @@ import { Para } from '../../../../common/TestTag'
 import { ms, scale } from 'react-native-size-matters'
 import Icon from '../../../../common/icons'
 import { fs } from '../../../../common/fontSize'
+import axios from 'axios'
+import { API } from '@env'
+import { userToken } from '../../../../utils/userToken'
 
-const LogoColor = () => {
+const LogoColor = ({ navigation }) => {
     const [dob, setDob] = useState()
     const [error, setError] = useState()
+
+    const submit = async () => {
+        try {
+            if (!dob) return setError('')
+            let headers = await userToken()
+            const res = await axios.post(API + 'business/businessLogoColor', { ownerDob: dob.apiDate }, { headers })
+            if (res?.data.success) {
+                navigation.navigate('', { data: res.data.data })
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    }
 
     return (
         <Wrapper>
@@ -23,6 +39,7 @@ const LogoColor = () => {
                 error={error}
                 importent={true}
                 label="Owner Date of Birth"
+                max={true}
             />
             <Para text="This helps us calculate your lucky numbers and corresponding colors for your brand" />
 
@@ -31,6 +48,7 @@ const LogoColor = () => {
                 padding: ms(10),
                 borderRadius: ms(5),
                 marginBottom: ms(20),
+
                 borderWidth: 1,
                 borderColor: '#689af8ff',
                 elevation: 2
@@ -83,7 +101,7 @@ const LogoColor = () => {
                 </Text>
             </View>
 
-            <Button text="Discover Lucky Colors" />
+            <Button text="Discover Lucky Colors" onPress={submit} />
         </Wrapper>
     )
 }

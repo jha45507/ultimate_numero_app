@@ -6,29 +6,31 @@ import { Number_Input } from '../../../../common/Number_Input';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import { ms } from 'react-native-size-matters';
 import { fs } from '../../../../common/fontSize';
-import { H2 } from '../../../../common/TestTag';
+import axios from 'axios';
+import { API } from '@env'
+import { userToken } from '../../../../utils/userToken';
 
-const Address = () => {
+const Address = ({ navigation }) => {
     const [dob, setDob] = useState('');
     const [address, setAddress] = useState('');
     const [errorDob, setErrorDob] = useState('');
     const [errorAddress, setErrorAddress] = useState('');
 
-    const handleSubmit = () => {
-        let valid = true;
-        if (!dob) {
-            setErrorDob('Please enter your date of birth');
-            valid = false;
-        } else setErrorDob('');
+    const handleSubmit = async () => {
+        try {
+            if (!dob) return setErrorDob('Please enter your date of birth');
+            if (!address) return setErrorAddress('Please enter your business address');
 
-        if (!address) {
-            setErrorAddress('Please enter your business address');
-            valid = false;
-        } else setErrorAddress('');
+            let headers = await userToken()
 
-        if (valid) {
-            console.log({ dob, address });
-            // Handle analysis logic here
+            const res = await axios.post(API + 'business/businessAddress', { ownerDob: dob.apiDate, businessAddress: address }, { headers })
+
+            if (res?.data.success) {
+                navigation.navigate('', { data: res.data.data })
+            }
+
+        } catch (error) {
+            console.log(error)
         }
     };
 
@@ -44,6 +46,7 @@ const Address = () => {
                 value={dob}
                 onChangeNumber={setDob}
                 error={errorDob}
+                max={true}
             />
 
             <Number_Input
@@ -107,9 +110,9 @@ const styles = StyleSheet.create({
     },
     exampleTag: {
         backgroundColor: '#CFE4FF',
-        paddingVertical: ms(6),
-        paddingHorizontal: ms(10),
-        borderRadius: ms(6),
+        // paddingVertical: ms(6),
+        padding: ms(5),
+        // borderRadius: ms(6),
         fontSize: fs.sm,
         fontWeight: '600',
         color: '#2B6CB0',
