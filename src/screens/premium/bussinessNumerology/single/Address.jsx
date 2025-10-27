@@ -26,7 +26,7 @@ const Address = ({ navigation }) => {
             const res = await axios.post(API + 'business/businessAddress', { ownerDob: dob.apiDate, businessAddress: address }, { headers })
 
             if (res?.data.success) {
-                navigation.navigate('', { data: res.data.data })
+                navigation.navigate('AddressResults', { data: res.data.data })
             }
 
         } catch (error) {

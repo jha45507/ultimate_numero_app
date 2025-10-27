@@ -380,6 +380,23 @@ export const PremiumText = ({ text }) => {
   )
 }
 
+// export const PremiumTextWithName = ({ text }) => {
+//   return (
+//     <View style={{ backgroundColor: 'white', borderRadius: ms(5), elevation: 5, marginBottom: ms(15), borderRadius: ms(5) }}>
+//       <LinearGradient
+//         colors={[Colors.primary, Colors.secondary]}
+//         start={{ x: 1, y: 0 }}
+//         end={{ x: 0, y: 1 }}
+//         style={{ borderRadius: ms(5) }}
+//       >
+//         <Text style={{ color: 'white', fontSize: fs.m, textAlign: 'justify', padding: ms(15), lineHeight: ms(22), fontWeight: 500 }}>
+//           {text}
+//         </Text>
+//       </LinearGradient>
+//     </View>
+//   )
+// }
+
 export const PremiumForm = ({ data, onPress, process }) => {
   return (
     <View style={{ elevation: 2, backgroundColor: 'white', padding: ms(20), borderRadius: ms(5) }}>

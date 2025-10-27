@@ -29,13 +29,15 @@ const PartnersComaptibility = ({ navigation }) => {
             if (!pName) return setError2('Partner Name is Reaquired')
             if (!pDob) return setError3('Partner Date of Birth Reaquired')
 
-            return
+            const partner1 = { name: name, dateOfBirth: dob.apiDate }
+            const partner2 = { name: pName, dateOfBirth: pDob.apiDate }
 
             let headers = await userToken()
 
-            const res = await axios.post(API + '', {}, { headers })
-            console.log(res)
-
+            const res = await axios.post(API + 'business/partner/partnerCompatibility', { partner1, partner2 }, { headers })
+            if (res.data.success) {
+                navigation.navigate('PartnershipResult', { data: res.data.data })
+            }
         } catch (error) {
             console.log(error)
         }

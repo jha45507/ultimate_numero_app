@@ -34,7 +34,7 @@ const Hiring = ({ navigation }) => {
                 { headers }
             )
             if (res?.data.success) {
-                navigation.navigate('', { data: res.data.data })
+                navigation.navigate('HiringResults', { data: res.data.data })
             }
         } catch (error) {
             console.log(error)

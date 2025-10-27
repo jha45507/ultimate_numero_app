@@ -68,7 +68,7 @@ const BrandName = ({ navigation }) => {
             )
 
             if (res?.data.success) {
-                navigation.navigate('', { data: res.data.data })
+                navigation.navigate('BrandNameResults', { data: res.data.data })
             }
 
         } catch (error) {

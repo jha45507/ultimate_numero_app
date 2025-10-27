@@ -21,7 +21,7 @@ const LogoColor = ({ navigation }) => {
             let headers = await userToken()
             const res = await axios.post(API + 'business/businessLogoColor', { ownerDob: dob.apiDate }, { headers })
             if (res?.data.success) {
-                navigation.navigate('', { data: res.data.data })
+                navigation.navigate('LogoColorResults', { data: res.data.data })
             }
         } catch (error) {
             console.log(error)

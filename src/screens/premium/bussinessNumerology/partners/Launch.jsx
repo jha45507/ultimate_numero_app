@@ -53,7 +53,7 @@ const Launch = ({ navigation }) => {
             const res = await axios.post(API + 'business/partner/launchDate', { ownerDateOfBirth: dob.apiDate, launchDates: dates }, { headers })
 
             if (res?.data.success) {
-                navigation.navigate('', { data: res.data.data })
+                navigation.navigate('WithPartnerLauchDateAnalysis', { data: res.data.data })
             }
 
         } catch (error) {

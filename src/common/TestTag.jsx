@@ -63,11 +63,11 @@ export const Para = ({ text, style }) => (
   </Text>
 );
 
-export const Spara = ({ text }) => (
+export const Spara = ({ text, fw }) => (
   <Text
     style={{
       fontSize: scale(11),
-      fontWeight: 400,
+      fontWeight: fw ? fw : 400,
       marginVertical: moderateScale(10),
       color: Colors.text,
       lineHeight: 25,
@@ -83,6 +83,18 @@ export const Sparac = ({ text, color }) => (
       fontSize: scale(13),
       fontWeight: 500,
       color: color,
+    }}
+  >
+    {text}
+  </Text>
+);
+
+export const H3 = ({ text }) => (
+  <Text
+    style={{
+      fontSize: fs.sl,
+      fontWeight: 400,
+      color: Colors.black,
     }}
   >
     {text}

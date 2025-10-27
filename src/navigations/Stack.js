@@ -54,6 +54,15 @@ import PBrandName from '../screens/premium/bussinessNumerology/partners/BrandNam
 import PAddress from '../screens/premium/bussinessNumerology/partners/Address';
 import PLauchDate from '../screens/premium/bussinessNumerology/partners/Launch';
 import PartnersComaptibility from '../screens/premium/bussinessNumerology/partners/PartnersComaptibility';
+import BrandNameResult from '../screens/premium/bussinessNumerology/results/single/BrandNameResult';
+import AddressResults from '../screens/premium/bussinessNumerology/results/single/AddressResults';
+import LauchDateAnalysis from '../screens/premium/bussinessNumerology/results/single/LauchDateAnalysis';
+import LogoColorResults from '../screens/premium/bussinessNumerology/results/single/LogoColorResults';
+import HiringResults from '../screens/premium/bussinessNumerology/results/single/HiringResults';
+import WithPartnerLauchDateAnalysis from '../screens/premium/bussinessNumerology/results/partners/WithPartnerLauchDateAnalysis';
+import WithPartnerAddressResults from '../screens/premium/bussinessNumerology/results/partners/WithPartnerAddressResults';
+import WithPartnerBrandNameResults from '../screens/premium/bussinessNumerology/results/partners/WithPartnerBrandNameResults';
+import PartnersComaptibilityResult from '../screens/premium/bussinessNumerology/results/partners/PartnersComaptibilityResult';
 
 const StackNavigation = createNativeStackNavigator();
 
@@ -260,8 +269,8 @@ const Stack = () => {
             />
           </>
 
+          {/* Child Numerology Result */}
           <>
-            {/* Child Numerology Result */}
             <StackNavigation.Screen
               options={{ title: "Lucky Date Result" }}
               name="ResultOfDateOfBirth"
@@ -289,8 +298,8 @@ const Stack = () => {
             />
           </>
 
+          {/* Business Numerology */}
           <>
-            {/* Business Numerology */}
             <StackNavigation.Screen
               options={{ title: "Single Business" }}
               name="Single"
@@ -303,8 +312,8 @@ const Stack = () => {
             />
           </>
 
+          {/* Own Business */}
           <>
-            {/* Own Business */}
             <StackNavigation.Screen
               options={{ title: "Brand Name Comaptibility" }}
               name="BrandName"
@@ -332,8 +341,8 @@ const Stack = () => {
             />
           </>
 
+          {/* Business in Partnership */}
           <>
-            {/* Business in Partnership */}
             <StackNavigation.Screen
               options={{ title: "Brand Name Comaptibility" }}
               name="BrandWithPartners"
@@ -355,8 +364,60 @@ const Stack = () => {
               component={PartnersComaptibility}
             />
           </>
-        </>
 
+          {/* Own Business Result */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: "Brand Name Comaptibility Results" }}
+              name="BrandNameResults"
+              component={BrandNameResult}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Business Address Analysis Results" }}
+              name="AddressResults"
+              component={AddressResults}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Business Launch Date Analysis" }}
+              name="LauchDateAnalysis"
+              component={LauchDateAnalysis}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Brand Logo Color Analysis Results" }}
+              name="LogoColorResults"
+              component={LogoColorResults}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Employee Hiring Analysis Results" }}
+              name="HiringResults"
+              component={HiringResults}
+            />
+          </>
+
+          {/* Business in Partnership Result*/}
+          <>
+            <StackNavigation.Screen
+              options={{ title: "Brand Name Comaptibility Results" }}
+              name="WithPartnerBrandNameResults"
+              component={WithPartnerBrandNameResults}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Business Address Analysis Results" }}
+              name="WithPartnerAddressResults"
+              component={WithPartnerAddressResults}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Business Launch Date Analysis" }}
+              name="WithPartnerLauchDateAnalysis"
+              component={WithPartnerLauchDateAnalysis}
+            />
+            <StackNavigation.Screen
+              options={{ title: "Business Partner Comaptibility Result" }}
+              name="PartnershipResult"
+              component={PartnersComaptibilityResult}
+            />
+          </>
+        </>
       ) : (
         <StackNavigation.Screen
           name="Login"
