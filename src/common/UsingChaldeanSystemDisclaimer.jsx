@@ -161,7 +161,7 @@ export const RightResult = ({ text, text1, color }) => {
                     color: '#795548', // brown text for contrast
                     lineHeight: 25,
                     textAlign: 'justify',
-                    marginTop: moderateScale(10),
+                    marginTop: text && moderateScale(10),
                 }}
             >
                 <Text>{text1}</Text>
@@ -214,7 +214,7 @@ export const Warning = ({ text }) => {
                     color: '#795548', // brown text for contrast
                     lineHeight: 25,
                     textAlign: 'justify',
-                    marginTop: moderateScale(10),
+                    // marginTop: moderateScale(10),
                 }}
             >
                 {/* Our application uses the{' '} */}

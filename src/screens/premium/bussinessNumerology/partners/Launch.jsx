@@ -1,144 +1,176 @@
-import React, { useState } from "react"
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native"
-import Wrapper from "../../../Wrapper"
-import { Button, PremiumText } from "../../../../common/input"
-import { Number_Input } from "../../../../common/Number_Input"
-import { fs } from "../../../../common/fontSize"
-import { moderateScale, ms } from "react-native-size-matters"
-import axios from "axios"
-import { API } from '@env'
-import { userToken } from "../../../../utils/userToken"
-import { Warning } from "../../../../common/UsingChaldeanSystemDisclaimer"
+import React, { useState } from "react";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import Wrapper from "../../../Wrapper";
+import { Button, PremiumText } from "../../../../common/input";
+import { Number_Input } from "../../../../common/Number_Input";
+import { moderateScale, ms } from "react-native-size-matters";
+import axios from "axios";
+import { API } from "@env";
+import { userToken } from "../../../../utils/userToken";
+import { H2, Para } from "../../../../common/TestTag";
+import { Information } from "../../../../common/UsingChaldeanSystemDisclaimer";
 
 const Launch = ({ navigation }) => {
-    const [dob, setDob] = useState('');
-    const [dobList, setDobList] = useState(['']); // ✅ renamed dob1 → dobList for clarity
+    const [launchDate, setLaunchDate] = useState("");
+    const [error, setError] = useState("");
 
-    const [error, setError] = useState('');
-    const [error1, setError1] = useState('');
+    const [partnersDob, setPartnersDob] = useState([{ dateOfBirth: "" }]);
+    const [error1, setError1] = useState("");
 
-    // ✅ Validate only numbers and dashes for date inputs (since it's a DOB field)
-    const handleDateChange = (index, value) => {
-        const updated = [...dobList];
-        updated[index] = value;
-        setDobList(updated);
+    /** ✅ Format yyyy-mm-dd → dd-mm-yyyy */
+    const formatDisplayDate = (date) => {
+        if (!date) return "";
+        const [y, m, d] = date.split("-");
+        return `${d}-${m}-${y}`;
     };
 
-    const addDateField = () => {
-        if (dobList.length < 5) setDobList([...dobList, '']); // ✅ up to 5 launch dates
+    /** ✅ Handle Partner DOB Change */
+    const handlePartnerDobChange = (index, value) => {
+        const updated = [...partnersDob];
+        updated[index] = { dateOfBirth: value?.apiDate || value }; // Ensure correct structure
+        setPartnersDob(updated);
     };
 
-    const removeDateField = (index) => {
-        if (dobList.length > 1) {
-            const updated = [...dobList];
-            updated.splice(index, 1);
-            setDobList(updated);
+    /** ✅ Add Partner Field */
+    const addPartnerField = () => {
+        if (partnersDob.length < 10) {
+            setPartnersDob([...partnersDob, { dateOfBirth: "" }]);
         }
     };
 
+    /** ✅ Remove Partner Field */
+    const removePartnerField = (index) => {
+        if (partnersDob.length > 1) {
+            const updated = [...partnersDob];
+            updated.splice(index, 1);
+            setPartnersDob(updated);
+        }
+    };
+
+    /** ✅ Submit API */
     const submit = async () => {
         try {
-            if (!dob) return setError('Date of Birth is required')
-            if (!dobList) return setError1('Launch Date is required')
+            if (!launchDate) return setError("Launch Date is required");
+            if (partnersDob.some((p) => !p.dateOfBirth)) return setError1("All partner DOBs are required");
 
-            let dates = []
-
-            for (let i = 0; i < dobList.length; i++) {
-                const ele = dobList[i].apiDate;
-                dates.push(ele)
-            }
-
-            let headers = await userToken()
-
-            const res = await axios.post(API + 'business/partner/launchDate', { ownerDateOfBirth: dob.apiDate, launchDates: dates }, { headers })
-
+            const headers = await userToken();
+            const res = await axios.post(
+                `${API}business/partner/launchDate`,
+                {
+                    launchDate: launchDate?.apiDate || launchDate,
+                    partners: partnersDob,
+                },
+                { headers }
+            );
             if (res?.data.success) {
-                navigation.navigate('WithPartnerLauchDateAnalysis', { data: res.data.data })
+                navigation.navigate("WithPartnerLauchDateAnalysis", {
+                    data: res.data.data,
+                });
             }
-
-        } catch (error) {
-            console.log(error)
+        } catch (err) {
+            console.log(err);
         }
-    }
+    };
 
     return (
         <Wrapper>
             <PremiumText text="Find the most auspicious dates to launch your business based on your numerological profile." />
 
+            {/* Launch Date Input */}
             <Number_Input
-                label="Your Date of Birth"
+                label="Business Launch Date"
                 importent={true}
                 placeholder="DD-MM-YYYY"
-                onChangeNumber={setDob}
-                value={dob}
+                onChangeNumber={setLaunchDate}
+                value={launchDate?.displayDate}
                 type="dob"
                 error={error}
-                max={true}
             />
 
-            {dobList.map((date, index) => (
-                <View key={index} style={styles.nameRow}>
-                    <Number_Input
-                        label={`Potential Business Launch Date ${index + 1}`}
-                        importent={true}
-                        placeholder="DD-MM-YYYY"
-                        onChangeNumber={(value) => handleDateChange(index, value)}
-                        value={date.displayDate}
-                        type="dob"
-                        error={error1}
-                        style={{ flex: 1 }}
-                    />
+            {/* Partners Section */}
+            <View style={{ marginTop: ms(20) }}>
+                <H2 text="Partners Details" />
 
-                    {dobList.length > 1 && (
-                        <TouchableOpacity
-                            onPress={() => removeDateField(index)}
-                            style={styles.deleteBtn}
-                        >
-                            <Text style={styles.deleteText}>Delete</Text>
-                        </TouchableOpacity>
-                    )}
-                </View>
-            ))}
+                {partnersDob.map((partner, index) => (
+                    <View key={index} style={styles.partnerRow}>
+                        <View style={{ flex: 1 }}>
+                            <Number_Input
+                                type="dob"
+                                placeholder="DD-MM-YYYY"
+                                label={`Partner ${index + 1} DOB`}
+                                importent={true}
+                                value={formatDisplayDate(partner?.dateOfBirth)}
+                                onChangeNumber={(value) =>
+                                    handlePartnerDobChange(index, value)
+                                }
+                                error={error1}
+                            />
+                        </View>
 
-            {dobList.length < 5 && (
-                <TouchableOpacity onPress={addDateField} style={styles.addBtn}>
-                    <Text style={styles.addBtnText}>+ Add Another Date</Text>
+                        {partnersDob.length > 1 && (
+                            <TouchableOpacity
+                                onPress={() => removePartnerField(index)}
+                                style={styles.deleteBtn}
+                            >
+                                <Text style={styles.deleteText}>Delete</Text>
+                            </TouchableOpacity>
+                        )}
+                    </View>
+                ))}
+
+                {/* Add Partner Button */}
+                <TouchableOpacity
+                    onPress={addPartnerField}
+                    style={[
+                        styles.addBtn,
+                        {
+                            backgroundColor:
+                                partnersDob.length >= 10 ? "#d6d6d6" : "#f0f0f0",
+                        },
+                    ]}
+                    disabled={partnersDob.length >= 10}
+                >
+                    <Text style={styles.addBtnText}>+ Add Another Partner</Text>
                 </TouchableOpacity>
-            )}
 
-            <Button text="Find Lucky Dates" onPress={submit} />
+                <Para text="You can add up to 10 partners with their birth details for numerology comparison." />
+
+                <Information text="The analysis will determine if your chosen launch date aligns well with your business partners' numerological profiles, helping you identify the most favorable timing for your business venture." />
+
+                <Button text="Analyze" onPress={submit} />
+            </View>
         </Wrapper>
     );
-}
+};
 
-export default Launch
+export default Launch;
 
 const styles = StyleSheet.create({
+    partnerRow: {
+        flexDirection: "row",
+        alignItems: "center",
+        marginBottom: moderateScale(10),
+        position: "relative",
+    },
     addBtn: {
-        backgroundColor: '#f0f0f0',
+        backgroundColor: "#f0f0f0",
         padding: moderateScale(10),
         borderRadius: 8,
-        alignItems: 'center',
+        alignItems: "center",
         marginTop: moderateScale(10),
     },
     addBtnText: {
-        color: '#333',
-        fontWeight: '500',
+        color: "#333",
+        fontWeight: "500",
     },
     deleteBtn: {
-        position: 'absolute',
+        position: "absolute",
         right: ms(10),
-        top: ms(30),
+        top: ms(25),
     },
     deleteText: {
-        color: 'red',
+        color: "red",
         fontSize: moderateScale(12),
-        fontWeight: 'bold',
-    },
-    nameRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: moderateScale(10),
-        position: 'relative',
+        fontWeight: "bold",
     },
 });

@@ -164,7 +164,9 @@ const BrandNameResult = ({ route }) => {
             })}
 
             {/* Disclaimer */}
-            <Information text="This brand name compatibility analysis is based on numerological principles derived from your personal details." />
+            <Information
+                text="This brand name compatibility analysis is based on numerological principles derived from your personal details."
+            />
         </Wrapper>
     );
 };

@@ -1,16 +1,347 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
+import Wrapper from '../../../../Wrapper';
+import { H2, H3, Para, Spara } from '../../../../../common/TestTag';
+import { Circle } from '../../../../../common/input';
+import { moderateScale, ms } from 'react-native-size-matters';
+import { Warning } from '../../../../../common/UsingChaldeanSystemDisclaimer';
+import { fs } from '../../../../../common/fontSize';
 
 const PartnersComaptibilityResult = ({ route }) => {
-    let data = route.params.data
-    console.log(data)
+    const data = route.params.data || {};
+    const {
+        partner1,
+        partner2,
+        isHighlyCompatible,
+        nameNumberCompatibility,
+        psychicNumberCompatibility,
+        destinyNumberCompatibility,
+    } = data;
+
+    const formatDate = (dateString) => {
+        if (!dateString) return '—';
+        const parsed = new Date(dateString);
+        if (Number.isNaN(parsed.getTime())) return dateString;
+        return parsed.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+        });
+    };
+
+    const summaryMessage = isHighlyCompatible
+        ? `${partner1.name} and ${partner2.name} exhibit outstanding compatibility for a thriving business alliance.`
+        : `${partner1.name} and ${partner2.name} can build a successful partnership by nurturing alignment intentionally.`;
+
     return (
-        <View>
-            <Text>PartnersComaptibilityResult</Text>
-        </View>
-    )
+        <Wrapper>
+            {/* Header Section */}
+            <View style={styles.card}>
+                <H2 text="Compatibility Overview" />
+                {/* <Text style={styles.heading}>Compatibility Overview</Text> */}
+                <Para text={summaryMessage} />
+                {/* Partner Details */}
+                <View style={styles.partnerRow}>
+                    {/* Partner 1 */}
+                    <View style={[styles.partnerBox, { backgroundColor: '#EFF6FF' }]}>
+                        <Text style={[styles.partnerName, { color: '#1E3A8A' }]}>
+                            {partner1.name}
+                        </Text>
+                        <Text style={[styles.partnerDate, { color: '#1E40AF' }]}>
+                            Born: {formatDate(partner1.dateOfBirth)}
+                        </Text>
+                        <View style={styles.numberRow}>
+                            <View>
+                                <Circle num={partner2.nameNumber} />
+                                <Spara text="Name" fw="600" />
+                            </View>
+                            <View>
+                                <Circle num={partner2.psychicNumber} />
+                                <Spara text="Psychic" fw="600" />
+                            </View>
+                            <View>
+                                <Circle num={partner2.destinyNumber} />
+                                <Spara text="Destiny" fw="600" />
+                            </View>
+                        </View>
+                    </View>
+
+                    {/* Partner 2 */}
+                    <View style={[styles.partnerBox, { backgroundColor: '#F3E8FF', marginTop: ms(20) }]}>
+                        <Text style={[styles.partnerName, { color: '#6B21A8' }]}>
+                            {partner2.name}
+                        </Text>
+                        <Text style={[styles.partnerDate, { color: '#7E22CE' }]}>
+                            Born: {formatDate(partner2.dateOfBirth)}
+                        </Text>
+                        <View style={styles.numberRow}>
+                            <View>
+                                <Circle num={partner2.nameNumber} />
+                                <Spara text="Name" fw="600" />
+                            </View>
+                            <View>
+                                <Circle num={partner2.psychicNumber} />
+                                <Spara text="Psychic" fw="600" />
+                            </View>
+                            <View>
+                                <Circle num={partner2.destinyNumber} />
+                                <Spara text="Destiny" fw="600" />
+                            </View>
+                        </View>
+                    </View>
+                </View>
+            </View>
+
+            <View
+                style={[
+                    styles.statusBadge,
+                    isHighlyCompatible ? styles.greenBadge : styles.yellowBadge,
+                ]}
+            >
+                <Text
+                    style={[
+                        styles.statusText,
+                        isHighlyCompatible ? styles.greenText : styles.yellowText,
+                    ]}
+                >
+                    {isHighlyCompatible ? 'Highly Compatible' : 'Not Compatible'}
+                </Text>
+            </View>
+
+            {/* Number Alignment Insights */}
+            <View style={styles.card}>
+                <H2 text="Number Alignment Insights" />
+                {/* <Text style={styles.heading}>Number Alignment Insights</Text> */}
+
+                <View style={styles.insightRow}>
+                    <InsightBox
+                        title="Name Numbers"
+                        aligned={nameNumberCompatibility}
+                        p1={partner1}
+                        p2={partner2}
+                        attr="nameNumber"
+                    />
+                    <InsightBox
+                        title="Psychic Numbers"
+                        aligned={psychicNumberCompatibility}
+                        p1={partner1}
+                        p2={partner2}
+                        attr="psychicNumber"
+                    />
+                    <InsightBox
+                        title="Destiny Numbers"
+                        aligned={destinyNumberCompatibility}
+                        p1={partner1}
+                        p2={partner2}
+                        attr="destinyNumber"
+                    />
+                </View>
+            </View>
+
+            {/* Note Section */}
+            <Warning text="Numerology uncovers energetic alignment, while long-term success still hinges on trust, shared vision, and consistent execution." />
+        </Wrapper>
+    );
 }
+
+// Component: Insight Box
+const InsightBox = ({ title, aligned, p1, p2, attr }) => (
+    <View
+        style={[
+            styles.insightBox,
+            aligned ? styles.greenBox : styles.yellowBox,
+        ]}
+    >
+        {/* <H3 text={title} /> */}
+        <Text style={styles.insightTitle}>{title}</Text>
+
+        <Text style={styles.insightValues}>
+            {p1.name.split(' ')[0]}: {p1[attr]} | {p2.name.split(' ')[0]}: {p2[attr]}
+        </Text>
+
+        <Text style={styles.alignmentTag}>
+            {aligned ? 'Aligned' : 'Not Aligned'}
+        </Text>
+
+        <Para text={aligned
+            ? `${title} vibrate nicely with each other.`
+            : `${title} show a lack of alignment, suggesting potential challenges.`} />
+    </View>
+);
 
 export default PartnersComaptibilityResult
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+    container: {
+        padding: moderateScale(16),
+        backgroundColor: '#FFF',
+    },
+    centerContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: moderateScale(20),
+    },
+    message: {
+        fontSize: moderateScale(14),
+        color: '#374151',
+        textAlign: 'center',
+        marginBottom: moderateScale(12),
+    },
+    primaryButton: {
+        backgroundColor: '#2563EB',
+        paddingVertical: moderateScale(10),
+        paddingHorizontal: moderateScale(20),
+        borderRadius: moderateScale(8),
+    },
+    buttonText: {
+        color: '#FFF',
+        fontWeight: '600',
+    },
+    card: {
+        // backgroundColor: '#FFF',
+        // borderRadius: moderateScale(10),
+        // padding: moderateScale(14),
+        // marginBottom: moderateScale(16),
+        // borderWidth: 1,
+        // borderColor: '#E5E7EB',
+    },
+    heading: {
+        fontSize: moderateScale(16),
+        fontWeight: '700',
+        color: '#111827',
+        marginBottom: moderateScale(10),
+        textAlign: 'center',
+    },
+    statusBadge: {
+        alignSelf: 'center',
+        borderRadius: moderateScale(20),
+        paddingVertical: moderateScale(6),
+        paddingHorizontal: moderateScale(14),
+        borderWidth: 1,
+        marginVertical: moderateScale(20),
+    },
+    greenBadge: {
+        backgroundColor: '#DCFCE7',
+        borderColor: '#86EFAC',
+    },
+    yellowBadge: {
+        backgroundColor: '#FEF9C3',
+        borderColor: '#FDE68A',
+    },
+    statusText: {
+        fontWeight: '600',
+    },
+    greenText: { color: '#166534' },
+    yellowText: { color: '#92400E' },
+    summary: {
+        fontSize: moderateScale(13),
+        color: '#374151',
+        textAlign: 'center',
+        marginBottom: moderateScale(12),
+    },
+    partnerRow: {
+        // flexDirection: 'row',
+        // justifyContent: 'space-between',
+        // gap: moderateScale(12),
+    },
+    partnerBox: {
+        flex: 1,
+        borderRadius: moderateScale(10),
+        padding: moderateScale(10),
+        borderWidth: 1,
+        borderColor: '#CBD5E1',
+    },
+    partnerName: {
+        fontWeight: '700',
+        fontSize: moderateScale(14),
+        textAlign: 'center',
+    },
+    partnerDate: {
+        fontSize: moderateScale(12),
+        textAlign: 'center',
+        marginBottom: moderateScale(6),
+    },
+    numberRow: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: moderateScale(10),
+        marginTop: moderateScale(6),
+    },
+    circle: {
+        width: moderateScale(50),
+        height: moderateScale(50),
+        borderRadius: 50,
+        borderWidth: 2,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    circleNumber: {
+        fontSize: moderateScale(14),
+        fontWeight: '700',
+    },
+    circleTitle: {
+        fontSize: moderateScale(10),
+        color: '#374151',
+        marginTop: moderateScale(2),
+    },
+    insightRow: {
+        flexDirection: 'column',
+        gap: moderateScale(10),
+        marginTop: ms(15)
+    },
+    insightBox: {
+        borderRadius: moderateScale(8),
+        borderWidth: 1,
+        padding: moderateScale(10),
+        marginTop: ms(10)
+    },
+    greenBox: {
+        backgroundColor: '#DCFCE7',
+        borderColor: '#86EFAC',
+    },
+    yellowBox: {
+        backgroundColor: '#FEF9C3',
+        borderColor: '#FDE68A',
+    },
+    insightTitle: {
+        fontSize: fs.sl,
+        fontWeight: '500',
+        textAlign: 'center',
+        marginBottom: moderateScale(6),
+    },
+    insightValues: {
+        textAlign: 'center',
+        fontSize: fs.m,
+        marginBottom: moderateScale(4),
+        fontWeight: 400
+    },
+    alignmentTag: {
+        textAlign: 'center',
+        fontSize: fs.sm,
+        fontWeight: '600',
+        backgroundColor: '#FFF',
+        borderWidth: 1,
+        borderColor: '#E5E7EB',
+        borderRadius: 20,
+        alignSelf: 'center',
+        paddingHorizontal: moderateScale(10),
+        paddingVertical: moderateScale(3),
+        marginBottom: moderateScale(6),
+    },
+    insightDescription: {
+        fontSize: moderateScale(11),
+        textAlign: 'center',
+        color: '#374151',
+    },
+    noteCard: {
+        backgroundColor: '#FEF3C7',
+        borderColor: '#FCD34D',
+    },
+    noteText: {
+        fontSize: moderateScale(12),
+        color: '#92400E',
+        lineHeight: moderateScale(18),
+    },
+    bold: { fontWeight: '700' },
+});
