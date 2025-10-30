@@ -268,7 +268,7 @@ const styles = StyleSheet.create({
     redInfoText: {
         fontSize: fs.m,
         color: '#B91C1C',
-        lineHeight: 22,
+        lineHeight: ms(25),
         textAlign: 'justify',
     },
 
@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
     blueInfoText: {
         fontSize: fs.m,
         color: '#1D4ED8',
-        lineHeight: 22,
+        lineHeight: ms(25),
         textAlign: 'justify',
     },
 });

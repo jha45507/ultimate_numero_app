@@ -12,6 +12,7 @@ import { Number_Input } from '../../../../common/Number_Input';
 import axios from 'axios';
 import { API } from '@env'
 import { userToken } from '../../../../utils/userToken';
+import { Para } from '../../../../common/TestTag';
 
 const LaunchDate = ({ navigation }) => {
     const [dob, setDob] = useState('');
@@ -103,11 +104,17 @@ const LaunchDate = ({ navigation }) => {
                 </View>
             ))}
 
-            {dobList.length < 5 && (
-                <TouchableOpacity onPress={addDateField} style={styles.addBtn}>
-                    <Text style={styles.addBtnText}>+ Add Another Date</Text>
-                </TouchableOpacity>
-            )}
+            <TouchableOpacity
+                onPress={addDateField}
+                style={[styles.addBtn, { backgroundColor: dobList.length >= 5 ? "#d6d6d6" : "#f0f0f0" }]}
+                disabled={dobList.length >= 5}
+            >
+                <Text style={styles.addBtnText}>+ Add Another Date</Text>
+            </TouchableOpacity>
+
+            <View>
+                <Para text="You can add up to 5 Launch Dates for comparison. Enter the exact Launch Dates as you plan to use them." />
+            </View>
 
             <Button text="Find Lucky Dates" onPress={submit} />
         </Wrapper>
@@ -131,7 +138,7 @@ const styles = StyleSheet.create({
     deleteBtn: {
         position: 'absolute',
         right: ms(10),
-        top: ms(30),
+        top: ms(25),
     },
     deleteText: {
         color: 'red',

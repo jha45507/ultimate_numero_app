@@ -201,15 +201,15 @@ const Address = ({ navigation }) => {
                         styles.addBtn,
                         {
                             backgroundColor:
-                                partners.length >= 10 ? "#d6d6d6" : "#f0f0f0",
+                                partners.length >= 5 ? "#d6d6d6" : "#f0f0f0",
                         },
                     ]}
-                    disabled={partners.length >= 10}
+                    disabled={partners.length >= 5}
                 >
                     <Text style={styles.addBtnText}>+ Add Another Partner</Text>
                 </TouchableOpacity>
 
-                <Para text="You can add up to 10 partners with their names and birth details for numerology comparison." />
+                <Para text="You can add up to 5 partners. Enter the details of all business partners." />
             </View>
 
             {/* Example Box */}

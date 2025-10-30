@@ -77,7 +77,7 @@ const LogoColorResults = ({ route }) => {
                 <H2 text="Your Numerological Profile" />
                 <View style={styles.profileCard}>
                     <Circle num={psychicNumber} />
-                    <Spara
+                    <Para
                         text="Your Psychic Number"
                         fw="600"
                         style={{ textAlign: 'center' }}

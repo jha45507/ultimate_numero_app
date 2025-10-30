@@ -126,7 +126,11 @@ const BrandName = ({ navigation }) => {
                 ))}
 
                 {brandName.length < 10 && (
-                    <TouchableOpacity onPress={addNameField} style={styles.addBtn}>
+                    <TouchableOpacity
+                        onPress={addNameField}
+                        style={[styles.addBtn, { backgroundColor: brandName.length >= 5 ? "#d6d6d6" : "#f0f0f0" }]}
+                        disabled={brandName.length >= 5}
+                    >
                         <Text style={styles.addBtnText}>+ Add Another Name</Text>
                     </TouchableOpacity>
                 )}

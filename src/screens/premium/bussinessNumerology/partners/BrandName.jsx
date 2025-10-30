@@ -194,7 +194,7 @@ const BrandName = ({ navigation }) => {
                     <Text style={styles.addBtnText}>+ Add Another Partner</Text>
                 </TouchableOpacity>
 
-                <Para text="You can add up to 10 partners with their names and birth details for numerology comparison." />
+                <Para text="You can add up to 5 partners. Enter the details of all business partners." />
             </View>
 
             <RightResult text1="Your business name carries a specific vibration that can influence your business success, brand strength, and public response. The right alignment between your personal numbers and business name can support smoother growth and long-term achievements." />

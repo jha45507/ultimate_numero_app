@@ -125,15 +125,15 @@ const Launch = ({ navigation }) => {
                         styles.addBtn,
                         {
                             backgroundColor:
-                                partnersDob.length >= 10 ? "#d6d6d6" : "#f0f0f0",
+                                partnersDob.length >= 5 ? "#d6d6d6" : "#f0f0f0",
                         },
                     ]}
-                    disabled={partnersDob.length >= 10}
+                    disabled={partnersDob.length >= 5}
                 >
                     <Text style={styles.addBtnText}>+ Add Another Partner</Text>
                 </TouchableOpacity>
 
-                <Para text="You can add up to 10 partners with their birth details for numerology comparison." />
+                <Para text="You can add up to 5 partners. Enter the details of all business partners." />
 
                 <Information text="The analysis will determine if your chosen launch date aligns well with your business partners' numerological profiles, helping you identify the most favorable timing for your business venture." />
 

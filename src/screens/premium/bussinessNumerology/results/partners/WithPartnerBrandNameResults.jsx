@@ -217,7 +217,7 @@ const WithPartnerBrandNameResults = ({ route }) => {
                             <Text style={styles.redText}>Incompatible</Text>
                         </View>
                     </View>
-                    <Spara text="Based on this analysis, consider compatibility levels before making key business decisions with partners." />
+                    <Para text="Based on this analysis, consider compatibility levels before making key business decisions with partners." />
                 </View>
             </View>
 
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
         borderRadius: ms(8),
         // width: "100%",
     },
-    statusText: {},
+    statusText: { fontSize: fs.m, fontWeight: 600 },
     greenBg: { backgroundColor: "#DCFCE7", borderColor: "#A7F3D0", borderWidth: 1 },
     redBg: { backgroundColor: "#FEE2E2", borderColor: "#FECACA", borderWidth: 1 },
     greenText: { color: "#166534", fontSize: fs.s, fontWeight: 400 },

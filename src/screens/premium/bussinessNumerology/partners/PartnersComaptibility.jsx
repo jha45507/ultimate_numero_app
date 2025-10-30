@@ -88,7 +88,7 @@ const PartnersComaptibility = ({ navigation }) => {
                 max={true}
             />
 
-            <View style={{ backgroundColor: '#dcebfdff', padding: ms(20), borderRadius: ms(10), borderWidth: 0.5, borderColor: 'blue', marginTop: ms(20) }}>
+            {/* <View style={{ backgroundColor: '#dcebfdff', padding: ms(20), borderRadius: ms(10), borderWidth: 0.5, borderColor: 'blue', marginTop: ms(20) }}>
                 <Text style={{ fontSize: fs.m, fontWeight: 500, color: '#1875d1' }}>Partnership compatibility analysis includes:</Text>
                 {
                     ["Overall compatibility score between two partners", "Individual numerological profiles comparison", "Partnership strengths and potential challenges", "Recommendations for successful business collaboration", "Best approach to decision-making and leadership roles"].map((ele) => (
@@ -98,7 +98,7 @@ const PartnersComaptibility = ({ navigation }) => {
                         </View>
                     ))
                 }
-            </View>
+            </View> */}
 
             <Button text="Check Comaptibilty" onPress={submit} />
         </Wrapper>

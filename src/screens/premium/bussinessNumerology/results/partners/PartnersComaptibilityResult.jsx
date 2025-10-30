@@ -38,8 +38,9 @@ const PartnersComaptibilityResult = ({ route }) => {
             {/* Header Section */}
             <View style={styles.card}>
                 <H2 text="Compatibility Overview" />
-                {/* <Text style={styles.heading}>Compatibility Overview</Text> */}
-                <Para text={summaryMessage} />
+                <View style={{ backgroundColor: 'white', elevation: 4, paddingHorizontal: ms(10), marginVertical: ms(15), borderRadius: ms(5) }}>
+                    <Para text={summaryMessage} />
+                </View>
                 {/* Partner Details */}
                 <View style={styles.partnerRow}>
                     {/* Partner 1 */}
@@ -53,15 +54,15 @@ const PartnersComaptibilityResult = ({ route }) => {
                         <View style={styles.numberRow}>
                             <View>
                                 <Circle num={partner2.nameNumber} />
-                                <Spara text="Name" fw="600" />
+                                <Para text="Name" />
                             </View>
                             <View>
                                 <Circle num={partner2.psychicNumber} />
-                                <Spara text="Psychic" fw="600" />
+                                <Para text="Psychic" />
                             </View>
                             <View>
                                 <Circle num={partner2.destinyNumber} />
-                                <Spara text="Destiny" fw="600" />
+                                <Para text="Destiny" />
                             </View>
                         </View>
                     </View>
@@ -77,15 +78,15 @@ const PartnersComaptibilityResult = ({ route }) => {
                         <View style={styles.numberRow}>
                             <View>
                                 <Circle num={partner2.nameNumber} />
-                                <Spara text="Name" fw="600" />
+                                <Para text="Name" />
                             </View>
                             <View>
                                 <Circle num={partner2.psychicNumber} />
-                                <Spara text="Psychic" fw="600" />
+                                <Para text="Psychic" />
                             </View>
                             <View>
                                 <Circle num={partner2.destinyNumber} />
-                                <Spara text="Destiny" fw="600" />
+                                <Para text="Destiny" />
                             </View>
                         </View>
                     </View>
@@ -254,11 +255,11 @@ const styles = StyleSheet.create({
     },
     partnerName: {
         fontWeight: '700',
-        fontSize: moderateScale(14),
+        fontSize: fs.sl,
         textAlign: 'center',
     },
     partnerDate: {
-        fontSize: moderateScale(12),
+        fontSize: fs.m,
         textAlign: 'center',
         marginBottom: moderateScale(6),
     },
