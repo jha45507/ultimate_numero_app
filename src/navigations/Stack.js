@@ -63,6 +63,13 @@ import WithPartnerLauchDateAnalysis from '../screens/premium/bussinessNumerology
 import WithPartnerAddressResults from '../screens/premium/bussinessNumerology/results/partners/WithPartnerAddressResults';
 import WithPartnerBrandNameResults from '../screens/premium/bussinessNumerology/results/partners/WithPartnerBrandNameResults';
 import PartnersComaptibilityResult from '../screens/premium/bussinessNumerology/results/partners/PartnersComaptibilityResult';
+import Input from '../screens/premium/merriageNumerology/rightageofmarriage/Input';
+import Input1 from '../screens/premium/merriageNumerology/partnerscompatibility/Input';
+import Input2 from '../screens/premium/merriageNumerology/meetingdate/Input';
+import Input3 from '../screens/premium/merriageNumerology/marriagedate/Input';
+import Input4 from '../screens/premium/merriageNumerology/marriagename/Input';
+import Input5 from '../screens/premium/merriageNumerology/marriagehouse/Input';
+
 
 const StackNavigation = createNativeStackNavigator();
 
@@ -415,6 +422,45 @@ const Stack = () => {
               options={{ title: "Business Partner Comaptibility Result" }}
               name="PartnershipResult"
               component={PartnersComaptibilityResult}
+            />
+          </>
+
+          {/* Marriage Numerology */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: "Right Age for Marriage" }}
+              name="MarriageAge"
+              component={Input}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Partner's Compatibility" }}
+              name="MarriagePartner"
+              component={Input1}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Lucky Meeting Date" }}
+              name="MarriageMeeting"
+              component={Input2}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Lucky Marriage Date" }}
+              name="MarriageAgeDate"
+              component={Input3}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Name after Marriage Analysis" }}
+              name="MarriageName"
+              component={Input4}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "House Number After Marriage" }}
+              name="MarriageHouse"
+              component={Input5}
             />
           </>
         </>
