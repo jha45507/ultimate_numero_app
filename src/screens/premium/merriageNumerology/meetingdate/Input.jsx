@@ -50,7 +50,7 @@ const Input = ({ navigation }) => {
             const { data } = await axios.post(`${API}marriage/meetingDate`, { dob: dob?.apiDate, meetingDates: formattedPartners }, { headers });
 
             if (data?.success) {
-                navigation.navigate('', { data: data.data })
+                navigation.navigate('MeetingDateResult', { data: data.data })
             }
         } catch (err) {
             console.log(err);
@@ -71,7 +71,7 @@ const Input = ({ navigation }) => {
                         placeholder="DD-MM-YYYY"
                         type='dob'
                         importent={true}
-                        max={true}
+                        // max={true}
                         onChangeNumber={(value) => handleDateChange(index, value)}
                         value={date.displayDate}
                         error={error1}

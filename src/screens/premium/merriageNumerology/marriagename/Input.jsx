@@ -36,7 +36,7 @@ const Input = ({ navigation }) => {
                 { headers }
             )
             if (data?.success) {
-                navigation.navigate('', { data: data.data })
+                navigation.navigate('MarriageNameResult', { data: data.data })
             }
         } catch (error) {
             console.log(error)

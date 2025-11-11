@@ -69,7 +69,12 @@ import Input2 from '../screens/premium/merriageNumerology/meetingdate/Input';
 import Input3 from '../screens/premium/merriageNumerology/marriagedate/Input';
 import Input4 from '../screens/premium/merriageNumerology/marriagename/Input';
 import Input5 from '../screens/premium/merriageNumerology/marriagehouse/Input';
-
+import Result from '../screens/premium/merriageNumerology/rightageofmarriage/Result';
+import Result1 from '../screens/premium/merriageNumerology/partnerscompatibility/Result';
+import Result2 from '../screens/premium/merriageNumerology/meetingdate/Result';
+import Result3 from '../screens/premium/merriageNumerology/marriagedate/Result';
+import Result4 from '../screens/premium/merriageNumerology/marriagename/Result';
+import Result5 from '../screens/premium/merriageNumerology/marriagehouse/Result';
 
 const StackNavigation = createNativeStackNavigator();
 
@@ -461,6 +466,45 @@ const Stack = () => {
               options={{ title: "House Number After Marriage" }}
               name="MarriageHouse"
               component={Input5}
+            />
+          </>
+
+          {/* marriage numerology result */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: "Marriage Timing Analysis" }}
+              name="RightAgeResult"
+              component={Result}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Partner Compatibility Analysis" }}
+              name="CompatibilityResult"
+              component={Result1}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Lucky Meeting Date Analysis" }}
+              name="MeetingDateResult"
+              component={Result2}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Marriage Date Analysis" }}
+              name="MarriageDateResult"
+              component={Result3}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "Name After Marriage Analysis" }}
+              name="MarriageNameResult"
+              component={Result4}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: "House Number After Marriage Analysis" }}
+              name="MarriageHouseResult"
+              component={Result5}
             />
           </>
         </>

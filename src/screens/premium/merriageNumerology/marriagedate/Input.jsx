@@ -33,7 +33,7 @@ const Input = ({ navigation }) => {
             )
             if (data?.success) {
                 // ✅ Navigate only if success
-                navigation.navigate('RightAgeResult', { data: data.data });
+                navigation.navigate('MarriageDateResult', { data: data.data });
             }
         } catch (error) {
             console.log(error)
@@ -71,7 +71,7 @@ const Input = ({ navigation }) => {
                 placeholder="DD-MM-YYYY"
                 type='dob'
                 importent={true}
-                max={true}
+                // max={true}
                 value={dob2}
                 onChangeNumber={setDob2}
                 error={error2}

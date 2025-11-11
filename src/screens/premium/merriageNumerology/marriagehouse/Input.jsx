@@ -32,7 +32,7 @@ const Input = ({ navigation }) => {
                 { headers }
             )
             if (data?.success) {
-                navigation.navigate('', { data: data.data })
+                navigation.navigate('MarriageHouseResult', { data: data.data })
             }
         } catch (error) {
             console.log(error)
