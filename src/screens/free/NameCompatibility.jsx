@@ -43,7 +43,7 @@ const NameCompatibility = () => {
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <View style={{ backgroundColor: Colors.primary, padding: moderateScale(10), borderRadius: moderateScale(25) }}>
-                        <Icon color={Colors.secondary} name="user-large" size={scale(20)} style="" type="FontAwesome6" />
+                        <Icon color={Colors.secondary} name="user-alt" size={scale(20)} style="" type="FontAwesome5" />
                     </View>
                     <View style={{ marginLeft: moderateScale(10) }}>
                         <Text style={{ fontSize: scale(12), fontWeight: 500, color: Colors.text }}>Full Name</Text>

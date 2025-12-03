@@ -50,7 +50,7 @@ const Bottom = () => {
             <Tab.Screen
                 name="HomeScreen"
                 component={HomeScreen}
-                options={Iconstyle('FontAwesome6', 'house', 'Home')}
+                options={Iconstyle('Entypo', 'home', 'Home')}
             />
 
             <Tab.Screen

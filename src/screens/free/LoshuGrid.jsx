@@ -90,7 +90,7 @@ const LoshuGrid = ({ navigation }) => {
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <View style={{ backgroundColor: Colors.primary, padding: moderateScale(10), borderRadius: moderateScale(25) }}>
-                        <Icon color={Colors.secondary} name="user-large" size={scale(20)} style="" type="FontAwesome6" />
+                        <Icon color={Colors.secondary} name="user-alt" size={scale(20)} style="" type="FontAwesome5" />
                     </View>
                     <View style={{ marginLeft: moderateScale(10) }}>
                         <Text style={{ fontSize: scale(12), fontWeight: 500, color: Colors.text }}>Full Name</Text>
@@ -110,11 +110,13 @@ const LoshuGrid = ({ navigation }) => {
 
             <TouchableOpacity style={{ marginVertical: moderateScale(20) }} onPress={() => navigation.navigate('AboutGrid')} >
                 <LinearGradient
-                    style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', paddingVertical: moderateScale(10), borderRadius: moderateScale(10) }}
+                    style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', paddingVertical: moderateScale(0), borderRadius: moderateScale(10) }}
                     colors={[Colors.primary, Colors.secondary]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
                 >
-                    <Icon color="white" name="info" size={scale(25)} type="MaterialIcons" />
-                    <Text style={{ marginLeft: moderateScale(10), fontSize: scale(16), color: 'white', fontWeight: 'bold' }}>Learn Aboute Lo Shu Grid</Text>
+                    <View style={{padding:moderateScale(8),flexDirection:'row'}}>
+                    <Icon color="white" name="info" size={scale(25)} type="MaterialIcons"/>
+                    <Text style={{ marginLeft: moderateScale(10),paddingTop:moderateScale(2), fontSize: scale(16), color: 'white', fontWeight: 'bold' }}>Learn Aboute Lo Shu Grid</Text>
+                </View>
                 </LinearGradient>
             </TouchableOpacity>
 

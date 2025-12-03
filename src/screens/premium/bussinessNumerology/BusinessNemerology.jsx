@@ -16,7 +16,7 @@ const BusinessNemerology = ({ navigation }) => {
                     style={{ backgroundColor: 'white', elevation: 4, borderRadius: ms(10), padding: ms(20) }}
                 >
                     <View style={{ margin: 'auto', backgroundColor: 'lightblue', width: 75, height: 75, borderRadius: ms(50) }}>
-                        <Icon color='blue' name="user-large" size={ms(30)} type="FontAwesome6" style={{ margin: 'auto' }} />
+                        <Icon color='blue' name="user-alt" size={ms(30)} type="FontAwesome5" style={{ margin: 'auto' }} />
                     </View>
                     <H2 text="Single Person" style={{ marginTop: ms(15), textAlign: 'center' }} />
                     <Para text="Individual business ownership with sole decision-making authority" />
@@ -27,7 +27,7 @@ const BusinessNemerology = ({ navigation }) => {
                     style={{ backgroundColor: 'white', elevation: 4, borderRadius: ms(10), padding: ms(20), marginTop: ms(35) }}
                 >
                     <View style={{ margin: 'auto', backgroundColor: 'lightblue', width: 75, height: 75, borderRadius: ms(50) }}>
-                        <Icon color='blue' name="users" size={ms(30)} type="FontAwesome6" style={{ margin: 'auto' }} />
+                        <Icon color='blue' name="users" size={ms(30)} type="FontAwesome" style={{ margin: 'auto' }} />
                     </View>
                     <H2 text="In Partnership" style={{ marginTop: ms(15), textAlign: 'center' }} />
                     <Para text="Business with multiple partners sharing responsibilities and decision" />
