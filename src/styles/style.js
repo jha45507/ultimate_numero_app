@@ -1,5 +1,5 @@
 import { StyleSheet, Dimensions } from 'react-native';
-import { ms } from 'react-native-size-matters';
+import { moderateScale, ms } from 'react-native-size-matters';
 import { fs } from '../common/fontSize';
 // import { Colors } from "../common/Colors";
 const screenHeight = Dimensions.get('window').height;
@@ -69,7 +69,7 @@ export const Style = StyleSheet.create({
     color: 'white',
     fontSize: fs.sl,
     fontWeight: 'bold',
-    letterSpacing: 3,
+    letterSpacing: 2,
   },
   linkText: {
     textAlign: 'center',

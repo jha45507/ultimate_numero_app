@@ -75,7 +75,26 @@ import Result2 from '../screens/premium/merriageNumerology/meetingdate/Result';
 import Result3 from '../screens/premium/merriageNumerology/marriagedate/Result';
 import Result4 from '../screens/premium/merriageNumerology/marriagename/Result';
 import Result5 from '../screens/premium/merriageNumerology/marriagehouse/Result';
-
+import MobileInput from '../screens/premium/mobileNumerology/existingNumber/Input';
+import MobileInput1 from '../screens/premium/mobileNumerology/newNumber/Input';
+import MobileExistingResult from '../screens/premium/mobileNumerology/existingNumber/Result';
+import MobileNewResult from '../screens/premium/mobileNumerology/newNumber/Result';
+import RentedInput from '../screens/premium/houseNumerology/rentedHouse/Input';
+import OwnedInput from '../screens/premium/houseNumerology/ownedHouse/Input';
+import HouseRentedResult from '../screens/premium/houseNumerology/rentedHouse/Result';
+import RentedResult from '../screens/premium/houseNumerology/rentedHouse/Result';
+import OwnedResult from '../screens/premium/houseNumerology/ownedHouse/Result';
+import VehicleNumberInput from '../screens/premium/vihicleNumerology/vehicleNumber/Input';
+import LuckyVehicleColor from '../screens/premium/vihicleNumerology/luckyVehicleColor/Input';
+import LuckyDateResult from '../screens/premium/vihicleNumerology/luckyDate/Result';
+import LuckyVehicleColorResult from '../screens/premium/vihicleNumerology/luckyVehicleColor/Result';
+import VehicleNumberResult from '../screens/premium/vihicleNumerology/vehicleNumber/Result';
+import LuckyVehicleColorInput from '../screens/premium/vihicleNumerology/luckyVehicleColor/Input';
+import LuckyDateInput from '../screens/premium/vihicleNumerology/luckyDate/Input';
+import InvestmentInput from '../screens/premium/FinancialNumerology/Investment/Input';
+import BankAccountInput from '../screens/premium/FinancialNumerology/BankAccountNumber/Input';
+import InvestmentResult from '../screens/premium/FinancialNumerology/Investment/Result';
+//import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
 
 const Stack = () => {
@@ -87,7 +106,7 @@ const Stack = () => {
   return (
     <StackNavigation.Navigator
       screenOptions={{
-        headerTitleStyle: { fontSize: fs.sl },  // custom font size
+        headerTitleStyle: { fontSize: fs.sl }, // custom font size
       }}
     >
       {isLoggedIn && isLoggedInWithUser ? (
@@ -180,73 +199,73 @@ const Stack = () => {
           {/* Premium Services */}
           <>
             <StackNavigation.Screen
-              options={{ title: "Child Numerology" }}
+              options={{ title: 'Child Numerology' }}
               name="ChildNumerology"
               component={ChildNumerology}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Lucky Name" }}
+              options={{ title: 'Lucky Name' }}
               name="LuckyName"
               component={LuckyName}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Name Correction" }}
+              options={{ title: 'Name Correction' }}
               name="NameCorrection"
               component={NameCorrection}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Career GUidance" }}
+              options={{ title: 'Career GUidance' }}
               name="CareerGyidance"
               component={CareerGuidance}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Mobile Numerology" }}
+              options={{ title: 'Mobile Number Analysis' }}
               name="MobileNumerology"
               component={MobileNumerology}
             />
 
             <StackNavigation.Screen
-              options={{ title: "House Numerology" }}
+              options={{ title: 'House Number Analysis' }}
               name="HouseNumerology"
               component={HouseNumerology}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Vehicle Numerology" }}
+              options={{ title: 'Vehicle Numerology' }}
               name="VehicleNumerology"
               component={VehicleNumerology}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Merriage Numerology" }}
+              options={{ title: 'Merriage Numerology' }}
               name="MerriageNumerology"
               component={MerriageNumerology}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Business Nemerology" }}
+              options={{ title: 'Business Nemerology' }}
               name="BusinessNemerology"
               component={BusinessNemerology}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Financial Numerology" }}
+              options={{ title: 'Financial Numerology' }}
               name="FinancialNumerology"
               component={FinancialNumerology}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Health Numerology" }}
+              options={{ title: 'Health Numerology' }}
               name="HealthNumerology"
               component={HealthNumerology}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Vastu" }}
+              options={{ title: 'Vastu' }}
               name="Vastu"
               component={Vastu}
             />
@@ -255,27 +274,27 @@ const Stack = () => {
           {/* Child Numerology */}
           <>
             <StackNavigation.Screen
-              options={{ title: "Find Lucky Date of Birth" }}
+              options={{ title: 'Find Lucky Date of Birth' }}
               name="DateOfBirth"
               component={DateOfBirth}
             />
             <StackNavigation.Screen
-              options={{ title: "Find Lucky Alphabet Letters" }}
+              options={{ title: 'Find Lucky Alphabet Letters' }}
               name="Alphabets"
               component={Alphabets}
             />
             <StackNavigation.Screen
-              options={{ title: "Career Guidance" }}
+              options={{ title: 'Career Guidance' }}
               name="CareerGuidance"
               component={CareerGuidanceChild}
             />
             <StackNavigation.Screen
-              options={{ title: "Name Correction" }}
+              options={{ title: 'Name Correction' }}
               name="NameCorrectionChild"
               component={NameCorrectionChild}
             />
             <StackNavigation.Screen
-              options={{ title: "Know Lucky Name" }}
+              options={{ title: 'Know Lucky Name' }}
               name="ChildLuckyName"
               component={ChildLuckyName}
             />
@@ -284,27 +303,27 @@ const Stack = () => {
           {/* Child Numerology Result */}
           <>
             <StackNavigation.Screen
-              options={{ title: "Lucky Date Result" }}
+              options={{ title: 'Lucky Date Result' }}
               name="ResultOfDateOfBirth"
               component={ResultOfDateOfBirth}
             />
             <StackNavigation.Screen
-              options={{ title: "Lucky Letters Results" }}
+              options={{ title: 'Lucky Letters Results' }}
               name="ResultOfAlphabet"
               component={ResultOfAlphabet}
             />
             <StackNavigation.Screen
-              options={{ title: "Career Guidance Results" }}
+              options={{ title: 'Career Guidance Results' }}
               name="ResultOfCareerGuidance"
               component={ResultOfCareerGuidance}
             />
             <StackNavigation.Screen
-              options={{ title: "Know Child Lucky Name" }}
+              options={{ title: 'Know Child Lucky Name' }}
               name="ResultOfNameCorrection"
               component={ResultOfNameCorrection}
             />
             <StackNavigation.Screen
-              options={{ title: "Name Compatibility Results" }}
+              options={{ title: 'Name Compatibility Results' }}
               name="ResultOfLuckyName"
               component={ResultOfLuckyName}
             />
@@ -313,12 +332,12 @@ const Stack = () => {
           {/* Business Numerology */}
           <>
             <StackNavigation.Screen
-              options={{ title: "Single Business" }}
+              options={{ title: 'Single Business' }}
               name="Single"
               component={Single}
             />
             <StackNavigation.Screen
-              options={{ title: "Partnership Business" }}
+              options={{ title: 'Partnership Business' }}
               name="Partners"
               component={Partners}
             />
@@ -327,27 +346,27 @@ const Stack = () => {
           {/* Own Business */}
           <>
             <StackNavigation.Screen
-              options={{ title: "Brand Name Comaptibility" }}
+              options={{ title: 'Brand Name Comaptibility' }}
               name="BrandName"
               component={BrandName}
             />
             <StackNavigation.Screen
-              options={{ title: "Business Address Analysis" }}
+              options={{ title: 'Business Address Analysis' }}
               name="Address"
               component={Address}
             />
             <StackNavigation.Screen
-              options={{ title: "Business Launch Date" }}
+              options={{ title: 'Business Launch Date' }}
               name="LauchDate"
               component={LauchDate}
             />
             <StackNavigation.Screen
-              options={{ title: "Brand Logo Color Analysis" }}
+              options={{ title: 'Brand Logo Color Analysis' }}
               name="LogoColor"
               component={LogoColor}
             />
             <StackNavigation.Screen
-              options={{ title: "Employee Hiring Analysis" }}
+              options={{ title: 'Employee Hiring Analysis' }}
               name="Hiring"
               component={Hiring}
             />
@@ -356,22 +375,22 @@ const Stack = () => {
           {/* Business in Partnership */}
           <>
             <StackNavigation.Screen
-              options={{ title: "Brand Name Comaptibility" }}
+              options={{ title: 'Brand Name Comaptibility' }}
               name="BrandWithPartners"
               component={PBrandName}
             />
             <StackNavigation.Screen
-              options={{ title: "Business Address Analysis" }}
+              options={{ title: 'Business Address Analysis' }}
               name="AddressBusiness"
               component={PAddress}
             />
             <StackNavigation.Screen
-              options={{ title: "Business Launch Date" }}
+              options={{ title: 'Business Launch Date' }}
               name="BusinessLaunch"
               component={PLauchDate}
             />
             <StackNavigation.Screen
-              options={{ title: "Business Partner Comaptibility" }}
+              options={{ title: 'Business Partner Comaptibility' }}
               name="Partnership"
               component={PartnersComaptibility}
             />
@@ -380,27 +399,27 @@ const Stack = () => {
           {/* Own Business Result */}
           <>
             <StackNavigation.Screen
-              options={{ title: "Brand Name Comaptibility Results" }}
+              options={{ title: 'Brand Name Comaptibility Results' }}
               name="BrandNameResults"
               component={BrandNameResult}
             />
             <StackNavigation.Screen
-              options={{ title: "Business Address Analysis Results" }}
+              options={{ title: 'Business Address Analysis Results' }}
               name="AddressResults"
               component={AddressResults}
             />
             <StackNavigation.Screen
-              options={{ title: "Business Launch Date Analysis" }}
+              options={{ title: 'Business Launch Date Analysis' }}
               name="LauchDateAnalysis"
               component={LauchDateAnalysis}
             />
             <StackNavigation.Screen
-              options={{ title: "Brand Logo Color Analysis Results" }}
+              options={{ title: 'Brand Logo Color Analysis Results' }}
               name="LogoColorResults"
               component={LogoColorResults}
             />
             <StackNavigation.Screen
-              options={{ title: "Employee Hiring Analysis Results" }}
+              options={{ title: 'Employee Hiring Analysis Results' }}
               name="HiringResults"
               component={HiringResults}
             />
@@ -409,22 +428,22 @@ const Stack = () => {
           {/* Business in Partnership Result*/}
           <>
             <StackNavigation.Screen
-              options={{ title: "Brand Name Comaptibility Results" }}
+              options={{ title: 'Brand Name Comaptibility Results' }}
               name="WithPartnerBrandNameResults"
               component={WithPartnerBrandNameResults}
             />
             <StackNavigation.Screen
-              options={{ title: "Business Address Analysis Results" }}
+              options={{ title: 'Business Address Analysis Results' }}
               name="WithPartnerAddressResults"
               component={WithPartnerAddressResults}
             />
             <StackNavigation.Screen
-              options={{ title: "Business Launch Date Analysis" }}
+              options={{ title: 'Business Launch Date Analysis' }}
               name="WithPartnerLauchDateAnalysis"
               component={WithPartnerLauchDateAnalysis}
             />
             <StackNavigation.Screen
-              options={{ title: "Business Partner Comaptibility Result" }}
+              options={{ title: 'Business Partner Comaptibility Result' }}
               name="PartnershipResult"
               component={PartnersComaptibilityResult}
             />
@@ -433,7 +452,7 @@ const Stack = () => {
           {/* Marriage Numerology */}
           <>
             <StackNavigation.Screen
-              options={{ title: "Right Age for Marriage" }}
+              options={{ title: 'Right Age for Marriage' }}
               name="MarriageAge"
               component={Input}
             />
@@ -445,25 +464,25 @@ const Stack = () => {
             />
 
             <StackNavigation.Screen
-              options={{ title: "Lucky Meeting Date" }}
+              options={{ title: 'Lucky Meeting Date' }}
               name="MarriageMeeting"
               component={Input2}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Lucky Marriage Date" }}
+              options={{ title: 'Lucky Marriage Date' }}
               name="MarriageAgeDate"
               component={Input3}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Name after Marriage Analysis" }}
+              options={{ title: 'Name after Marriage Analysis' }}
               name="MarriageName"
               component={Input4}
             />
 
             <StackNavigation.Screen
-              options={{ title: "House Number After Marriage" }}
+              options={{ title: 'House Number After Marriage' }}
               name="MarriageHouse"
               component={Input5}
             />
@@ -472,40 +491,177 @@ const Stack = () => {
           {/* marriage numerology result */}
           <>
             <StackNavigation.Screen
-              options={{ title: "Marriage Timing Analysis" }}
+              options={{ title: 'Marriage Timing Analysis' }}
               name="RightAgeResult"
               component={Result}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Partner Compatibility Analysis" }}
+              options={{ title: 'Partner Compatibility Analysis' }}
               name="CompatibilityResult"
               component={Result1}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Lucky Meeting Date Analysis" }}
+              options={{ title: 'Lucky Meeting Date Analysis' }}
               name="MeetingDateResult"
               component={Result2}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Marriage Date Analysis" }}
+              options={{ title: 'Marriage Date Analysis' }}
               name="MarriageDateResult"
               component={Result3}
             />
 
             <StackNavigation.Screen
-              options={{ title: "Name After Marriage Analysis" }}
+              options={{ title: 'Name After Marriage Analysis' }}
               name="MarriageNameResult"
               component={Result4}
             />
 
             <StackNavigation.Screen
-              options={{ title: "House Number After Marriage Analysis" }}
+              options={{ title: 'House Number After Marriage Analysis' }}
               name="MarriageHouseResult"
               component={Result5}
             />
+          </>
+
+          {/* Mobile number Numerology */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: 'Analyze Existing Number' }}
+              name="MobileExistingNumber"
+              component={MobileInput}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: 'Find New Number' }}
+              name="MobileNewNumber"
+              component={MobileInput1}
+            />
+          </>
+
+          {/* Mobile number numerology result */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: 'Number Analysis Results' }}
+              name="MobileExistingNumberResult"
+              component={MobileExistingResult}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: 'Number Analysis Results' }}
+              name="MobileNewNumberResult"
+              component={MobileNewResult}
+            />
+          </>
+          {/* House Numerology Input */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: 'Rented House Analysis' }}
+              name="HouseRentedInput"
+              component={RentedInput}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: 'Owned House Analysis' }}
+              name="HouseOwnedInput"
+              component={OwnedInput}
+            />
+          </>
+
+          {/* House Numerology Result */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: 'Rented House Analysis Results' }}
+              name="HouseRentedResult"
+              component={RentedResult}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: 'Owned House Analysis Results' }}
+              name="HouseOwnedResult"
+              component={OwnedResult}
+            />
+          </>
+
+          {/* Vehicle Numerology Input */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: 'Analyze Vehicle Number' }}
+              name="VehicleNumberInput"
+              component={VehicleNumberInput}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: 'Lucky Vehicle Color' }}
+              name="LuckyVehicleColorInput"
+              component={LuckyVehicleColorInput}
+            />
+            <StackNavigation.Screen
+              options={{ title: 'Lucky Purchase Date' }}
+              name="LuckyDateInput"
+              component={LuckyDateInput}
+            />
+          </>
+
+          {/* Vehicle Numerology Result */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: 'Vehicle Number Analysis Results' }}
+              name="VehicleNumberResult"
+              component={VehicleNumberResult}
+            />
+            <StackNavigation.Screen
+              options={{ title: 'Lucky Vehicle Colors' }}
+              name="LuckyVehicleColorResult"
+              component={LuckyVehicleColorResult}
+            />
+            <StackNavigation.Screen
+              options={{ title: 'Lucky Purchase date Analysis' }}
+              name="LuckyDateResult"
+              component={LuckyDateResult}
+            />
+          </>
+
+          {/* Financial Numerology Input */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: 'Investment Analysis' }}
+              name="InvestmentInput"
+              component={InvestmentInput}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: 'Bank Account Number Compatibilty' }}
+              name="BankAccountInput"
+              component={BankAccountInput}
+            />
+            {/* <StackNavigation.Screen
+              options={{ title: 'Lucky Purchase Date' }}
+              name="LuckyDateInput"
+              component={LuckyDateInput}
+            /> */}
+          </>
+
+          {/* Financial Numerology Result */}
+          <>
+            <StackNavigation.Screen
+              options={{ title: 'Investment Analysis Results' }}
+              name="InvestmentResult"
+              component={InvestmentResult}
+            />
+            {/* <StackNavigation.Screen
+              options={{ title: 'Lucky Vehicle Colors' }}
+              name="LuckyVehicleColorResult"
+              component={LuckyVehicleColorResult}
+            />
+            <StackNavigation.Screen
+              options={{ title: 'Lucky Purchase date Analysis' }}
+              name="LuckyDateResult"
+              component={LuckyDateResult}
+            /> */}
           </>
         </>
       ) : (

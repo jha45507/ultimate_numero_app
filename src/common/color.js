@@ -9,4 +9,50 @@ export const Colors = {
   error: '#fcc6c2',
   done: '#cafcc2',
   green: 'green',
+  white:'#FFFFFF',
+
+
+  bgGreen50:"#f0fdf4",
+  borderGreen300:"#86efac",
+
+  bgRed50:"#fef2f2",
+  borderRed300:"#fca5a5",
+
+  bgBlue50:"#eff6ff",
+  borderBlue300:"#93c5fd",
+  
+  bgGray50:"#f9fafb",
+  borderGray300:"#d1d5db",
+
+  bgOrange50:"#fff7ed",
+  borderOrange300:"#fdba74",
+
+
+
+  bgGreen100:"#dcfce7",
+  bgRed100:"#fee2e2",
+  bgBlue100:"#dbeafe",
+  bgOrange100:"#ffedd5",
+  borderGreen200:"#bbf7d0",
+  borderRed200:"#fecaca",
+
+  textGreen800:"#166534",
+  textGreen700:"#15803d",
+
+  textRed800:"#991b1b",
+  textRed700:"#b91c1c",
+
+  textBlue800:"#1e40af",
+  textBlue700:"#1d4ed8",
+
+  textOrange600:"#ea580c",
+  textOrange500:"#f97316"
+
+
+//  greenBorder: {
+//     borderColor: '#bbf7d0',
+//     backgroundColor: '#f0fdf4',
+//   },
+
+
 };

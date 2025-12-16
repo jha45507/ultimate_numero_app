@@ -212,7 +212,7 @@ export const Warning = ({ text }) => {
                 style={{
                     fontSize: scale(14),
                     color: '#795548', // brown text for contrast
-                    lineHeight: 25,
+                    lineHeight:25,
                     textAlign: 'justify',
                     // marginTop: moderateScale(10),
                 }}

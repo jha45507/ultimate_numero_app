@@ -341,6 +341,9 @@ export const Square = ({ text, source, onPress }) => {
         backgroundColor: 'white',
         padding: ms(20),
         borderRadius: ms(7),
+        // shadowColor: "#000",
+        // shadowOpacity: 0.1,
+        // shadowRadius: 4,
       }}
     >
       <Image
