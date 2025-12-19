@@ -10,6 +10,7 @@ import { fs } from '../../../../common/fontSize';
 
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import Icon from '../../../../common/icons';
+import GradientInfoBox from '../../../../common/gradientInfoBox';
 
 const MobileNewResult = ({ route, navigation }) => {
   const data = route?.params?.data || [];
@@ -25,13 +26,16 @@ const MobileNewResult = ({ route, navigation }) => {
   return (
     <Wrapper>
       {/* TOP BOX */}
-      <View style={styles.topBox}>
+      {/* <View style={styles.topBox}>
         <Text style={styles.topInfoText}>
           Here's the analysis of your potential mobile numbers based on your
           psychic number {psychicNumber} and destiny number {destinyNumber}.
           
         </Text>
-      </View>
+      </View> */}
+      <GradientInfoBox
+        text={`Here's the analysis of your potential mobile numbers based on your psychic number ${psychicNumber} and destiny number ${destinyNumber}.`}
+      />
 
       <View style={[styles.calcBox, { marginTop: moderateScale(10) }]}>
         <H2 text="Your Numerological Profile" style={styles.centerText} />

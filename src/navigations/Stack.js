@@ -94,6 +94,9 @@ import LuckyDateInput from '../screens/premium/vihicleNumerology/luckyDate/Input
 import InvestmentInput from '../screens/premium/FinancialNumerology/Investment/Input';
 import BankAccountInput from '../screens/premium/FinancialNumerology/BankAccountNumber/Input';
 import InvestmentResult from '../screens/premium/FinancialNumerology/Investment/Result';
+import HealthNumerologyInput from '../screens/premium/healthNumerology/Input';
+import HealthNumerologyResult from '../screens/premium/healthNumerology/Result';
+import RemedyForWealthResult from '../screens/premium/FinancialNumerology/remedyForWealth.js/Result';
 //import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
 
@@ -258,11 +261,11 @@ const Stack = () => {
               component={FinancialNumerology}
             />
 
-            <StackNavigation.Screen
+            {/* <StackNavigation.Screen
               options={{ title: 'Health Numerology' }}
-              name="HealthNumerology"
-              component={HealthNumerology}
-            />
+              name="HealthNumerologyInput"
+              component={HealthNumerologyInput}
+            /> */}
 
             <StackNavigation.Screen
               options={{ title: 'Vastu' }}
@@ -656,12 +659,27 @@ const Stack = () => {
               options={{ title: 'Lucky Vehicle Colors' }}
               name="LuckyVehicleColorResult"
               component={LuckyVehicleColorResult}
-            />
-            <StackNavigation.Screen
-              options={{ title: 'Lucky Purchase date Analysis' }}
-              name="LuckyDateResult"
-              component={LuckyDateResult}
             /> */}
+            <StackNavigation.Screen
+              options={{ title: 'Remedies for Wealth' }}
+              name="RemedyForWealthResult"
+              component={RemedyForWealthResult}
+            />
+          </>
+
+          <>
+          {/* Health Numerology Result */}
+           <StackNavigation.Screen
+              options={{ title: 'Health Numerology Analysis' }}
+              name="HealthNumerologyInput"
+              component={HealthNumerologyInput}
+            />
+          {/* Health Numerology Result */}
+             <StackNavigation.Screen
+              options={{ title: 'Health Analysis Results' }}
+              name="HealthNumerologyResult"
+              component={HealthNumerologyResult}
+            />
           </>
         </>
       ) : (

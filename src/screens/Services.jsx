@@ -123,7 +123,7 @@ const Services = ({ navigation }) => {
                                         text={`Financial Numerology`}
                                     />
                                     <ScreenButton
-                                        onPress={() => navigation.navigate('HealthNumerology')}
+                                        onPress={() => navigation.navigate('HealthNumerologyInput')}
                                         source={yearly}
                                         text={`Health Numerology`}
                                     />

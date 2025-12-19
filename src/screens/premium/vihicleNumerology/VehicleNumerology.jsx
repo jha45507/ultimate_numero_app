@@ -32,7 +32,8 @@ const boxStyle = {
 const VehicleNumerology = ({ navigation }) => {
   return (
     <Wrapper>
-      <View style={boxStyle}>
+      <PremiumText text={`Your car is more than just a way to get around. It’s with you in important moments on your way to work, during long trips, or family outings. Just like your name or date of birth has meaning, your vehicle number also has its own energy.`}/>
+      {/* <View style={boxStyle}>
         <Text
           style={{
             fontSize: scale(14),
@@ -47,7 +48,7 @@ const VehicleNumerology = ({ navigation }) => {
           outings. Just like your name or date of birth has meaning, your
           vehicle number also has its own energy.
         </Text>
-      </View>
+      </View> */}
       <View
         style={{
           flexWrap: 'wrap',

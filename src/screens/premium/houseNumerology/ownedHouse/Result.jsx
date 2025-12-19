@@ -8,6 +8,7 @@ import { Colors } from '../../../../common/color';
 import { fs } from '../../../../common/fontSize';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
+import GradientInfoBox from '../../../../common/gradientInfoBox';
 
 const OwnedResult = ({ route, navigation }) => {
   const data = route?.params?.data || {};
@@ -45,12 +46,16 @@ const OwnedResult = ({ route, navigation }) => {
   return (
     <Wrapper>
       {/* TOP BOX */}
-      <View style={styles.topBox}>
+      {/* <View style={styles.topBox}>
         <Text style={styles.topInfoText}>
           Here's the numerological analysis of your owned house number:{' '}
           <Text style={styles.mobileNumberText}>{houseNumber}</Text>
         </Text>
-      </View>
+      </View> */}
+        <GradientInfoBox
+        text="Here's the numerological analysis of your owned house number :"
+        highlightText={houseNumber}
+      />
 
       {/* NUMBER CALCULATION BOX */}
       <View style={styles.calcBox}>

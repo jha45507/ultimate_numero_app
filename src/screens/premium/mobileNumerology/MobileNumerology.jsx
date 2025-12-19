@@ -24,7 +24,12 @@ const MobileNumerology = ({ navigation }) => {
                     peace of mind. According to numerology, a number that matches your personal
                     energy can improve your confidence, reduce stress, and help you achieve your
                     goals more smoothly."  /> */}
-      <View style={boxStyle}>
+
+      <PremiumText
+        text={`Your mobile number is more than just a contact, it’s with you all the day, every day. A lucky number can attract good fortune, success, better relationships, and peace of mind. According to numerology, anumber that matches your personal energy can improve your confidence, reduce stress, and help you achieve your goals more smoothly.`}
+      />
+
+      {/* <View style={boxStyle}>
         <Text
           style={{
             fontSize: scale(14),
@@ -40,7 +45,7 @@ const MobileNumerology = ({ navigation }) => {
           number that matches your personal energy can improve your confidence,
           reduce stress, and help you achieve your goals more smoothly.
         </Text>
-      </View>
+      </View> */}
       <View
         style={{
           flexWrap: 'wrap',

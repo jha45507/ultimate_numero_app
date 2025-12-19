@@ -192,8 +192,8 @@ export const Circle = ({ num, style, style1 }) => {
       style={{
         width: moderateScale(60),
         height: moderateScale(60),
-        borderRadius: moderateScale(30), // half of width/height
-        padding: moderateScale(3), // border thickness
+        borderRadius: moderateScale(40), // half of width/height
+        //padding: moderateScale(3), // border thickness
         alignItems: 'center',
         justifyContent: 'center',
         marginVertical: moderateScale(10),
@@ -209,6 +209,7 @@ export const Circle = ({ num, style, style1 }) => {
           backgroundColor: 'white',
           alignItems: 'center',
           justifyContent: 'center',
+          margin: 4,
           ...style1,
         }}
       >
@@ -290,17 +291,19 @@ export const Number = ({ num, text }) => {
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 0 }}
       style={{
-        padding: moderateScale(3),
-        borderRadius: moderateScale(5),
+        //padding: moderateScale(1),
+        borderRadius: moderateScale(10),
         marginBottom: moderateScale(10),
         width: '30%',
       }}
     >
       <View
         style={{
-          backgroundColor: 'white',
+          backgroundColor: Colors.white,
           padding: moderateScale(5),
-          borderRadius: moderateScale(5),
+          borderRadius: moderateScale(10),
+          margin: 4,
+          justifyContent: 'center',
         }}
       >
         <Text
@@ -368,7 +371,7 @@ export const Square = ({ text, source, onPress }) => {
 
 export const PremiumText = ({ text }) => {
   return (
-    <View style={{ backgroundColor: 'white', borderRadius: ms(5), elevation: 5, marginBottom: ms(15), borderRadius: ms(5) }}>
+    <View style={{ backgroundColor: 'white', borderRadius: ms(5), elevation: 5, marginBottom: ms(15), borderRadius: ms(5),}}>
       <LinearGradient
         colors={[Colors.primary, Colors.secondary]}
         start={{ x: 1, y: 0 }}

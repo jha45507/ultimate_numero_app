@@ -9,6 +9,7 @@ import { fs } from '../../../../common/fontSize';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import AlternateDate from '../../../../utils/AlternateDate';
+import GradientInfoBox from '../../../../common/gradientInfoBox';
 
 
 const LuckyDateResult = ({ route, navigation }) => {
@@ -48,14 +49,21 @@ const LuckyDateResult = ({ route, navigation }) => {
   return (
     <Wrapper>
       {/* TOP BOX */}
-      <View style={styles.topBox}>
+      {/* <View style={styles.topBox}>
         <Text style={styles.topInfoText}>
           Based on your birth date{' '}
           <Text style={styles.mobileNumberText}>{formatDate(dateOfBirth)}</Text>
-          , here&apos;s the analysis for your intended purchase date:{' '}
-          <Text style={styles.mobileNumberText}>{formatDate(dateOfBirth)}</Text>
+          , here's the analysis for your intended purchase date:{' '}
+          <Text style={styles.mobileNumberText}>{formatDate(purchaseDate)}</Text>
         </Text>
-      </View>
+      </View> */}
+
+      <GradientInfoBox
+        text={`Based on your birth date`}
+        highlightText={`${formatDate(dateOfBirth)}${','}`}
+        text2={`here's the analysis for your intended purchase date :`}
+        highlightText2={formatDate(purchaseDate)}
+      />
 
       {/* NUMBER CALCULATION BOX */}
       <View style={styles.calcBox}>

@@ -18,7 +18,8 @@ const boxStyle = {
 const FinancialNumerology = ({ navigation }) => {
   return (
     <Wrapper>
-      <View style={boxStyle}>
+      <PremiumText text={`Financial numerology helps you understand the energy of numbers related to money, investments, and wealth creation. By analyzing your personal numbers in relation to financial decisions, you can make better choices about investments, banking, and wealth-building strategies.${'\n\n'}Discover the best timing for investments, check your bank account number compatibility, and learn remedies to attract wealth and prosperity into your life.`}/>
+      {/* <View style={boxStyle}>
         <Text
           style={{
             fontSize: scale(14),
@@ -34,7 +35,7 @@ const FinancialNumerology = ({ navigation }) => {
           better choices about investments, banking, and wealth-building
           strategies.{'\n\n'}Discover the best timing for investments, check your bank account number compatibility, and learn remedies to attract wealth and prosperity into your life.
         </Text>
-      </View>
+      </View> */}
       <View
         style={{
           flexWrap: 'wrap',
@@ -54,7 +55,7 @@ const FinancialNumerology = ({ navigation }) => {
           text="Bank Account Number"
         />
         <Square
-          onPress={() => navigation.navigate('LuckyDateInput')}
+          onPress={() => navigation.navigate('RemedyForWealthResult')}
           source={user}
           text="Remedy for wealth"
         />

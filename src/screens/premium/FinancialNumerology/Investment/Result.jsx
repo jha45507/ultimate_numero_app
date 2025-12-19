@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import { Circle } from '../../../../common/input';
 import { H2 } from '../../../../common/TestTag';
@@ -9,27 +9,30 @@ import { fs } from '../../../../common/fontSize';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import AlternateDate from '../../../../utils/AlternateDate';
-
+import GradientInfoBox from '../../../../common/gradientInfoBox';
+import CommonCard from '../../../../common/commonCard';
+import GradientButton from '../../../../common/gradientBtn';
+import CommonBox from '../../../../common/commonBox';
+import StatusBox from '../../../../common/statusBox';
 
 const InvestmentResult = ({ route, navigation }) => {
   const data = route?.params?.data || {};
   console.log(route?.params?.data);
 
-const psychicNumber = data?.psychicNumber ?? '0';
-const destinyNumber = data?.destinyNumber ?? '0';
+  const psychicNumber = data?.psychicNumber ?? '0';
+  const destinyNumber = data?.destinyNumber ?? '0';
 
-const isLongTermGood = data?.isLongTermGood ?? 0;
-const isShortTermGood = data?.isShortTermGood ?? 0;
+  const isLongTermGood = data?.isLongTermGood ?? 0;
+  const isShortTermGood = data?.isShortTermGood ?? 0;
 
-const chronologicalAge = data?.chronologicalAge ?? 0;
-const mainAge = data?.mainAge ?? 0;
+  const chronologicalAge = data?.chronologicalAge ?? 0;
+  const mainAge = data?.mainAge ?? 0;
 
-const name = data?.name || 'N/A';
-const dateOfBirth = data?.dateOfBirth || 'N/A';
+  const name = data?.name || 'N/A';
+  const dateOfBirth = data?.dateOfBirth || 'N/A';
 
-const longTermDescription = data?.longTermDescription || '';
-const shortTermDescription = data?.shortTermDescription || '';
-
+  const longTermDescription = data?.longTermDescription || '';
+  const shortTermDescription = data?.shortTermDescription || '';
 
   const formatDate = dateString => {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -41,102 +44,150 @@ const shortTermDescription = data?.shortTermDescription || '';
 
   return (
     <Wrapper>
-      {/* TOP BOX */}
-      <View style={styles.topBox}>
-        <Text style={styles.topInfoText}>
-          Investment timing analysis for
-          <Text style={styles.mobileNumberText}>{' '}{name}{' '}</Text>
-          based on your numerological profile
-          <Text style={[styles.topInfoText,{fontSize: scale(12),}]}>{'\n'}Analysis valid until your next birthday (Age {chronologicalAge} cycle)</Text>
-        </Text>
-      </View>
+      <GradientInfoBox
+        text={`Investment timing analysis for`}
+        highlightText={`${name}$`}
+        text2={`based on your numerological profile${'\n'}Analysis valid until your next birthday (Age ${chronologicalAge} cycle)`}
+      />
 
-      {/* NUMBER CALCULATION BOX */}
-      <View style={styles.calcBox}>
-        <H2 text="Your Selected Date Analysis" style={styles.centerText} />
-
-        {/* CIRCLE BOXES */}
-        {/* <View style={styles.circleRow}>
-          <View style={styles.circleBox}>
-            <Circle num={day} />
-            <Text style={styles.circleLabel}>Selected Day</Text>
+      {/* User Details */}
+      <CommonCard>
+        <H2 text="Your Details" />
+        <View style={styles.circleRow}>
+          <View style={[styles.circleBox,{width:'50%',}]}>
+            <H2 text="Name" />
+            <H2 text={name} style={{ color: Colors.black, fontSize: fs.m }} />
           </View>
           <View style={styles.circleBox}>
-            <Circle num={singleDigitDay} />
-            <Text style={styles.circleLabel}>Single Digit Value</Text>
+            <H2 text="Date of Birth" />
+            <H2
+              text={formatDate(dateOfBirth)}
+              style={{ color: Colors.black, fontSize: fs.m }}
+            />
           </View>
-        </View> */}
+        </View>
+      </CommonCard>
 
-        {/* <View
-          style={[
-            styles.statusBox,
-            isLuckyDay ? styles.greenBG2 : styles.redBG2,
-          ]}
-        >
-          <Text
-            style={[
-              styles.statusText,
-              isLuckyDay ? styles.statusGreen : styles.statusRed,
-            ]}
-          >
-            {isLuckyDay ? 'Lucky Day for Vehicle Purchase' : 'Not a Lucky Day'}
-          </Text>
-        </View> */}
+      {/* Numerological Profile */}
+      <CommonCard>
+        <H2 text="Your Numerological Profile" />
+        <View style={styles.circleRow}>
+          <View style={styles.circleBox}>
+            <Circle num={psychicNumber} />
+            <Text style={styles.circleLabel}>Psychic Number</Text>
+          </View>
+          <View style={styles.circleBox}>
+            <Circle num={destinyNumber} />
+            <Text style={styles.circleLabel}>Destiny Number</Text>
+          </View>
+          <View style={styles.circleBox}>
+            <Circle num={mainAge} />
+            <Text style={styles.circleLabel}>Current Age</Text>
+          </View>
+        </View>
+      </CommonCard>
 
-        {/* <Text style={styles.topInfoText}>
-          Date: {formatDate(purchaseDate)}
-          {' | '}Day value reduces to: {singleDigitDay}
-        </Text> */}
-        {/* <H2
-          style={isLuckyDay ? styles.goodInfoText : styles.badInfoText}
-          text={
-            isLuckyDay
-              ? `This date aligns with your energy and supports a smooth purchase, better deals, and long-term satisfaction.`
-              : `This date may bring unexpected delays or added expenses. For the most positive
-              outcome, consider selecting one of your lucky dates.`
-          }
-        /> */}
-      </View>
+      {/* Investment Analysis */}
 
-      {/* COMPATIBILITY ANALYSIS BOX */}
-      <View
-        style={[
-          styles.compatBox,
-          styles.blueBorder,
-          //isCompatible ? styles.greenBorder : styles.redBorder,
-        ]}
-      >
-        {/* <H2 text="Alternate Lucky Dates" style={styles.leftText} /> */}
-
-        {/* <AlternateDate luckyDates={luckyNumbers} /> */}
-
-        {/* Why these dates are lucky section */}
-        {/* <View style={styles.blueInfoCard}>
-          <Text
-            style={{ fontSize: fs.m, fontWeight: 'bold', color: '#1875d1' }}
-          >
-            Why these dates are lucky:
-          </Text>
-
-          <Text
-            style={{
-              fontSize: 16,
-              fontWeight: 500,
-              color: '#1875d1',
-              marginTop: ms(10),
-            }}
-          >
-            These alternative dates have single digits (
-            {luckyNumbers.join(', ')}) that match your lucky numbers, ensuring
-            positive energy alignment and successful outcomes.
-          </Text>
-        </View> */}
-      </View>
-
-      <Warning
-        text={
-          'Lucky dates are calculated based on numerological principles using your birth date and lucky numbers.'
+      {/* Short Term Investment */}
+      <CommonBox
+        backgroundColor={isShortTermGood ? Colors.bgGreen50 : Colors.bgRed50}
+        borderColor={
+          isShortTermGood ? Colors.borderGreen300 : Colors.borderRed200
         }
+        heading="Short Term Investment"
+      >
+        <>
+          <StatusBox
+            text={isShortTermGood ? 'Good Time' : 'Not Favorable'}
+            textColor={
+              isShortTermGood ? Colors.textGreen700 : Colors.textRed700
+            }
+            iconName={isShortTermGood ? 'check' : 'close'}
+            iconColor={
+              isShortTermGood ? Colors.textGreen700 : Colors.textRed700
+            }
+            containerBorderColor={
+              isShortTermGood ? Colors.borderGreen300 : Colors.borderRed300
+            }
+            containerColor={
+              isShortTermGood ? Colors.bgGreen100 : Colors.bgRed100
+            }
+            containerStyle={{ padding: ms(10), marginHorizontal: ms(50) }}
+          />
+          <CommonCard
+            backgroundColor={
+              isShortTermGood ? Colors.bgGreen100 : Colors.bgRed100
+            }
+          >
+            <H2
+              style={{
+                color: isShortTermGood
+                  ? Colors.textGreen700
+                  : Colors.textRed700,
+                textAlign: 'justify',
+                fontSize: 16,
+                fontWeight: '400',
+              }}
+              text={shortTermDescription}
+            />
+          </CommonCard>
+        </>
+      </CommonBox>
+
+      {/* Long Term Investment */}
+      <CommonBox
+        backgroundColor={isLongTermGood ? Colors.bgGreen50 : Colors.bgRed50}
+        borderColor={
+          isLongTermGood ? Colors.borderGreen300 : Colors.borderRed200
+        }
+        heading="Long Term Investment"
+      >
+        <>
+          <StatusBox
+            text={isLongTermGood ? 'Good Time' : 'Not Favorable'}
+            textColor={isLongTermGood ? Colors.textGreen700 : Colors.textRed700}
+            iconName={isLongTermGood ? 'check' : 'close'}
+            iconColor={isLongTermGood ? Colors.textGreen700 : Colors.textRed700}
+            containerBorderColor={
+              isLongTermGood ? Colors.borderGreen300 : Colors.borderRed300
+            }
+            containerColor={
+              isLongTermGood ? Colors.bgGreen100 : Colors.bgRed100
+            }
+            containerStyle={{ padding: ms(10), marginHorizontal: ms(50) }}
+          />
+          <CommonCard
+            backgroundColor={
+              isLongTermGood ? Colors.bgGreen100 : Colors.bgRed100
+            }
+          >
+            <H2
+              style={{
+                color: isLongTermGood ? Colors.textGreen700 : Colors.textRed700,
+                textAlign: 'justify',
+                fontSize: 16,
+                fontWeight: '400',
+              }}
+              text={longTermDescription}
+            />
+          </CommonCard>
+        </>
+      </CommonBox>
+
+      {/* Navigation Section */}
+      <TouchableOpacity
+        onPress={() => navigation.navigate('InvestmentInput')}
+        style={styles.addBtn}
+      >
+        <Text style={styles.addBtnText}>Analyze Again</Text>
+      </TouchableOpacity>
+      <GradientButton
+        text="Back to Financial options"
+        onPress={() => navigation.navigate('FinancialNumerology')}
+        width={'100%'}
+        fontWeight="bold"
+        fontSize={fs.sl}
       />
     </Wrapper>
   );
@@ -326,5 +377,19 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     lineHeight: 18,
     marginTop: ms(10),
+  },
+  addBtn: {
+    backgroundColor: '#f0f0f0',
+    padding: moderateScale(10),
+    borderRadius: 8,
+    alignItems: 'center',
+    marginTop: moderateScale(20),
+    justifyContent: 'center',
+    marginBottom: 20,
+  },
+  addBtnText: {
+    color: '#333',
+    fontWeight: '500',
+    fontSize: fs.sl,
   },
 });

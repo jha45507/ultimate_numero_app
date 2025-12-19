@@ -18,7 +18,8 @@ const boxStyle = {
 const HouseNumerology = ({ navigation }) => {
   return (
     <Wrapper>
-      <View style={boxStyle}>
+      <PremiumText text={`Analyze your house number's compatibility with your numerological profile for rented or owned properties`}/>
+      {/* <View style={boxStyle}>
         <Text
           style={{
             fontSize: scale(14),
@@ -31,7 +32,7 @@ const HouseNumerology = ({ navigation }) => {
           Analyze your house number's compatibility with your numerological
           profile for rented or owned properties
         </Text>
-      </View>
+      </View> */}
       <View
         style={{
           flexWrap: 'wrap',

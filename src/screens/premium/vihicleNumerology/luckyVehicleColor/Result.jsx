@@ -11,6 +11,7 @@ import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import CommonBox from '../../../../common/commonBox';
 import StatusBox from '../../../../common/statusBox';
 import CommonCard from '../../../../common/commonCard';
+import GradientInfoBox from '../../../../common/gradientInfoBox';
 
 const LuckyVehicleColorResult = ({ route, navigation }) => {
   const data = route?.params?.data || {};
@@ -100,13 +101,18 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
   return (
     <Wrapper>
       {/* TOP BOX */}
-      <View style={styles.topBox}>
+      {/* <View style={styles.topBox}>
         <Text style={styles.topInfoText}>
           Based on your birth date{' '}
           <Text style={styles.mobileNumberText}>{formatDate(dateOfBirth)}</Text>
           , here are your most auspicious vehicle colors.
         </Text>
-      </View>
+      </View> */}
+      <GradientInfoBox
+        text={`Based on your birth date`}
+        highlightText={`${formatDate(dateOfBirth)}${','}`}
+        text2={`here are your most auspicious vehicle colors.`}
+      />
 
       {/* NUMBER CALCULATION BOX */}
       {luckyColors === null ? (

@@ -8,6 +8,8 @@ import { Colors } from '../../../../common/color';
 import { fs } from '../../../../common/fontSize';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
+import LinearGradient from 'react-native-linear-gradient';
+import GradientInfoBox from '../../../../common/gradientInfoBox';
 
 const MobileExistingResult = ({ route, navigation }) => {
   const data = route?.params?.data || {};
@@ -35,12 +37,26 @@ const MobileExistingResult = ({ route, navigation }) => {
   return (
     <Wrapper>
       {/* TOP BOX */}
-      <View style={styles.topBox}>
+      {/* <View style={styles.topBox}> */}
+       {/* <LinearGradient
+                      colors={[Colors.primary, Colors.secondary]}
+                      start={{ x: 1, y: 0 }}
+                      end={{ x: 0, y: 1 }}
+                      style={[styles.topBox]}
+                  >
         <Text style={styles.topInfoText}>
-          Here's the numerological analysis of your mobile number:{' '}
+          Here's the numerological analysis of your mobile number :{' '}
           <Text style={styles.mobileNumberText}>{mobileNumber}</Text>
         </Text>
-      </View>
+        </LinearGradient> */}
+
+
+      <GradientInfoBox
+        text="Here's the numerological analysis of your mobile number:"
+        highlightText={mobileNumber}
+      />
+
+      {/* </View> */}
 
       {/* NUMBER CALCULATION BOX */}
       <View style={styles.calcBox}>
@@ -228,24 +244,21 @@ const MobileExistingResult = ({ route, navigation }) => {
 export default MobileExistingResult;
 
 const styles = StyleSheet.create({
+  //gradient: { borderRadius: ms(5), paddingVertical: ms(15), paddingHorizontal: ms(15) },
   topBox: {
-    backgroundColor: 'white',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    elevation: 2,
-    marginBottom: moderateScale(20),
+    borderRadius: ms(5),
   },
   topInfoText: {
-    fontSize: scale(14),
-    fontWeight: '400',
-    marginVertical: moderateScale(10),
-    color: Colors.text,
+    fontSize: fs.m,
+    fontWeight: '500',
+    color: Colors.white,
     lineHeight: 25,
     textAlign: 'justify',
+    padding:ms(15),
   },
   mobileNumberText: {
     fontWeight: 'bold',
-    color: Colors.text,
+    color: '#3fff86ff',
   },
   calcBox: {
     elevation: 2,

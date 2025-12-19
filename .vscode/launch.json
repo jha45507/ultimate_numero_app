@@ -1,0 +1,51 @@
+// {
+//     "version": "0.2.0",
+//     "configurations": [
+//         {
+//             "name": "Debug iOS",
+//             "request": "launch",
+//             "type": "reactnative",
+//             "platform": "ios",
+//             "target": "2720D37E-0F6F-4755-B4B7-344EABF25DE4",
+//             "cwd": "${workspaceFolder}"
+//         },
+//         {
+//             "name": "Debug Android",
+//             "request": "launch",
+//             "type": "reactnative",
+//             "platform": "android",
+//             "cwd": "${workspaceFolder}"
+//         },
+//         {
+//             "name": "Attach to React Native Packager",
+//             "request": "attach",
+//             "type": "reactnative",
+//             "cwd": "${workspaceFolder}"
+//         }
+//     ]
+// }
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug iOS",
+      "type": "reactnative",
+      "request": "launch",
+      "platform": "ios",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Debug Android",
+      "type": "reactnative",
+      "request": "launch",
+      "platform": "android",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Attach to Packager",
+      "type": "reactnative",
+      "request": "attach",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ export const Colors = {
   done: '#cafcc2',
   green: 'green',
   white:'#FFFFFF',
+  highlightColor:"#3fff86ff",
 
 
   bgGreen50:"#f0fdf4",

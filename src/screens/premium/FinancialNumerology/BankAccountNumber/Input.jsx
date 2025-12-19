@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React, { useRef, useState } from 'react';
 import { Button, PremiumText } from '../../../../common/input';
 import Wrapper from '../../../Wrapper';
@@ -6,28 +6,32 @@ import { Number_Input } from '../../../../common/Number_Input';
 import axios from 'axios';
 import { userToken } from '../../../../utils/userToken';
 import { API } from '@env';
-
+import { moderateScale, ms, scale } from 'react-native-size-matters';
+import { fs } from '../../../../common/fontSize';
+import Icon from '../../../../common/icons';
+import { Para } from '../../../../common/TestTag';
+import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
+import { Colors } from '../../../../common/color';
 const BankAccountInput = ({ navigation }) => {
   const [name, setName] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
-  const [phoneNumber,setPhoneNumber] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
   const [errorDob, setErrorDob] = useState('');
   const [errorName, setErrorName] = useState('');
-  const [errorPhone,setErrorPhone] = useState('')
+  const [errorPhone, setErrorPhone] = useState('');
   const dobRef = useRef(null);
   const nameRef = useRef(null);
   const phoneRef = useRef(null);
 
   const getData = async () => {
     console.log('---- VALIDATION START ----');
-    
+
     setErrorName('');
     setErrorDob('');
-    
 
     // STEP 1: Validate mobile
 
-     if (!name || !name.trim()) {
+    if (!name || !name.trim()) {
       setErrorName('Full Name is required');
       console.log('Validation Failed: Full Name missing');
       return;
@@ -37,8 +41,6 @@ const BankAccountInput = ({ navigation }) => {
       console.log('Validation Failed: DOB missing');
       return;
     }
-
-   
 
     // STEP 2: Validate DOB
 
@@ -55,7 +57,7 @@ const BankAccountInput = ({ navigation }) => {
       const headers = await userToken();
       console.log('🔑 TOKEN HEADERS:', headers);
 
-      const response = await axios.post(`${API}financial/investment`, payload, {
+      const response = await axios.post(`${API}financial/bank-account`, payload, {
         headers,
       });
 
@@ -84,7 +86,7 @@ const BankAccountInput = ({ navigation }) => {
 
   return (
     <Wrapper>
-        <PremiumText text="Discover how compatible your bank account number is with your numerological profile" />
+      <PremiumText text="Discover how compatible your bank account number is with your numerological profile" />
       <PremiumText text="Enter your details below to analyze your bank account number compatibility" />
 
       <Number_Input
@@ -111,22 +113,141 @@ const BankAccountInput = ({ navigation }) => {
       />
 
       <Number_Input
-              ref={phoneRef}
-              label="Bank Account Number"
-              type="number"
-              placeholder="Enter your bank account number"
-              onChangeNumber={setPhoneNumber}
-              value={phoneNumber}
-              error={errorPhone}
-              importent={true}
-              max={10}
-            />
+        ref={phoneRef}
+        label="Bank Account Number"
+        type="number"
+        placeholder="Enter your bank account number"
+        onChangeNumber={setPhoneNumber}
+        value={phoneNumber}
+        error={errorPhone}
+        importent={true}
+        max={10}
+      />
 
-      <Button text="Analyze investment" onPress={getData} />
+      <Para
+        style={{ marginVertical: moderateScale(1), fontSize: scale(12) }}
+        text="Enter your complete bank account number (9-18 digits)"
+      />
+
+      <Button text="Analyze Compatibilty" onPress={getData} />
+
+      <View
+        style={{
+          backgroundColor: Colors.bgBlue50,
+          borderRadius: ms(10),
+          borderWidth: 0.5,
+          borderColor: Colors.borderBlue300,
+          marginTop: ms(20),
+          paddingHorizontal: ms(15),
+          justifyContent: 'center',
+          paddingVertical: ms(20),
+        }}
+      >
+        <Text
+          style={{
+            fontSize: fs.m,
+            fontWeight: 700,
+            color: Colors.textBlue700,
+            justifyContent: 'flex-start',
+          }}
+        >
+          What You'll Discover:
+        </Text>
+        {[
+          'How compatible your bank account number is with your life path',
+          'Whether this account supports your financial growth',
+          'Personalized recommendations for better financial alignment',
+          'Alternative account number suggestions if needed',
+        ].map(ele => (
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              width: '90%',
+              paddingTop: ms(5),
+            }}
+            key={ele}
+          >
+            <Icon
+              color={Colors.textBlue700}
+              name="dot-single"
+              size={ms(30)}
+              type="Entypo"
+            />
+            <Text
+              style={{
+                fontSize: fs.sm,
+                fontWeight: 400,
+                color: Colors.textBlue700,
+              }}
+            >
+              {ele}
+            </Text>
+          </View>
+        ))}
+      </View>
+      <TouchableOpacity
+        onPress={() => navigation.navigate('FinancialNumerology')}
+        style={styles.addBtn}
+      >
+        <Text style={styles.addBtnText}>Back to Financial Options</Text>
+      </TouchableOpacity>
     </Wrapper>
   );
 };
 
 export default BankAccountInput;
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  exampleBox: {
+    backgroundColor: '#E8F1FC',
+    padding: ms(12),
+    borderRadius: ms(10),
+    borderWidth: 1,
+    borderColor: '#689af8',
+    elevation: 2,
+    marginTop: ms(15),
+  },
+  exampleTitle: {
+    fontWeight: '700',
+    fontSize: fs.m,
+    color: '#3B5998',
+    lineHeight: 24,
+    marginBottom: ms(8),
+  },
+  exampleTags: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: ms(10),
+    marginBottom: ms(10),
+    justifyContent: 'center',
+  },
+  exampleTag: {
+    backgroundColor: '#fff',
+    padding: ms(10),
+    fontSize: fs.sm,
+    fontWeight: '600',
+    color: '#2B6CB0',
+    width: '45%',
+  },
+  exampleNote: {
+    fontSize: fs.m,
+    //color: '#795548',
+    color: '#2B6CB0',
+    lineHeight: 22,
+    textAlign: 'left',
+  },
+  addBtn: {
+    backgroundColor: '#f0f0f0',
+    padding: moderateScale(10),
+    borderRadius: 8,
+    alignItems: 'center',
+    marginTop: moderateScale(10),
+    justifyContent: 'center',
+  },
+  addBtnText: {
+    color: '#333',
+    fontWeight: '500',
+    fontSize: scale(12),
+  },
+});
