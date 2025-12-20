@@ -90,14 +90,16 @@ const OwnedResult = ({ route, navigation }) => {
 
         {/* CIRCLE BOXES */}
         <View style={styles.circleRow}>
-          <View style={styles.circleBox}>
+            <Circle num={singleDigitSum} title="House Number Value" />
+            <Circle num={destinyNumber} title="Your Destiny Number" />
+          {/* <View style={styles.circleBox}>
             <Circle num={singleDigitSum} />
             <Text style={styles.circleLabel}>House Number Value</Text>
           </View>
           <View style={styles.circleBox}>
             <Circle num={destinyNumber} />
             <Text style={styles.circleLabel}>Your Destiny Number</Text>
-          </View>
+          </View> */}
         </View>
       </View>
 
@@ -253,7 +255,7 @@ const styles = StyleSheet.create({
 
   circleRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-evenly',
     alignItems: 'center',
     marginTop: moderateScale(20),
   },

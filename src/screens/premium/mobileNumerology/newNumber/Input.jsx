@@ -10,6 +10,8 @@ import { userToken } from '../../../../utils/userToken';
 import axios from 'axios';
 import { API } from '@env';
 import { Para } from '../../../../common/TestTag';
+import CommonButton from '../../../../common/commonBtn';
+import GradientButton from '../../../../common/gradientBtn';
 
 const MobileInput1 = ({ navigation }) => {
   //   const [dob, setDob] = useState('');
@@ -208,11 +210,21 @@ const MobileInput1 = ({ navigation }) => {
         text="  Enter your mobile number without country code (+91)"
       />
       {numbers.length < 5 && (
-        <TouchableOpacity onPress={addPhoneField} style={styles.addBtn}>
-          <Text style={styles.addBtnText}>+ Add Another Number</Text>
-        </TouchableOpacity>
+        // <TouchableOpacity onPress={addPhoneField} style={styles.addBtn}>
+        //   <Text style={styles.addBtnText}>+ Add Another Number</Text>
+        // </TouchableOpacity>
+         <CommonButton
+          title="+ Add Another Number"
+          onPress={addPhoneField}
+        />
       )}
-      <Button text="Analyze Numbers" onPress={getData} />
+       <GradientButton
+              text="Analyze Numbers"
+              onPress={getData} 
+              width={'100%'}
+              fontWeight="bold"
+            />
+      {/* <Button text="Analyze Numbers" onPress={getData} /> */}
     </Wrapper>
   );
 };
@@ -225,16 +237,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: moderateScale(10),
     position: 'relative',
-  },
-  addBtn: {
-    backgroundColor: '#f0f0f0',
-    padding: moderateScale(10),
-    borderRadius: 8,
-    alignItems: 'center',
-    marginTop: moderateScale(10),
-  },
-  addBtnText: {
-    color: '#333',
-    fontWeight: '500',
   },
 });

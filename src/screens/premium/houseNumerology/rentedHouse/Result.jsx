@@ -90,14 +90,16 @@ const RentedResult = ({ route, navigation }) => {
 
         {/* CIRCLE BOXES */}
         <View style={styles.circleRow}>
-          <View style={styles.circleBox}>
+          <Circle num={singleDigitSum} title="House Number Value" />
+          <Circle num={psychicNumber}  title="Your Psychic Number" />
+          {/* <View style={styles.circleBox}>
             <Circle num={singleDigitSum} />
             <Text style={styles.circleLabel}>House Number Value</Text>
           </View>
           <View style={styles.circleBox}>
             <Circle num={psychicNumber} />
             <Text style={styles.circleLabel}>Your Psychic Number</Text>
-          </View>
+          </View> */}
         </View>
       </View>
 
@@ -253,7 +255,7 @@ const styles = StyleSheet.create({
 
   circleRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-evenly',
     alignItems: 'center',
     marginTop: moderateScale(20),
   },

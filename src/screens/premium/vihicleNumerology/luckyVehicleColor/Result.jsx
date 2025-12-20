@@ -120,9 +120,10 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
           <H2 text="Lucky Vehicle Colors" style={styles.centerText} />
 
           <View style={styles.circleRow}>
-            <View style={styles.circleBox}>
               <Circle num={''} />
-            </View>
+            {/* <View style={styles.circleBox}>
+              <Circle num={''} />
+            </View> */}
           </View>
           <H2
             text={`We're having trouble loading your color recommendations right now. Please try again later or contact support if the issue persists.`}
@@ -135,10 +136,11 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
             <H2 text="Your Numerological Profile" style={styles.centerText} />
 
             <View style={styles.circleRow}>
-              <View style={styles.circleBox}>
+              <Circle num={psychicNumber} title="Your Psychic Number"/>
+              {/* <View style={styles.circleBox}>
                 <Circle num={psychicNumber} />
                 <Text style={styles.circleLabel}>Your Psychic Number</Text>
-              </View>
+              </View> */}
             </View>
             <H2
               text={`Calculated from your birth date: ${formatDate(

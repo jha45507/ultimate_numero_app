@@ -11,6 +11,8 @@ import { fs } from '../../../../common/fontSize';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import Icon from '../../../../common/icons';
 import GradientInfoBox from '../../../../common/gradientInfoBox';
+import CommonButton from '../../../../common/commonBtn';
+import GradientButton from '../../../../common/gradientBtn';
 
 const MobileNewResult = ({ route, navigation }) => {
   const data = route?.params?.data || [];
@@ -41,15 +43,17 @@ const MobileNewResult = ({ route, navigation }) => {
         <H2 text="Your Numerological Profile" style={styles.centerText} />
 
         {/* CIRCLE BOXES */}
-        <View style={styles.circleRow}>
-          <View style={styles.circleBox}>
+        <View style={[styles.circleRow]}>
+          <Circle num={psychicNumber} title="Your Psychic Number" />
+          <Circle num={destinyNumber} title="Your Destiny Number" />
+          {/* <View style={styles.circleBox}>
             <Circle num={psychicNumber} />
             <Text style={styles.circleLabel}>Your Psychic Number</Text>
           </View>
           <View style={styles.circleBox}>
             <Circle num={destinyNumber} />
             <Text style={styles.circleLabel}>Your Destiny Number</Text>
-          </View>
+          </View> */}
         </View>
       </View>
 
@@ -236,16 +240,17 @@ const MobileNewResult = ({ route, navigation }) => {
         </View>
       )}
 
-      <View style={{ marginTop: moderateScale(20) }}>
-        <TouchableOpacity
+      <View style={{ marginTop: moderateScale(0) }}>
+        <CommonButton
+          title="Try More Numbers"
           onPress={() => navigation.navigate('MobileNewNumber')}
-          style={styles.addBtn}
-        >
-          <Text style={styles.addBtnText}>Try More Numbers</Text>
-        </TouchableOpacity>
-        <Button
-          text="Back to Options"
-          onPress={() => navigation.navigate('MobileNumerology')}
+        />
+        <GradientButton
+        text="Back to Options"
+        onPress={() => navigation.navigate('MobileNumerology')}
+        width={'100%'}
+        fontWeight="bold"
+        fontSize={fs.sl}
         />
       </View>
 
@@ -320,7 +325,7 @@ const styles = StyleSheet.create({
 
   circleRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-evenly',
     alignItems: 'center',
     marginTop: moderateScale(20),
   },
@@ -404,19 +409,6 @@ const styles = StyleSheet.create({
     textAlign: 'justify',
     fontWeight: '500',
     lineHeight: 18,
-  },
-  addBtn: {
-    backgroundColor: '#f0f0f0',
-    padding: moderateScale(10),
-    borderRadius: 8,
-    alignItems: 'center',
-    marginTop: moderateScale(10),
-    justifyContent: 'center',
-  },
-  addBtnText: {
-    color: '#333',
-    fontWeight: '500',
-    fontSize: scale(12),
   },
   greenDot: {
     width: 12,

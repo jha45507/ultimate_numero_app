@@ -88,7 +88,10 @@ const VehicleNumberResult = ({ route, navigation }) => {
 
         {/* CIRCLE BOXES */}
         <View style={styles.circleRow}>
-          <View style={styles.circleBox}>
+          <Circle num={singleDigitSum} title="Vehicle Number Value" />
+          <Circle num={psychicNumber}  title="Your Psychic Number" />
+          <Circle num={destinyNumber} title="Your Destiny Number" />
+          {/* <View style={styles.circleBox}>
             <Circle num={singleDigitSum} />
             <Text style={styles.circleLabel}>Vehicle Number Value</Text>
           </View>
@@ -99,7 +102,7 @@ const VehicleNumberResult = ({ route, navigation }) => {
           <View style={styles.circleBox}>
             <Circle num={destinyNumber} />
             <Text style={styles.circleLabel}>Your Destiny Number</Text>
-          </View>
+          </View> */}
         </View>
       </View>
 

@@ -14,6 +14,7 @@ import CommonCard from '../../../../common/commonCard';
 import GradientButton from '../../../../common/gradientBtn';
 import CommonBox from '../../../../common/commonBox';
 import StatusBox from '../../../../common/statusBox';
+import CommonButton from '../../../../common/commonBtn';
 
 const InvestmentResult = ({ route, navigation }) => {
   const data = route?.params?.data || {};
@@ -46,7 +47,7 @@ const InvestmentResult = ({ route, navigation }) => {
     <Wrapper>
       <GradientInfoBox
         text={`Investment timing analysis for`}
-        highlightText={`${name}$`}
+        highlightText={`${name}`}
         text2={`based on your numerological profile${'\n'}Analysis valid until your next birthday (Age ${chronologicalAge} cycle)`}
       />
 
@@ -72,7 +73,10 @@ const InvestmentResult = ({ route, navigation }) => {
       <CommonCard>
         <H2 text="Your Numerological Profile" />
         <View style={styles.circleRow}>
-          <View style={styles.circleBox}>
+           <Circle num={psychicNumber} title="Psychic Number" />
+           <Circle num={destinyNumber} title="Destiny Number" />
+           <Circle num={mainAge} title="Current Age" />
+          {/* <View style={styles.circleBox}>
             <Circle num={psychicNumber} />
             <Text style={styles.circleLabel}>Psychic Number</Text>
           </View>
@@ -83,7 +87,7 @@ const InvestmentResult = ({ route, navigation }) => {
           <View style={styles.circleBox}>
             <Circle num={mainAge} />
             <Text style={styles.circleLabel}>Current Age</Text>
-          </View>
+          </View> */}
         </View>
       </CommonCard>
 
@@ -176,12 +180,11 @@ const InvestmentResult = ({ route, navigation }) => {
       </CommonBox>
 
       {/* Navigation Section */}
-      <TouchableOpacity
+      <CommonButton
+        title="Analyze Again"
         onPress={() => navigation.navigate('InvestmentInput')}
-        style={styles.addBtn}
-      >
-        <Text style={styles.addBtnText}>Analyze Again</Text>
-      </TouchableOpacity>
+      />
+
       <GradientButton
         text="Back to Financial options"
         onPress={() => navigation.navigate('FinancialNumerology')}
@@ -267,7 +270,7 @@ const styles = StyleSheet.create({
 
   circleRow: {
     flexDirection: 'row',
-    justifyContent: 'space-evenly',
+    justifyContent: 'space-between',
     alignItems: 'center',
     marginTop: moderateScale(20),
   },
@@ -377,19 +380,5 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     lineHeight: 18,
     marginTop: ms(10),
-  },
-  addBtn: {
-    backgroundColor: '#f0f0f0',
-    padding: moderateScale(10),
-    borderRadius: 8,
-    alignItems: 'center',
-    marginTop: moderateScale(20),
-    justifyContent: 'center',
-    marginBottom: 20,
-  },
-  addBtnText: {
-    color: '#333',
-    fontWeight: '500',
-    fontSize: fs.sl,
   },
 });

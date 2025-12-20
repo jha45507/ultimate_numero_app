@@ -183,8 +183,9 @@ export const LinkText = ({ text, text1, onPress }) => {
   );
 };
 
-export const Circle = ({ num, style, style1 }) => {
+export const Circle = ({ num, style, style1,title,titleStyle}) => {
   return (
+     <View style={{ alignItems: 'center' }}>
     <LinearGradient
       colors={[Colors.primary, Colors.secondary]}
       start={{ x: 0, y: 0 }}
@@ -216,6 +217,22 @@ export const Circle = ({ num, style, style1 }) => {
         <Text style={{ fontSize: scale(20), fontWeight: '600' }}>{num}</Text>
       </View>
     </LinearGradient>
+    {title ? (
+        <Text
+          style={{
+            fontSize: fs.s,
+            fontWeight: '500',
+            marginTop: 5,
+            color: Colors.black,
+            width: moderateScale(90),
+            textAlign: 'center',
+            ...titleStyle,
+          }}
+        >
+          {title}
+        </Text>
+      ) : null}
+    </View>
   );
 };
 

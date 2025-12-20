@@ -87,7 +87,10 @@ const MobileExistingResult = ({ route, navigation }) => {
 
         {/* CIRCLE BOXES */}
         <View style={styles.circleRow}>
-          <View style={styles.circleBox}>
+           <Circle num={psychicNumber} title="Psychic Number" />
+           <Circle num={destinyNumber} title="Destiny Number" />
+           <Circle num={singleDigitSum} title="Number's Value" />
+          {/* <View style={styles.circleBox}>
             <Circle num={psychicNumber} />
             <Text style={styles.circleLabel}>Psychic Number</Text>
           </View>
@@ -98,7 +101,7 @@ const MobileExistingResult = ({ route, navigation }) => {
           <View style={styles.circleBox}>
             <Circle num={singleDigitSum} />
             <Text style={styles.circleLabel}>Number's Value</Text>
-          </View>
+          </View> */}
         </View>
       </View>
 

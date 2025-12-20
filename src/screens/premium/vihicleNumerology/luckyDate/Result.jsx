@@ -71,14 +71,16 @@ const LuckyDateResult = ({ route, navigation }) => {
 
         {/* CIRCLE BOXES */}
         <View style={styles.circleRow}>
-          <View style={styles.circleBox}>
+          <Circle num={day} title="Selected Day" />
+          <Circle num={singleDigitDay}  title="Single Digit Value" titleStyle={{width:moderateScale(100)}}/>
+          {/* <View style={styles.circleBox}>
             <Circle num={day} />
             <Text style={styles.circleLabel}>Selected Day</Text>
           </View>
-          <View style={styles.circleBox}>
+          <View style={styles.circleBox}>s
             <Circle num={singleDigitDay} />
             <Text style={styles.circleLabel}>Single Digit Value</Text>
-          </View>
+          </View> */}
         </View>
 
         <View
@@ -98,8 +100,7 @@ const LuckyDateResult = ({ route, navigation }) => {
         </View>
 
         <Text style={styles.topInfoText}>
-          Date: {formatDate(purchaseDate)}
-          {' | '}Day value reduces to: {singleDigitDay}
+          {`Date: ${formatDate(purchaseDate)}${' | '}Day value reduces to: ${singleDigitDay}`}
         </Text>
         <H2
           style={isLuckyDay ? styles.goodInfoText : styles.badInfoText}

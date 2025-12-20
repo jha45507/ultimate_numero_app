@@ -12,22 +12,24 @@ import Icon from '../../../../common/icons';
 import { Para } from '../../../../common/TestTag';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import { Colors } from '../../../../common/color';
+import CommonButton from '../../../../common/commonBtn';
 const BankAccountInput = ({ navigation }) => {
   const [name, setName] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
-  const [phoneNumber, setPhoneNumber] = useState('');
+  const [bankAccountNumber, setBankAccountNumber] = useState('');
   const [errorDob, setErrorDob] = useState('');
   const [errorName, setErrorName] = useState('');
-  const [errorPhone, setErrorPhone] = useState('');
+  const [errorBank, setErrorBank] = useState('');
   const dobRef = useRef(null);
   const nameRef = useRef(null);
-  const phoneRef = useRef(null);
+  const bankRef = useRef(null);
 
   const getData = async () => {
     console.log('---- VALIDATION START ----');
 
     setErrorName('');
     setErrorDob('');
+    setErrorBank('');
 
     // STEP 1: Validate mobile
 
@@ -41,7 +43,23 @@ const BankAccountInput = ({ navigation }) => {
       console.log('Validation Failed: DOB missing');
       return;
     }
+    if (!bankAccountNumber || !bankAccountNumber.trim) {
+      setErrorBank('Bank Account Number is required');
+      console.log('Validation Failed: Bank account number missing');
+      return;
+    }
 
+    const bankAccNumber = bankAccountNumber.trim();
+
+      // if (!/^\d+$/.test(bankAccNumber)) {
+      //   setErrorBank('Bank Account Number must contain only digits');
+      //   return;
+      // }
+
+      if (bankAccNumber.length < 9 || bankAccNumber.length > 18) {
+        setErrorBank('Please enter a valid bank account number (9–18 digits)');
+        return;
+      }
     // STEP 2: Validate DOB
 
     console.log('✔ All validations passed');
@@ -49,6 +67,7 @@ const BankAccountInput = ({ navigation }) => {
     const payload = {
       name: name.replace(/\s+/g, ' ').trim(),
       dateOfBirth: dateOfBirth.apiDate,
+      bankAccountNumber:bankAccNumber.trim(),
     };
 
     console.log('📤 SENDING PAYLOAD:', payload);
@@ -67,13 +86,16 @@ const BankAccountInput = ({ navigation }) => {
         // CLEAR FIELDS AFTER SUCCESS
         setName('');
         setDateOfBirth('');
+        setBankAccountNumber('');
         setErrorDob('');
         setErrorName('');
+        setErrorBank('');
 
         dobRef.current?.blur();
         nameRef.current?.blur();
+        bankRef.current?.blur();
 
-        navigation.navigate('InvestmentResult', {
+        navigation.navigate('BankAccountResult', {
           data: response.data.data,
         });
 
@@ -83,6 +105,8 @@ const BankAccountInput = ({ navigation }) => {
       console.log('API ERROR:', err.response?.data || err.message);
     }
   };
+
+  
 
   return (
     <Wrapper>
@@ -113,15 +137,15 @@ const BankAccountInput = ({ navigation }) => {
       />
 
       <Number_Input
-        ref={phoneRef}
+        ref={bankRef}
         label="Bank Account Number"
         type="number"
         placeholder="Enter your bank account number"
-        onChangeNumber={setPhoneNumber}
-        value={phoneNumber}
-        error={errorPhone}
+        onChangeNumber={setBankAccountNumber}
+        value={bankAccountNumber}
+        error={errorBank}
         importent={true}
-        max={10}
+        max={18}
       />
 
       <Para
@@ -186,12 +210,10 @@ const BankAccountInput = ({ navigation }) => {
           </View>
         ))}
       </View>
-      <TouchableOpacity
+      <CommonButton
+        title="Back to Financial Options"
         onPress={() => navigation.navigate('FinancialNumerology')}
-        style={styles.addBtn}
-      >
-        <Text style={styles.addBtnText}>Back to Financial Options</Text>
-      </TouchableOpacity>
+      />
     </Wrapper>
   );
 };
@@ -236,18 +258,5 @@ const styles = StyleSheet.create({
     color: '#2B6CB0',
     lineHeight: 22,
     textAlign: 'left',
-  },
-  addBtn: {
-    backgroundColor: '#f0f0f0',
-    padding: moderateScale(10),
-    borderRadius: 8,
-    alignItems: 'center',
-    marginTop: moderateScale(10),
-    justifyContent: 'center',
-  },
-  addBtnText: {
-    color: '#333',
-    fontWeight: '500',
-    fontSize: scale(12),
   },
 });

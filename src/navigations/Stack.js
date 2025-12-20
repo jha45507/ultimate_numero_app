@@ -97,6 +97,7 @@ import InvestmentResult from '../screens/premium/FinancialNumerology/Investment/
 import HealthNumerologyInput from '../screens/premium/healthNumerology/Input';
 import HealthNumerologyResult from '../screens/premium/healthNumerology/Result';
 import RemedyForWealthResult from '../screens/premium/FinancialNumerology/remedyForWealth.js/Result';
+import BankAccountResult from '../screens/premium/FinancialNumerology/BankAccountNumber/Result';
 //import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
 
@@ -655,11 +656,11 @@ const Stack = () => {
               name="InvestmentResult"
               component={InvestmentResult}
             />
-            {/* <StackNavigation.Screen
-              options={{ title: 'Lucky Vehicle Colors' }}
-              name="LuckyVehicleColorResult"
-              component={LuckyVehicleColorResult}
-            /> */}
+            <StackNavigation.Screen
+              options={{ title: 'Bank Account Analysis Results' }}
+              name="BankAccountResult"
+              component={BankAccountResult}
+            />
             <StackNavigation.Screen
               options={{ title: 'Remedies for Wealth' }}
               name="RemedyForWealthResult"

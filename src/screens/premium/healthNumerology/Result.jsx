@@ -13,6 +13,7 @@ import CommonBox from '../../../common/commonBox';
 import CommonCard from '../../../common/commonCard';
 import HealthCard from '../../../common/healthCard';
 import Icon from '../../../common/icons';
+import CommonButton from '../../../common/commonBtn';
 
 const HealthNumerologyResult = ({ route, navigation }) => {
   const data = route?.params?.data || {};
@@ -56,10 +57,11 @@ const HealthNumerologyResult = ({ route, navigation }) => {
 
         {/* CIRCLE BOXES */}
         <View style={styles.circleRow}>
-          <View style={styles.circleBox}>
+          <Circle num={psychicNumber} title={"Psychic Number"}/>
+          {/* <View style={styles.circleBox}>
             <Circle num={psychicNumber} />
             <Text style={styles.circleLabel}>Psychic Number</Text>
-          </View>
+          </View> */}
         </View>
 
         <H2
@@ -160,12 +162,11 @@ const HealthNumerologyResult = ({ route, navigation }) => {
       )}
 
       {/* Action Buttons */}
-      <TouchableOpacity
-        onPress={() => navigation.navigate('HealthNumerologyInput')}
-        style={styles.addBtn}
-      >
-        <Text style={styles.addBtnText}>Analyze Another Person</Text>
-      </TouchableOpacity>
+      <CommonButton
+          title="Analyze Another Person"
+          onPress={() => navigation.navigate('HealthNumerologyInput')}
+      />
+
       <GradientButton
         text="Explore More Insights"
         onPress={() => navigation.navigate('HomeScreen')}
@@ -241,20 +242,5 @@ const styles = StyleSheet.create({
     fontSize: fs.s,
     fontWeight: '500',
     marginTop: 5,
-  },
-
-  addBtn: {
-    backgroundColor: '#f0f0f0',
-    padding: moderateScale(10),
-    borderRadius: 8,
-    alignItems: 'center',
-    marginTop: moderateScale(20),
-    justifyContent: 'center',
-    marginBottom: 20,
-  },
-  addBtnText: {
-    color: '#333',
-    fontWeight: '500',
-    fontSize: fs.sl,
   },
 });

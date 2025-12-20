@@ -448,6 +448,7 @@ const handleLaunchGallery = async () => {
                         <View style={{flexDirection:'row',marginTop:ms(5)}}>
                         <GradientButton
                             text="Edit"
+                            fontSize={16}
                             width={85}
                             onPress={() => setEditMode(true)}
                             icon={{ type: 'Entypo', name: 'edit', }}
@@ -457,6 +458,7 @@ const handleLaunchGallery = async () => {
                     <View style={{ flexDirection: 'row', marginTop: ms(5), }}>
                         <GradientButton
                             text="Cancel"
+                            fontSize={16}
                             onPress={() => {
                                 setEditMode(false);
                                 setFieldErrors({});
@@ -466,6 +468,7 @@ const handleLaunchGallery = async () => {
                             />
                             <GradientButton
                             text="Update"
+                            fontSize={16}
                             onPress={saveInfo}
                             icon={{ type: 'MaterialIcons', name: 'save', }}
                             />
