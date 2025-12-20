@@ -30,7 +30,7 @@ import MerriageNumerology from '../screens/premium/merriageNumerology/MerriageNu
 import BusinessNemerology from '../screens/premium/bussinessNumerology/BusinessNemerology';
 import FinancialNumerology from '../screens/premium/FinancialNumerology/FinancialNumerology';
 import HealthNumerology from '../screens/premium/healthNumerology/HealthNumerology';
-import Vastu from '../screens/premium/vastu/Vastu';
+import Vastu from '../screens/premium/vastu/vastu';
 import DateOfBirth from '../screens/premium/childNumerology/DateOfBirth';
 import ResultOfDateOfBirth from '../screens/premium/childNumerology/result/ResultOfDateOfBirth';
 import Alphabets from '../screens/premium/childNumerology/Alphabets';
@@ -98,6 +98,7 @@ import HealthNumerologyInput from '../screens/premium/healthNumerology/Input';
 import HealthNumerologyResult from '../screens/premium/healthNumerology/Result';
 import RemedyForWealthResult from '../screens/premium/FinancialNumerology/remedyForWealth.js/Result';
 import BankAccountResult from '../screens/premium/FinancialNumerology/BankAccountNumber/Result';
+import VastuOptions from '../screens/premium/vastu/vastuOptions';
 //import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
 
@@ -269,9 +270,14 @@ const Stack = () => {
             /> */}
 
             <StackNavigation.Screen
-              options={{ title: 'Vastu' }}
+              options={{ title: 'Vastu Options' }}
               name="Vastu"
               component={Vastu}
+            />
+            <StackNavigation.Screen
+              options={{ title: 'Vastu Numerology' }}
+              name="VastuOptions"
+              component={VastuOptions}
             />
           </>
 
