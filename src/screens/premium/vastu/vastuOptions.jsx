@@ -1,80 +1,91 @@
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-
-// const VastuOptions = () => {
-//     return (
-//         <View>
-//             <Text style={{justifyContent:'center',alignItems:"center"}}>VastuOptions</Text>
-//         </View>
-//     )
-// }
-
-// export default VastuOptions
-
-// const styles = StyleSheet.create({})
-
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import React, { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import React, { useState, useEffect, useMemo } from 'react';
 import Wrapper from '../../Wrapper';
 import { PremiumText } from '../../../common/input';
 import { Colors } from '../../../common/color';
 import { H2 } from '../../../common/TestTag';
 import { moderateScale, ms } from 'react-native-size-matters';
-import CategoryCard from './Common/categoryCard';
-import VastuListCard from './Common/vastuListCard';
-import { useSelector } from 'react-redux';
-import { selectNumeroInsights } from '../../../store/numeroInsightsSlice';
 import { useRoute, useNavigation } from '@react-navigation/native';
+import DropDownPicker from 'react-native-dropdown-picker';
+import { fs } from '../../../common/fontSize';
+import CommonBox from '../../../common/commonBox';
+import Icon from '../../../common/icons';
 
 const VastuOptions = ({ navigation }) => {
   const route = useRoute();
   const [selectedOption, setSelectedOption] = useState('');
   const [selectedEntry, setSelectedEntry] = useState(null);
+  const [open, setOpen] = useState(false);
+  const [items, setItems] = useState([]);
 
   //    const { entries = [], category = 'Vastu Category' } = location.state || {};
   //const { entries = [], category = 'Vastu Category' } = route.data || {};
-  const { entries = [], category = 'Vastu Category', locationType } =
-    route.params || {};
+  const {
+    entries = [],
+    category = 'Vastu Category',
+    locationType,
+  } = route.params || {};
   const tag = entries[0]?.tag || '';
 
   // Get unique options from entries
-  const uniqueOptions = [...new Set(entries.map(entry => entry.option))].filter(
-    Boolean,
-  );
+  // const uniqueOptions = [...new Set(entries.map(entry => entry.option))].filter(
+  //   Boolean,
+  // );
 
-  console.log('Entries:', entries);
+  const uniqueOptions = useMemo(() => {
+    return [...new Set(entries.map(entry => entry.option))].filter(Boolean);
+  }, [entries]);
 
-  const handleOptionChange = e => {
-    const option = e.target.value;
-    setSelectedOption(option);
+  useEffect(() => {
+    setItems(uniqueOptions.map(o => ({ label: o, value: o })));
+  }, [uniqueOptions]);
 
-    if (option) {
-      // Find the entry for this option
-      const optionEntry = entries.find(entry => entry.option === option);
+  // when selectedOption changes, update selectedEntry
+  useEffect(() => {
+    if (selectedOption) {
+      const optionEntry = entries.find(
+        entry => entry.option === selectedOption,
+      );
       setSelectedEntry(optionEntry || null);
     } else {
       setSelectedEntry(null);
     }
-  };
+  }, [selectedOption, entries]);
 
-  const goBack = () => {
-    navigate('/vastu');
-  };
+  console.log('Entries:', entries);
 
   const renderArrayAsPoints = items => {
     if (!items) return null;
     if (Array.isArray(items)) {
-      return (
-        <ul className="list-none list-inside space-y-2">
-          {items.map((item, index) => (
-            <li key={index} className="para-sm text-gray-600">
-              -{item}
-            </li>
-          ))}
-        </ul>
-      );
+      return items.map((item, index) => (
+        <View
+          style={{
+            flexDirection: 'row',
+            //alignItems: 'center',
+            width: '90%',
+            paddingTop: ms(10),
+          }}
+          key={index}
+        >
+          <Icon
+            color={Colors.heading}
+            name="dot-single"
+            size={ms(30)}
+            type="Entypo"
+          />
+          <Text
+            style={{
+              fontSize: fs.sm,
+              fontWeight: 400,
+              color: Colors.text,
+            }}
+          >
+            {item}
+          </Text>
+        </View>
+      ));
     } else {
-      return <p className="para-sm text-gray-600">{items}</p>;
+      return <H2 key={index} text={items} style={{ color: Colors.text }} />;
     }
   };
 
@@ -90,71 +101,93 @@ const VastuOptions = ({ navigation }) => {
     <Wrapper>
       <PremiumText text={camelCaseToTitle(category)} />
 
-      <H2 text={camelCaseToTitle(category)} style={{ color: Colors.black }} />
-
       <H2
-        text={` Select an option to get specific Vastu guidance for your ${category.toLowerCase()}.`}
-        style={{ color: Colors.text }}
+        text={`Select an option to get specific Vastu guidance for your ${camelCaseToTitle(
+          category,
+        )}.`}
+        style={{ color: Colors.text, paddingTop: ms(10), fontWeight: '500' }}
       />
 
-      {/* Step 1: Select space */}
+      {/* Dropdown for Option Selection */}
       <>
-        {/* {/* <H2 text="Step 1 · Choose a space" style={{ color: Colors.text }} /> */}
-        {/* <View style={styles.container}>
-          {['home', 'office'].map(space => {
-            const isSelected = selectedSpace === space;
-            const hasCategories = (categoriesBySpace[space] ?? []).length > 0;
-            return (
-              <CategoryCard
-                key={space}
-                title={camelCaseToTitle(space)}
-                selectedBorderColor={
-                  isSelected ? Colors.borderBlue300 : '#E5E7EB'
-                }
-                selectedBorderWidth={isSelected ? '2' : '1.5'}
-                subtitle={
-                  hasCategories
-                    ? `View ${categoriesBySpace[space].length} Vastu categories`
-                    : 'No insights available'
-                }
-                selectedSpace={selectedSpace === space}
-                onPress={() => hasCategories && setSelectedSpace(space)}
-              />
-            );
-          })}
-        </View>  */}
-      </>
-      {/* Step 2: Show categories */}
-      <>
-        {/* <H2
-          text="Step 2 · Explore categories"
+        <H2
+          text={`Select ${camelCaseToTitle(tag)}`}
           style={{ color: Colors.text, paddingTop: ms(20) }}
         />
-        {selectedSpace && selectedCategories.length === 0 && (
-          <H2
-            text="Insights for the selected space are not available at the moment. Please choose a different option."
-            style={{ color: Colors.text, paddingTop: ms(20) }}
-          />
-        )}
 
-        {selectedCategories.length > 0 && (
-          <View style={{ paddingTop: ms(15) }}>
-            {selectedCategories.map((categoryData, index) => (
-              <VastuListCard
-                key={`${selectedSpace}-${categoryData?.category ?? index}`}
-                title={
-                  camelCaseToTitle(categoryData?.category) || 'Vastu Category'
-                }
-                subtitle="Tap to explore details"
-                leftText={
-                  categoryData?.category?.charAt(0)?.toUpperCase() || 'V'
-                }
-                onPress={() => handleCategoryClick(categoryData)}
-              />
-            ))}
-          </View>
-        )} */}
+        <View style={[styles.dropdownWrapper, { zIndex: 1000 }]}>
+          <DropDownPicker
+            open={open}
+            value={selectedOption}
+            items={items}
+            setOpen={setOpen}
+            setValue={setSelectedOption}
+            setItems={setItems}
+            placeholder={`Choose a ${camelCaseToTitle(tag)}`}
+            style={styles.dropdown}
+            dropDownContainerStyle={styles.dropDownContainer}
+            textStyle={styles.text}
+            listMode="SCROLLVIEW"
+          />
+        </View>
       </>
+
+      {uniqueOptions.length === 0 && (
+        <H2
+          text={'No options available for this category.'}
+          style={{
+            color: Colors.text,
+            textAlign: 'center',
+            paddingTop: ms(10),
+            fontWeight: '500',
+          }}
+        />
+      )}
+
+      {/* Details Section */}
+
+      {selectedEntry ? (
+        <View style={{ marginTop: ms(10) }}>
+          <H2 text={selectedEntry.title} style={{ paddingTop: ms(10) }} />
+          <H2
+            text={`Direction: ${selectedEntry.option}`}
+            style={{ color: Colors.text, paddingTop: ms(10), fontSize: fs.sm }}
+          />
+
+          <H2
+            text={selectedEntry.remark}
+            style={{
+              color: Colors.text,
+              marginTop: ms(5),
+              fontWeight: '500',
+              fontSize: fs.sm,
+            }}
+          />
+
+          {selectedEntry.description ? (
+            <H2
+              text={selectedEntry.description}
+              style={{
+                color: Colors.text,
+                marginTop: ms(10),
+                fontWeight: '500',
+                fontSize: fs.sm,
+                textAlign: 'justify',
+              }}
+            />
+          ) : null}
+
+          <CommonBox heading={'Issues'}>
+            {renderArrayAsPoints(selectedEntry.issues)}
+          </CommonBox>
+
+          <CommonBox heading={'Remedies'}>
+            {renderArrayAsPoints(selectedEntry.remedies)}
+          </CommonBox>
+
+          {/* {renderArrayAsPoints(selectedEntry.points)} */}
+        </View>
+      ) : null}
     </Wrapper>
   );
 };
@@ -166,5 +199,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingTop: ms(20),
     justifyContent: 'space-between',
+  },
+  dropdownWrapper: {
+    width: '100%',
+    marginTop: ms(12),
+  },
+  dropdown: {
+    borderColor: '#D1D5DB', // gray-300
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    backgroundColor: '#fff',
+    height: moderateScale(44),
+  },
+  dropDownContainer: {
+    borderColor: '#D1D5DB',
+    borderRadius: 8,
+    backgroundColor: '#fff',
+  },
+  text: {
+    fontSize: 14,
+    color: Colors.text,
   },
 });
