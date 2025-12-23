@@ -21,8 +21,8 @@ import Driving from '../screens/free/Driving';
 import { fs } from '../common/fontSize';
 import ChildNumerology from '../screens/premium/childNumerology/ChildNumerology';
 import LuckyName from '../screens/premium/luckyName/LuckyName';
-import NameCorrection from '../screens/premium/nameCorrection/NameCorrection';
-import CareerGuidance from '../screens/premium/careerGuidance/CareerGuidance';
+import NameCorrection from '../screens/premium/nameCorrection/Input';
+//import CareerGuidance from '../screens/premium/careerGuidance/CareerGuidance';
 import MobileNumerology from '../screens/premium/mobileNumerology/MobileNumerology';
 import HouseNumerology from '../screens/premium/houseNumerology/HouseNumerology';
 import VehicleNumerology from '../screens/premium/vihicleNumerology/VehicleNumerology';
@@ -99,6 +99,10 @@ import HealthNumerologyResult from '../screens/premium/healthNumerology/Result';
 import RemedyForWealthResult from '../screens/premium/FinancialNumerology/remedyForWealth.js/Result';
 import BankAccountResult from '../screens/premium/FinancialNumerology/BankAccountNumber/Result';
 import VastuOptions from '../screens/premium/vastu/vastuOptions';
+import NameCorrectionInput from '../screens/premium/nameCorrection/Input';
+import NameCorrectionResult from '../screens/premium/nameCorrection/Result';
+import CareerGuidanceInput from '../screens/premium/careerGuidance/Input';
+import CareerGuidanceResult from '../screens/premium/careerGuidance/Result';
 //import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
 
@@ -221,11 +225,11 @@ const Stack = () => {
               component={NameCorrection}
             />
 
-            <StackNavigation.Screen
+            {/* <StackNavigation.Screen
               options={{ title: 'Career GUidance' }}
               name="CareerGyidance"
               component={CareerGuidance}
-            />
+            /> */}
 
             <StackNavigation.Screen
               options={{ title: 'Mobile Number Analysis' }}
@@ -675,7 +679,7 @@ const Stack = () => {
           </>
 
           <>
-          {/* Health Numerology Result */}
+          {/* Health Numerology Input */}
            <StackNavigation.Screen
               options={{ title: 'Health Numerology Analysis' }}
               name="HealthNumerologyInput"
@@ -688,6 +692,38 @@ const Stack = () => {
               component={HealthNumerologyResult}
             />
           </>
+
+          <>
+          {/* Name Correction Numerology Input */}
+           <StackNavigation.Screen
+              options={{ title: 'Name Correction' }}
+              name="NameCorrectionInput"
+              component={NameCorrectionInput}
+            />
+          {/* Name Correction Numerology Result */}
+             <StackNavigation.Screen
+              options={{ title: 'Name Correction Results' }}
+              name="NameCorrectionResult"
+              component={NameCorrectionResult}
+            />
+          </>
+
+          <>
+          {/* Name Correction Numerology Input */}
+           <StackNavigation.Screen
+              options={{ title: 'Career Guidance' }}
+              name="CareerGuidanceInput"
+              component={CareerGuidanceInput}
+            />
+          {/* Name Correction Numerology Result */}
+             <StackNavigation.Screen
+              options={{ title: 'Career Guidance Results' }}
+              name="CareerGuidanceResult"
+              component={CareerGuidanceResult}
+            />
+          </>
+
+
         </>
       ) : (
         <StackNavigation.Screen

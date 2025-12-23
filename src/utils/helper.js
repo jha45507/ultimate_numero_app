@@ -58,7 +58,7 @@ export const generateNumberRange = (numberArray, limit) => {
     }
 
 
-    numbers.sort((a, b) => a - b);
+    numbers.sort((a, b) => a - b)
 
 
     // Return the unique numbers as an array

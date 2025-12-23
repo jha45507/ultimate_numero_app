@@ -120,7 +120,7 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
           <H2 text="Lucky Vehicle Colors" style={styles.centerText} />
 
           <View style={styles.circleRow}>
-              <Circle num={''} />
+            <Circle num={''} />
             {/* <View style={styles.circleBox}>
               <Circle num={''} />
             </View> */}
@@ -136,7 +136,7 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
             <H2 text="Your Numerological Profile" style={styles.centerText} />
 
             <View style={styles.circleRow}>
-              <Circle num={psychicNumber} title="Your Psychic Number"/>
+              <Circle num={psychicNumber} title="Your Psychic Number" />
               {/* <View style={styles.circleBox}>
                 <Circle num={psychicNumber} />
                 <Text style={styles.circleLabel}>Your Psychic Number</Text>
@@ -321,19 +321,85 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
               <H2
                 style={{
                   color: Colors.textRed700,
-                  textAlign: 'center',
+                  textAlign: 'left',
                   fontSize: ms(12),
                   fontWeight: '400',
                 }}
-                text="Choose your primary lucky color for maximum positive energy and protection during your travels."
+                text="These colors may not align well with your energy and should be avoided if possible"
               />
+
+              {luckyColors.avoid.map((color, index) => (
+                <CommonCard backgroundColor={Colors.bgRed100}>
+                  <View
+                    key={index}
+                    style={{ alignItems: 'center', marginTop: ms(20) }}
+                  >
+                    {/* Main Color Circle */}
+                    <View
+                      style={[
+                        styles.mainCircle,
+                        getColorStyle(color), // should return a style object
+                        color === 'White' && styles.whiteBorder,
+                      ]}
+                    />
+
+                    {/* Heading */}
+                    <Text
+                      style={[styles.heading, { color: Colors.textRed800 }]}
+                    >
+                      All shades of {color}
+                    </Text>
+
+                    {/* Color Shades */}
+                    <View style={styles.shadeRow}>
+                      {getColorShades(color)
+                        .slice(0, 4)
+                        .map((shade, shadeIndex) => {
+                          const isLight =
+                            shade === '#FFFFFF' ||
+                            shade === '#FAFAFA' ||
+                            shade === '#F5F5F4';
+
+                          return (
+                            <View
+                              key={shadeIndex}
+                              style={[
+                                styles.shadeBox,
+                                { backgroundColor: shade },
+                                isLight && styles.lightBorder,
+                              ]}
+                            />
+                          );
+                        })}
+                    </View>
+
+                    {/* Description */}
+                    <Text
+                      style={[
+                        styles.subText,
+                        { color: Colors.textRed700 },
+                      ]}
+                    >
+                      Avoid
+                    </Text>
+                    <Text
+                      style={[
+                        styles.subText,
+                        { color: Colors.textRed700 },
+                      ]}
+                    >
+                      {`It's recommended to avoid all variations of ${color.toLowerCase()}`}
+                    </Text>
+                  </View>
+                </CommonCard>
+              ))}
             </CommonBox>
           )}
 
           {/* Recommendations */}
           <CommonBox heading="Color Recommendations">
             <CommonCard backgroundColor={Colors.bgBlue100}>
-              <H2 text="Best Practice:" style={{color:Colors.textBlue700}}/>
+              <H2 text="Best Practice:" style={{ color: Colors.textBlue700 }} />
               <H2
                 style={{
                   color: Colors.textBlue700,
@@ -562,11 +628,12 @@ const styles = StyleSheet.create({
     height: 64,
     borderRadius: 32,
     marginBottom: 12,
+    opacity:0.7,
     elevation: 4, // shadow (Android)
     shadowColor: '#000', // shadow (iOS)
     shadowOpacity: 0.2,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 1,
+    //shadowOffset: { width: 0, height: 2 },
   },
 
   whiteBorder: {
@@ -593,6 +660,7 @@ const styles = StyleSheet.create({
     height: 16,
     borderRadius: 4,
     marginHorizontal: 4,
+    opacity:0.7
   },
 
   lightBorder: {

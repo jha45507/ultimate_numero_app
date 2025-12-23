@@ -72,6 +72,7 @@ const HealthNumerologyInput = ({ navigation }) => {
     console.log('📤 SENDING PAYLOAD:', payload);
 
     try {
+
       const headers = await userToken();
       console.log('🔑 TOKEN HEADERS:', headers);
 

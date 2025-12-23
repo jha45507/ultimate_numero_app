@@ -82,13 +82,23 @@ const Services = ({ navigation }) => {
                                         source={numbers}
                                         text={`Lucky name`}
                                     />
-                                    <ScreenButton
+                                    {/* <ScreenButton
                                         onPress={() => navigation.navigate('NameCorrection')}
                                         source={dates}
                                         text={`Name Correction`}
                                     />
                                     <ScreenButton
                                         onPress={() => navigation.navigate('CareerGyidance')}
+                                        source={losu1}
+                                        text={`Career Guidance`}
+                                    /> */}
+                                     <ScreenButton
+                                        onPress={() => navigation.navigate('NameCorrectionInput')}
+                                        source={dates}
+                                        text={`Name Correction`}
+                                    />
+                                    <ScreenButton
+                                        onPress={() => navigation.navigate('CareerGuidanceInput')}
                                         source={losu1}
                                         text={`Career Guidance`}
                                     />
