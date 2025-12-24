@@ -436,6 +436,7 @@ export const PremiumForm = ({ data, onPress, process }) => {
           editable={ele.editable}
           onlyFutureDate={ele.onlyFutureDate}
           max={ele.max}
+          ref={ele.ref}
         />
       )}
       {process ? <Loading /> : <Button text="Submit" onPress={onPress} />}

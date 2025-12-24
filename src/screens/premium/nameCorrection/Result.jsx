@@ -35,13 +35,6 @@ const NameCorrectionResult = ({ route }) => {
     return date.toLocaleDateString('en-GB', options);
   };
 
-  // ✅ Make sure findAddedLetters is a function, not a boolean
-  // const findAddedLetters =
-  //     typeof data?.findAddedLetters === 'function'
-  //         ? data.findAddedLetters
-  //         : () => ({});
-
-  // if (isCompatible || Object.keys(suggestions).length === 0) return null;
 
   return (
     <Wrapper>
@@ -65,13 +58,13 @@ const NameCorrectionResult = ({ route }) => {
         {isCompatible ? (
           <CommonCard backgroundColor={Colors.bgGreen50}>
             <H2 text={name} style={{ color: Colors.textGreen800 }} />
-            <H2
+            <Para
               style={{
                 color: Colors.textGreen700,
-                textAlign: 'justify',
-                fontSize: 15,
-                fontWeight: '400',
-                marginTop: ms(10),
+                // textAlign: 'justify',
+                // fontSize: 15,
+                fontWeight: '600',
+                // marginTop: ms(10),
               }}
               text={`Congratulations! Your name is perfectly compatible with your date of birth.`}
             />
@@ -84,13 +77,12 @@ const NameCorrectionResult = ({ route }) => {
                   text={` Although name vibrate nicely with your Psychic number and Destiny Number , the first alphabet of your name does not vibrate nicely with your psychic number. Hence, it might bring some struggle in your life.`}
                 />
               ) : (
-                <H2
+                <Para
                   style={{
                     color: Colors.textGreen700,
                     textAlign: 'justify',
                     fontSize: 15,
                     fontWeight: '400',
-                    marginTop: ms(10),
                   }}
                   text={`Your name vibrates harmoniously with both your psychic and destiny numbers, creating a balanced energy flow throughout your life.`}
                 />
@@ -100,13 +92,12 @@ const NameCorrectionResult = ({ route }) => {
         ) : (
           <CommonCard backgroundColor={Colors.bgOrange50}>
             <H2 text={name} style={{ color: Colors.textOrange600 }} />
-            <H2
+            <Para
               style={{
                 color: Colors.textOrange500,
                 textAlign: 'justify',
                 fontSize: 15,
                 fontWeight: '400',
-                marginTop: ms(10),
               }}
               text={`Your name is not fully aligned with your numerological profile.\n\nThis misalignment may be causing subtle blockages or challenges in your life path. Consider the correction suggestions below.`}
             />
@@ -117,13 +108,10 @@ const NameCorrectionResult = ({ route }) => {
       {/* Suggestions Section */}
       {!isCompatible && Object.keys(suggestions).length > 0 && (
         <CommonBox heading={'Name Correction Suggestions'}>
-          <H2
+          <Para
             style={{
-              color: Colors.text,
               textAlign: 'justify',
-              fontSize: 15,
               fontWeight: '500',
-              marginTop: ms(10),
             }}
             text={`Consider these name variations that better align with your numerological profile:`}
           />
@@ -184,13 +172,10 @@ const NameCorrectionResult = ({ route }) => {
             </View>
           ))}
 
-          <H2
+          <Para
             style={{
-              color: Colors.text,
-              textAlign: 'left',
-              fontSize: 15,
+              textAlign: 'justify',
               fontWeight: '500',
-              marginTop: ms(10),
             }}
             text={`These suggestions maintain the essence of your original name while creating better numerological harmony.`}
           />

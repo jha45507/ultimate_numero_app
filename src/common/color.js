@@ -47,7 +47,9 @@ export const Colors = {
   textBlue700:"#1d4ed8",
 
   textOrange600:"#ea580c",
-  textOrange500:"#f97316"
+  textOrange500:"#f97316",
+
+  textGreen500:"#22c55e",
 
 
 //  greenBorder: {

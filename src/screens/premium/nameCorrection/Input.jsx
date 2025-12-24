@@ -13,8 +13,6 @@ const NameCorrectionInput = ({ navigation }) => {
   const [errorName, setErrorName] = useState('');
   const dobRef = useRef(null);
   const nameRef = useRef(null);
-  // const [error, setError] = useState();
-  // const [error1, setError1] = useState();
 
   const getData = async () => {
     console.log('---- VALIDATION START ----');
@@ -45,8 +43,6 @@ const NameCorrectionInput = ({ navigation }) => {
     };
 
     console.log('📤 SENDING PAYLOAD:', payload);
-    // if (!dob) return setError("date of birth is required")
-    // if (!name) return setError1("Name is required")
 
     try {
       const response = await axios.post(API + 'name/correction', payload);
@@ -87,17 +83,17 @@ const NameCorrectionInput = ({ navigation }) => {
             error: errorDob,
             max: true,
             importent: true,
-            ref: { dobRef },
+            ref: dobRef,
           },
           {
             label: 'Current Name',
-            placeholder: 'Enter Your Full Name',
+            placeholder: 'Enter Your Current Name',
             value: name,
             type: 'text',
             state: setName,
             error: errorName,
             importent: true,
-            ref: { nameRef },
+            ref: nameRef,
           },
         ]}
         onPress={getData}

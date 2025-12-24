@@ -98,7 +98,7 @@ const Services = ({ navigation }) => {
                                         text={`Name Correction`}
                                     />
                                     <ScreenButton
-                                        onPress={() => navigation.navigate('CareerGuidanceInput')}
+                                        onPress={() => navigation.navigate('CareerGuidanceResult')}
                                         source={losu1}
                                         text={`Career Guidance`}
                                     />

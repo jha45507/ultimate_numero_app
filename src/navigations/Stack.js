@@ -29,7 +29,7 @@ import VehicleNumerology from '../screens/premium/vihicleNumerology/VehicleNumer
 import MerriageNumerology from '../screens/premium/merriageNumerology/MerriageNumerology';
 import BusinessNemerology from '../screens/premium/bussinessNumerology/BusinessNemerology';
 import FinancialNumerology from '../screens/premium/FinancialNumerology/FinancialNumerology';
-import HealthNumerology from '../screens/premium/healthNumerology/HealthNumerology';
+//import HealthNumerology from '../screens/premium/healthNumerology/HealthNumerology';
 import Vastu from '../screens/premium/vastu/vastu';
 import DateOfBirth from '../screens/premium/childNumerology/DateOfBirth';
 import ResultOfDateOfBirth from '../screens/premium/childNumerology/result/ResultOfDateOfBirth';
@@ -101,7 +101,7 @@ import BankAccountResult from '../screens/premium/FinancialNumerology/BankAccoun
 import VastuOptions from '../screens/premium/vastu/vastuOptions';
 import NameCorrectionInput from '../screens/premium/nameCorrection/Input';
 import NameCorrectionResult from '../screens/premium/nameCorrection/Result';
-import CareerGuidanceInput from '../screens/premium/careerGuidance/Input';
+//import CareerGuidanceInput from '../screens/premium/careerGuidance/Input';
 import CareerGuidanceResult from '../screens/premium/careerGuidance/Result';
 //import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
@@ -710,11 +710,11 @@ const Stack = () => {
 
           <>
           {/* Name Correction Numerology Input */}
-           <StackNavigation.Screen
+           {/* <StackNavigation.Screen
               options={{ title: 'Career Guidance' }}
               name="CareerGuidanceInput"
               component={CareerGuidanceInput}
-            />
+            /> */}
           {/* Name Correction Numerology Result */}
              <StackNavigation.Screen
               options={{ title: 'Career Guidance Results' }}
