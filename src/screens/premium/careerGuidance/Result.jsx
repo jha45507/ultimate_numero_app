@@ -114,7 +114,8 @@ const CareerGuidanceResult = () => {
               ></View>
               <H2
                 text={career}
-                style={{ color: Colors.textGreen700, fontSize: fs.sm }}
+                // style={{ color: Colors.textGreen700, fontSize: fs.sm }}
+                style={{ color: Colors.textGreen800, fontSize: fs.sm,fontWeight:'700' }}
               />
             </View>
             <Para

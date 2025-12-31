@@ -97,6 +97,7 @@ const NameCorrectionInput = ({ navigation }) => {
           },
         ]}
         onPress={getData}
+        buttonText='Check Name Compatibility'
         process={loading}
       />
     </Wrapper>

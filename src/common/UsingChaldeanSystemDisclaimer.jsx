@@ -4,6 +4,7 @@ import { moderateScale, ms, scale } from 'react-native-size-matters';
 import { H2, Para } from './TestTag';
 import { fs } from './fontSize';
 import Icon from './icons';
+import { Colors } from './color';
 
 const UsingChaldeanSystemDisclaimer = () => {
   return (
@@ -296,10 +297,11 @@ export const Warning = ({
   );
 };
 
-export const LuckyAndAvoid = ({ h, i, t, c }) => {
+export const LuckyAndAvoid = ({ h, i, t, c,hc }) => {
+  const headingColor = hc ? hc : Colors.heading; 
   return (
     <View style={{}}>
-      <H2 text={h} />
+      <H2 text={h} style={{ color: headingColor }} />
       {t.map(ele => (
         <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
           <Text style={{ color: c, fontWeight: '900', fontSize: fs.m }}>

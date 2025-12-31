@@ -6,7 +6,7 @@ import { Colors } from './color';
 const CommonBox = ({
   heading,
   children,
-  borderColor = Colors.borderGray300,
+  borderColor = Colors.borderGray200,
   backgroundColor = Colors.white,
   containerStyle,
   titleStyle,
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     padding: ms(15),
     marginTop: ms(20),
     borderRadius: ms(5),
-    borderWidth: 0.5,
+    borderWidth: 1,
   },
   heading: {
     fontSize: ms(16),

@@ -24,6 +24,7 @@ export const Colors = {
   
   bgGray50:"#f9fafb",
   borderGray300:"#d1d5db",
+  borderGray200:"#e5e7eb",
 
   bgOrange50:"#fff7ed",
   borderOrange300:"#fdba74",
@@ -50,6 +51,9 @@ export const Colors = {
   textOrange500:"#f97316",
 
   textGreen500:"#22c55e",
+  textGreen600:"#16a34a",
+
+
 
 
 //  greenBorder: {

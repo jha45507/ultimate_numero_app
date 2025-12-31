@@ -420,7 +420,7 @@ export const PremiumText = ({ text }) => {
 //   )
 // }
 
-export const PremiumForm = ({ data, onPress, process }) => {
+export const PremiumForm = ({ data, onPress, process,buttonText = 'Submit', }) => {
   return (
     <View style={{ elevation: 2, backgroundColor: 'white', padding: ms(20), borderRadius: ms(5) }}>
       {data?.map((ele) =>
@@ -439,7 +439,7 @@ export const PremiumForm = ({ data, onPress, process }) => {
           ref={ele.ref}
         />
       )}
-      {process ? <Loading /> : <Button text="Submit" onPress={onPress} />}
+      {process ? <Loading /> : <Button text={buttonText} onPress={onPress} />}
     </View>
   )
 }
@@ -478,26 +478,30 @@ export const ResultLuckyDate = ({ day, month, date, year }) => {
   )
 }
 
-export const LuckyLatters = ({ l, c, b, bc }) => {
+export const LuckyLatters = ({ l, c, b, bc,br = 5,w = 50,h= 50,fsx = fs.sl, }) => {
   return (
     <View
       style={{
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: b,
-        width: ms(50),
-        height: ms(50),
+        // width: ms(50),
+        // height: ms(50),
+        width: ms(w),
+        height: ms(h),
         elevation: 2,
         borderWidth: 0.5,
         borderColor: bc,
-        borderRadius: ms(5),
+        //borderRadius: ms(5),
+        borderRadius: ms(br),
         margin: ms(7)
       }}
     >
       <Text
         style={{
           color: c,
-          fontSize: fs.sl,
+          // fontSize: fs.sl,
+          fontSize: fsx, 
           fontWeight: '600'
         }}
       >{l}

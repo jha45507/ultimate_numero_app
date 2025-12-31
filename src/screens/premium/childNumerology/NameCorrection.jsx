@@ -144,6 +144,7 @@ const NameCorrection = ({ navigation }) => {
             ref: nameRef,
           },
         ]}
+        buttonText='Check Name Compatibilty'
         onPress={getData}
         process={loading}
       />
