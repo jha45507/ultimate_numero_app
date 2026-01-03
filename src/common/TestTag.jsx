@@ -46,13 +46,13 @@ export const H2C = ({ text, style, color }) => (
 export const Para = ({ text, style }) => (
   <Text
     style={{
-      fontSize: scale(14),
+      fontSize: scale(12),
       // flex: 1,                     // allow text to expand naturally
       // flexShrink: 1,               // prevent overflow in rows
       fontWeight: "400",
       marginVertical: moderateScale(10),
       color: Colors.text,
-      lineHeight: 25,
+      lineHeight: 20,
       // textAlign: 'justify',
       textAlign: 'left',
       ...style,

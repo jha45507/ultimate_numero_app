@@ -52,6 +52,8 @@ export const Colors = {
 
   textGreen500:"#22c55e",
   textGreen600:"#16a34a",
+  
+  labelColor:"#333",
 
 
 

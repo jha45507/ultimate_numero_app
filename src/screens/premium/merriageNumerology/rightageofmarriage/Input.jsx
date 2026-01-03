@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native'
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Button, PremiumText } from '../../../../common/input'
 import Wrapper from '../../../Wrapper'
 import { Number_Input } from '../../../../common/Number_Input'
@@ -9,26 +9,32 @@ import Icon from '../../../../common/icons'
 import { userToken } from '../../../../utils/userToken'
 import axios from 'axios'
 import { API } from '@env'
+import { Colors } from '../../../../common/color'
 
 const Input = ({ navigation }) => {
     const [name, setName] = useState('')
     const [dob, setDob] = useState('')
-    const [error, setError] = useState('')
-    const [error1, setError1] = useState('')
+    // const [error, setError] = useState('')
+    // const [error1, setError1] = useState('')
+
+    const [errorDob, setErrorDob] = useState('');
+    const [errorName, setErrorName] = useState('');
+    const dobRef = useRef(null);
+    const nameRef = useRef(null);
 
     const submit = async () => {
         // Reset previous errors
-        setError('');
-        setError1('');
+        setErrorName('');
+        setErrorDob('');
 
         // ✅ Validate name
         if (!name || name.trim() === '') {
-            return setError('Name is required');
+            return setErrorName('Name is required');
         }
 
         // ✅ Validate DOB
         if (!dob || !dob.apiDate) {
-            return setError1('Date of birth is required');
+            return setErrorDob('Date of birth is required');
         }
 
         // ✅ Age calculation
@@ -43,8 +49,13 @@ const Input = ({ navigation }) => {
 
         // ✅ Age validation
         if (age < 18) {
-            return setError1('You must be at least 18 years old for marriage analysis');
+            return setErrorDob('You must be at least 18 years old for marriage analysis');
         }
+
+        const payload = {
+        name: name.replace(/\s+/g, ' ').trim(),
+        dob: dob.apiDate,
+        };
 
         try {
             // ✅ Get user token (assuming function returns headers)
@@ -53,20 +64,27 @@ const Input = ({ navigation }) => {
             // ✅ API request
             const { data } = await axios.post(
                 `${API}marriage/rightAgeForMarriage`,
-                { name, dob: dob.apiDate },
+                payload,
                 { headers }
             );
 
             if (data?.success) {
+                setName('');
+                setDob('');
+                setErrorDob('');
+                setErrorName('');
+
+                dobRef.current?.blur();
+                nameRef.current?.blur();
                 // ✅ Navigate only if success
                 navigation.navigate('RightAgeResult', { data: data.data });
             } else {
-                setError1('Failed to fetch result. Please try again.');
+                setErrorDob('Failed to fetch result. Please try again.');
             }
 
         } catch (error) {
             console.log('Error submitting:', error);
-            setError1('Something went wrong. Please try again.');
+            setErrorDob('Something went wrong. Please try again.');
         }
     };
 
@@ -80,9 +98,10 @@ const Input = ({ navigation }) => {
                 placeholder="Enter Your Full Name"
                 type='text'
                 importent={true}
-                error={error}
+                error={errorName}
                 onChangeNumber={setName}
                 value={name}
+                ref= {nameRef}
             />
 
             <Number_Input
@@ -91,15 +110,16 @@ const Input = ({ navigation }) => {
                 type='dob'
                 importent={true}
                 max={true}
-                error={error1}
+                error={errorDob}
                 onChangeNumber={setDob}
                 value={dob}
+                ref= {dobRef}
             />
 
-            <View style={{ backgroundColor: '#dcebfdff', padding: ms(20), borderRadius: ms(10), borderWidth: 0.5, borderColor: 'blue', marginTop: ms(20) }}>
-                <Text style={{ fontSize: fs.m, fontWeight: 500, color: '#1875d1' }}>Analysis includes:</Text>
+            <View style={{ backgroundColor:Colors.bgBlue50, padding: ms(20), borderRadius: ms(10), borderWidth: 0.5, borderColor: Colors.borderBlue300, marginTop: ms(20) }}>
+                <Text style={{ fontSize: fs.m, fontWeight: 600, color: '#1875d1' }}>Analysis includes:</Text>
                 {
-                    ["Primary recommended marriage ages", "Secondary favorable periods", "Ages to avoid for marriage"].map((ele) => (
+                    ["Recommended marriage ages","Ages to avoid for marriage"].map((ele) => (
                         <View style={{ flexDirection: 'row', alignItems: 'center' }} key={ele}>
                             <Icon color="#1875d1" name="dot-single" size={ms(30)} type="Entypo" />
                             <Text style={{ fontSize: fs.sm, fontWeight: 400, color: '#1875d1' }}>{ele}</Text>
@@ -107,8 +127,7 @@ const Input = ({ navigation }) => {
                     ))
                 }
             </View>
-
-            <Button text="Discover Marriage Ages" onPress={submit} />
+            <Button text="Discover My Marriage Ages" onPress={submit} />
         </Wrapper>
     )
 }

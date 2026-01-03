@@ -1,6 +1,6 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
-import { moderateScale } from 'react-native-size-matters';
+import { View, StyleSheet,Text } from 'react-native';
+import { moderateScale, scale } from 'react-native-size-matters';
 import { H2 } from './TestTag';
 import { Colors } from './color';
 
@@ -8,7 +8,7 @@ const CommonCard = ({
   text,
   children,
   backgroundColor = Colors.white,
-  textColor = Colors.text,
+  textColor = Colors.heading,
   containerStyle,
   textStyle,
 }) => {
@@ -17,10 +17,11 @@ const CommonCard = ({
   return (
     <View style={[styles.container, { backgroundColor }, containerStyle]}>
       {text ? (
-        <H2
-          text={text}
-          style={[styles.text, { color: textColor }, textStyle]}
-        />
+        // <H2
+        //   text={text}
+        //   style={[styles.text, { color: textColor }, textStyle]}
+        // />
+        <Text style={[styles.text, { color: textColor }, textStyle]} >{text}</Text>
       ) : null}
       {children}
     </View>
@@ -39,9 +40,10 @@ const styles = StyleSheet.create({
     paddingVertical:moderateScale(15),
   },
   text: {
-    fontSize: 14,
+    //fontSize: 14,
     textAlign: 'justify',
-    fontWeight: '500',
     lineHeight: 18,
+    fontSize: scale(16),
+    fontWeight: '500',
   },
 });

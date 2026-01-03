@@ -188,7 +188,7 @@ const ChildLuckyName = ({ navigation }) => {
         dobRef.current?.blur();
         nameRefs.current.forEach(ref => ref?.blur());
         navigation.navigate('ResultOfLuckyName', {
-          data: data.data,
+          data: data?.data,
           dob: payload.dateOfBirth,
         });
       }
