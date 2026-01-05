@@ -9,6 +9,11 @@ import { Colors } from '../../../../common/color';
 import { fs } from '../../../../common/fontSize';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import { formatDate } from '../../../../utils/dateCalculationFunction';
+import GradientInfoBox from '../../../../common/gradientInfoBox';
+import CommonCard from '../../../../common/commonCard';
+import CommonBox from '../../../../common/commonBox';
+import StatusBox from '../../../../common/statusBox';
+import AlternateDate from '../../../../utils/AlternateDate';
 
 const Result = ({ route }) => {
     const {
@@ -35,7 +40,7 @@ const Result = ({ route }) => {
     return (
         <Wrapper>
             {/* Header */}
-            <View style={styles.headerCard}>
+            {/* <View style={styles.headerCard}>
                 <LinearGradient
                     colors={[Colors.primary, Colors.secondary]}
                     start={{ x: 1, y: 0 }}
@@ -48,9 +53,75 @@ const Result = ({ route }) => {
                         potential meeting dates.
                     </Text>
                 </LinearGradient>
-            </View>
+            </View> */}
+            <GradientInfoBox
+              highlightText={formatDate(dateOfBirth)}
+              text={`Based on your birth date`}
+              text2={`, here's the analysis of your potential meeting dates.`}
+            /> 
 
-            <View style={{ backgroundColor: 'white', elevation: 4, padding: ms(10), borderRadius: ms(10) }}>
+             {/* Psychic Number Display */}
+            <CommonCard text={"Your Numerological Profile"} textStyle={{textAlign:"center"}}>
+                    {/* CIRCLE BOXES */}
+                    <View style={styles.circleRow}>
+                        <Circle num={psychicNumber} title="Your Psychic Number" />
+                        <Circle num={destinyNumber} title="Your Destiny Number" />
+                    </View>
+            </CommonCard>
+
+            {/* Lucky Dates from User's Selection */}
+            {luckyResults.length > 0 && (
+             <CommonBox heading={"Your Lucky Meeting Dates"} backgroundColor= {Colors.bgGreen50} borderColor={Colors.borderGreen200}>
+              {luckyResults.map((result, index) => (
+                <CommonCard key={index} containerStyle={{justifyContent:'center',alignItems:"center"}} backgroundColor= {Colors.bgGreen100} borderColor={Colors.borderGreen300}>
+                  <H2 text={formatDate(result.original)} style={{color:Colors.textGreen700}}/>
+                  <Para text={`Day: ${result.day} → Single Digit: ${result.singleDigit}`} style={{color:Colors.textGreen700}}/>
+                  <StatusBox
+                        text={"Lucky Date"}
+                        showIcon={false}
+                        textStyle={{fontSize:fs.s}}
+                        containerColor={Colors.borderGreen200}
+                        containerStyle={{ padding:ms(5),paddingHorizontal:ms(20) }}
+                    />
+                </CommonCard>
+              ))}
+              <CommonCard backgroundColor= {Colors.bgGreen100} borderColor={Colors.borderGreen300}>
+               <Para style={{color:Colors.textGreen700}} text={`Your selected meeting date carries powerful, harmonious vibrations that support open-hearted communication and a strong emotional spark. It's a day filled with magnetic energy. Conversations will flow effortlessly, and you're likely to feel a deep sense of comfort and connection.`}/>
+                <Para style={{color:Colors.textGreen700}} text={`This is the kind of beginning that sets the tone for something truly meaningful. The universe is opening a beautiful doorway for your bond to begin on the right note.`}/>
+              </CommonCard>    
+             </CommonBox>
+            )}
+            {/* Not Lucky Dates from User's Selection */}
+            {notLuckyResults.length > 0 && (
+             <CommonBox heading={"Dates to Reconsider"} backgroundColor= {Colors.bgRed50} borderColor={Colors.borderRed200}>
+              {notLuckyResults.map((result, index) => (
+                <CommonCard key={index} containerStyle={{justifyContent:'center',alignItems:"center"}} backgroundColor= {Colors.bgRed100} borderColor={Colors.borderRed300}>
+                  <H2 text={formatDate(result.original)} style={{color:Colors.textRed700}}/>
+                  <Para text={`Day: ${result.day} → Single Digit: ${result.singleDigit}`} style={{color:Colors.textRed700}}/>
+                  <StatusBox
+                        text={"Not Recommended"}
+                        showIcon={false}
+                        textStyle={{fontSize:fs.s}}
+                        containerColor={Colors.borderRed200}
+                        containerBorderColor={Colors.borderRed300}
+                        textColor={Colors.textRed700}
+                        containerStyle={{ padding:ms(5),paddingHorizontal:ms(20) }}
+                    />
+                </CommonCard>
+              ))}
+              <CommonCard backgroundColor= {Colors.bgRed100} borderColor={Colors.borderRed300}>
+               <Para style={{color:Colors.textRed700}} text={`The energy of this date is slightly off-balance in relation to your numerology. There may be moments of miscommunication or emotional awkwardness. While it doesn&apos;t mean the meeting will go poorly, it suggests that things may not flow as naturally as hoped. Choose a better-aligned date for a more harmonious beginning.`}/>
+              </CommonCard>    
+             </CommonBox>
+            )} 
+
+            <CommonBox backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
+              <AlternateDate luckyDates={luckyNumbers} />
+            </CommonBox>
+
+            <Warning text={` Lucky meeting dates are calculated based on numerological compatibility with your birth date.\n\nWhile numerological guidance can enhance positive energy, the success of meetings also depends on preparation, mutual respect, and clear communication.`} />    
+
+            {/* <View style={{ backgroundColor: 'white', elevation: 4, padding: ms(10), borderRadius: ms(10) }}>
                 <H2 text="Your Numerological Profile" />
                 <View style={styles.rowCenter}>
                     <View>
@@ -63,10 +134,10 @@ const Result = ({ route }) => {
                         <Para text="Destiny Number" />
                     </View>
                 </View>
-            </View>
+            </View> */}
 
             {/* Lucky Dates Section */}
-            {luckyResults.length > 0 && (
+            {/* {luckyResults.length > 0 && (
                 <View>
                     <H2 text="Your Lucky Meeting Dates" style={{ marginVertical: ms(15) }} />
                     <View style={styles.grid}>
@@ -81,7 +152,7 @@ const Result = ({ route }) => {
                         ))}
                     </View>
 
-                    {/* Benefits */}
+                    
                     <View style={styles.greenInfoBox}>
                         <Text style={[styles.headingSm, { color: '#166534' }]}>
                             Benefits of these dates:
@@ -99,10 +170,10 @@ const Result = ({ route }) => {
                         ))}
                     </View>
                 </View>
-            )}
+            )} */}
 
             {/* Not Lucky Dates Section */}
-            {notLuckyResults.length > 0 && (
+            {/* {notLuckyResults.length > 0 && (
                 <View>
                     <H2 text="Dates to Reconsider" />
                     <View style={styles.grid}>
@@ -123,7 +194,7 @@ const Result = ({ route }) => {
                         ))}
                     </View>
 
-                    {/* Potential Challenges */}
+                    
                     <View style={styles.redInfoBox}>
                         <Text style={[styles.headingSm, { color: '#991b1b' }]}>
                             Potential challenges:
@@ -140,88 +211,88 @@ const Result = ({ route }) => {
                         ))}
                     </View>
                 </View>
-            )}
+            )} */}
 
             {/* Alternate Dates */}
-            <View style={{ marginTop: ms(15) }}>
+            {/* <View style={{ marginTop: ms(15) }}>
                 <AlternateDate luckyDates={luckyNumbers} />
-            </View>
+            </View> */}
             {/* Important Note */}
-            <Warning text={`Lucky meeting dates are calculated based on numerological compatibility with your birth date.\n\nWhile numerological guidance can enhance positive energy, the success of meetings also depends on preparation, mutual respect, and clear communication.`} />
+            
         </Wrapper>
     );
 }
 
-const AlternateDate = ({ title = "Alternative Lucky Dates", luckyDates = [] }) => {
+// const AlternateDate = ({ title = "Alternative Lucky Dates", luckyDates = [] }) => {
 
-    // Generate alternative dates based on lucky numbers
-    const generateAlternativeDates = () => {
-        const alternatives = [];
-        const today = new Date();
+//     // Generate alternative dates based on lucky numbers
+//     const generateAlternativeDates = () => {
+//         const alternatives = [];
+//         const today = new Date();
 
-        for (let i = 1; i <= 30; i++) {
-            const futureDate = new Date(today);
-            futureDate.setDate(today.getDate() + i);
-            const day = futureDate.getDate();
-            const singleDigit =
-                day > 9
-                    ? day
-                        .toString()
-                        .split('')
-                        .reduce((sum, digit) => sum + parseInt(digit), 0)
-                    : day;
+//         for (let i = 1; i <= 30; i++) {
+//             const futureDate = new Date(today);
+//             futureDate.setDate(today.getDate() + i);
+//             const day = futureDate.getDate();
+//             const singleDigit =
+//                 day > 9
+//                     ? day
+//                         .toString()
+//                         .split('')
+//                         .reduce((sum, digit) => sum + parseInt(digit), 0)
+//                     : day;
 
-            if (luckyDates.includes(singleDigit) && alternatives.length < 6) {
-                alternatives.push({
-                    date: futureDate.toISOString().split('T')[0],
-                    day: day,
-                    singleDigit: singleDigit,
-                    compatibility: luckyDates.includes(singleDigit)
-                        ? 'Excellent'
-                        : 'Good',
-                });
-            }
-        }
+//             if (luckyDates.includes(singleDigit) && alternatives.length < 6) {
+//                 alternatives.push({
+//                     date: futureDate.toISOString().split('T')[0],
+//                     day: day,
+//                     singleDigit: singleDigit,
+//                     compatibility: luckyDates.includes(singleDigit)
+//                         ? 'Excellent'
+//                         : 'Good',
+//                 });
+//             }
+//         }
 
-        return alternatives;
-    };
+//         return alternatives;
+//     };
 
-    const alternativeDates = generateAlternativeDates();
+//     const alternativeDates = generateAlternativeDates();
 
-    if (alternativeDates.length === 0) return null;
+//     if (alternativeDates.length === 0) return null;
 
-    return (
-        <View style={styles.cardContainer}>
-            <H2 text={title} style={{ marginVertical: ms(10) }} />
-            <FlatList
-                data={alternativeDates}
-                numColumns={2}
-                keyExtractor={(item, index) => index.toString()}
-                columnWrapperStyle={styles.columnWrapper}
-                renderItem={({ item }) => (
-                    <View style={styles.dateBox}>
-                        <Text style={styles.dateText}>{formatDate(item.date)}</Text>
-                        <Text style={styles.subText}>
-                            Day: {item.day} → Single Digit: {item.singleDigit}
-                        </Text>
-                        <View style={styles.badge}>
-                            <Text style={styles.badgeText}>{item.compatibility}</Text>
-                        </View>
-                    </View>
-                )}
-            />
+//     return (
+//         <View style={styles.cardContainer}>
+//             <H2 text={title} style={{ marginVertical: ms(10) }} />
+//             <FlatList
+//                 data={alternativeDates}
+//                 numColumns={2}
+//                 keyExtractor={(item, index) => index.toString()}
+//                 columnWrapperStyle={styles.columnWrapper}
+//                 renderItem={({ item }) => (
+//                     <View style={styles.dateBox}>
+//                         <Text style={styles.dateText}>{formatDate(item.date)}</Text>
+//                         <Text style={styles.subText}>
+//                             Day: {item.day} → Single Digit: {item.singleDigit}
+//                         </Text>
+//                         <View style={styles.badge}>
+//                             <Text style={styles.badgeText}>{item.compatibility}</Text>
+//                         </View>
+//                     </View>
+//                 )}
+//             />
 
-            <View style={styles.infoBox}>
-                <Text style={styles.infoTitle}>Why these dates are lucky:</Text>
-                <Text style={styles.infoText}>
-                    These alternative dates have single digits ({luckyDates.join(', ')})
-                    that match your lucky numbers, ensuring positive energy alignment and
-                    successful outcomes.
-                </Text>
-            </View>
-        </View>
-    );
-};
+//             <View style={styles.infoBox}>
+//                 <Text style={styles.infoTitle}>Why these dates are lucky:</Text>
+//                 <Text style={styles.infoText}>
+//                     These alternative dates have single digits ({luckyDates.join(', ')})
+//                     that match your lucky numbers, ensuring positive energy alignment and
+//                     successful outcomes.
+//                 </Text>
+//             </View>
+//         </View>
+//     );
+// };
 
 export default Result
 
@@ -474,4 +545,38 @@ const styles = StyleSheet.create({
         lineHeight: moderateScale(20),
         textAlign: 'justify'
     },
+    circleRow: {
+            flexDirection: 'row',
+            justifyContent: 'space-evenly',
+            alignItems: 'center',
+            marginTop: moderateScale(10),
+        },
+         textContainer: {
+        flex: 0,
+        paddingHorizontal: moderateScale(6),
+    
+      },
+      title: {
+       color: Colors.black,
+       fontSize: fs.sm,
+       fontWeight: '700',
+      },
+      subtitle: {
+        marginTop: moderateScale(2),
+        color: Colors.text,
+        fontSize: fs.s,
+        fontWeight: '400',
+      },
+      leftIcon: {
+        width: moderateScale(46),
+        height: moderateScale(46),
+        borderRadius: moderateScale(23),
+        alignItems: 'center',
+        justifyContent: 'center',
+      },
+      leftText: {
+        //color: Colors.white,
+        fontSize: moderateScale(18),
+        fontWeight: '800',
+      },
 });

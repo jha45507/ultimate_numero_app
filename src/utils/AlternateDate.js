@@ -6,6 +6,7 @@ import { ms,  } from 'react-native-size-matters';
 import { H2 } from '../common/TestTag';
 import { fs } from '../common/fontSize';
 import { formatDate } from './dateCalculationFunction';
+import { Colors } from '../common/color';
 
 const AlternateDate = ({ title = 'Alternative Lucky Dates', luckyDates }) => {
   const generateAlternativeDates = () => {
@@ -42,7 +43,7 @@ const AlternateDate = ({ title = 'Alternative Lucky Dates', luckyDates }) => {
 
   const alternativeDates = generateAlternativeDates();
   return (
-    <>s
+    <>
       {alternativeDates.length > 0 && (
         <View style={[styles.sectionCard]}>
           <H2 text={title} style={styles.leftText} />
@@ -78,19 +79,21 @@ const AlternateDate = ({ title = 'Alternative Lucky Dates', luckyDates }) => {
 export default AlternateDate;
 
 const styles = StyleSheet.create({
-  sectionCard: { marginVertical: ms(10) },
+  sectionCard: { marginVertical: ms(0) },
 
   flexWrap: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
+    paddingVertical:ms(20),
   },
 
-  blueSection: { backgroundColor: '#EFF6FF', borderColor: '#BFDBFE' },
+  blueSection: { backgroundColor: Colors.bgBlue50, borderColor: Colors.borderBlue300 },
   altCard: {
     width: '48%',
     //backgroundColor: '#DBEAFE',
-    backgroundColor: '#bfdbfe',
+    //backgroundColor: '#bfdbfe',
+    backgroundColor:Colors.bgBlue100,
     borderColor: '#BFDBFE',
     borderRadius: ms(8),
     borderWidth: 1,
@@ -98,33 +101,34 @@ const styles = StyleSheet.create({
     marginBottom: ms(10),
   },
   altDate: {
-    fontSize: fs.sl,
+    fontSize: fs.sm,
     fontWeight: 'bold',
     color: '#1E40AF',
     textAlign: 'center',
   },
   altDetail: {
-    fontSize: fs.m,
+    fontSize: fs.s,
     color: '#1D4ED8',
     textAlign: 'center',
-    marginVertical: 3,
+    paddingVertical: ms(10),
   },
   altBadge: {
-    //backgroundColor: '#BFDBFE',
-    backgroundColor:"#a2c9f9ff",
+    backgroundColor: '#BFDBFE',
+    //backgroundColor:"#a2c9f9ff",
     borderRadius: 20,
     alignSelf: 'center',
     paddingVertical: 5,
     paddingHorizontal: 10,
-    marginTop: ms(5),
+   // marginTop: ms(5),
   },
   altBadgeText: { fontSize: fs.s, color: '#1E3A8A', fontWeight: '600' },
   blueInfoBox: {
-    backgroundColor: '#bfdbfe',
+    //backgroundColor: '#bfdbfe',
+    backgroundColor:Colors.bgBlue100,
     padding: ms(15),
     borderRadius: ms(10),
     elevation: 2,
-    marginTop: ms(10),
+    //marginTop: ms(10),
   },
   blueInfoTitle: {
     fontSize: fs.m,
@@ -137,5 +141,5 @@ const styles = StyleSheet.create({
     color: '#1875d1',
     marginTop: ms(10),
   },
-  leftText: { textAlign: 'left', marginBottom: ms(10) },
+  leftText: { textAlign: 'left',  },
 });
