@@ -62,6 +62,48 @@ export const Para = ({ text, style }) => (
     {text}
   </Text>
 );
+export const ParaHighlight = ({
+  highlight1,
+  highlight2,
+  textBefore = '',
+  textBetween = '',
+  textAfter = '',
+  style,
+  highlightStyle,
+}) => {
+  return (
+    <Text
+      style={{
+        fontSize: scale(12),
+        fontWeight: '400',
+        marginVertical: moderateScale(10),
+        color: Colors.text,
+        lineHeight: 20,
+        textAlign: 'left',
+        ...style,
+      }}
+    >
+      {textBefore}
+
+      {highlight1 && (
+        <Text style={{ fontWeight: '700', ...highlightStyle }}>
+          {highlight1}
+        </Text>
+      )}
+
+      {textBetween}
+
+      {highlight2 && (
+        <Text style={{ fontWeight: '700', ...highlightStyle }}>
+          {highlight2}
+        </Text>
+      )}
+
+      {textAfter}
+    </Text>
+  );
+};
+
 
 export const Spara = ({ text, fw }) => (
   <Text
