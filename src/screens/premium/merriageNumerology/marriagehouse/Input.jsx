@@ -75,7 +75,7 @@ const Input = ({ navigation }) => {
             )
             if (data?.success) {
                 resetFields();
-                navigation.navigate('MarriageHouseResult', { data: data?.data })
+                navigation.navigate('MarriageHouseResult', { data: data?.data,housingStatus: selectedOption, })
             }
         } catch (error) {
             console.log(error)

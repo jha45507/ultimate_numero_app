@@ -6,8 +6,13 @@ import Wrapper from '../../../Wrapper';
 import { Circle, Scircle } from '../../../../common/input';
 import { fs } from '../../../../common/fontSize';
 import { Colors } from '../../../../common/color';
-import { H2, Para } from '../../../../common/TestTag';
+import { H2, Para, ParaHighlight } from '../../../../common/TestTag';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
+import GradientInfoBox from '../../../../common/gradientInfoBox';
+import CommonBox from '../../../../common/commonBox';
+import CommonCard from '../../../../common/commonCard';
+import StatusBox from '../../../../common/statusBox';
+import Icon from '../../../../common/icons';
 
 const Result = ({ route }) => {
     const {
@@ -22,7 +27,11 @@ const Result = ({ route }) => {
         isFriendlyWithPsychic = false,
         isFriendlyWithDestiny = false,
         isFriendlyWithBoth = false,
+        // housingStatus = ''
     } = route.params?.data || {};
+
+    const {housingStatus} = route.params || {};
+    console.log('Housing Status:', housingStatus);
 
     const compatibilityStyles = useMemo(
         () => ({
@@ -38,7 +47,7 @@ const Result = ({ route }) => {
     return (
         <Wrapper>
             {/* Header */}
-            <LinearGradient
+            {/* <LinearGradient
                 colors={[Colors.primary, Colors.secondary]}
                 start={{ x: 1, y: 0 }}
                 end={{ x: 0, y: 1 }}
@@ -48,10 +57,196 @@ const Result = ({ route }) => {
                     Here's the numerological analysis for house number{' '}
                     <Text style={styles.highlight}>{houseNumber}</Text> for your married life
                 </Text>
-            </LinearGradient>
+            </LinearGradient> */}
+
+            <GradientInfoBox
+              highlightText={houseNumber}
+              text={`Here's the numerological analysis for house number`}
+              text2={"for your married life"}
+            />           
+
+            {/* Current Name Compatibility Analysis */}
+            <CommonBox heading={"Number Calculation"}>
+                    <CommonCard containerStyle={{justifyContent:'center',alignItems:'center'}} backgroundColor={Colors.bgGray50} >
+                        <H2 text={`Extracted numbers from ${houseNumber}:`} style={styles.h2Calc}/> 
+                                  <View style={styles.row}>
+                                    {houseNumbersDigits.map((d, index) => (
+                                      <Text key={index} style={styles.number}>
+                                        {d}
+                                        {index !== houseNumbersDigits.length - 1 && (
+                                          <Text style={styles.plus}>
+                                            {'  '}+{'  '}
+                                          </Text>
+                                        )}
+                                      </Text>
+                                    ))}
+                        
+                                    <Text style={styles.plus}> = </Text>
+                                    <Text style={styles.number}>{totalSum}</Text>
+                                  </View>
+                                  <H2
+                                    text={`Reduced to single digit  =  ${singleDigitSum}`}
+                                    style={styles.h2Calc}
+                                  />
+
+                    </CommonCard>
+                   
+                   <Circle num={singleDigitSum} title="House Number Value" />
+                   {/* <StatusBox
+                        text={isCompatible ? 'Current Name is Compatible' : 'Current Name is Not Compatible'}
+                        textColor={isCompatible ? Colors.textGreen700 : Colors.textRed700}
+                        containerBorderColor={
+                        isCompatible ? Colors.borderGreen300 : Colors.borderRed300
+                        }
+                        containerColor={isCompatible ? Colors.bgGreen100 : Colors.bgRed100}
+                        showIcon={false}
+                        containerStyle={{marginHorizontal: ms(0),padding: ms(10),}}
+                    /> */}
+            </CommonBox>
+
+           {/* Partners' Numbers */}
+           <CommonBox heading={"Partners' Numerological Profile"}>
+                {/* Boy's Profile */}
+                <CommonCard text={"Husband"} textStyle={{textAlign:"center"}} backgroundColor={Colors.bgBlue50} >
+                    {/* CIRCLE BOXES */}
+                    <View style={styles.circleRow}>
+                        <Circle num={husbandPsychicNumber} title="Psychic Number" />
+                        <Circle num={husbandDestinyNumber} title="Destiny Number" />
+                    </View>
+                </CommonCard>
+
+                {/* Girl's Profile */}
+                <CommonCard text={"Wife"} textStyle={{textAlign:"center",color:Colors.textRed700}} backgroundColor={Colors.bgRed50} >
+                    {/* CIRCLE BOXES */}
+                    <View style={styles.circleRow}>
+                        <Circle num={wifePsychicNumber} title="Psychic Number" />
+                        <Circle num={wifeDestinyNumber} title="Destiny Number" />
+                    </View>
+                </CommonCard>
+            </CommonBox>
+
+            <CommonBox heading={`House Compatibility Analysis - ${housingStatus} Property`} backgroundColor={(housingStatus === 'Rented' ? isFriendlyWithPsychic : isFriendlyWithDestiny) ? Colors.bgGreen50 : Colors.bgRed50} borderColor={(housingStatus === 'Rented' ? isFriendlyWithPsychic : isFriendlyWithDestiny) ? Colors.borderGreen200 : Colors.borderRed200}>
+                   <StatusBox
+                        text={(housingStatus === 'Rented' ? isFriendlyWithPsychic : isFriendlyWithDestiny) ? '✓ Compatible House Number' : '✗ Not Compatible'}
+                        textColor={(housingStatus === 'Rented' ? isFriendlyWithPsychic : isFriendlyWithDestiny) ? Colors.textGreen700 : Colors.textRed700}
+                        containerBorderColor={
+                        (housingStatus === 'Rented' ? isFriendlyWithPsychic : isFriendlyWithDestiny) ? Colors.borderGreen300 : Colors.borderRed300
+                        }
+                        containerColor={(housingStatus === 'Rented' ? isFriendlyWithPsychic : isFriendlyWithDestiny) ? Colors.bgGreen100 : Colors.bgRed100}
+                        showIcon={false}
+                        containerStyle={{marginHorizontal:ms(0)}}
+                    />
+
+                    {housingStatus === 'Rented' ? (
+                        // RENTED HOUSE LOGIC
+                        isFriendlyWithPsychic ? (
+                            <>
+                                <CommonCard backgroundColor={Colors.bgGreen100}>
+                                    <H2 text={`Perfect Emotional Match for Your Rented Home`} style={{color:Colors.textGreen700,textAlign:'center'}}/>   
+                                    <ParaHighlight
+                                        style={{color:Colors.textGreen700}} 
+                                        textBefore={`The total of your rented house number comes to `}
+                                        highlight1={singleDigitSum}
+                                        textAfter={`, which does not align with your Psychic Numbers (${husbandPsychicNumber} and ${wifePsychicNumber}).\n\nThis home is a great emotional match for you both. It promotes:`}
+                                    />
+                                    <View >
+                                        {
+                                        ["Emotional comfort","Harmonious communication","A calm, loving atmosphere"].map((ele) => (
+                                        <View style={{ flexDirection: 'row', alignItems: 'center' }} key={ele}>
+                                            <Icon color={Colors.textGreen700} name="dot-single" size={ms(30)} type="Entypo" />
+                                            <Text style={{ fontSize: fs.sm, fontWeight: 400, color: Colors.textGreen700 }}>{ele}</Text>
+                                        </View>
+                                        ))
+                                        }
+                                    </View>
+                                    <Para text={`It's the kind of environment where love naturally grows and feels safe. This is a lucky rented space for your relationship journey.`} style={{color:Colors.textGreen700,fontWeight:'700'}}/>
+                                
+                                </CommonCard>
+                            </>    
+                        ) : (
+                            <>
+                                <CommonCard backgroundColor={Colors.bgRed100}>
+                                    <H2 text={`Emotional Mismatch in Your Rented Home`} style={{color:Colors.textRed700,textAlign:'center'}}/>   
+                                    <ParaHighlight
+                                        style={{color:Colors.textRed700}} 
+                                        textBefore={`The total of your rented house number comes to `}
+                                        highlight1={singleDigitSum}
+                                        textAfter={`, which beautifully aligns with your Psychic Numbers (${husbandPsychicNumber} and ${wifePsychicNumber}).\n\nThis energetic mismatch can create emotional friction, mood swings, and a general feeling of restlessness within the space. Over time, it may lead to misunderstandings or an unsettled home environment.`}
+                                    />
+                                    
+                                    <Para text={`Such a home might not support the emotional balance and warmth needed for a peaceful relationship.`} style={{color:Colors.textRed700,fontWeight:'700'}}/>
+                                
+                                </CommonCard>
+                                <CommonCard backgroundColor={Colors.bgBlue50} >
+                                    <View style={{flexDirection:'row',alignItems:'center',gap:moderateScale(6),}}>
+                                        <Icon name='info-with-circle' type='Entypo' size={moderateScale(18)} color={Colors.textBlue700} />  
+                                        <H2 text="Recommendations:" style={{color:Colors.textBlue700}}/>
+                                    </View>
+                                    
+                                    <Para text={`Look for a rented house with a number that resonates more naturally with your Psychic Numbers (${husbandPsychicNumber} and ${wifePsychicNumber}).`} style={{color:Colors.textBlue700}}/>
+                                    <Para text={`This will create an emotionally nurturing space and promote peace, bonding, and joy in your married life.`} style={{color:Colors.textBlue700,fontWeight:'700'}}/>
+                            
+                            </CommonCard>
+                            </>
+                        )
+                    ) : (
+                        // OWNED HOUSE LOGIC
+                        isFriendlyWithDestiny ? (
+                             <>
+                                <CommonCard backgroundColor={Colors.bgGreen100}>
+                                    <H2 text={`Powerful Destiny Alignment for Your Owned Home`} style={{color:Colors.textGreen700,textAlign:'center'}}/>   
+                                    <ParaHighlight
+                                        style={{color:Colors.textGreen700}} 
+                                        textBefore={`The total of your owned house number comes to `}
+                                        highlight1={singleDigitSum}
+                                        textAfter={`, which aligns with your Destiny Numbers (${husbandDestinyNumber} and ${wifeDestinyNumber}).\n\nThis is a very fortunate home for your married life—it supports:`}
+                                    />
+                                    <View >
+                                        {
+                                        ["Shared ambitions","Long-term stability","Growth in love and finances","A deeply aligned life journey"].map((ele) => (
+                                        <View style={{ flexDirection: 'row', alignItems: 'center' }} key={ele}>
+                                            <Icon color={Colors.textGreen700} name="dot-single" size={ms(30)} type="Entypo" />
+                                            <Text style={{ fontSize: fs.sm, fontWeight: 400, color: Colors.textGreen700 }}>{ele}</Text>
+                                        </View>
+                                        ))
+                                        }
+                                    </View>
+                                    <Para text={`This owned property will nurture your relationship and support your shared destiny beautifully.`} style={{color:Colors.textGreen700,fontWeight:'700'}}/>
+                                
+                                </CommonCard>
+                            </>    
+                        ) : (
+                            <>
+                            <CommonCard backgroundColor={Colors.bgRed100}>
+                              <ParaHighlight
+                                style={{color:Colors.textRed700}} 
+                                textBefore={`The total of your owned house number is `}
+                                highlight1={singleDigitSum}
+                                textAfter={`, which does not align with your Destiny Numbers (${husbandDestinyNumber} and ${wifeDestinyNumber}).\n\nThis number may bring instability, unexpected challenges, or tension around shared goals. It could make it harder to stay aligned on long-term plans or feel grounded in your relationship vision.`}
+                              />
+                            </CommonCard>
+
+                            <CommonCard backgroundColor={Colors.bgBlue50} >
+                                <View style={{flexDirection:'row',alignItems:'center',gap:moderateScale(6),}}>
+                                    <Icon name='info-with-circle' type='Entypo' size={moderateScale(18)} color={Colors.textBlue700} />  
+                                    <H2 text="Recommendations:" style={{color:Colors.textBlue700}}/>
+                                </View>
+                                
+                                <Para text={`Look for a house number that supports your Destiny path and resonates with your Destiny Numbers (${husbandDestinyNumber} and ${wifeDestinyNumber}).`} style={{color:Colors.textBlue700}}/>
+                                <Para text={`Such a number enhances your long-term alignment, financial stability, and shared growth as a couple.`} style={{color:Colors.textBlue700,fontWeight:'700'}}/>
+                            
+                            </CommonCard>
+
+                            </>
+                        )
+                      )}
+            </CommonBox>
+
+            {/* Note Section */}
+            <Warning text={` This analysis considers both partners numerological compatibility with the house number for married life.\n\nWhile numerology provides valuable guidance for creating harmonious living spaces, also consider practical factors like location, budget, amenities, and personal preferences when choosing your marital home.`} />
 
             {/* Number Calculation */}
-            <H2 text="Number Calculation" style={styles.sectionHeader} />
+            {/* <H2 text="Number Calculation" style={styles.sectionHeader} />
             <View style={styles.card}>
                 <Para text={`Extracted numbers from ${houseNumber}:`} style={{ textAlign: 'center' }} />
                 <View style={styles.rowWrap}>
@@ -68,13 +263,13 @@ const Result = ({ route }) => {
                     <Para text="House Number Value" style={styles.centerText} />
                     <Scircle num={singleDigitSum} />
                 </View>
-            </View>
+            </View> */}
 
             {/* Partners' Numbers */}
-            <H2 text="Partners' Numerological Profile" style={styles.sectionHeader} />
+            {/* <H2 text="Partners' Numerological Profile" style={styles.sectionHeader} />
 
             <View>
-                {/* Husband */}
+               
                 <View style={[styles.partnerBox, styles.husbandBox]}>
                     <Text style={[styles.partnerTitle, styles.husbandText]}>Husband</Text>
                     <View style={styles.partnerNumbersRow}>
@@ -89,7 +284,7 @@ const Result = ({ route }) => {
                     </View>
                 </View>
 
-                {/* Wife */}
+              
                 <View style={[styles.partnerBox, styles.wifeBox]}>
                     <Text style={[styles.partnerTitle, styles.wifeText]}>Wife</Text>
                     <View style={styles.partnerNumbersRow}>
@@ -103,10 +298,10 @@ const Result = ({ route }) => {
                         </View>
                     </View>
                 </View>
-            </View>
+            </View> */}
 
             {/* Overall Compatibility */}
-            <H2 text="Overall House Compatibility for Marriage" style={styles.sectionHeader} />
+            {/* <H2 text="Overall House Compatibility for Marriage" style={styles.sectionHeader} />
             <View style={[styles.compatibilityBox, { backgroundColor: compatibilityStyles.bg, borderColor: compatibilityStyles.border }]}>
                 <View style={styles.centerRow}>
                     <View style={[styles.compatibilityPill, { backgroundColor: compatibilityStyles.bg, borderColor: compatibilityStyles.border }]}>
@@ -158,10 +353,10 @@ const Result = ({ route }) => {
                         </View>
                     </View>
                 )}
-            </View>
+            </View> */}
 
             {/* Individual Compatibility */}
-            <H2 text="Individual Compatibility Analysis" style={styles.sectionHeader} />
+            {/* <H2 text="Individual Compatibility Analysis" style={styles.sectionHeader} />
             <View>
                 <View style={[styles.individualBox, isFriendlyWithPsychic ? styles.successBg : styles.errorBg]}>
                     <Text style={styles.individualHeading}>Psychic Number Compatibility</Text>
@@ -194,10 +389,10 @@ const Result = ({ route }) => {
                             : 'House number may not align with your long-term aspirations.'}
                     </Text>
                 </View>
-            </View>
+            </View> */}
 
             {/* Final Recommendation */}
-            <H2 text="Final Recommendation" style={styles.sectionHeader} />
+            {/* <H2 text="Final Recommendation" style={styles.sectionHeader} />
             <View style={[styles.finalBox, { backgroundColor: compatibilityStyles.bg, borderColor: compatibilityStyles.border }]}>
                 <Text style={[styles.finalHeading, { color: compatibilityStyles.color }]}>
                     {isFriendlyWithBoth ? 'Highly Recommended for Marriage' : 'Consider Alternative Options'}
@@ -207,9 +402,9 @@ const Result = ({ route }) => {
                         ? `House number ${houseNumber} creates perfect harmony between both partners and will support a prosperous, happy married life.`
                         : `Consider exploring other house options that provide better compatibility for optimal marital harmony.`}
                 </Text>
-            </View>
+            </View> */}
 
-            <Warning text="This analysis considers both partners’ numerological compatibility with the house number. While numerology provides guidance, always consider practical factors like location, budget, and personal preferences when choosing your marital home." />
+            
         </Wrapper>
     );
 };
@@ -250,4 +445,85 @@ const styles = StyleSheet.create({
     errorText: { color: '#7f1d1d' },
     successBg: { backgroundColor: '#ecfdf5', borderColor: '#bbf7d0' },
     errorBg: { backgroundColor: '#fff1f2', borderColor: '#fecaca' },
+    mobileNumberText: {
+    fontWeight: 'bold',
+    color: Colors.text,
+  },
+  calcBox: {
+    elevation: 2,
+    backgroundColor: 'white',
+    padding: moderateScale(15),
+    borderRadius: moderateScale(10),
+    marginTop: moderateScale(20),
+  },
+  centerText: { textAlign: 'center' },
+
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    marginTop: moderateScale(20),
+    rowGap: ms(10),
+    // backgroundColor: '#f4f4f4ff',
+    // padding: ms(30),
+    //borderRadius: ms(10),
+  },
+  column: {
+    flexDirection: 'column',
+    justifyContent: 'center',
+    marginTop: moderateScale(20),
+    backgroundColor: '#f4f4f4ff',
+    padding: ms(15),
+    borderRadius: ms(10),
+  },
+  number: {
+    fontSize: scale(24),
+    fontWeight: '700',
+    color: Colors.black,
+  },
+  plus: {
+    fontSize: scale(22),
+    fontWeight: '400',
+    color: 'grey',
+  },
+  h2Calc: {
+    textAlign: 'center',
+    color: Colors.text,
+    marginTop: moderateScale(10),
+    fontWeight: '500',
+  },
+  circleRow: {
+            flexDirection: 'row',
+            justifyContent: 'space-evenly',
+            alignItems: 'center',
+            marginTop: moderateScale(10),
+        },
+         textContainer: {
+        flex: 0,
+        paddingHorizontal: moderateScale(6),
+    
+      },
+      title: {
+       color: Colors.black,
+       fontSize: fs.sm,
+       fontWeight: '700',
+      },
+      subtitle: {
+        marginTop: moderateScale(2),
+        color: Colors.text,
+        fontSize: fs.s,
+        fontWeight: '400',
+      },
+      leftIcon: {
+        width: moderateScale(46),
+        height: moderateScale(46),
+        borderRadius: moderateScale(23),
+        alignItems: 'center',
+        justifyContent: 'center',
+      },
+      leftText: {
+        //color: Colors.white,
+        fontSize: moderateScale(18),
+        fontWeight: '800',
+      },
 });

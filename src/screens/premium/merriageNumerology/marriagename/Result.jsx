@@ -8,8 +8,12 @@ import { Colors } from '../../../../common/color';
 import LinearGradient from 'react-native-linear-gradient';
 import { fs } from '../../../../common/fontSize';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
+import GradientInfoBox from '../../../../common/gradientInfoBox';
+import CommonBox from '../../../../common/commonBox';
+import StatusBox from '../../../../common/statusBox';
+import GradientButton from '../../../../common/gradientBtn';
 
-const Result = ({ route }) => {
+const Result = ({ route,navigation }) => {
     const {
         husband = {},
         wife = {},
@@ -20,7 +24,7 @@ const Result = ({ route }) => {
 
     return (
         <Wrapper>
-            <LinearGradient
+            {/* <LinearGradient
                 colors={[Colors.primary, Colors.secondary]}
                 start={{ x: 1, y: 0 }}
                 end={{ x: 0, y: 1 }}
@@ -30,10 +34,64 @@ const Result = ({ route }) => {
                     <Text style={styles.highlight}>{husband.name} <Text style={styles.headerText}>and</Text> {wife.name}{' '}</Text>
                     Based on numerological harmony between both partners for choosing the ideal married name
                 </Text>
-            </LinearGradient>
+            </LinearGradient> */}
 
+            <GradientInfoBox
+              highlightText={husband.name}
+              text={`Name compatibility analysis for`}
+              text2={"and"}
+              highlightText2={wife.name}
+            />           
+            <Para text={"Based on numerological harmony between both partners for choosing the ideal married name"} style={{textAlign:'center'}}/>
+
+            {/* Current Name Compatibility Analysis */}
+            <CommonBox heading={"Current Name Compatibility Analysis"} backgroundColor={isCompatible ? Colors.bgGreen50 : Colors.bgRed50} borderColor={isCompatible ? Colors.borderGreen200 : Colors.borderRed200}>
+                  <H2 text={`Current Wife's Name: ${wife.name}`} style={{color:Colors.labelColor,textAlign:'center'}}/>
+
+                   <Circle num={wife.nameNumber} title="Current Name Number" />
+                   <StatusBox
+                        text={isCompatible ? 'Current Name is Compatible' : 'Current Name is Not Compatible'}
+                        textColor={isCompatible ? Colors.textGreen700 : Colors.textRed700}
+                        containerBorderColor={
+                        isCompatible ? Colors.borderGreen300 : Colors.borderRed300
+                        }
+                        containerColor={isCompatible ? Colors.bgGreen100 : Colors.bgRed100}
+                        showIcon={false}
+                        containerStyle={{marginHorizontal: ms(0),padding: ms(10),}}
+                    />
+            </CommonBox>
+
+            {/* Proposed Married Name Analysis */}
+            {proposedMarriedName.name && (
+             <CommonBox heading={"Proposed Married Name Analysis"} backgroundColor={isProposedNameCompatible ? Colors.bgGreen50 : Colors.bgRed50} borderColor={isProposedNameCompatible ? Colors.borderGreen200 : Colors.borderRed200}>
+                  <H2 text={`Proposed Married Name: ${proposedMarriedName.name}`} style={{color:Colors.labelColor,textAlign:'center'}}/>
+
+                   <Circle num={proposedMarriedName.nameNumber} title="Proposed Name Number" />
+                   <StatusBox
+                        text={isProposedNameCompatible ? 'Proposed Name is Compatible' : 'Proposed Name is Not Compatible'}
+                        textColor={isProposedNameCompatible ? Colors.textGreen700 : Colors.textRed700}
+                        containerBorderColor={
+                        isProposedNameCompatible ? Colors.borderGreen300 : Colors.borderRed300
+                        }
+                        containerColor={isProposedNameCompatible ? Colors.bgGreen100 : Colors.bgRed100}
+                        showIcon={false}
+                        containerStyle={{marginHorizontal: ms(0),padding: ms(10),}}
+
+                    />
+             </CommonBox>
+            )}
+
+            <CommonBox backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
+                <Para style={{textAlign:'center',fontSize:ms(14)}} text="Want to correct or improve your name for better compatibility? Use our Name Correction tool!" />
+                <Button text="Go to Name Correction" onPress={() => navigation.navigate('NameCorrectionInput')} />
+            </CommonBox>
+            
+
+            {/* Note Section */}
+            <Warning  text={` This analysis is based on numerological principles for name compatibility in marriage.\n\nWhile numerology can provide valuable guidance for choosing an auspicious name, the most important factors in a successful marriage are love, understanding, respect, and commitment between partners.`} />
+            
             {/* Current Name Compatibility */}
-            <H2 text="Current Name Compatibility Analysis" style={{ marginVertical: ms(15) }} />
+            {/* <H2 text="Current Name Compatibility Analysis" style={{ marginVertical: ms(15) }} />
             <View style={[styles.card, isCompatible ? styles.greenCard : styles.redCard,]}>
                 <View style={styles.nameBox}>
                     <Text style={styles.nameHeading}>Current Wife's Name: {wife.name}</Text>
@@ -72,10 +130,10 @@ const Result = ({ route }) => {
                         isCompatible ? styles.greenText : styles.redText,
                     ]}
                 />
-            </View>
+            </View> */}
 
             {/* Proposed Married Name Analysis */}
-            {proposedMarriedName.name && (
+            {/* {proposedMarriedName.name && (
                 <View>
                     <H2 text="Proposed Married Name Analysis" style={{ marginVertical: ms(15) }} />
 
@@ -126,16 +184,15 @@ const Result = ({ route }) => {
                         />
                     </View>
                 </View>
-            )}
+            )} */}
 
             {/* Name Correction Section */}
-            <View style={[styles.card, styles.blueCard, { marginTop: ms(15) }]}>
+            {/* <View style={[styles.card, styles.blueCard, { marginTop: ms(15) }]}>
                 <Para text="Want to correct or improve your name for better compatibility? Use our Name Correction tool!" />
                 <Button text="Go to Name Correction" onPress={() => navigation.navigate('NameCorrection')} />
-            </View>
+            </View> */}
 
-            {/* Note Section */}
-            <Warning text={`This analysis is based on numerological principles for name compatibility in marriage.\n\nWhile numerology provides guidance for choosing an auspicious name, the most important factors in a successful marriage are love, understanding, respect, and commitment.`} />
+            
         </Wrapper>
     );
 }
