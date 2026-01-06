@@ -78,7 +78,7 @@ const Services = ({ navigation }) => {
                                         text={`Child Numerology`}
                                     />
                                     <ScreenButton
-                                        onPress={() => navigation.navigate('LuckyName')}
+                                        onPress={() => navigation.navigate('LuckyNameInput')}
                                         source={numbers}
                                         text={`Lucky name`}
                                     />
@@ -98,7 +98,7 @@ const Services = ({ navigation }) => {
                                         text={`Name Correction`}
                                     />
                                     <ScreenButton
-                                        onPress={() => navigation.navigate('CareerGuidanceResult')}
+                                        onPress={() => navigation.navigate('CareerGuidanceInput')}
                                         source={losu1}
                                         text={`Career Guidance`}
                                     />

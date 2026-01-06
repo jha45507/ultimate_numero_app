@@ -35,7 +35,7 @@ const ResultOfLuckyName = ({ route }) => {
       {/* Numerological Analysis */}
       <CommonCard>
         {/* CIRCLE BOXES */}
-        <H2 text={'Numerlology Analysis'} style={styles.centerText} />
+        <H2 text={'Numerological Analysis'} style={styles.centerText} />
         <View style={styles.circleRow}>
           <Circle num={psychicNumber} title="Psychic Number" />
           <Circle num={destinyNumber} title="Destiny Number" />
@@ -67,7 +67,7 @@ const ResultOfLuckyName = ({ route }) => {
           ))}
         </CommonBox>
       ) : (
-        <CommonBox heading={'Compatible Names'}>
+        <CommonBox heading={'No Compatible Names Found'}>
           <Para text="Unfortunately, none of the provided names are compatible with your baby's numerological profile." />
         </CommonBox>
       )}
@@ -124,6 +124,9 @@ const ResultOfLuckyName = ({ route }) => {
         //         <Para text="There are no compatible names with unlucky starting letters." />
         //  </CommonBox>
       )}
+      <CommonBox>
+        <Para style={{textAlign:'center',fontWeight:'500'}} text={`Total Names Analyzed: ${data?.length} | Compatible Names: ${compatibleNames?.length}`}/>
+     </CommonBox>
 
       {/* <View style={styles.card}>
                 <H2 text="Names with Unlucky Starting Letters" style={{ marginVertical: ms(10) }} />

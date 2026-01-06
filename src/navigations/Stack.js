@@ -20,7 +20,7 @@ import Passport from '../screens/free/Passport';
 import Driving from '../screens/free/Driving';
 import { fs } from '../common/fontSize';
 import ChildNumerology from '../screens/premium/childNumerology/ChildNumerology';
-import LuckyName from '../screens/premium/luckyName/LuckyName';
+//import LuckyName from '../screens/premium/luckyName/LuckyName';
 import NameCorrection from '../screens/premium/nameCorrection/Input';
 //import CareerGuidance from '../screens/premium/careerGuidance/CareerGuidance';
 import MobileNumerology from '../screens/premium/mobileNumerology/MobileNumerology';
@@ -103,6 +103,10 @@ import NameCorrectionInput from '../screens/premium/nameCorrection/Input';
 import NameCorrectionResult from '../screens/premium/nameCorrection/Result';
 //import CareerGuidanceInput from '../screens/premium/careerGuidance/Input';
 import CareerGuidanceResult from '../screens/premium/careerGuidance/Result';
+import SplashScreen from '../screens/splash/Splash';
+import CareerGuidanceInput from '../screens/premium/careerGuidance/Input';
+import LuckyNameInput from '../screens/premium/luckyName/Input';
+import LuckyNameResult from '../screens/premium/luckyName/Result';
 //import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
 
@@ -111,9 +115,11 @@ const Stack = () => {
   const isLoggedInWithUser = useSelector(selectIsAuthenticated);
 
   if (isLoggedInWithUser === null && isLoggedIn === undefined) return null;
+  const initialRoute = isLoggedIn && isLoggedInWithUser ? 'Drawer' : 'SplashScreen';
 
   return (
     <StackNavigation.Navigator
+      initialRouteName={initialRoute}
       screenOptions={{
         headerTitleStyle: { fontSize: fs.sl }, // custom font size
       }}
@@ -213,11 +219,11 @@ const Stack = () => {
               component={ChildNumerology}
             />
 
-            <StackNavigation.Screen
+            {/* <StackNavigation.Screen
               options={{ title: 'Lucky Name' }}
               name="LuckyName"
               component={LuckyName}
-            />
+            /> */}
 
             <StackNavigation.Screen
               options={{ title: 'Name Correction' }}
@@ -710,11 +716,11 @@ const Stack = () => {
 
           <>
           {/* Name Correction Numerology Input */}
-           {/* <StackNavigation.Screen
+           <StackNavigation.Screen
               options={{ title: 'Career Guidance' }}
               name="CareerGuidanceInput"
               component={CareerGuidanceInput}
-            /> */}
+            />
           {/* Name Correction Numerology Result */}
              <StackNavigation.Screen
               options={{ title: 'Career Guidance Results' }}
@@ -723,14 +729,36 @@ const Stack = () => {
             />
           </>
 
+          <>
+          {/* Name Correction Numerology Input */}
+           <StackNavigation.Screen
+              options={{ title: 'Know Lucky Name' }}
+              name="LuckyNameInput"
+              component={LuckyNameInput}
+            />
+          {/* Name Correction Numerology Result */}
+             <StackNavigation.Screen
+              options={{ title: 'Name Compatibility Results' }}
+              name="LuckyNameResult"
+              component={LuckyNameResult}
+            />
+          </>
+
 
         </>
       ) : (
+        <>
         <StackNavigation.Screen
           name="Login"
           component={Login}
           options={{ headerShown: false }}
         />
+        <StackNavigation.Screen
+          name="SplashScreen"
+          component={SplashScreen}
+          options={{ headerShown: false }}
+        />
+        </>
       )}
     </StackNavigation.Navigator>
   );

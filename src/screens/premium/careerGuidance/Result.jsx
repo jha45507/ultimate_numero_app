@@ -17,29 +17,31 @@ import CommonCard from '../../../common/commonCard';
 import CommonBox from '../../../common/commonBox';
 import Icon from '../../../common/icons';
 
-const CareerGuidanceResult = () => {
-  const insights = useSelector(selectNumeroInsights);
+const CareerGuidanceResult = ({route}) => {
+  //const insights = useSelector(selectNumeroInsights);
   const user = useSelector(selectUser);
-  const dob = insights?.dob || '';
+  // const dob = insights?.dob || '';
   const name = user?.fullName || '';
-  const [careerData, setCareerData] = useState({});
+  //const [careerData, setCareerData] = useState({});
+  const {dob} = route.params || {};
+  const careerData = route?.params?.data || {};
 
-  useEffect(() => {
-    const fetchCareerData = async () => {
-      try {
-        const { data } = await axios.get(`${API}careers/dob/${dob}`);
-        if (data?.success) {
-          setCareerData(data?.data || {});
-        } else {
-          setCareerData({});
-        }
-      } catch (error) {
-        console.error('Error fetching career data:', error);
-        setCareerData({});
-      }
-    };
-    fetchCareerData();
-  }, [dob, name]);
+  // useEffect(() => {
+  //   const fetchCareerData = async () => {
+  //     try {
+  //       const { data } = await axios.get(`${API}careers/dob/${dob}`);
+  //       if (data?.success) {
+  //         setCareerData(data?.data || {});
+  //       } else {
+  //         setCareerData({});
+  //       }
+  //     } catch (error) {
+  //       console.error('Error fetching career data:', error);
+  //       setCareerData({});
+  //     }
+  //   };
+  //   fetchCareerData();
+  // }, [dob, name]);
 
   const firstName = name.split(' ')[0];
   const formattedName = firstName
@@ -60,7 +62,7 @@ const CareerGuidanceResult = () => {
         containerStyle={styles.centerAlign}
       >
         <Circle num={careerData?.destinyNumber} title="Destiny Number" />
-        <H2 text={careerData.title} style={styles.title} />
+        <H2 text={careerData?.title} style={styles.title} />
         <View style={styles.governView}>
           <Para text={'Governed by '} />
           <Para text={careerData?.governedby} style={styles.fontWeight} />
@@ -69,7 +71,7 @@ const CareerGuidanceResult = () => {
 
       {/* Personality Profile */}
       <CommonBox heading={'Your Professional Profile'}>
-        {Array.isArray(careerData.description) && (
+        {Array.isArray(careerData?.description) && (
           <>
             {careerData?.description?.map((point, index) => (
               <View
@@ -88,7 +90,7 @@ const CareerGuidanceResult = () => {
                   color={Colors.textGreen500}
                   style={{ marginRight: 10 }}
                 />
-                <Para text={point?.replace('He/She', formattedName)} />
+                <Para text={point?.replace('He/She', formattedName).replace("he/she", formattedName.toLowerCase())} />
               </View>
             ))}
           </>
@@ -114,7 +116,6 @@ const CareerGuidanceResult = () => {
               ></View>
               <H2
                 text={career}
-                // style={{ color: Colors.textGreen700, fontSize: fs.sm }}
                 style={{ color: Colors.textGreen800, fontSize: fs.sm,fontWeight:'700' }}
               />
             </View>
