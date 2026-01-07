@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native'
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import Wrapper from '../../../Wrapper'
 import { Button, PremiumText } from '../../../../common/input'
 import { H2 } from '../../../../common/TestTag'
@@ -22,12 +22,33 @@ const PartnersComaptibility = ({ navigation }) => {
     const [error2, setError2] = useState()
     const [error3, setError3] = useState()
 
+    const nameRef = useRef(null);
+    const dobRef = useRef(null);
+    const pNameRef = useRef(null);
+    const pDobRef = useRef(null);
+    
+    const resetFields = () => {
+            setName('');
+            setDob('');
+            setPName('');
+            setPdob('');
+            nameRef.current?.blur();
+            dobRef.current?.blur();
+            pNameRef.current?.blur();
+            pDobRef.current?.blur();
+        }        
+
     const submit = async () => {
+        setError('');
+        setError1('');
+        setError2('');
+        setError3('');
+        if (!name || name.trim() === '') return setError('First Partner Name is Required')
+        if (!dob || !dob.apiDate) return setError1('First Partner Date of Birth is Required')
+        if (!pName || pName.trim() === '') return setError2('Second Partner Name is Required')
+        if (!pDob || !pDob.apiDate) return setError3('Second Partner Date of Birth is Required')
         try {
-            if (!name) return setError('Owner Name is Reaquired')
-            if (!dob) return setError1('Owner Date of Birth Reaquired')
-            if (!pName) return setError2('Partner Name is Reaquired')
-            if (!pDob) return setError3('Partner Date of Birth Reaquired')
+            
 
             const partner1 = { name: name, dateOfBirth: dob.apiDate }
             const partner2 = { name: pName, dateOfBirth: pDob.apiDate }
@@ -35,7 +56,8 @@ const PartnersComaptibility = ({ navigation }) => {
             let headers = await userToken()
 
             const res = await axios.post(API + 'business/partner/partnerCompatibility', { partner1, partner2 }, { headers })
-            if (res.data.success) {
+            if (res?.data?.success) {
+                resetFields();
                 navigation.navigate('PartnershipResult', { data: res.data.data })
             }
         } catch (error) {
@@ -46,7 +68,7 @@ const PartnersComaptibility = ({ navigation }) => {
     return (
         <Wrapper>
             <PremiumText text="Discover the numerological compatibility between two business partners based on names and birth dates." />
-            <H2 text="First Partners Details" />
+            <H2 text="First Partner Details" />
             <Number_Input
                 label="Full Name"
                 error={error}
@@ -54,7 +76,8 @@ const PartnersComaptibility = ({ navigation }) => {
                 onChangeNumber={setName}
                 value={name}
                 type='text'
-                placeholder="Enter First partner's full name"
+                placeholder="Enter First Partner's Full name"
+                ref={nameRef}
             />
             <Number_Input
                 label="Date of Birth"
@@ -65,9 +88,10 @@ const PartnersComaptibility = ({ navigation }) => {
                 type='dob'
                 placeholder="DD-MM-YYYY"
                 max={true}
+                ref={dobRef}
             />
 
-            <H2 text="Second Partners Details" style={{ marginTop: ms(25) }} />
+            <H2 text="Second Partner Details" style={{ marginTop: ms(25) }} />
             <Number_Input
                 label="Full Name"
                 error={error2}
@@ -75,7 +99,8 @@ const PartnersComaptibility = ({ navigation }) => {
                 onChangeNumber={setPName}
                 value={pName}
                 type='text'
-                placeholder="Enter Second partner's full name"
+                placeholder="Enter Second Partner's Full name"
+                ref={pNameRef}
             />
             <Number_Input
                 label="Date of Birth"
@@ -86,6 +111,7 @@ const PartnersComaptibility = ({ navigation }) => {
                 type='dob'
                 placeholder="DD-MM-YYYY"
                 max={true}
+                ref={pDobRef}
             />
 
             {/* <View style={{ backgroundColor: '#dcebfdff', padding: ms(20), borderRadius: ms(10), borderWidth: 0.5, borderColor: 'blue', marginTop: ms(20) }}>
@@ -100,7 +126,7 @@ const PartnersComaptibility = ({ navigation }) => {
                 }
             </View> */}
 
-            <Button text="Check Comaptibilty" onPress={submit} />
+            <Button text="Check Compatibilty" onPress={submit} />
         </Wrapper>
     )
 }

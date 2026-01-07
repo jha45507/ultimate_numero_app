@@ -10,6 +10,7 @@ import axios from 'axios';
 import { API } from '@env';
 import RadioOption from '../../../../common/RadioOption';
 import { Para } from '../../../../common/TestTag';
+import { Colors } from '../../../../common/color';
 
 const VehicleNumberInput = ({ navigation }) => {
   const [dateOfBirth, setDateOfBirth] = useState('');
@@ -204,11 +205,11 @@ export default VehicleNumberInput;
 
 const styles = StyleSheet.create({
   exampleBox: {
-    backgroundColor: '#E8F1FC',
+    backgroundColor: Colors.bgBlue50,
     padding: ms(12),
     borderRadius: ms(10),
     borderWidth: 1,
-    borderColor: '#689af8',
+    borderColor: Colors.borderBlue300,
     elevation: 2,
     marginTop: ms(15),
   },

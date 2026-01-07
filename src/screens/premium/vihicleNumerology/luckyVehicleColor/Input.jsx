@@ -11,6 +11,7 @@ import { API } from '@env';
 import RadioOption from '../../../../common/RadioOption';
 import { Para } from '../../../../common/TestTag';
 import Icon from '../../../../common/icons';
+import { Colors } from '../../../../common/color';
 
 const LuckyVehicleColorInput = ({ navigation }) => {
   const [dateOfBirth, setDateOfBirth] = useState('');
@@ -87,11 +88,11 @@ const LuckyVehicleColorInput = ({ navigation }) => {
       {/* Example Box */}
       <View
         style={{
-          backgroundColor: '#dcebfdff',
+          backgroundColor:Colors.bgBlue50,
           padding: ms(20),
           borderRadius: ms(10),
           borderWidth: 0.5,
-          borderColor: 'blue',
+          borderColor: Colors.borderBlue300,
           marginTop: ms(20),
         }}
       >

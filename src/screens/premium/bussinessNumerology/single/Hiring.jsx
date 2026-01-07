@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native'
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import Wrapper from '../../../Wrapper'
 import { Button, PremiumText } from '../../../../common/input'
 import { H2 } from '../../../../common/TestTag'
@@ -22,19 +22,52 @@ const Hiring = ({ navigation }) => {
     const [error2, setError2] = useState();
     const [error3, setError3] = useState();
 
+    const dobRef = useRef(null);
+    const eDobRef = useRef(null);
+    const nameRef = useRef(null);
+    const addressRef = useRef(null);
+
+    const resetFields = () => {
+        setDob('');
+        setEDob('');
+        setName('');
+        setAddress('');
+        dobRef.current?.blur();
+        eDobRef.current?.blur();
+        nameRef.current?.blur();
+        addressRef.current?.blur();
+    }
+
     const submit = async () => {
+        setError('');
+        setError1('');
+        setError2('');
+        setError3('');
+        
+        if (!dob || !dob.apiDate) return setError('Owner Date of Birth is required')
+        if (!name || name.trim() === '') return setError1('Owner Name is required')
+        if (!address || address.trim() === '') return setError2('Business Address is required')
+        if (!eDob || !eDob.apiDate) return setError3('Employee Date of Birth required')
+        
+        let headers = await userToken()
+        
+        const payload = { 
+            ownerDob: dob.apiDate,
+            brandName: name,
+            employeeDob: eDob.apiDate,
+            businessAddress: address,
+        };
+         console.log("Sending-Payload",payload)
         try {
-            if (!dob) return setError('Owner Date of Birth required')
-            if (!name) return setError1('Owner  required')
-            if (!address) return setError2('Owner Date of Birth required')
-            if (!eDob) return setError3('Owner Date of Birth required')
-            let headers = await userToken()
+           
             const res = await axios.post(API + 'business/businessHiring',
-                { ownerDob: dob.apiDate, brandName: name, employeeDob: eDob.apiDate, businessAddress: address },
+                payload,
+                //{ ownerDob: dob.apiDate, brandName: name, employeeDob: eDob.apiDate, businessAddress: address },
                 { headers }
             )
             if (res?.data.success) {
-                navigation.navigate('HiringResults', { data: res.data.data })
+                resetFields();
+                navigation.navigate('HiringResults', { data: res?.data?.data })
             }
         } catch (error) {
             console.log(error)
@@ -56,6 +89,7 @@ const Hiring = ({ navigation }) => {
                 placeholder="DD-MM-YYYY"
                 value={dob}
                 max={true}
+                ref={dobRef}
             />
             <Number_Input
                 label="Brand/Company Name"
@@ -65,6 +99,7 @@ const Hiring = ({ navigation }) => {
                 type='text'
                 placeholder="Enter your business or brand name"
                 value={name}
+                ref={nameRef}
             />
             <Number_Input
                 label="Business Address"
@@ -74,6 +109,7 @@ const Hiring = ({ navigation }) => {
                 type='text'
                 placeholder="Enter your business address"
                 value={address}
+                ref={addressRef}
             />
 
 
@@ -88,12 +124,13 @@ const Hiring = ({ navigation }) => {
                     type='dob'
                     placeholder="DD-MM-YYYY"
                     value={eDob}
+                    ref={eDobRef}
                 />
             </View>
 
-            <Warning text="This analysis will evalfuate the numerological compatibility between the employee, business owner, and the joining date to determine potential success and harmony in the workplace." />
+            <Warning text=" This analysis will evaluate the numerological compatibility between the employee, business owner, and the joining date to determine potential success and harmony in the workplace." />
 
-            <Button text="Employee Comaptibility" onPress={submit} />
+            <Button text="Analyze Employee Compatibility" onPress={submit} />
         </Wrapper>
     )
 }

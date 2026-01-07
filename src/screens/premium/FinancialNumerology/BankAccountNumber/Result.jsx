@@ -142,7 +142,7 @@ const BankAccountResult = ({ route, navigation }) => {
         >
           <H2
             style={{
-              color: Colors.textBlue700,
+              color: Colors.textBlue600,
               textAlign: 'justify',
               fontSize: 16,
               fontWeight: '500',

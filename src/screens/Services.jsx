@@ -118,7 +118,7 @@ const Services = ({ navigation }) => {
                                         text={`Vehicle Numerology`}
                                     />
                                     <ScreenButton
-                                        onPress={() => navigation.navigate('MerriageNumerology')}
+                                        onPress={() => navigation.navigate('MarriageNumerology')}
                                         source={yearly}
                                         text={`Marriage Numerology`}
                                     />

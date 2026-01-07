@@ -47,7 +47,7 @@ const RentedInput = ({ navigation }) => {
       setErrorDob('');
     }
 
-    if (!house) {
+    if (!house || !house.trim()) {
       setErrorHouse('House number is required');
       return;
     } else {

@@ -272,10 +272,10 @@ export const Warning = ({
         <Text
           style={{
             fontSize: scale(15),
-            fontWeight: 'bold',
+            fontWeight: '700',
             color: titleColor,
             //marginBottom: text ? 6 : 0,
-            textAlign: 'justify',
+            textAlign: 'left',
             lineHeight: 24,
           }}
         >

@@ -171,7 +171,7 @@ const BankAccountInput = ({ navigation }) => {
           style={{
             fontSize: fs.m,
             fontWeight: 700,
-            color: Colors.textBlue700,
+            color: Colors.textBlue600,
             justifyContent: 'flex-start',
           }}
         >
@@ -193,7 +193,7 @@ const BankAccountInput = ({ navigation }) => {
             key={ele}
           >
             <Icon
-              color={Colors.textBlue700}
+              color={Colors.textBlue600}
               name="dot-single"
               size={ms(30)}
               type="Entypo"
@@ -202,7 +202,7 @@ const BankAccountInput = ({ navigation }) => {
               style={{
                 fontSize: fs.sm,
                 fontWeight: 400,
-                color: Colors.textBlue700,
+                color: Colors.textBlue600,
               }}
             >
               {ele}

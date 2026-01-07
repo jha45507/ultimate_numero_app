@@ -45,7 +45,7 @@ export const Colors = {
   textRed700:"#b91c1c",
 
   textBlue800:"#1e40af",
-  textBlue700:"#1d4ed8",
+  textBlue600:"#3b82f6",
 
   textOrange600:"#ea580c",
   textOrange500:"#f97316",

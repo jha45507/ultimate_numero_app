@@ -168,7 +168,7 @@ const Result = ({ route }) => {
                         <Circle num={boyDestinyNumber} title="Destiny Number" />
                         <Circle num={boyNameNumber} title="Name Number" />
                     </View>
-                    <Para style={{color:Colors.textBlue700,textAlign:'center',}} text={`Born: ${formatDate(boyDateOfBirth)}`}/>  
+                    <Para style={{color:Colors.textBlue600,textAlign:'center',}} text={`Born: ${formatDate(boyDateOfBirth)}`}/>  
                 </CommonCard>
 
                 {/* Girl's Profile */}

@@ -58,18 +58,18 @@ export const Style = StyleSheet.create({
   },
   button: {
     marginHorizontal: 'auto',
-    width: '90%',
+    width: '100%',
     height: ms(40),
-    borderRadius: ms(10),
+    borderRadius: ms(8),
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: ms(25),
   },
   buttonText: {
     color: 'white',
-    fontSize: fs.sl,
-    fontWeight: 'bold',
-    letterSpacing: 2,
+    fontSize: ms(16),
+    fontWeight: '600',
+    letterSpacing: 0.5,
   },
   linkText: {
     textAlign: 'center',

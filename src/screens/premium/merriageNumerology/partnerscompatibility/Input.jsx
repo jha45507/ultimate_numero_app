@@ -127,12 +127,12 @@ const Input = ({ navigation }) => {
             />
 
             <View style={{ backgroundColor: Colors.bgBlue50, padding: ms(20), borderRadius: ms(10), borderWidth: 0.5, borderColor:Colors.borderBlue300, marginTop: ms(20) }}>
-                <Text style={{ fontSize: fs.m, fontWeight: 500, color: '#1875d1' }}>Compatibility analysis includes:</Text>
+                <Text style={{ fontSize: fs.m, fontWeight: 700, color: Colors.textBlue600 }}>Compatibility analysis includes:</Text>
                 {
                     ["Overall compatibility score and analysis", "Individual numerological profiles", "ame and date compatibility breakdown", "Relationship strengths and challenges", "Best dates for marriage and important events"].map((ele) => (
                         <View style={{ flexDirection: 'row', alignItems: 'center' }} key={ele}>
                             <Icon color="#1875d1" name="dot-single" size={ms(30)} type="Entypo" />
-                            <Text style={{ fontSize: fs.sm, fontWeight: 400, color: '#1875d1' }}>{ele}</Text>
+                            <Text style={{ fontSize: fs.sm, fontWeight: 400, color: Colors.textBlue600 }}>{ele}</Text>
                         </View>
                     ))
                 }

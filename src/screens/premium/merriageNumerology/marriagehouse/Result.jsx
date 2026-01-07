@@ -179,12 +179,12 @@ const Result = ({ route }) => {
                                 </CommonCard>
                                 <CommonCard backgroundColor={Colors.bgBlue50} >
                                     <View style={{flexDirection:'row',alignItems:'center',gap:moderateScale(6),}}>
-                                        <Icon name='info-with-circle' type='Entypo' size={moderateScale(18)} color={Colors.textBlue700} />  
-                                        <H2 text="Recommendations:" style={{color:Colors.textBlue700}}/>
+                                        <Icon name='info-with-circle' type='Entypo' size={moderateScale(18)} color={Colors.textBlue600} />  
+                                        <H2 text="Recommendations:" style={{color:Colors.textBlue600}}/>
                                     </View>
                                     
-                                    <Para text={`Look for a rented house with a number that resonates more naturally with your Psychic Numbers (${husbandPsychicNumber} and ${wifePsychicNumber}).`} style={{color:Colors.textBlue700}}/>
-                                    <Para text={`This will create an emotionally nurturing space and promote peace, bonding, and joy in your married life.`} style={{color:Colors.textBlue700,fontWeight:'700'}}/>
+                                    <Para text={`Look for a rented house with a number that resonates more naturally with your Psychic Numbers (${husbandPsychicNumber} and ${wifePsychicNumber}).`} style={{color:Colors.textBlue600}}/>
+                                    <Para text={`This will create an emotionally nurturing space and promote peace, bonding, and joy in your married life.`} style={{color:Colors.textBlue600,fontWeight:'700'}}/>
                             
                             </CommonCard>
                             </>
@@ -228,12 +228,12 @@ const Result = ({ route }) => {
 
                             <CommonCard backgroundColor={Colors.bgBlue50} >
                                 <View style={{flexDirection:'row',alignItems:'center',gap:moderateScale(6),}}>
-                                    <Icon name='info-with-circle' type='Entypo' size={moderateScale(18)} color={Colors.textBlue700} />  
-                                    <H2 text="Recommendations:" style={{color:Colors.textBlue700}}/>
+                                    <Icon name='info-with-circle' type='Entypo' size={moderateScale(18)} color={Colors.textBlue600} />  
+                                    <H2 text="Recommendations:" style={{color:Colors.textBlue600}}/>
                                 </View>
                                 
-                                <Para text={`Look for a house number that supports your Destiny path and resonates with your Destiny Numbers (${husbandDestinyNumber} and ${wifeDestinyNumber}).`} style={{color:Colors.textBlue700}}/>
-                                <Para text={`Such a number enhances your long-term alignment, financial stability, and shared growth as a couple.`} style={{color:Colors.textBlue700,fontWeight:'700'}}/>
+                                <Para text={`Look for a house number that supports your Destiny path and resonates with your Destiny Numbers (${husbandDestinyNumber} and ${wifeDestinyNumber}).`} style={{color:Colors.textBlue600}}/>
+                                <Para text={`Such a number enhances your long-term alignment, financial stability, and shared growth as a couple.`} style={{color:Colors.textBlue600,fontWeight:'700'}}/>
                             
                             </CommonCard>
 

@@ -112,12 +112,12 @@ const HealthNumerologyInput = ({ navigation }) => {
 
       <Warning
         title="Health Analysis:"
-        text={`We'll analyze your numerological profile to identify potential health patterns and provide personalized wellness recommendations.`}
+        text={` We'll analyze your numerological profile to identify potential health patterns and provide personalized wellness recommendations.`}
         backgroundColor={Colors.bgBlue50}
         borderColor={Colors.borderBlue300}
         titleColor={Colors.textBlue800}
-        textColor={Colors.textBlue700}
-        iconColor={Colors.textBlue700}
+        textColor={Colors.textBlue600}
+        iconColor={Colors.textBlue600}
       />
 
       <Number_Input
@@ -157,7 +157,7 @@ const HealthNumerologyInput = ({ navigation }) => {
 
       <Warning
         title="Disclaimer:"
-        text="This analysis is for informational purposes only and should not replace 
+        text=" This analysis is for informational purposes only and should not replace 
                   professional medical advice. Always consult healthcare professionals 
                   for medical concerns."
         //   backgroundColor="#FDECEA"

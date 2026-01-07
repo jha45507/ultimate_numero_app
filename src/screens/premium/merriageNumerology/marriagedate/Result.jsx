@@ -82,7 +82,7 @@ const Result = ({ route }) => {
                         <Circle num={groomDestinyNumber} title="Destiny Number" />
                     </View>
                     <CommonCard backgroundColor={Colors.bgBlue100} containerStyle={{alignItems:'center',paddingVertical:ms(0)}} >
-                        <Para style={{color:Colors.textBlue700,fontWeight:'500'}} text={"Lucky Numbers:"}/>
+                        <Para style={{color:Colors.textBlue600,fontWeight:'500'}} text={"Lucky Numbers:"}/>
                         <H2 style={{color:Colors.textBlue800,marginBottom:10}} text={`${groomLuckyNumbers.join(', ')}`}/>
                     </CommonCard>
                 </CommonCard>

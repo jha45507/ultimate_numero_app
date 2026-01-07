@@ -256,13 +256,13 @@ const Stack = () => {
             />
 
             <StackNavigation.Screen
-              options={{ title: 'Merriage Numerology' }}
-              name="MerriageNumerology"
+              options={{ title: 'Marriage Numerology' }}
+              name="MarriageNumerology"
               component={MerriageNumerology}
             />
 
             <StackNavigation.Screen
-              options={{ title: 'Business Nemerology' }}
+              options={{ title: 'Business Numerology' }}
               name="BusinessNemerology"
               component={BusinessNemerology}
             />
@@ -376,7 +376,7 @@ const Stack = () => {
               component={Address}
             />
             <StackNavigation.Screen
-              options={{ title: 'Business Launch Date' }}
+              options={{ title: 'Launch Business Date' }}
               name="LauchDate"
               component={LauchDate}
             />
@@ -405,7 +405,7 @@ const Stack = () => {
               component={PAddress}
             />
             <StackNavigation.Screen
-              options={{ title: 'Business Launch Date' }}
+              options={{ title: 'Launch Business Date' }}
               name="BusinessLaunch"
               component={PLauchDate}
             />

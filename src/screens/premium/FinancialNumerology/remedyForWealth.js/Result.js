@@ -93,11 +93,11 @@ const RemedyForWealthResult = ({ route, navigation }) => {
         <CommonCard backgroundColor={Colors.bgBlue100}>
           <H2
             text="💡 Consistency is Key"
-            style={{ color: Colors.textBlue700 }}
+            style={{ color: Colors.textBlue600 }}
           />
           <H2
             style={{
-              color: Colors.textBlue700,
+              color: Colors.textBlue600,
               textAlign: 'justify',
               fontSize: 15,
               fontWeight: '400',

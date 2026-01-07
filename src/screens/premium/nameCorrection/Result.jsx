@@ -156,7 +156,7 @@ const NameCorrectionResult = ({ route }) => {
                   {Object.keys(suggestion.addedLetters).map((part, idx) => (
                     <H2
                       style={{
-                        color: Colors.textBlue700,
+                        color: Colors.textBlue600,
                         textAlign: 'justify',
                         fontSize: 15,
                         fontWeight: '400',

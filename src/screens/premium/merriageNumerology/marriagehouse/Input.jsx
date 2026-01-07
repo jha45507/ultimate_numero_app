@@ -111,7 +111,7 @@ const Input = ({ navigation }) => {
                     setOpen={setOpen}
                     setValue={setSelectedOption}
                     setItems={setItems}
-                    placeholder={`Selecting Housing Status`}
+                    placeholder={`Select Housing Status`}
                     style={styles.dropdown}
                     dropDownContainerStyle={styles.dropDownContainer}
                     textStyle={styles.text}
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
     },
     exampleNote: {
         fontSize: fs.m,
-        color: Colors.textBlue700,
+        color: Colors.textBlue600,
         lineHeight: 22,
         textAlign: 'justify',
     },

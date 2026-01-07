@@ -19,7 +19,7 @@ const BusinessNemerology = ({ navigation }) => {
                         <Icon color='blue' name="user-alt" size={ms(30)} type="FontAwesome5" style={{ margin: 'auto' }} />
                     </View>
                     <H2 text="Single Person" style={{ marginTop: ms(15), textAlign: 'center' }} />
-                    <Para text="Individual business ownership with sole decision-making authority" />
+                    <Para style={{textAlign:'center'}} text="Individual business ownership with sole decision-making authority" />
                 </TouchableOpacity>
 
                 <TouchableOpacity
@@ -30,7 +30,7 @@ const BusinessNemerology = ({ navigation }) => {
                         <Icon color='blue' name="users" size={ms(30)} type="FontAwesome" style={{ margin: 'auto' }} />
                     </View>
                     <H2 text="In Partnership" style={{ marginTop: ms(15), textAlign: 'center' }} />
-                    <Para text="Business with multiple partners sharing responsibilities and decision" />
+                    <Para style={{textAlign:'center'}} text="Business with multiple partners sharing responsibilities and decision" />
                 </TouchableOpacity>
             </View>
         </Wrapper>

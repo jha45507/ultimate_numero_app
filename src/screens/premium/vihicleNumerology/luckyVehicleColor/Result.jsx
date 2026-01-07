@@ -399,10 +399,10 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
           {/* Recommendations */}
           <CommonBox heading="Color Recommendations">
             <CommonCard backgroundColor={Colors.bgBlue100}>
-              <H2 text="Best Practice:" style={{ color: Colors.textBlue700 }} />
+              <H2 text="Best Practice:" style={{ color: Colors.textBlue600 }} />
               <H2
                 style={{
-                  color: Colors.textBlue700,
+                  color: Colors.textBlue600,
                   textAlign: 'left',
                   fontSize: ms(12),
                   fontWeight: '400',
