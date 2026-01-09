@@ -3,11 +3,15 @@ import React from 'react'
 import Wrapper from '../../../../Wrapper';
 import { H2, Para, Spara } from '../../../../../common/TestTag';
 import { Circle } from '../../../../../common/input';
-import { ms } from 'react-native-size-matters';
+import { moderateScale, ms } from 'react-native-size-matters';
 import LinearGradient from 'react-native-linear-gradient';
 import { fs } from '../../../../../common/fontSize';
 import { Colors } from '../../../../../common/color';
-import { Information } from '../../../../../common/UsingChaldeanSystemDisclaimer';
+import { Information, Warning } from '../../../../../common/UsingChaldeanSystemDisclaimer';
+import GradientInfoBox from '../../../../../common/gradientInfoBox';
+import CommonBox from '../../../../../common/commonBox';
+import CommonCard from '../../../../../common/commonCard';
+import StatusBox from '../../../../../common/statusBox';
 
 const WithPartnerBrandNameResults = ({ route }) => {
     const {
@@ -17,10 +21,34 @@ const WithPartnerBrandNameResults = ({ route }) => {
         brandNamesResults = [],
     } = route.params.data || {};
 
+    const compatibilityStyles = {
+        red: {
+            containerColor: Colors.bgRed100,
+            borderColor: Colors.borderRed200,
+            textColor: Colors.textRed800,
+        },
+        green: {
+            containerColor: Colors.bgGreen100,
+            borderColor: Colors.borderGreen200,
+            textColor: Colors.textGreen800,
+        },
+        yellow: {
+            containerColor: Colors.bgYellow100,
+            borderColor: Colors.borderYellow200,
+            textColor: Colors.textYellow500,
+        },
+        gray: {
+            containerColor: Colors.bgGray50,
+            borderColor: Colors.borderGray200,
+            textColor: Colors.text,
+        },
+    };
+
+
     return (
         <Wrapper>
             {/* Header Section */}
-            <View style={styles.headerCard}>
+            {/* <View style={styles.headerCard}>
                 <LinearGradient
                     colors={[Colors.primary, Colors.secondary]}
                     start={{ x: 1, y: 0 }}
@@ -35,10 +63,92 @@ const WithPartnerBrandNameResults = ({ route }) => {
                         Based on numerological analysis of brand name and business partners
                     </Text>
                 </LinearGradient>
-            </View>
+            </View> */}
 
+            <GradientInfoBox
+              highlightText={brandName}
+              text={`Brand name compatibility analysis for`}
+              
+            />           
+            <Para text={"Based on numerological analysis of brand name and business partners"} style={{textAlign:'center'}}/>
+            
+            <CommonBox heading={'Brand Name Analysis'}>
+                <CommonCard containerStyle={{alignItems:'center'}} text={brandName} backgroundColor={Colors.bgBlue50}>
+                    <Circle num={brandNameNumber} title={`Brand Name Number`} />
+                </CommonCard>
+            </CommonBox>
+
+              <CommonBox heading={`Partners Compatibility Analysis`}>
+                {brandNamesResults.map((result, index) => {
+                    // const isGoodBrandName = result.isCompatibleWithDestinyNumber;
+                    // const isDestinyCompatible = result.isCompatibleWithDestinyNumber;
+                    // const isCompatibleWithBoth = result.isCompatibleWithBoth;
+                    const partner = result.partner;
+                    const isDestinyCompatible = partner.isCompatibleWithDestinyNumber === 1;
+                    const isNameCompatible = partner.isCompatibleWithNameNumber === 1;
+                    const isBothCompatible = partner.isCompatibleWithBoth === 1;
+
+                    let compatibilityStatus = 'Not Compatible';
+                    let compatibilityColor = compatibilityStyles.red;
+                            
+                    if (isBothCompatible) {
+                        compatibilityStatus = 'Compatible';
+                        compatibilityColor = compatibilityStyles.green;
+                    } else if (isDestinyCompatible) {
+                        compatibilityStatus = 'Compatible';
+                        compatibilityColor = compatibilityStyles.yellow;
+                    }
+                    const { containerColor, borderColor, textColor } = compatibilityColor;
+                    return (
+                    <CommonBox heading={partner.name} key={index} >
+                        {/* <CommonCard text={partner.name}  textStyle={{textAlign:"center"}} backgroundColor={Colors.bgGray50} > */}
+                                {/* CIRCLE BOXES */}
+                                <View style={styles.circleRow}>
+                                    <Circle num={partner.nameNumber} title="Name Number" />
+                                    <Circle num={partner.psychicNumber} title="Psychic Number" />
+                                    <Circle num={partner.destinyNumber} title="Destiny Number" />
+                                </View>
+                                <Para text={`DOB: ${new Date(partner.dateOfBirth).toLocaleDateString()}`}style={{textAlign:'center',fontWeight:500}} />
+                                <StatusBox
+                                    text={compatibilityStatus}
+                                    textColor={textColor}
+                                    containerBorderColor={borderColor}
+                                    containerColor={containerColor}
+                                    showIcon={false}
+                                    textStyle={{fontSize:fs.sm}}
+                                    containerStyle={{ padding:ms(10), }}
+                                />
+                        {/* </CommonCard> */}
+
+                        {/* Compatibility Breakdown */}
+                        <CommonCard text={'Numerological Compatibility:'} textStyle={{color:Colors.labelColor,fontSize:fs.sm}} backgroundColor={Colors.bgGray50} >
+                              <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:"center",justifyContent:'center'}}>
+                                    <CommonCard backgroundColor={isDestinyCompatible? Colors.bgGreen100 : Colors.bgRed50} containerStyle={{alignItems:'center',width:'48%'}}>
+                                        <Para text="Destiny Number" style={{lineHeight: 0, marginVertical: moderateScale(0),fontWeight:'700',fontSize:ms(12)}} />
+                                        <Para text={isDestinyCompatible? 'Compatible' : 'Not Compatible'} style={{lineHeight: 0, marginVertical: moderateScale(0),fontSize:ms(10)}} />  
+
+                                    </CommonCard>
+                                     <CommonCard backgroundColor={isNameCompatible ? Colors.bgGreen100 : Colors.bgRed50} containerStyle={{alignItems:'center',marginLeft:moderateScale(10),width:'48%'}}>
+                                        <Para text="Name Number" style={{fontWeight:'700',fontSize:ms(12),lineHeight: 0, marginVertical: moderateScale(0),}}/>
+                                        <Para text={isNameCompatible ? 'Compatible' : 'Not Compatible'} style={{lineHeight: 0, marginVertical: moderateScale(0),fontSize:ms(10)}}  />      
+                                    </CommonCard>
+                              </View>
+                        </CommonCard>
+                        
+                        {/* Recommendations */}
+                        {isBothCompatible ? (                        
+                            <Warning showIcon={false} borderColor={Colors.bgGreen50} backgroundColor={Colors.bgGreen50} titleColor={Colors.textGreen700} textColor={Colors.textGreen700} title='Excellent Choice!' text={` Both Destiny Number and Name Number are compatible with the brand name.This partner brings strong alignment that supports business visibility, decision-making, and natural expansion.`}/>
+                        ) : isDestinyCompatible ? (
+                            <Warning  showIcon={false} borderColor={Colors.bgYellow50} backgroundColor={Colors.bgYellow50} titleColor={Colors.textYellow400} textColor={Colors.textYellow500} title='Good Compatibility!' text={` The Destiny Number is compatible with the brand name. While the Name Number doesn't match, this partnership can still work well with some adjustments. Focus on leveraging the partner's core strengths in business decisions.`}/>
+                        ) : (
+                            <Warning showIcon={false} borderColor={Colors.bgRed50} backgroundColor={Colors.bgRed50} titleColor={Colors.textRed700} textColor={Colors.textRed700} title='Needs Consideration:' text={` The Destiny Number is not compatible with the brand name. This indicates a potential disconnect that could lead to confusion, lack of clarity, slow progress, or repeated challenges in business execution with this partner.`}/>
+                        )}
+                    </CommonBox>
+                  );
+                 })}
+            </CommonBox>
             {/* Brand Name Details */}
-            <View>
+            {/* <View>
                 <H2 text="Brand Name Analysis" />
                 <View style={styles.brandContainer}>
                     <View style={{}}>
@@ -64,10 +174,10 @@ const WithPartnerBrandNameResults = ({ route }) => {
                         </Text>
                     </View>
                 </View>
-            </View>
+            </View> */}
 
-            {/* Partner Compatibility Analysis */}
-            <View>
+           
+            {/* <View>
                 <H2 text="Partners Compatibility Analysis" style={{ marginBottom: ms(15) }} />
                 {brandNamesResults.map((result, index) => {
                     const partner = result.partner;
@@ -87,7 +197,7 @@ const WithPartnerBrandNameResults = ({ route }) => {
 
                     return (
                         <View key={index} style={styles.partnerCard}>
-                            {/* Partner Info */}
+                           
                             <View style={{ backgroundColor: 'white', elevation: 4, padding: ms(20), borderRadius: ms(10) }}>
                                 <View style={styles.partnerHeader}>
                                     <View style={styles.partnerInfo}>
@@ -120,12 +230,10 @@ const WithPartnerBrandNameResults = ({ route }) => {
                                 </View>
                             </View>
 
-                            {/* Compatibility Breakdown */}
+                          
                             <View style={styles.breakdownContainer}>
                                 <H2 text="Numerological Compatibility:" />
-                                {/* <Text style={styles.breakdownTitle}>
-                                    Numerological Compatibility:
-                                </Text> */}
+                               
                                 <View style={styles.breakdownRow}>
                                     <View
                                         style={[
@@ -152,7 +260,7 @@ const WithPartnerBrandNameResults = ({ route }) => {
                                 </View>
                             </View>
 
-                            {/* Recommendations */}
+                         
                             <View style={styles.recommendationBox}>
                                 {isBoth ? (
                                     <Text style={[styles.recommendationText, styles.greenText, { fontSize: fs.m }]}>
@@ -177,10 +285,10 @@ const WithPartnerBrandNameResults = ({ route }) => {
                         </View>
                     );
                 })}
-            </View>
+            </View> */}
 
             {/* Summary */}
-            <View>
+            {/* <View>
                 <H2 text="Partnership Summary" style={{ marginVertical: ms(15) }} />
                 <View style={styles.summaryContainer}>
                     <View style={styles.summaryRow}>
@@ -219,11 +327,11 @@ const WithPartnerBrandNameResults = ({ route }) => {
                     </View>
                     <Para text="Based on this analysis, consider compatibility levels before making key business decisions with partners." />
                 </View>
-            </View>
+            </View> */}
 
             {/* Important Note */}
 
-            <Information text="This compatibility analysis is based on numerological principles from partner details. While numerology offers guidance, actual business success depends on strategic planning, execution, and collaboration." />
+            <Warning text={` This brand name compatibility analysis is based on numerological principles derived from your partner's personal details.`} />
         </Wrapper>
     );
 }
@@ -377,4 +485,45 @@ const styles = StyleSheet.create({
 
     noteText: { color: "#1E3A8A", fontSize: ms(12), lineHeight: ms(18) },
     bold: { fontWeight: "700" },
+    brandRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    brandBox: { alignItems: 'left',width:'50%'},
+    brandName: { fontSize: fs.xl, fontWeight: '500', color: Colors.primary, textAlign: 'center', },
+     circleRow: {
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    marginTop: moderateScale(10),
+                },
+                 textContainer: {
+                flex: 0,
+                paddingHorizontal: moderateScale(6),
+            
+              },
+              title: {
+               color: Colors.black,
+               fontSize: fs.sm,
+               fontWeight: '700',
+              },
+              subtitle: {
+                marginTop: moderateScale(2),
+                color: Colors.text,
+                fontSize: fs.s,
+                fontWeight: '400',
+              },
+              leftIcon: {
+                width: moderateScale(46),
+                height: moderateScale(46),
+                borderRadius: moderateScale(23),
+                alignItems: 'center',
+                justifyContent: 'center',
+              },
+              leftText: {
+                //color: Colors.white,
+                fontSize: moderateScale(18),
+                fontWeight: '800',
+              },
 });

@@ -1,14 +1,18 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { ms } from 'react-native-size-matters';
+import { moderateScale, ms } from 'react-native-size-matters';
 
 import Wrapper from '../../../../Wrapper';
 import { Circle } from '../../../../../common/input';
 import { H2, H3, Para, Spara } from '../../../../../common/TestTag';
 import { fs } from '../../../../../common/fontSize';
 import { Colors } from '../../../../../common/color';
-import { Information } from '../../../../../common/UsingChaldeanSystemDisclaimer';
+import { Information, Warning } from '../../../../../common/UsingChaldeanSystemDisclaimer';
+import GradientInfoBox from '../../../../../common/gradientInfoBox';
+import CommonCard from '../../../../../common/commonCard';
+import CommonBox from '../../../../../common/commonBox';
+import StatusBox from '../../../../../common/statusBox';
 
 const BrandNameResult = ({ route }) => {
     const {
@@ -23,7 +27,7 @@ const BrandNameResult = ({ route }) => {
     return (
         <Wrapper>
             {/* Header Section */}
-            <View style={styles.headerCard}>
+            {/* <View style={styles.headerCard}>
                 <LinearGradient
                     colors={[Colors.primary, Colors.secondary]}
                     start={{ x: 1, y: 0 }}
@@ -38,10 +42,115 @@ const BrandNameResult = ({ route }) => {
                         Based on numerological analysis of owner details and brand names
                     </Text>
                 </LinearGradient>
-            </View>
+            </View> */}
+            <GradientInfoBox
+              highlightText={owner.name}
+              text={`Brand name compatibility analysis for`}
+              
+            />           
+            <Para text={"Based on numerological analysis of owner details and brand names"} style={{textAlign:'center'}}/>
+            
 
             {/* Owner Numerological Profile */}
-            <H2 text="Owner Numerological Profile" />
+            <CommonBox heading={"Owner Numerological Profile"} textStyle={{textAlign:"center"}} >
+                <CommonCard text={owner.name} textStyle={{textAlign:"center"}} backgroundColor={Colors.bgBlue50} >
+                    {/* CIRCLE BOXES */}
+                    <View style={styles.circleRow}>
+                        <Circle num={nameNumber} title="Name Number" />
+                        <Circle num={psychicNumber} title="Psychic Number" />
+                        <Circle num={destinyNumber} title="Destiny Number" />
+                    </View>
+                    <CommonCard text={"Lucky Letters:"} backgroundColor={Colors.bgBlue100} textStyle={{textAlign:"center",fontWeight:'600'}}>
+                        <View style={styles.letterRow}>
+                        {luckyLetters.map((letter, idx) => (
+                            <View key={idx} style={styles.letterCircle}>
+                                <Text style={styles.letterText}>{letter}</Text>
+                            </View>
+                        ))}
+                    </View>
+                    <Para text="Starting brand names with these letters is considered auspicious for you." style={{textAlign:'center',color:Colors.textBlue800}} />
+                    </CommonCard>
+
+                </CommonCard>
+            </CommonBox>
+            {/* Brand Names Analysis */}
+            <CommonBox heading={`Brand Names Compatibility Analysis`}>
+                {brandNamesResults.map((result, index) => {
+                    const isGoodBrandName = result.isCompatibleWithDestinyNumber;
+                    const isDestinyCompatible = result.isCompatibleWithDestinyNumber;
+                    const isCompatibleWithBoth = result.isCompatibleWithBoth;
+                    return (
+                    <CommonBox key={index} >
+                        {/* Brand Name Details */}
+                        <View style={styles.brandRow}>
+                            <View style={[styles.brandBox,]}>
+                                <Text style={styles.brandName}>{result.brandName}</Text>
+                                <Circle num={result.brandNameNumber} title={`Brand Name Number`}/>
+                            </View>
+                            {/* Compatibility Score */}
+                            <StatusBox
+                                text={isCompatibleWithBoth ? 'Compatible' : isDestinyCompatible ? 'Compatible' : 'Not Compatible'}
+                                textColor={isGoodBrandName ? Colors.textGreen700 : Colors.textRed700}
+                                containerBorderColor={isGoodBrandName ? Colors.borderGreen300 : Colors.borderRed300}
+                                containerColor={isGoodBrandName ? Colors.bgGreen100 : Colors.bgRed100}
+                                showIcon={false}
+                                textStyle={{fontSize:fs.s}}
+                                containerStyle={{ padding:ms(10), }}
+                            />
+                        </View>
+
+                        {/* Compatibility Breakdown */}
+                        <CommonCard text={'Numerological Compatibility:'} textStyle={{color:Colors.labelColor,fontSize:fs.sm}} backgroundColor={Colors.bgGray50} >
+                              <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:"center",justifyContent:'center'}}>
+                                    <CommonCard backgroundColor={result.isCompatibleWithDestinyNumber ? Colors.bgGreen100 : Colors.bgRed50} containerStyle={{alignItems:'center',width:'48%'}}>
+                                        <Para text="Destiny Number" style={{lineHeight: 0, marginVertical: moderateScale(0),fontWeight:'700',fontSize:ms(12)}} />
+                                        <Para text={result.isCompatibleWithDestinyNumber ? 'Compatible' : 'Not Compatible'} style={{lineHeight: 0, marginVertical: moderateScale(0),fontSize:ms(10)}} />  
+
+                                    </CommonCard>
+                                     <CommonCard backgroundColor={result.isCompatibleWithNameNumber ? Colors.bgGreen100 : Colors.bgRed50} containerStyle={{alignItems:'center',marginLeft:moderateScale(10),width:'48%'}}>
+                                        <Para text="Name Number" style={{fontWeight:'700',fontSize:ms(12),lineHeight: 0, marginVertical: moderateScale(0),}}/>
+                                        <Para text={result.isCompatibleWithNameNumber ? 'Compatible' : 'Not Compatible'} style={{lineHeight: 0, marginVertical: moderateScale(0),fontSize:ms(10)}}  />      
+                                    </CommonCard>
+                              </View>
+                        </CommonCard>
+                        
+                        {/* Recommendations */}
+                        {result.isCompatibleWithDestinyNumber && result.isCompatibleWithNameNumber ? (                        
+                            <CommonCard backgroundColor={Colors.bgGreen50}>
+                                <Para style={{color:Colors.textGreen700}} text={"Both your Destiny Number and Name Number match with the business name. This is an ideal combination that supports strong visibility, decision-making, and natural expansion."} />
+                            </CommonCard>
+                        ) : result.isCompatibleWithDestinyNumber && !result.isCompatibleWithNameNumber ? (
+                            <CommonCard backgroundColor={Colors.bgGreen50}>
+                                <Para style={{color:Colors.textGreen700}} text={"Only your Name Number matches. This brings weaker support and may result in slower brand recognition, scattered energy, or lesser client connection."} />
+                            </CommonCard>
+                        ) : (result.isCompatibleWithNameNumber && (
+                            <CommonCard backgroundColor={Colors.bgGreen50}>
+                                <Para style={{color:Colors.textGreen700}} text={"Only your Name Number matches. This brings weaker support and may result in slower brand recognition, scattered energy, or lesser client connection."} />
+                            </CommonCard>
+                        ))}
+
+                        {!result.isCompatibleWithDestinyNumber && !result.isCompatibleWithNameNumber && ( 
+                            <CommonCard backgroundColor={Colors.bgRed50}>
+                                <Para style={{color:Colors.textRed700}} text={"Neither your Destiny Number nor Name Number matches with the business name. This indicates a major disconnect between you and your brand’s energy. Such a mismatch can lead to confusion, lack of clarity, slow progress, or repeated challenges in business execution"} />
+                            </CommonCard>
+                        )}
+                        {/* First Letter Suggestions */}
+                        {!result.isFirstLetterLucky ? (
+                            <CommonCard text={"First Letter Suggestion"} textStyle={{color:Colors.textYellow500,fontWeight:'600',fontSize:ms(14)}} backgroundColor={Colors.bgYellow50}>
+                                <Para style={{color:Colors.textYellow500,fontSize:ms(12)}} text={`The First Alphabet of Business Name ${result.brandName.charAt(0).toUpperCase()} Does Not Match Your Name and Psychic Number`} />
+                            </CommonCard>
+                        ) : (
+                            <CommonCard text={"First Letter Suggestion"} textStyle={{color:Colors.textGreen800}} backgroundColor={Colors.bgGreen50}>
+                                <Para style={{color:Colors.textGreen700,fontSize:ms(12)}} text={`The First Alphabet of Business Name ${result.brandName.charAt(0).toUpperCase()} Matches Your Name and Psychic Number`} />
+                            </CommonCard>
+                        )}                      
+                    </CommonBox>
+                  );
+                 })}
+            </CommonBox>
+
+            {/* Owner Numerological Profile */}
+            {/* <H2 text="Owner Numerological Profile" />
             <View style={styles.ownerCard}>
                 <Text style={styles.ownerName}>{owner.name}</Text>
 
@@ -69,10 +178,10 @@ const BrandNameResult = ({ route }) => {
                     </View>
                     <Para text="Starting brand names with these letters is considered auspicious for you." />
                 </View>
-            </View>
+            </View> */}
 
             {/* Brand Names Compatibility */}
-            <H2 text="Brand Names Compatibility Analysis" />
+            {/* <H2 text="Brand Names Compatibility Analysis" />
             {brandNamesResults.map((result, index) => {
                 const { brandName, brandNameNumber, isCompatibleWithDestinyNumber, isCompatibleWithNameNumber, isFirstLetterLucky } = result;
                 const bothMatch = isCompatibleWithDestinyNumber && isCompatibleWithNameNumber;
@@ -80,7 +189,7 @@ const BrandNameResult = ({ route }) => {
 
                 return (
                     <View key={index} style={styles.resultCard}>
-                        {/* Brand Summary */}
+                      
                         <View style={styles.brandRow}>
                             <View style={styles.brandBox}>
                                 <Text style={styles.brandName}>{brandName}</Text>
@@ -94,7 +203,7 @@ const BrandNameResult = ({ route }) => {
                             </View>
                         </View>
 
-                        {/* Compatibility Breakdown */}
+                       
                         <View style={styles.breakdownBox}>
                             <H3 text="Numerological Compatibility:" />
                             <View style={styles.breakdownRow}>
@@ -124,7 +233,7 @@ const BrandNameResult = ({ route }) => {
                             </View>
                         </View>
 
-                        {/* Recommendations */}
+                      
                         <View
                             style={[
                                 styles.tipBox,
@@ -146,7 +255,7 @@ const BrandNameResult = ({ route }) => {
                             />
                         </View>
 
-                        {/* First Letter Suggestion */}
+                       
                         <View
                             style={[
                                 styles.tipBox,
@@ -161,11 +270,11 @@ const BrandNameResult = ({ route }) => {
                         </View>
                     </View>
                 );
-            })}
+            })} */}
 
             {/* Disclaimer */}
-            <Information
-                text="This brand name compatibility analysis is based on numerological principles derived from your personal details."
+            <Warning
+                text=" This brand name compatibility analysis is based on numerological principles derived from your personal details."
             />
         </Wrapper>
     );
@@ -227,7 +336,7 @@ const styles = StyleSheet.create({
         marginBottom: ms(8),
         fontSize: fs.m,
     },
-    letterRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
+    letterRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', paddingVertical: ms(10) },
     letterCircle: {
         backgroundColor: '#BFDBFE',
         width: ms(32),
@@ -235,9 +344,9 @@ const styles = StyleSheet.create({
         borderRadius: ms(16),
         alignItems: 'center',
         justifyContent: 'center',
-        margin: 4,
+        margin: 3,
     },
-    letterText: { color: '#1E3A8A', fontWeight: '600' },
+    letterText: { color: '#1E3A8A', fontWeight: '600',fontSize: fs.m },
 
     resultCard: {
         backgroundColor: '#F9FAFB',
@@ -245,17 +354,17 @@ const styles = StyleSheet.create({
         marginBottom: ms(20),
     },
     brandRow: {
-        backgroundColor: 'white',
-        padding: ms(20),
-        elevation: 4,
-        borderRadius: ms(10),
-        marginTop: ms(10),
+       // backgroundColor: 'white',
+        //padding: ms(20),
+        //elevation: 4,
+        //borderRadius: ms(10),
+        //marginTop: ms(10),
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-evenly',
+        justifyContent: 'space-between',
     },
-    brandBox: { alignItems: 'center' },
-    brandName: { fontSize: fs.xl, fontWeight: '500', color: Colors.primary },
+    brandBox: { alignItems: 'left',width:'50%'},
+    brandName: { fontSize: fs.xl, fontWeight: '500', color: Colors.primary, textAlign: 'center', },
 
     tag: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20 },
     goodTag: { backgroundColor: '#DCFCE7' },
@@ -289,4 +398,38 @@ const styles = StyleSheet.create({
     goodTip: { backgroundColor: '#ECFDF5' },
     badTip: { backgroundColor: '#FEF2F2' },
     warningTip: { backgroundColor: '#FEF9C3' },
+    circleRow: {
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                marginTop: moderateScale(10),
+            },
+             textContainer: {
+            flex: 0,
+            paddingHorizontal: moderateScale(6),
+        
+          },
+          title: {
+           color: Colors.black,
+           fontSize: fs.sm,
+           fontWeight: '700',
+          },
+          subtitle: {
+            marginTop: moderateScale(2),
+            color: Colors.text,
+            fontSize: fs.s,
+            fontWeight: '400',
+          },
+          leftIcon: {
+            width: moderateScale(46),
+            height: moderateScale(46),
+            borderRadius: moderateScale(23),
+            alignItems: 'center',
+            justifyContent: 'center',
+          },
+          leftText: {
+            //color: Colors.white,
+            fontSize: moderateScale(18),
+            fontWeight: '800',
+          },
 });

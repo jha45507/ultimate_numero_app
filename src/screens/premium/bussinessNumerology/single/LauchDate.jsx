@@ -210,7 +210,7 @@ const LaunchDate = ({ navigation }) => {
                         importent={true}
                         placeholder="DD-MM-YYYY"
                         onChangeNumber={(value) => handleDateChange(index, value)}
-                        value={date.displayDate}
+                        value={date}
                         type="dob"
                         error={dateErrors[index]}
                         style={{ flex: 1 }}

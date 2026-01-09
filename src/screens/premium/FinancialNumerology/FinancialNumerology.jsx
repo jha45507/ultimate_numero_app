@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import Wrapper from '../../Wrapper';
 import { PremiumText, Square } from '../../../common/input';
-import { user } from '../../../common/images';
+import { career, finance, invest, user } from '../../../common/images';
 import { Para } from '../../../common/TestTag';
 import { moderateScale, scale } from 'react-native-size-matters';
 import { Colors } from '../../../common/color';
@@ -46,17 +46,17 @@ const FinancialNumerology = ({ navigation }) => {
       >
         <Square
           onPress={() => navigation.navigate('InvestmentInput')}
-          source={user}
+          source={invest}
           text="Investment"
         />
         <Square
           onPress={() => navigation.navigate('BankAccountInput')}
-          source={user}
+          source={finance}
           text="Bank Account Number"
         />
         <Square
           onPress={() => navigation.navigate('RemedyForWealthResult')}
-          source={user}
+          source={career}
           text="Remedy for wealth"
         />
         {/* </View> */}

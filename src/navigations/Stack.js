@@ -152,7 +152,7 @@ const Stack = () => {
             />
 
             <StackNavigation.Screen
-              options={{ title: 'Name Comaptibility' }}
+              options={{ title: 'Name Compatibility' }}
               name="NameComaptibility"
               component={NameCompatibility}
             />
@@ -366,7 +366,7 @@ const Stack = () => {
           {/* Own Business */}
           <>
             <StackNavigation.Screen
-              options={{ title: 'Brand Name Comaptibility' }}
+              options={{ title: 'Brand Name Compatibility' }}
               name="BrandName"
               component={BrandName}
             />
@@ -395,7 +395,7 @@ const Stack = () => {
           {/* Business in Partnership */}
           <>
             <StackNavigation.Screen
-              options={{ title: 'Brand Name Comaptibility' }}
+              options={{ title: 'Brand Name Compatibility' }}
               name="BrandWithPartners"
               component={PBrandName}
             />
@@ -410,7 +410,7 @@ const Stack = () => {
               component={PLauchDate}
             />
             <StackNavigation.Screen
-              options={{ title: 'Business Partner Comaptibility' }}
+              options={{ title: 'Business Partner Compatibility' }}
               name="Partnership"
               component={PartnersComaptibility}
             />
@@ -419,7 +419,7 @@ const Stack = () => {
           {/* Own Business Result */}
           <>
             <StackNavigation.Screen
-              options={{ title: 'Brand Name Comaptibility Results' }}
+              options={{ title: 'Brand Name Compatibility Results' }}
               name="BrandNameResults"
               component={BrandNameResult}
             />
@@ -448,7 +448,7 @@ const Stack = () => {
           {/* Business in Partnership Result*/}
           <>
             <StackNavigation.Screen
-              options={{ title: 'Brand Name Comaptibility Results' }}
+              options={{ title: 'Brand Name Compatibility Results' }}
               name="WithPartnerBrandNameResults"
               component={WithPartnerBrandNameResults}
             />
@@ -463,7 +463,7 @@ const Stack = () => {
               component={WithPartnerLauchDateAnalysis}
             />
             <StackNavigation.Screen
-              options={{ title: 'Business Partner Comaptibility Result' }}
+              options={{ title: 'Business Partner Compatibility Result' }}
               name="PartnershipResult"
               component={PartnersComaptibilityResult}
             />

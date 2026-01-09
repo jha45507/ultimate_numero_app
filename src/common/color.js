@@ -29,6 +29,10 @@ export const Colors = {
   bgOrange50:"#fff7ed",
   borderOrange300:"#fdba74",
 
+  bgYellow50:"#fefce8",
+  bgYellow100:"#fef9c3",
+  borderYellow200:"#fef08a",
+
 
 
   bgGreen100:"#dcfce7",
@@ -44,7 +48,8 @@ export const Colors = {
   textRed800:"#991b1b",
   textRed700:"#b91c1c",
 
-  textBlue800:"#1e40af",
+  // textBlue800:"#1e40af",
+  textBlue800:"#2563eb",
   textBlue600:"#3b82f6",
 
   textOrange600:"#ea580c",
@@ -52,6 +57,9 @@ export const Colors = {
 
   textGreen500:"#22c55e",
   textGreen600:"#16a34a",
+
+  textYellow400:"#facc15",
+  textYellow500:"#eab308",
   
   labelColor:"#333",
 

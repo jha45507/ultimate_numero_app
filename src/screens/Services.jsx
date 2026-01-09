@@ -11,6 +11,15 @@ import {
     prediction,
     month,
     yearly,
+    health,
+    relationship,
+    career,
+    mobile,
+    child,
+    house,
+    car,
+    merriage,
+    start,
 } from '../common/images';
 import { H2 } from '../common/TestTag';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
@@ -74,12 +83,12 @@ const Services = ({ navigation }) => {
                                 <View style={styles.insightsGrid}>
                                     <ScreenButton
                                         onPress={() => navigation.navigate('ChildNumerology')}
-                                        source={user}
+                                        source={child}
                                         text={`Child Numerology`}
                                     />
                                     <ScreenButton
                                         onPress={() => navigation.navigate('LuckyNameInput')}
-                                        source={numbers}
+                                        source={relationship}
                                         text={`Lucky name`}
                                     />
                                     {/* <ScreenButton
@@ -99,32 +108,32 @@ const Services = ({ navigation }) => {
                                     />
                                     <ScreenButton
                                         onPress={() => navigation.navigate('CareerGuidanceInput')}
-                                        source={losu1}
+                                        source={career}
                                         text={`Career Guidance`}
                                     />
                                     <ScreenButton
                                         onPress={() => navigation.navigate('MobileNumerology')}
-                                        source={user}
+                                        source={mobile}
                                         text={`Mobile Numerology`}
                                     />
                                     <ScreenButton
                                         onPress={() => navigation.navigate('HouseNumerology')}
-                                        source={prediction}
+                                        source={house}
                                         text={`House Numerology`}
                                     />
                                     <ScreenButton
                                         onPress={() => navigation.navigate('VehicleNumerology')}
-                                        source={month}
+                                        source={car}
                                         text={`Vehicle Numerology`}
                                     />
                                     <ScreenButton
                                         onPress={() => navigation.navigate('MarriageNumerology')}
-                                        source={yearly}
+                                        source={merriage}
                                         text={`Marriage Numerology`}
                                     />
                                     <ScreenButton
                                         onPress={() => navigation.navigate('BusinessNemerology')}
-                                        source={yearly}
+                                        source={start}
                                         text={`Business Numerology`}
                                     />
                                     <ScreenButton
@@ -134,12 +143,12 @@ const Services = ({ navigation }) => {
                                     />
                                     <ScreenButton
                                         onPress={() => navigation.navigate('HealthNumerologyInput')}
-                                        source={yearly}
+                                        source={health}
                                         text={`Health Numerology`}
                                     />
                                     <ScreenButton
                                         onPress={() => navigation.navigate('Vastu')}
-                                        source={yearly}
+                                        source={prediction}
                                         text={`Vastu`}
                                     />
                                 </View>

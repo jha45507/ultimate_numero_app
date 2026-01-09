@@ -16,7 +16,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import Wrapper from '../../Wrapper';
 import { PremiumText, Square } from '../../../common/input';
-import { user } from '../../../common/images';
+import { car, dates, user } from '../../../common/images';
 import { Para } from '../../../common/TestTag';
 import { moderateScale, scale } from 'react-native-size-matters';
 import { Colors } from '../../../common/color';
@@ -59,17 +59,17 @@ const VehicleNumerology = ({ navigation }) => {
       >
         <Square
           onPress={() => navigation.navigate('VehicleNumberInput')}
-          source={user}
+          source={car}
           text="Vehicle Number"
         />
         <Square
           onPress={() => navigation.navigate('LuckyVehicleColorInput')}
-          source={user}
+          source={car}
           text="Lucky Vehicle Color"
         />
          <Square
           onPress={() => navigation.navigate('LuckyDateInput')}
-          source={user}
+          source={dates}
           text="Lucky Date"
         />
         {/* </View> */}

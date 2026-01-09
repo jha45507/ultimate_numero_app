@@ -33,10 +33,11 @@ export default CommonCard;
 const styles = StyleSheet.create({
   container: {
     //padding: moderateScale(15),
-    borderRadius: moderateScale(10),
+    borderRadius: moderateScale(8),
     elevation: 2,
     marginTop: moderateScale(15),
     paddingHorizontal:moderateScale(10),
+    //marginBottom:moderateScale(10),
     paddingVertical:moderateScale(15),
   },
   text: {

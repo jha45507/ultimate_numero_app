@@ -5,7 +5,7 @@ import { Information } from '../../../common/UsingChaldeanSystemDisclaimer'
 import { moderateScale, ms } from 'react-native-size-matters'
 import { fs } from '../../../common/fontSize'
 import { Colors } from '../../../common/color'
-import { user } from '../../../common/images'
+import { career, child, dates, days, name, numbers, relationship, user } from '../../../common/images'
 import { Para } from '../../../common/TestTag'
 import { PremiumText, Square } from '../../../common/input'
 import LinearGradient from 'react-native-linear-gradient'
@@ -18,27 +18,27 @@ const ChildNumerology = ({ navigation }) => {
             <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                 <Square
                     onPress={() => navigation.navigate("DateOfBirth")}
-                    source={user}
+                    source={child}
                     text="Find Lucky Date of Birth"
                 />
                 <Square
                     onPress={() => navigation.navigate("Alphabets")}
-                    source={user}
+                    source={dates}
                     text="Lucky Alphabets"
                 />
                 <Square
                     onPress={() => navigation.navigate("ChildLuckyName")}
-                    source={user}
+                    source={relationship}
                     text="Name Suggestion"
                 />
                 <Square
                     onPress={() => navigation.navigate("NameCorrectionChild")}
-                    source={user}
+                    source={name}
                     text="Name Correction"
                 />
                 <Square
                     onPress={() => navigation.navigate("CareerGuidance")}
-                    source={user}
+                    source={career}
                     text="Career Guidance"
                 />
             </View>

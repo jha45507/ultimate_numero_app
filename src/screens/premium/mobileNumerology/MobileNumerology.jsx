@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import Wrapper from '../../Wrapper';
 import { PremiumText, Square } from '../../../common/input';
-import { user } from '../../../common/images';
+import { mobile, user } from '../../../common/images';
 import { Para } from '../../../common/TestTag';
 import { moderateScale, scale } from 'react-native-size-matters';
 import { Colors } from '../../../common/color';
@@ -56,12 +56,12 @@ const MobileNumerology = ({ navigation }) => {
       >
         <Square
           onPress={() => navigation.navigate('MobileExistingNumber')}
-          source={user}
+          source={mobile}
           text="Existing Number"
         />
         <Square
           onPress={() => navigation.navigate('MobileNewNumber')}
-          source={user}
+          source={mobile}
           text="New Number"
         />
         {/* </View> */}

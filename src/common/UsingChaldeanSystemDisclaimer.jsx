@@ -247,7 +247,9 @@ export const Warning = ({
     <View
       style={{
         backgroundColor,
-        padding: moderateScale(15),
+        //padding: moderateScale(15),
+        paddingHorizontal: moderateScale(10),
+        paddingVertical: moderateScale(10),
         borderRadius: moderateScale(10),
         marginTop: moderateScale(20),
         borderWidth: 1,
@@ -271,7 +273,7 @@ export const Warning = ({
       <View style={{ flex: 1 }}>
         <Text
           style={{
-            fontSize: scale(15),
+            fontSize: scale(12),
             fontWeight: '700',
             color: titleColor,
             //marginBottom: text ? 6 : 0,
@@ -284,7 +286,7 @@ export const Warning = ({
             <Text
               style={{
                 fontWeight: '400',
-                fontSize: scale(14),
+                fontSize: scale(12),
                 color: textColor,
               }}
             >

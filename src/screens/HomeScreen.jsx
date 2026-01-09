@@ -21,6 +21,7 @@ import {
   prediction,
   month,
   yearly,
+  karmic,
 } from '../common/images';
 // import CircularProgress from 'react-native-circular-progress-indicator';
 import { useDispatch, useSelector } from 'react-redux';
@@ -230,22 +231,22 @@ const HomeScreen = ({ navigation }) => {
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('Karmic')}
-                    source={yearly}
+                    source={karmic}
                     text={`Karmic Debt`}
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('Adhar')}
-                    source={yearly}
-                    text={`Adhaar Card`}
+                    source={numbers}
+                    text={`Aadhaar Card`}
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('Passport')}
-                    source={yearly}
+                    source={numbers}
                     text={`Passport Number`}
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('Driving')}
-                    source={yearly}
+                    source={numbers}
                     text={`Driving License`}
                   />
                 </View>

@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import Wrapper from '../../Wrapper';
 import { PremiumText, Square } from '../../../common/input';
-import { user } from '../../../common/images';
+import { house, user } from '../../../common/images';
 import { Para } from '../../../common/TestTag';
 import { moderateScale, scale } from 'react-native-size-matters';
 import { Colors } from '../../../common/color';
@@ -43,12 +43,12 @@ const HouseNumerology = ({ navigation }) => {
       >
         <Square
           onPress={() => navigation.navigate('HouseRentedInput')}
-          source={user}
+          source={house}
           text="Rented"
         />
         <Square
           onPress={() => navigation.navigate('HouseOwnedInput')}
-          source={user}
+          source={house}
           text="Owned"
         />
         {/* </View> */}
