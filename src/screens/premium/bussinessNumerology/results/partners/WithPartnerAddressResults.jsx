@@ -2,26 +2,33 @@ import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import { H2, Para, Spara } from '../../../../../common/TestTag';
 import { Circle } from '../../../../../common/input';
-import { moderateScale, ms } from 'react-native-size-matters';
+import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../../../Wrapper';
 import LinearGradient from 'react-native-linear-gradient';
 import { Colors } from '../../../../../common/color';
 import { fs } from '../../../../../common/fontSize';
 import { Warning } from '../../../../../common/UsingChaldeanSystemDisclaimer';
+import GradientInfoBox from '../../../../../common/gradientInfoBox';
+import CommonBox from '../../../../../common/commonBox';
+import CommonCard from '../../../../../common/commonCard';
+import StatusBox from '../../../../../common/statusBox';
 
 const WithPartnerAddressResults = ({ route }) => {
     const { partners = [] } = route.params.data || {};
-    const compatiblePartners = partners.filter(
-        (p) => p.businessAddressResult?.isFriendlyWithDestiny === true
-    );
-    const incompatiblePartners = partners.filter(
-        (p) => p.businessAddressResult?.isFriendlyWithDestiny === false
-    );
+    // const compatiblePartners = partners.filter(
+    //     (p) => p.businessAddressResult?.isFriendlyWithDestiny === true
+    // );
+    // const incompatiblePartners = partners.filter(
+    //     (p) => p.businessAddressResult?.isFriendlyWithDestiny === false
+    // );
+
+    const compatiblePartners = partners.filter(partner => partner.businessAddressResult?.isFriendlyWithDestiny === true);
+    const incompatiblePartners = partners.filter(partner => partner.businessAddressResult?.isFriendlyWithDestiny === false);
 
     return (
         <Wrapper>
             {/* Header */}
-            <View style={styles.headerCard}>
+            {/* <View style={styles.headerCard}>
                 <LinearGradient
                     colors={[Colors.primary, Colors.secondary]}
                     start={{ x: 1, y: 0 }}
@@ -33,10 +40,93 @@ const WithPartnerAddressResults = ({ route }) => {
                         <Text style={styles.highlight}>{partners[0]?.businessAddressResult?.houseNumber}</Text>
                     </Text>
                 </LinearGradient>
-            </View>
+            </View> */}
+
+             <GradientInfoBox
+              highlightText={partners[0]?.businessAddressResult?.houseNumber}
+              text={`Here's the numerological analysis of your business address:`}
+            /> 
+            {/* Number Calculation */}
+            <CommonBox heading={"Address Number Calculation"}>
+                    <CommonCard containerStyle={{justifyContent:'center',alignItems:'center'}} backgroundColor={Colors.bgGray50} >
+                        <H2 text={`Extracted numbers from "${partners[0]?.businessAddressResult?.houseNumber}":`} style={styles.h2Calc}/> 
+                                  <View style={styles.row}>
+                                    {partners[0]?.businessAddressResult?.houseNumbersDigits.map((d, index) => (
+                                      <Text key={index} style={styles.number}>
+                                        {d}
+                                        {index !== partners[0]?.businessAddressResult?.houseNumbersDigits.length - 1 && (
+                                          <Text style={styles.plus}>
+                                            {'  '}+{'  '}
+                                          </Text>
+                                        )}
+                                      </Text>
+                                    ))}
+                                    <Text style={styles.plus}> = </Text>
+                                    <Text style={styles.number}>{partners[0]?.businessAddressResult?.totalSum}</Text>
+                                  </View>
+                                  <H2
+                                    text={`Reduced to single digit  =  ${partners[0]?.businessAddressResult?.singleDigitSum}`}
+                                    style={styles.h2Calc}
+                                  />
+                    </CommonCard>
+                   
+                   <Circle num={partners[0]?.businessAddressResult?.singleDigitSum} title="Address Number Value" />
+            </CommonBox>
+
+             {/* Partners Compatibility Analysis */}
+            <CommonBox heading={"Partner Compatibility Analysis"}>
+                 {partners.map((partner, index) => {
+                    const isCompatible = partner.businessAddressResult?.isFriendlyWithDestiny;
+                    return (
+                        <CommonBox key={index}>
+                            <View style={[styles.circleRow,{marginTop:moderateScale(0),justifyContent: 'space-between',}]}>
+                                <H2 text={partner?.name || "N/A"}/>
+                                 <StatusBox
+                                            text={isCompatible ? 'Compatible' : 'Not Compatible'}
+                                            textColor={isCompatible ? Colors.textGreen800 : Colors.textRed800}
+                                            containerBorderColor={isCompatible ? Colors.borderGreen300 : Colors.borderRed300}
+                                            containerColor={isCompatible ? Colors.bgGreen100 : Colors.bgRed50}
+                                            showIcon={false}
+                                            textStyle={{fontSize:fs.sm}}
+                                            containerStyle={{ padding:ms(5),marginHorizontal:ms(0),paddingHorizontal:ms(10), marginTop: ms(0), }}
+                                        />
+                            </View>
+                            <View style={styles.circleRow}>
+                                <Circle num={partner?.businessAddressResult?.destinyNumber || 0} title="Destiny Number" />
+                                <Circle num={partners[0]?.businessAddressResult?.singleDigitSum || 0} title="Address Number" />
+                            </View>
+
+                            <CommonCard textStyle={{fontWeight:'600'}} textColor={isCompatible ? Colors.textGreen700 : Colors.textRed700} text={isCompatible ? "✓ Favorable Match" : "✗ Challenging Match"} backgroundColor={isCompatible ? Colors.bgGreen100 : Colors.bgRed100}>
+                                <Para
+                                style={{color:isCompatible ? Colors.textGreen700 : Colors.textRed700}}
+                                text={isCompatible ? `This business address is numerologically compatible with your destiny number. This combination supports success, growth, and positive energy flow in your business endeavors.` : `This business address creates some numerological challenges with your destiny number. Consider address modifications or additional remedies to enhance business harmony.`}
+                                />
+                            </CommonCard>
+                        </CommonBox>
+                    );
+                })}
+            </CommonBox>
+             {/* Summary Section */}
+            <CommonBox>
+                <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:"center",justifyContent:'center'}}>
+                    <CommonCard backgroundColor={Colors.bgGreen100} containerStyle={{alignItems:'center',width:'48%', marginTop: moderateScale(0),}}>
+                        <Para text={compatiblePartners.length} style={{color:Colors.textGreen800,marginVertical: moderateScale(0),fontWeight:'700',}} />
+                        <Para text={"Compatible Partners"} style={{color:Colors.textGreen700,marginVertical: moderateScale(0),fontSize:ms(10)}} />  
+                    </CommonCard>
+                    <CommonCard backgroundColor={Colors.bgRed50} containerStyle={{alignItems:'center',marginLeft:moderateScale(10),width:'48%', marginTop: moderateScale(0),}}>
+                        <Para text={incompatiblePartners.length} style={{color:Colors.textRed800,fontWeight:'700',fontSize:ms(12),lineHeight: 0, marginVertical: moderateScale(0),}}/>
+                        <Para text={"Incompatible Partners"} style={{color:Colors.textRed700, marginVertical: moderateScale(0),fontSize:ms(10)}}  />      
+                    </CommonCard>              
+                </View>
+            </CommonBox>
+
+            {/* Note Section */}
+            <Warning text=" This analysis considers each partner's numerological compatibility with the business address for optimal success." />
+
+            
 
             {/* Address Number Calculation */}
-            <View>
+            {/* <View>
                 <H2 text="Address Number Calculation" />
                 <View style={styles.cardInner}>
                     <Para text={`Extracted numbers from " ${partners[0]?.businessAddressResult?.houseNumber}" :`} />
@@ -62,12 +152,12 @@ const WithPartnerAddressResults = ({ route }) => {
                         <Para text="Address Number Value" />
                     </View>
                 </View>
-            </View>
+            </View> */}
 
             {/* Partner Compatibility */}
-            <H2 text="Partner Compatibility Analysis" />
+            {/* <H2 text="Partner Compatibility Analysis" /> */}
             {/* <Text style={styles.sectionHeading}>Partner Compatibility Analysis</Text> */}
-            {partners.map((partner, index) => {
+            {/* {partners.map((partner, index) => {
                 const isCompatible = partner.businessAddressResult?.isFriendlyWithDestiny;
                 return (
                     <View key={index} style={[styles.partnerCard,]}>
@@ -139,10 +229,10 @@ const WithPartnerAddressResults = ({ route }) => {
                         </View>
                     </View>
                 );
-            })}
+            })} */}
 
             {/* Summary Section */}
-            <View>
+            {/* <View>
                 <H2 text="Overall Compatibility Summary" />
                 <View style={styles.summaryGrid}>
                     <View style={[styles.summaryBox, styles.greenBox]}>
@@ -154,10 +244,9 @@ const WithPartnerAddressResults = ({ route }) => {
                         <Spara text="Incompatible Partners" fw="600" />
                     </View>
                 </View>
-            </View>
+            </View> */}
 
-            {/* Note Section */}
-            <Warning text="This analysis considers each partner's numerological compatibility with the business address for optimal success." />
+           
         </Wrapper>
     );
 }
@@ -353,4 +442,83 @@ const styles = StyleSheet.create({
         color: '#92400E',
         fontSize: moderateScale(12),
     },
+
+    calcBox: {
+            elevation: 2,
+            backgroundColor: 'white',
+            padding: moderateScale(15),
+            borderRadius: moderateScale(10),
+            marginTop: moderateScale(20),
+          },
+          centerText: { textAlign: 'center' },
+        
+          row: {
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            marginTop: moderateScale(20),
+            rowGap: ms(10),
+            // backgroundColor: '#f4f4f4ff',
+            // padding: ms(30),
+            //borderRadius: ms(10),
+          },
+          column: {
+            flexDirection: 'column',
+            justifyContent: 'center',
+            marginTop: moderateScale(20),
+            backgroundColor: '#f4f4f4ff',
+            padding: ms(15),
+            borderRadius: ms(10),
+          },
+          number: {
+            fontSize: scale(24),
+            fontWeight: '700',
+            color: Colors.black,
+          },
+          plus: {
+            fontSize: scale(22),
+            fontWeight: '400',
+            color: 'grey',
+          },
+          h2Calc: {
+            textAlign: 'center',
+            color: Colors.text,
+            marginTop: moderateScale(10),
+            fontWeight: '500',
+            fontSize:ms(16),
+          },
+          circleRow: {
+                    flexDirection: 'row',
+                    justifyContent: 'space-around',
+                    alignItems: 'center',
+                    marginTop: moderateScale(10),
+                },
+                 textContainer: {
+                flex: 0,
+                paddingHorizontal: moderateScale(6),
+            
+              },
+              title: {
+               color: Colors.black,
+               fontSize: fs.sm,
+               fontWeight: '700',
+              },
+              subtitle: {
+                marginTop: moderateScale(2),
+                color: Colors.text,
+                fontSize: fs.s,
+                fontWeight: '400',
+              },
+              leftIcon: {
+                width: moderateScale(46),
+                height: moderateScale(46),
+                borderRadius: moderateScale(23),
+                alignItems: 'center',
+                justifyContent: 'center',
+              },
+              leftText: {
+                //color: Colors.white,
+                fontSize: moderateScale(18),
+                fontWeight: '800',
+              },
 });

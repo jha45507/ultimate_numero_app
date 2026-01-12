@@ -63,12 +63,14 @@ import { fs } from './fontSize';
 const GradientInfoBox = ({
   text,
   highlightText,
+  boldText, 
   text2,
   highlightText2,
   colors = [Colors.primary, Colors.secondary],
   containerStyle,
   textStyle,
   highlightTextStyle,
+  boldTextStyle,      
 }) => {
   return (
     <LinearGradient
@@ -80,6 +82,13 @@ const GradientInfoBox = ({
       <Text style={[styles.gradientInfoText, textStyle]}>
         {/* First line */}
         {text}{' '}
+        {/* {text ? `${text} ` : null} */}
+        {/* Bold text (optional) */}
+        {/* {boldText ? (
+          <Text style={[styles.boldText, boldTextStyle]}>
+            {boldText}{' '}
+          </Text>
+        ) : null} */}
         {highlightText ? (
           <Text style={[styles.highlightText, highlightTextStyle]}>
             {highlightText}
@@ -116,6 +125,10 @@ const styles = StyleSheet.create({
   },
   highlightText: {
     fontWeight: 'bold',
+    color: Colors.highlightColor,
+  },
+   boldText: {
+    fontWeight: '700',
     color: Colors.highlightColor,
   },
 });

@@ -323,7 +323,7 @@ const Stack = () => {
           {/* Child Numerology Result */}
           <>
             <StackNavigation.Screen
-              options={{ title: 'Lucky Date Result' }}
+              options={{ title: 'Lucky Date Results' }}
               name="ResultOfDateOfBirth"
               component={ResultOfDateOfBirth}
             />
@@ -463,7 +463,7 @@ const Stack = () => {
               component={WithPartnerLauchDateAnalysis}
             />
             <StackNavigation.Screen
-              options={{ title: 'Business Partner Compatibility Result' }}
+              options={{ title: 'Business Partner Compatibility Results' }}
               name="PartnershipResult"
               component={PartnersComaptibilityResult}
             />

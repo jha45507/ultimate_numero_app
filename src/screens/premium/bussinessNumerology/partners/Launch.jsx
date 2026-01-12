@@ -339,6 +339,7 @@ const Launch = ({ navigation }) => {
                             error={partnerErrors[index]}
                             ref={el => (partnerRefs.current[index] = el)}
                             style={{ flex: 1 }}
+                            max
                         />
 
                         {partnersDob.length > 1 && (
