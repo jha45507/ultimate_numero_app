@@ -245,19 +245,19 @@ export const Scircle = ({ num, style }) => {
       style={{
         width: moderateScale(30),
         height: moderateScale(30),
-        borderRadius: moderateScale(15), // half of width/height
-        padding: moderateScale(2), // border thickness
+        borderRadius: moderateScale(40), // half of width/height
+        //padding: moderateScale(2), // border thickness
         alignItems: 'center',
         justifyContent: 'center',
-        marginVertical: moderateScale(5),
+        marginVertical: moderateScale(8),
         alignSelf: 'center', // replaces margin: 'auto',
         ...style,
       }}
     >
       <View
         style={{
-          width: moderateScale(26), // slightly less than outer
-          height: moderateScale(26),
+          width: moderateScale(25), // slightly less than outer
+          height: moderateScale(25),
           borderRadius: moderateScale(13),
           backgroundColor: 'white',
           alignItems: 'center',

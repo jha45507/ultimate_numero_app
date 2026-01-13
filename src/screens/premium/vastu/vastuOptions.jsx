@@ -61,7 +61,7 @@ const VastuOptions = ({ navigation }) => {
         <View
           style={{
             flexDirection: 'row',
-            //alignItems: 'center',
+            alignItems: 'center',
             width: '90%',
             paddingTop: ms(10),
           }}

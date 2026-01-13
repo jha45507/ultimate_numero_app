@@ -23,6 +23,7 @@ export const Colors = {
   borderBlue300:"#93c5fd",
   
   bgGray50:"#f9fafb",
+  bgGray100:"#f5f5f5",
   borderGray300:"#d1d5db",
   borderGray200:"#e5e7eb",
 

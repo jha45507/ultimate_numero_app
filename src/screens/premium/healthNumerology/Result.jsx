@@ -179,7 +179,7 @@ const HealthNumerologyResult = ({ route, navigation }) => {
         title="Medical Disclaimer:"
         iconType="Ionicons"
         iconName="warning"
-        text={`This numerological health analysis is for informational and educational purposes only. It should not be used as a substitute for professional medical advice, diagnosis, or treatment. Always consult with qualified healthcare professionals for any health concerns or before making significant changes to your diet, exercise, or health regimen.`}
+        text={` This numerological health analysis is for informational and educational purposes only. It should not be used as a substitute for professional medical advice, diagnosis, or treatment. Always consult with qualified healthcare professionals for any health concerns or before making significant changes to your diet, exercise, or health regimen.`}
       />
     </Wrapper>
   );

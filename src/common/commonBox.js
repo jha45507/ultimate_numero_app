@@ -35,10 +35,12 @@ export default CommonBox;
 const styles = StyleSheet.create({
   container: {
     elevation: 4,
-    padding: ms(15),
-    marginTop: ms(20),
+    //padding: ms(15),
+    marginTop: ms(15),
     borderRadius: ms(5),
     borderWidth: 1,
+    paddingHorizontal:ms(15),
+    paddingVertical:ms(10)
   },
   heading: {
     fontSize: ms(16),

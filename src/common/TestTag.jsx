@@ -49,7 +49,7 @@ export const Para = ({ text, style }) => (
       fontSize: scale(12),
       // flex: 1,                     // allow text to expand naturally
       // flexShrink: 1,               // prevent overflow in rows
-      fontWeight: "400",
+      fontWeight: "500",
       marginVertical: moderateScale(10),
       color: Colors.text,
       lineHeight: 20,
@@ -75,7 +75,7 @@ export const ParaHighlight = ({
     <Text
       style={{
         fontSize: scale(12),
-        fontWeight: '400',
+        fontWeight: '500',
         marginVertical: moderateScale(10),
         color: Colors.text,
         lineHeight: 20,
@@ -86,7 +86,7 @@ export const ParaHighlight = ({
       {textBefore}
 
       {highlight1 && (
-        <Text style={{ fontWeight: '700', ...highlightStyle }}>
+        <Text style={{ fontWeight: '800', ...highlightStyle }}>
           {highlight1}
         </Text>
       )}
@@ -94,7 +94,7 @@ export const ParaHighlight = ({
       {textBetween}
 
       {highlight2 && (
-        <Text style={{ fontWeight: '700', ...highlightStyle }}>
+        <Text style={{ fontWeight: '800', ...highlightStyle }}>
           {highlight2}
         </Text>
       )}

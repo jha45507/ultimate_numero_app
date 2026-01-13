@@ -242,10 +242,11 @@ export const Warning = ({
   iconSize = scale(18),
   showIcon = true,
   iconType = 'Ionicons',
+  containerStyle = {},
 }) => {
   return (
     <View
-      style={{
+      style={[{
         backgroundColor,
         //padding: moderateScale(15),
         paddingHorizontal: moderateScale(10),
@@ -258,7 +259,7 @@ export const Warning = ({
         flexDirection: 'row',
         alignItems: 'flex-start',
         marginBottom:10
-      }}
+      },containerStyle]}
     >
       {showIcon && (
         <Icon
