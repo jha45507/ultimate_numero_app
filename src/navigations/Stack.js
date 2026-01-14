@@ -164,13 +164,13 @@ const Stack = () => {
             />
 
             <StackNavigation.Screen
-              options={{ title: 'About yourself' }}
+              options={{ title: 'Your Numerology Profile' }}
               name="Knowabout"
               component={Knowabout}
             />
 
             <StackNavigation.Screen
-              options={{ title: 'Lucky Number' }}
+              options={{ title: 'Lucky Numbers & Days' }}
               name="LuckyNumber"
               component={LuckyNumber}
             />

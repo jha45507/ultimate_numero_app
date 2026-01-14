@@ -16,6 +16,8 @@ const VastuListCard = ({
   leftIconColor = '#fff',
   leftBgColors = ['#5B86E5', '#8E2DE2'],
 //leftBgColors = [Colors.primary, Colors.secondary],
+  titleStyle,
+  subtitleStyle,
 }) => {
   return (
     <TouchableOpacity
@@ -34,8 +36,8 @@ const VastuListCard = ({
 
       {/* Title & Subtitle */}
       <View style={styles.textContainer}>
-        {title && <Text style={styles.title}>{title}</Text>}
-        {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
+        {title && <Text style={[styles.title, titleStyle]}>{title}</Text>}
+        {subtitle && <Text style={[styles.subtitle, subtitleStyle]}>{subtitle}</Text>}
       </View>
 
       {/* Arrow */}

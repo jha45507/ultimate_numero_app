@@ -120,7 +120,9 @@ const Karmic = () => {
                                     style={{
                                     flexDirection: 'row',
                                     alignItems: 'center',
-                                    paddingHorizontal: 10,
+                                    //justifyContent:'center',
+                                    paddingHorizontal: 0,
+                                    width:'90%'
                                     }}
                                 >
                                     <Icon

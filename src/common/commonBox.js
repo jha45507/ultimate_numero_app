@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
     borderRadius: ms(5),
     borderWidth: 1,
     paddingHorizontal:ms(15),
-    paddingVertical:ms(10)
+    paddingVertical:ms(15)
   },
   heading: {
     fontSize: ms(16),

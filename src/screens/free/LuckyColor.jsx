@@ -1,12 +1,14 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 import { useSelector } from 'react-redux';
-import { moderateScale, scale } from 'react-native-size-matters';
+import { moderateScale, ms, scale } from 'react-native-size-matters';
 
 import Wrapper from '../Wrapper';
 import { selectNumeroInsights } from '../../store/numeroInsightsSlice';
-import { H2, Para } from '../../common/TestTag';
+import { H2, Para, ParaHighlight } from '../../common/TestTag';
 import { Colors } from '../../common/color';
+import CommonBox from '../../common/commonBox';
+import Icon from '../../common/icons';
 
 const colorMap = {
     Red: '#f44336',
@@ -48,7 +50,52 @@ const LuckyColor = () => {
     return (
         <Wrapper>
             {/* Summary Card */}
-            <View style={boxStyle}>
+            {/* Introduction */}
+            <CommonBox containerStyle={{ marginTop: ms(0),paddingVertical:ms(0)}}>
+                <ParaHighlight  textBefore='Based on your Psychic Number ' highlight1={psychicNumber} textAfter={` (Ruled by ${planetName}), the following colors are calibrated to enhance your productivity, decision-making, and emotional alignment.`} />
+            </CommonBox>
+            <CommonBox heading={"Your Lucky Colors"}>
+                <Para style={{marginVertical: moderateScale(0),}} text={`Lucky colors are specific to your numerological profile and can enhance your energy vibration.These colors resonate with your personal frequency and can attract positive energies when used in your daily life.`}/>
+                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: moderateScale(20) }}>
+                    {luckyColors.length > 0 ? (
+                        luckyColors.map((color, index) => {
+                            const bgColor = colorMap[color] || color.toLowerCase();
+                            return (
+                                <View key={index} style={{ alignItems: 'center', marginRight: moderateScale(15),}}>
+                                    <View
+                                        style={{
+                                            width: moderateScale(64),
+                                            height: moderateScale(64),
+                                            borderRadius: moderateScale(32),
+                                            backgroundColor: bgColor,
+                                            shadowColor: '#000',
+                                            shadowOffset: { width: 0, height: 2 },
+                                            shadowOpacity: 0.2,
+                                            shadowRadius: 3,
+                                            elevation: 4,
+                                            marginBottom: moderateScale(10),
+                                        }}
+                                    />
+                                    <Para style={{marginVertical: moderateScale(0),textAlign:'center'}} text={color} />
+                                </View>
+                            );
+                        })
+                    ) : (
+                        <Para style={{marginVertical: moderateScale(0),fontSize:ms(14)}} text={`No lucky colors available`} />
+                    )}
+                </View>
+            </CommonBox>
+            
+            {/* Tips Card */}
+            <CommonBox heading={'How to Maximize Impact'}>
+                        {['Align key activities with your lucky days.','Wear or carry your power colours during crucial engagements.','Avoid conflicting colours/days when clarity and confidence matter most.',].map((tip, index) => (
+                            <View key={index} style={{flexDirection: 'row',alignItems: 'center',paddingHorizontal: 0,width:'90%'}}>
+                                <Icon type="Entypo" name="check" size={20} color={Colors.textGreen600} style={{ marginRight: 10 }}/>
+                                <Para text={tip} />
+                            </View>
+                        ))}
+            </CommonBox>
+            {/* <View style={boxStyle}>
                 <Text
                     style={{
                         fontSize: scale(14),
@@ -64,10 +111,10 @@ const LuckyColor = () => {
                     following colors are calibrated to enhance your productivity,
                     decision-making, and emotional alignment.
                 </Text>
-            </View>
+            </View> */}
 
             {/* Lucky Colors Card */}
-            <View style={boxStyle}>
+            {/* <View style={boxStyle}>
                 <H2 text="Your Lucky Color" />
                 <Para text="Lucky colors are specific to your numerological profile and can enhance your energy vibration. These colors resonate with your personal frequency and can attract positive energies when used in your daily life." />
 
@@ -99,10 +146,10 @@ const LuckyColor = () => {
                         <Text style={{ fontSize: scale(13), color: '#999' }}>No lucky colors available</Text>
                     )}
                 </View>
-            </View>
+            </View> */}
 
             {/* Tips Card */}
-            <View style={boxStyle}>
+            {/* <View style={boxStyle}>
                 <H2 text="How to Maximize Impact" />
                 {[
                     'Align key activities with your lucky days.',
@@ -114,7 +161,7 @@ const LuckyColor = () => {
                         <Para text={tip} style={{ marginLeft: 10 }} />
                     </View>
                 ))}
-            </View>
+            </View> */}
         </Wrapper>
     );
 };
