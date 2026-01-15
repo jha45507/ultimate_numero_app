@@ -3,6 +3,8 @@ import { View, Text } from 'react-native';
 import { ScaledSheet, moderateScale, ms, scale, vs } from 'react-native-size-matters';
 import { Colors } from '../../../common/color';
 import { H2C, Para, Sparac } from '../../../common/TestTag';
+import CommonBox from '../../../common/commonBox';
+import CommonCard from '../../../common/commonCard';
 
 const CommonPlanes = ({ horizontalPlanes = [], verticalPlanes = [], diagonalPlanes = [], smallArrows = [] }) => {
     const allPlanes = [
@@ -53,15 +55,18 @@ const CommonPlanes = ({ horizontalPlanes = [], verticalPlanes = [], diagonalPlan
         const textStyle = styles[`${status}Text`];
 
         return (
-            <View key={key} style={[styles.card, bgStyle]}>
-                <View style={styles.headerRow}>
+            <CommonCard textStyle={{color:Colors.black,fontWeight:'600'}} text={title} key={key} containerStyle={[bgStyle,{ marginTop: moderateScale(10),}]}>
+                {/* <View style={styles.headerRow}>
                     <H2C color={textStyle} text={title} />
+                    {renderNumbers(plane.values, plane.presentNumbers, plane.planeNumber || [])}
+                </View> */}
+                <View style={{marginTop:ms(10),marginBottom:ms(10)}}>
                     {renderNumbers(plane.values, plane.presentNumbers, plane.planeNumber || [])}
                 </View>
 
                 {status === 'complete' && plane.arrowData?.present?.length > 0 && (
                     <>
-                        <Sparac color="#047857" text="Present Arrow" />
+                        <Sparac color={Colors.textGreen700}  text="Present Arrow" />
                         {plane.arrowData.present.map((desc, idx) => (
                             <Para key={idx} text={desc} />
                         ))}
@@ -70,7 +75,7 @@ const CommonPlanes = ({ horizontalPlanes = [], verticalPlanes = [], diagonalPlan
 
                 {status === 'missing' && plane.arrowData?.absent?.length > 0 && (
                     <>
-                        <Sparac color="red" text={plane.arrowData.missingArrowName || 'Missing Arrow'} />
+                        <Sparac color={Colors.textRed700} text={plane.arrowData.missingArrowName || 'Missing Arrow'} />
                         {plane.arrowData.absent.map((desc, idx) => (
                             <Para key={idx} text={desc} />
                         ))}
@@ -78,17 +83,17 @@ const CommonPlanes = ({ horizontalPlanes = [], verticalPlanes = [], diagonalPlan
                 )}
 
                 {status === 'partial' && plane.arrowData?.partialPlaneDescription && (
-                    <Para text={plane.arrowData.partialPlaneDescription} />
+                    <Para style={{marginVertical:ms(0)}} text={plane.arrowData.partialPlaneDescription} />
                 )}
-            </View>
+            </CommonCard>
         );
     };
 
     const renderSection = (planes, label, status) => (
-        <View style={{ marginTop: moderateScale(20) }} key={status}>
-            <Text style={[styles.sectionTitle, styles[`${status}Text`]]}>{label}</Text>
+        <CommonBox heading={label} titleStyle={styles[`${status}Text`]}key={status}>
+            {/* <Text style={[styles.sectionTitle, styles[`${status}Text`]]}>{label}</Text> */}
             {planes.map(p => renderPlane(p, status))}
-        </View>
+        </CommonBox>
     );
 
     return (
@@ -125,7 +130,7 @@ const styles = ScaledSheet.create({
     },
     numbersRow: {
         flexDirection: 'row',
-        gap: ms(4)
+        gap: ms(6)
     },
     numberCircle: {
         width: ms(28),
@@ -136,32 +141,33 @@ const styles = ScaledSheet.create({
     },
     numberText: {
         color: '#fff',
-        fontSize: ms(12)
+        fontSize: ms(12),
+        fontWeight:'700'
     },
     presentNumber: {
         backgroundColor: Colors.secondary
     },
     absentNumber: {
         backgroundColor: '#a5a5a5ff',
-        opacity: 0.6
+        opacity: 0.9
     },
     completeBg: {
-        backgroundColor: '#dcfce7'
+        backgroundColor: Colors.bgGreen50
     },
     completeText: {
         color: '#065f46'
     },
     missingBg: {
-        backgroundColor: '#fee2e2'
+        backgroundColor: Colors.bgRed50
     },
     missingText: {
         color: '#991b1b'
     },
     partialBg: {
-        backgroundColor: '#fef9c3'
+        backgroundColor: Colors.bgYellow100
     },
     partialText: {
-        color: '#92400e'
+        color: Colors.textYellow500
     }
 });
 

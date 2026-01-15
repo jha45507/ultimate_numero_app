@@ -3,7 +3,9 @@ import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-nati
 import Modal from 'react-native-modal';
 import { ScaledSheet, moderateScale, ms, scale } from 'react-native-size-matters';
 import { Colors } from '../../../common/color';
-import { H2, H2C } from '../../../common/TestTag';
+import { H2, H2C, Para } from '../../../common/TestTag';
+import Icon from '../../../common/icons';
+import CommonBox from '../../../common/commonBox';
 
 const ContentModal = ({ isOpen, onClose, numeroData, frequency, number }) => {
     if (!isOpen || !numeroData) return null;
@@ -30,7 +32,7 @@ const ContentModal = ({ isOpen, onClose, numeroData, frequency, number }) => {
                 title: `Number ${number} - Present Twice`,
                 contents: numeroData.present,
                 repeatingContents: numeroData.repeatingTwice,
-                showRemedies: false,
+                showRemedies: false,      
                 theme: styles.green
             };
         } else {
@@ -61,50 +63,55 @@ const ContentModal = ({ isOpen, onClose, numeroData, frequency, number }) => {
                 <View style={styles.header}>
                     <Text style={[styles.title, theme.text]}>{title}</Text>
                     <TouchableOpacity onPress={onClose}>
-                        <Text style={styles.close}>✕</Text>
+                        {/* <Text style={styles.close}>✕</Text> */}
+                        <Icon name="close-circle-sharp" type="Ionicons" size={ms(28)} color={Colors.text}/>
                     </TouchableOpacity>
                 </View>
 
                 {/* Scrollable Content */}
                 <ScrollView contentContainerStyle={styles.contentContainer}>
                     {/* Number Significance */}
-                    <View style={styles.card}>
-                        <H2C text="Number Significance" />
-                        <View style={{ marginTop: moderateScale(15) }}>
+                    <CommonBox heading={"Number Significance"} containerStyle={{marginTop:ms(0)}}>
+                        {/* <H2C text="Number Significance" /> */}
                             {contents?.map((text, index) => (
-                                <Text key={index} style={styles.paragraph}>{text}</Text>
+                                <Para style={{marginVertical:ms(5),fontSize:ms(14),textAlign:'justify'}} key={index} text={text} />
                             ))}
-                        </View>
-                    </View>
+                    </CommonBox>
 
                     {/* Remedies */}
-                    {showRemedies && numeroData.remedies?.length > 0 && (
-                        <View style={styles.card}>
-                            <H2C text="Remedies & Solutions" color="#b91c1c" />
-                            {/* <Text style={styles.remedyTitle}>Remedies & Solutions</Text> */}
-                            <View style={{ marginTop: moderateScale(15) }}>
-                                {numeroData.remedies.map((remedy, index) => (
-                                    <Text key={index} style={styles.paragraph}>{remedy}</Text>
-                                ))}
+                    {showRemedies && numeroData.remedies && numeroData.remedies?.length > 0 && (
+                        <CommonBox heading="" titleColor={Colors.textRed700} containerStyle={{marginBottom:ms(20)}}>
+                            <View style={{flexDirection:'row', justifyContent:'flex-start',marginBottom:ms(10)}}>
+                                <Icon type="Foundation" name="lightbulb" size={20} color={Colors.textRed700} style={{marginRight:ms(5)}} />
+                                <H2 text={"Remedies & Solutions"} style={{color:Colors.textRed700}}/>
                             </View>
-                        </View>
+                            {/* <H2C text="Remedies & Solutions" color="#b91c1c" /> */}
+                            {/* <Text style={styles.remedyTitle}>Remedies & Solutions</Text> */}
+                                {numeroData.remedies.map((remedy, index) => (
+                                    <View key={index} style={{flexDirection: 'row',justifyContent:'center',paddingHorizontal:ms(0)}}>
+                                        <Icon type="Entypo" name="dot-single" size={30} color={Colors.textRed700} />
+                                        <Para style={{marginVertical:ms(5),fontSize:ms(14),width:'95%'}} key={index} text={remedy} />
+                                    </View>
+                                   
+                                ))}
+                        </CommonBox>
                     )}
 
                     {/* Frequency Explanation */}
                     {frequency !== 0 && (
-                        <View style={styles.card}>
+                        <CommonBox containerStyle={{marginBottom:ms(20)}} >
                             <View style={styles.freqHeader}>
-                                <H2C text="Frequency in Your Grid" />
+                                <H2 text="Frequency in Your Grid" />
                                 <Text style={[styles.freqBadge, theme.badge]}>
                                     {frequency === 0 ? 'Missing' : `Appears ${frequency} time${frequency > 1 ? 's' : ''}`}
                                 </Text>
                             </View>
                             <View style={{ marginTop: moderateScale(15) }}>
                                 {repeatingContents?.map((text, index) => (
-                                    <Text key={index} style={styles.paragraph}>{text}</Text>
+                                    <Para style={{marginVertical:ms(5),fontSize:ms(14),textAlign:'justify'}} key={index} text={text} />
                                 ))}
                             </View>
-                        </View>
+                        </CommonBox>
                     )}
                 </ScrollView>
 
@@ -128,12 +135,16 @@ const styles = ScaledSheet.create({
         // borderRadius: '16@s',
         overflow: 'hidden',
         maxHeight: '80%',
+        borderTopLeftRadius:ms(20),
+        borderTopRightRadius:ms(20),
+        
     },
     header: {
-        paddingHorizontal: '20@s',
+        paddingHorizontal: ms(15),
+        paddingVertical:ms(15),
         // paddingVertical: '12@s',
-        borderBottomWidth: 1,
-        borderColor: '#e2e8f0',
+        borderBottomWidth: 0.5,
+        borderColor: Colors.borderGray300,
         flexDirection: 'row',
         // justifyContent: 'space-around',
         justifyContent: 'space-between',
@@ -202,19 +213,19 @@ const styles = ScaledSheet.create({
 
     // Color Themes
     red: {
-        background: { backgroundColor: '#fee2e2' },
-        text: { color: '#991b1b' },
-        badge: { backgroundColor: '#fecaca', color: '#991b1b' },
+        background: { backgroundColor: Colors.bgRed50 },
+        text: { color: Colors.textRed700 },
+        badge: { backgroundColor: Colors.bgRed100, color: Colors.textRed700 },
     },
     blue: {
-        background: { backgroundColor: '#dbeafe' },
-        text: { color: '#1e3a8a' },
-        badge: { backgroundColor: '#bfdbfe', color: '#1e3a8a' },
+        background: { backgroundColor: Colors.bgBlue50},
+        text: { color: Colors.textBlue800 },
+        badge: { backgroundColor:Colors.bgBlue100, color: Colors.textBlue800 },
     },
     green: {
-        background: { backgroundColor: '#d1fae5' },
-        text: { color: '#065f46' },
-        badge: { backgroundColor: '#a7f3d0', color: '#065f46' },
+        background: { backgroundColor: Colors.bgGreen50 },
+        text: { color: Colors.textGreen700 },
+        badge: { backgroundColor: Colors.bgGreen100, color: Colors.textGreen700 },
     },
     purple: {
         background: { backgroundColor: '#ede9fe' },

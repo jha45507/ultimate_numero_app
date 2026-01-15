@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     borderRadius: moderateScale(8),
     elevation: 2,
     marginTop: moderateScale(15),
-    paddingHorizontal:moderateScale(10),
+    paddingHorizontal:moderateScale(15),
     //marginBottom:moderateScale(10),
     paddingVertical:moderateScale(15),
   },

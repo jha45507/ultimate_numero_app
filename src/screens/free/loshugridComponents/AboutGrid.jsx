@@ -1,12 +1,15 @@
 import React from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
-import { moderateScale, scale, verticalScale } from 'react-native-size-matters';
+import { moderateScale, ms, scale, verticalScale } from 'react-native-size-matters';
 import Wrapper from '../../Wrapper';
 import { H2, Para } from '../../../common/TestTag';
 import { loshu2, loshu3, losu } from '../../../common/images';
 import { Colors } from '../../../common/color';
+import CommonCard from '../../../common/commonCard';
+import CommonBox from '../../../common/commonBox';
+import GradientButton from '../../../common/gradientBtn';
 
-const AboutGrid = () => {
+const AboutGrid = ({navigation}) => {
     const items = [
         ['Present Numbers', 'Numbers that appear in your grid indicate your natural strengths and talents'],
         ['Missing Numbers', 'Numbers absent from your grid represent areas for growth and learning'],
@@ -19,9 +22,7 @@ const AboutGrid = () => {
     return (
         <Wrapper>
             {/* Grid Visualization Section */}
-            <View style={styles.card}>
-                <H2 text="Lo Shu Grid Visualization" style={styles.centerText} />
-
+            <CommonBox heading="Lo Shu Grid Visualization" containerStyle={{marginTop: ms(0),}} >
                 {[loshu2, loshu3, losu].map((img, i) => (
                     <Image
                         key={i}
@@ -30,23 +31,19 @@ const AboutGrid = () => {
                         style={[styles.image, i > 0 && styles.imageSpacing]}
                     />
                 ))}
-
-                <Text style={styles.caption}>
-                    These visualizations show different ways to understand the Lo Shu Grid. Your personalized grid appears below.
-                </Text>
-            </View>
+                <Para style={{fontStyle:'italic',textAlign:'justify'}} text={"These visualizations show different ways to understand the Lo Shu Grid. Your personalized grid appears below."}/>
+            </CommonBox>
 
             {/* About Section */}
-            <View style={styles.card}>
-                <H2 text="What is the Lo Shu Grid?" style={styles.centerText} />
+            <CommonBox heading="What is the Lo Shu Grid?" backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300} >
 
                 <Para text="The Lo Shu Grid is a unique map of your strengths and challenges, based on your Date of Birth. Each number from 1 to 9 represents a specific trait or aspect of your life." />
 
                 <Para text="In numerology, your personal Lo Shu Grid is created using the digits from your date of birth. Each number placement reveals specific aspects of your personality, strengths, challenges, and life path. The grid helps identify which energies are strong in your life and which areas may need attention or development." />
 
-                <H2 text="Key Features of the Lo Shu Grid:" style={styles.centerText} />
+                {/* <H2 text="Key Features of the Lo Shu Grid:" style={styles.centerText} /> */}
 
-                <View style={styles.bulletContainer}>
+                <CommonCard text="Key Features of the Lo Shu Grid:" textStyle={{marginBottom:ms(10)}}>
                     {items.map(([title, desc], index) => (
                         <View key={index} style={styles.bulletItem}>
                             <Text style={styles.bullet}>{'\u2022'}</Text>
@@ -55,8 +52,10 @@ const AboutGrid = () => {
                             </Text>
                         </View>
                     ))}
-                </View>
-            </View>
+                </CommonCard>
+            </CommonBox>
+
+            <GradientButton  icon={{ type: 'Ionicons', name: 'arrow-back-circle-sharp',size:"22"}} text={"View Your Personal Lo Shu Grid"} style={{width:'100%',marginTop:ms(20)}} onPress={() => navigation.navigate('LoshuGrid')}/>
         </Wrapper>
     );
 };
@@ -100,21 +99,24 @@ const styles = StyleSheet.create({
     bulletItem: {
         flexDirection: 'row',
         marginBottom: verticalScale(10),
+        paddingHorizontal:ms(10),
+        //alignItems:'center',
+        justifyContent:'center'
     },
     bullet: {
-        fontSize: scale(14),
+        fontSize: scale(30),
         color: Colors.text,
         marginRight: moderateScale(6),
         fontWeight: 400,
-        lineHeight: 25,
-        textAlign: 'justify',
+        //alignItems:'center',
+        //lineHeight: 22,
     },
     bulletText: {
         fontSize: scale(14),
         color: Colors.text,
-        flex: 1,
+        //flex: 1,
         fontWeight: 400,
-        lineHeight: 25,
+        lineHeight: 20,
         textAlign: 'justify',
     },
     bold: {

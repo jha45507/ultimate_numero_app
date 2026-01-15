@@ -192,17 +192,17 @@ const HomeScreen = ({ navigation }) => {
                   <ScreenButton
                     onPress={() => navigation.navigate('Knowabout')}
                     source={user}
-                    text={`About yourself`}
+                    text={`Know about yourself`}
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('LuckyNumber')}
                     source={numbers}
-                    text={`Lucky number`}
+                    text={`Know your lucky number and date`}
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('LuckyColor')}
                     source={dates}
-                    text={`Lucky color`}
+                    text={`Know your lucky color`}
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('LoshuGrid')}

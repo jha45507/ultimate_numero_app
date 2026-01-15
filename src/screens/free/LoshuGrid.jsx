@@ -4,7 +4,7 @@ import Wrapper from '../Wrapper'
 import Icon from '../../common/icons'
 import { Colors } from '../../common/color'
 import LinearGradient from 'react-native-linear-gradient'
-import { moderateScale, scale, verticalScale } from 'react-native-size-matters'
+import { moderateScale, ms, scale, verticalScale } from 'react-native-size-matters'
 import { selectNumeroData } from '../../store/numeroDataSlice'
 import { selectNumeroInsights } from '../../store/numeroInsightsSlice'
 import { useSelector } from 'react-redux'
@@ -14,6 +14,8 @@ import ContentModal from './loshugridComponents/ContentModal'
 import { findNumeroDataByNumber, getNumberByIndex } from '../../utils/helper'
 import { selectUser } from '../../store/userSlice'
 import { formatDate } from '../../utils/dateCalculationFunction'
+import GradientButton from '../../common/gradientBtn'
+import CommonBox from '../../common/commonBox'
 
 const LoshuGrid = ({ navigation }) => {
     const insights = useSelector(selectNumeroInsights);
@@ -53,17 +55,45 @@ const LoshuGrid = ({ navigation }) => {
         );
     };
 
+    // const getNumberColor = (num) => {
+    //     if (num === 0) return "bg-gray-100 text-gray-400";
+    //     if (!loShuData.userDobDigits.includes(num)) return "bg-gradient-to-br from-yellow-100 to-yellow-300 text-yellow-800";
+    //     return "bg-gradient-to-br from-blue-500 to-blue-700 text-white";
+    // };
+
     const getNumberColor = (num) => {
-        if (num === 0) return "bg-gray-100 text-gray-400";
-        if (!loShuData.userDobDigits.includes(num)) return "bg-gradient-to-br from-yellow-100 to-yellow-300 text-yellow-800";
-        return "bg-gradient-to-br from-blue-500 to-blue-700 text-white";
+        const isUserDob =
+            loShuData?.userDobDigits?.includes(num);
+
+        const isSpouseDob =
+            loShuData?.uniqueSpouseNumbers?.includes(num);
+
+        const isPsychicOrDestiny =
+            loShuData?.userDetails?.psychicNumber === num ||
+            loShuData?.userDetails?.destinyNumber === num;
+
+        if (isUserDob || isSpouseDob || isPsychicOrDestiny) {
+            return {
+            isGradient: true,
+            gradientColors: ['#3B82F6', '#1D4ED8'], // blue-500 → blue-700
+            textStyle: { color: '#FFFFFF' },
+            };
+        }
+
+        return {
+            isGradient: false,
+            backgroundStyle: { backgroundColor: '#F3F4F6' }, // gray-100
+            textStyle: { color: '#9CA3AF' }, // gray-400
+        };
     };
+
 
     const handleCellClick = (rowIndex, colIndex) => {
         const cellValue = getNumberByIndex(rowIndex, colIndex);
         if (cellValue) {
             const numeroDataForNumber = findNumeroDataByNumber(numeroData, cellValue);
-            const frequency = loShuData.numberFrequency[cellValue] || loShuData.presentNumbers.filter(num => num === cellValue).length;
+            const frequency = loShuData.numberFrequency[cellValue] || loShuData.presentNumbers.filter(num => num === cellValue).length || loShuData.uniqueSpouseNumbers?.includes(cellValue) ? 1 : 0;
+            //const frequency = loShuData.numberFrequency[cellValue] || loShuData.presentNumbers.filter(num => num === cellValue).length;
             setSelectedNumber(cellValue);
             setSelectedNumeroData(numeroDataForNumber);
             setSelectedFrequency(frequency);
@@ -87,7 +117,9 @@ const LoshuGrid = ({ navigation }) => {
 
     return (
         <Wrapper>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <GradientButton  icon={{ type: 'Entypo', name: 'info-with-circle',size:"22"}} text={"Learn About Lo Shu Grid"} style={{width:'100%'}} onPress={() => navigation.navigate('AboutGrid')}/>
+            
+            {/* <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <View style={{ backgroundColor: Colors.primary, padding: moderateScale(10), borderRadius: moderateScale(25) }}>
                         <Icon color={Colors.secondary} name="user-alt" size={scale(20)} style="" type="FontAwesome5" />
@@ -106,9 +138,8 @@ const LoshuGrid = ({ navigation }) => {
                         <Text style={{ fontSize: scale(14), fontWeight: 'bold', color: Colors.heading }}>{formatDate(dateOfBirth)}</Text>
                     </View>
                 </View>
-            </View>
-
-            <TouchableOpacity style={{ marginVertical: moderateScale(20) }} onPress={() => navigation.navigate('AboutGrid')} >
+            </View> */}
+            {/* <TouchableOpacity style={{ marginVertical: moderateScale(20) }} onPress={() => navigation.navigate('AboutGrid')} >
                 <LinearGradient
                     style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', paddingVertical: moderateScale(0), borderRadius: moderateScale(10) }}
                     colors={[Colors.primary, Colors.secondary]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
@@ -118,11 +149,11 @@ const LoshuGrid = ({ navigation }) => {
                     <Text style={{ marginLeft: moderateScale(10),paddingTop:moderateScale(2), fontSize: scale(16), color: 'white', fontWeight: 'bold' }}>Learn Aboute Lo Shu Grid</Text>
                 </View>
                 </LinearGradient>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
-            <View style={styles.container}>
-                <View style={styles.gridWrapper}>
-                    <H2 text="Your Lo Shu Grid" style={{ textAlign: 'center' }} />
+            <CommonBox heading={"Your Lo Shu Grid"}>
+                {/* <View style={styles.gridWrapper}>
+                    <H2 text="Your Lo Shu Grid" style={{ textAlign: 'center' }} /> */}
                     <View style={styles.grid}>
                         {loShuData.grid.map((row, rowIndex) => (
                             <View key={`row-${rowIndex}`} style={styles.row}>
@@ -134,7 +165,7 @@ const LoshuGrid = ({ navigation }) => {
                                             key={`cell-${rowIndex}-${colIndex}`}
                                             onPress={() => handleCellClick(rowIndex, colIndex)}
                                             activeOpacity={0.8}
-                                            style={[styles.cell, isEmpty ? { backgroundColor: 'gray', opacity: 0.5 } : { backgroundColor: Colors.primary }]}
+                                            style={[styles.cell, isEmpty ? { backgroundColor: Colors.text,opacity: 0.5  } : { backgroundColor: Colors.textBlue600 }]}
                                         // disabled={isEmpty}
                                         >
                                             <Text style={[styles.cellText, { color: 'white' }]}>
@@ -146,12 +177,13 @@ const LoshuGrid = ({ navigation }) => {
                             </View>
                         ))}
                     </View>
-                    <Para text="Click on the above number to see the number details & remedies." />
-                </View>
-
-                {loShuData.missingNumbers.length > 0 && !loShuData?.uniqueSpouseNumbers?.length && (
+                    <Para style={{marginVertical:ms(20)}} text="Click on the above number to see the number details & remedies." />
+                {/* </View> */}
+                {/* //Show missing numbers */}
+                {/* {loShuData.missingNumbers.length > 0 && !loShuData?.uniqueSpouseNumbers?.length && ( */}
+                {loShuData.missingNumbers && loShuData.missingNumbers.length > 0 && !loShuData?.uniqueSpouseNumbers?.length > 0 && (
                     <View style={styles.missingSection}>
-                        <H2C text="Missing Numbers" color="#b91c1c" />
+                        <H2C text="Missing Numbers" color={Colors.textRed700} />
                         <Para
                             text={`You're missing the numbers ${loShuData.missingNumbers.join(', ')}. These gaps in your Lo Shu Grid indicate areas of potential growth and development.`}
                         />
@@ -174,10 +206,10 @@ const LoshuGrid = ({ navigation }) => {
                         </View>
                     </View>
                 )}
-
+                {/* Spouse Numbers */}
                 {loShuData.uniqueSpouseNumbers && loShuData.uniqueSpouseNumbers.length > 0 && (
                     <View style={styles.missingSection}>
-                        <H2C text="Missing Numbers" color="#b91c1c" />
+                        <H2C text="Missing Numbers" color={Colors.textRed700}  />
                         <Para
                             text={`You're missing the numbers ${loShuData.missingNumbers.join(', ')}. Since your spouse has ${loShuData?.uniqueSpouseNumbers?.join(", ")}, these gaps are partially balanced. You are actually missing these number(s).`}
                         />
@@ -201,7 +233,7 @@ const LoshuGrid = ({ navigation }) => {
                         </View>
                     </View>
                 )}
-            </View>
+            </CommonBox>
 
             <View>
                 <CommonPlanes
@@ -252,9 +284,13 @@ const styles = StyleSheet.create({
         paddingHorizontal: scale(10),
         borderRadius: moderateScale(5),
         gap: verticalScale(8),
-        marginVertical: moderateScale(20),
-        elevation: 2,
-        backgroundColor: 'white'
+        //marginVertical: moderateScale(20),
+        elevation: 12,
+        backgroundColor: Colors.white,
+        shadowColor: Colors.black,
+        shadowOffset: { width: 0, height: 6 },
+        shadowOpacity: 0.15,
+        shadowRadius: 5,
     },
     row: {
         flexDirection: 'row',
@@ -284,9 +320,15 @@ const styles = StyleSheet.create({
     missingNumberBadge: {
         paddingHorizontal: scale(14),
         paddingVertical: scale(8),
-        margin: scale(4),
-        backgroundColor: '#fecaca',
-        borderRadius: scale(20)
+        margin: scale(5),
+        backgroundColor: Colors.borderRed300,
+        borderRadius: scale(20),
+        elevation: 20,
+      // iOS depth
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.25,
+        shadowRadius: 10,
     },
     missingNumberText: {
         color: '#991b1b',
