@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import {Circle } from '../../../../common/input';
-import { H2 } from '../../../../common/TestTag';
+import { H2, Para } from '../../../../common/TestTag';
 import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../../Wrapper';
 import { Colors } from '../../../../common/color';
@@ -9,6 +9,9 @@ import { fs } from '../../../../common/fontSize';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import GradientInfoBox from '../../../../common/gradientInfoBox';
+import CommonCard from '../../../../common/commonCard';
+import CommonBox from '../../../../common/commonBox';
+import StatusBox from '../../../../common/statusBox';
 
 const OwnedResult = ({ route, navigation }) => {
   const data = route?.params?.data || {};
@@ -45,26 +48,17 @@ const OwnedResult = ({ route, navigation }) => {
 
   return (
     <Wrapper>
-      {/* TOP BOX */}
-      {/* <View style={styles.topBox}>
-        <Text style={styles.topInfoText}>
-          Here's the numerological analysis of your owned house number:{' '}
-          <Text style={styles.mobileNumberText}>{houseNumber}</Text>
-        </Text>
-      </View> */}
-        <GradientInfoBox
+      <GradientInfoBox
         text="Here's the numerological analysis of your owned house number :"
         highlightText={houseNumber}
       />
 
       {/* NUMBER CALCULATION BOX */}
-      <View style={styles.calcBox}>
-        <H2 text="Number Calculation" style={styles.centerText} />
-
+     <CommonCard text="Number Calculation" >
         <View style={styles.column}>
-          <H2
+          <Para
             text={`Extracted numbers from ${houseNumber}:`}
-            style={styles.h2Calc}
+            style={styles.centerText}
           />
 
           <View style={styles.row}>
@@ -82,9 +76,9 @@ const OwnedResult = ({ route, navigation }) => {
             <Text style={styles.plus}> = </Text>
             <Text style={styles.number}>{total}</Text>
           </View>
-          <H2
+          <Para
             text={`Reduced to single digit  =  ${singleDigitSum}`}
-            style={styles.h2Calc2}
+            style={styles.centerText}
           />
         </View>
 
@@ -92,59 +86,40 @@ const OwnedResult = ({ route, navigation }) => {
         <View style={styles.circleRow}>
             <Circle num={singleDigitSum} title="House Number Value" />
             <Circle num={destinyNumber} title="Your Destiny Number" />
-          {/* <View style={styles.circleBox}>
-            <Circle num={singleDigitSum} />
-            <Text style={styles.circleLabel}>House Number Value</Text>
-          </View>
-          <View style={styles.circleBox}>
-            <Circle num={destinyNumber} />
-            <Text style={styles.circleLabel}>Your Destiny Number</Text>
-          </View> */}
+      
         </View>
-      </View>
+      </CommonCard>
 
       {/* COMPATIBILITY ANALYSIS BOX */}
-      <View
+      {/* <View
         style={[
           styles.compatBox,
           styles.greenBorder,
           isCompatible ? styles.greenBorder : styles.redBorder,
         ]}
       >
-        <H2 text="Owned House Compatibility" style={styles.leftText} />
-
-        {/* STATUS */}
-        <View
-          style={[
-            styles.statusBox,
-            isCompatible ? styles.greenBG2 : styles.redBG2,
-          ]}
-        >
-          <Icon
-            name={isCompatible ? 'check' : 'close'}
-            size={24}
-            color={isCompatible ? '#166534' : '#991b1b'}
-            style={styles.iconMargin}
-          />
-
-          <Text
-            style={[
-              styles.statusText,
-              isCompatible ? styles.statusGreen : styles.statusRed,
-            ]}
-          >
-            {isCompatible ? 'Perfect for Ownership' : 'Not Ideal for Ownership'}
-          </Text>
-        </View>
-
+        <H2 text="Owned House Compatibility" style={styles.leftText} /> */}
+          <CommonBox heading="Owned House Compatibility" backgroundColor={isCompatible ? Colors.bgGreen50 : Colors.bgRed50} borderColor={isCompatible ? Colors.borderGreen200 : Colors.borderRed200}>
+                  <StatusBox
+                    text={isCompatible ? 'Perfect for Ownership' : 'Not Ideal for Ownership'}
+                    textColor={isCompatible ? Colors.textGreen700 : Colors.textRed700}
+                    containerBorderColor={isCompatible ? Colors.borderGreen300 : Colors.borderRed300}
+                    containerColor={isCompatible ? Colors.bgGreen100 : Colors.bgRed100}
+                    iconName={isCompatible ? 'check' : 'close'}
+                    iconColor={isCompatible ? Colors.textGreen700 : Colors.textRed700}
+                    showIcon={true}
+                    iconSize={20}
+                    textStyle={{fontSize:ms(14)}}
+                    containerStyle={{ padding:ms(10),}}
+                  />
         {isCompatible ? (
           <>
-            <H2
+            <Para
               text={`Excellent! House number ${houseNumber} (sum = ${singleDigitSum}) is perfectly compatible with your destiny number ${destinyNumber} for ${selectedLabel} owned house.`}
               style={styles.goodMsg}
             />
 
-            <H2
+            <Para
               style={styles.goodInfoText}
               text={`${
                 selectedHouseType === 'existingHouse'
@@ -155,12 +130,12 @@ const OwnedResult = ({ route, navigation }) => {
           </>
         ) : (
           <>
-            <H2
+            <Para
               text={`House number ${houseNumber} (sum = ${singleDigitSum}) is not ideally compatible with your destiny number ${destinyNumber} for ${selectedLabel} owned house.`}
               style={styles.badMsg}
             />
 
-            <H2
+            <Para
               style={styles.badInfoText}
               text={`${
                 selectedHouseType === 'existingHouse'
@@ -170,11 +145,11 @@ const OwnedResult = ({ route, navigation }) => {
             />
           </>
         )}
-      </View>
+      </CommonBox>
 
       <Warning
         text={
-          'Owned house compatibility is analyzed with your destiny number for long-term residence and investment.\nProperty ownership is a major life decision. While numerology provides valuable guidance for energy alignment, also consider location, amenities, legal aspects, and financial capacity when making your final decision.'
+          ' Owned house compatibility is analyzed with your destiny number for long-term residence and investment.\nProperty ownership is a major life decision. While numerology provides valuable guidance for energy alignment, also consider location, amenities, legal aspects, and financial capacity when making your final decision.'
         }
       />
     </Wrapper>
@@ -216,7 +191,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    marginTop: moderateScale(20),
+   //marginTop: moderateScale(20),
     rowGap: ms(10),
     // backgroundColor: '#f4f4f4ff',
     // padding: ms(30),
@@ -314,45 +289,86 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
 
-  goodMsg: {
-    color: '#15803d',
-    fontSize: 11,
+  // goodMsg: {
+  //   color: '#15803d',
+  //   fontSize: 11,
+  //   textAlign: 'center',
+  //   marginTop: ms(20),
+  //   fontWeight: '400',
+  //   lineHeight: 18,
+  // },
+
+  // goodInfoCard: {
+  //   backgroundColor: '#dcfce7',
+  //   padding: moderateScale(15),
+  //   borderRadius: moderateScale(10),
+  //   elevation: 2,
+  //   marginTop: moderateScale(10),
+  // },
+  // goodInfoText: {
+  //   color: '#15803d',
+  //   fontSize: 14,
+  //   textAlign: 'justify',
+  //   fontWeight: '500',
+  //   lineHeight: 18,
+  //   marginTop: ms(10),
+  // },
+
+  // badMsg: {
+  //   color: '#dc2626',
+  //   fontSize: 11,
+  //   textAlign: 'center',
+  //   marginTop: ms(20),
+  //   fontWeight: '400',
+  //   lineHeight: 18,
+  // },
+  // badInfoText: {
+  //   color: '#b91c1c',
+  //   fontSize: 14,
+  //   textAlign: 'justify',
+  //   fontWeight: '500',
+  //   lineHeight: 18,
+  //   marginTop: ms(10),
+  // },
+   goodMsg: {
+    color: Colors.textGreen700,
+    fontSize: ms(12),
     textAlign: 'center',
-    marginTop: ms(20),
-    fontWeight: '400',
-    lineHeight: 18,
+    // marginTop: ms(20),
+    // fontWeight: '400',
+    // lineHeight: 18,
   },
 
-  goodInfoCard: {
-    backgroundColor: '#dcfce7',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    elevation: 2,
-    marginTop: moderateScale(10),
-  },
+  // goodInfoCard: {
+  //   backgroundColor: '#dcfce7',
+  //   padding: moderateScale(15),
+  //   borderRadius: moderateScale(10),
+  //   elevation: 2,
+  //   marginTop: moderateScale(10),
+  // },
   goodInfoText: {
-    color: '#15803d',
-    fontSize: 14,
+    color: Colors.textGreen700,
+    fontSize: ms(12),
     textAlign: 'justify',
-    fontWeight: '500',
-    lineHeight: 18,
-    marginTop: ms(10),
+    // fontWeight: '500',
+    // lineHeight: 18,
+    // marginTop: ms(10),
   },
 
   badMsg: {
-    color: '#dc2626',
-    fontSize: 11,
+    color: Colors.textRed700,
+    fontSize: ms(12),
     textAlign: 'center',
-    marginTop: ms(20),
-    fontWeight: '400',
-    lineHeight: 18,
+    // marginTop: ms(20),
+    // fontWeight: '400',
+    // lineHeight: 18,
   },
   badInfoText: {
-    color: '#b91c1c',
-    fontSize: 14,
+    color: Colors.textRed700,
+    fontSize:ms(12),
     textAlign: 'justify',
-    fontWeight: '500',
-    lineHeight: 18,
-    marginTop: ms(10),
+    // fontWeight: '500',
+    // lineHeight: 18,
+    // marginTop: ms(10),
   },
 });

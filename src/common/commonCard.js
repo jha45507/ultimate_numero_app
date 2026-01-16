@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
   text: {
     //fontSize: 14,
     textAlign: 'justify',
-    lineHeight: 18,
+    //lineHeight: 25,
     fontSize: scale(16),
     fontWeight: '500',
   },

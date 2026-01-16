@@ -112,7 +112,7 @@ const LaunchDateAnalysis = ({ route }) => {
             </CommonBox>
 
             {/* Note Section */}
-           <Warning text="Lucky business launch dates are calculated based on numerological compatibility with your birth date." />
+           <Warning text=" Lucky business launch dates are calculated based on numerological compatibility with your birth date." />
 
       {/* Profile Section */}
       {/* <View>

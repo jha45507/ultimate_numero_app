@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import { Circle } from '../../../../common/input';
-import { H2 } from '../../../../common/TestTag';
+import { H2, Para } from '../../../../common/TestTag';
 import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../../Wrapper';
 import { Colors } from '../../../../common/color';
@@ -116,39 +116,28 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
 
       {/* NUMBER CALCULATION BOX */}
       {luckyColors === null ? (
-        <View style={styles.calcBox}>
-          <H2 text="Lucky Vehicle Colors" style={styles.centerText} />
-
+          <CommonCard text="Lucky Vehicle Colors">
           <View style={styles.circleRow}>
             <Circle num={''} />
-            {/* <View style={styles.circleBox}>
-              <Circle num={''} />
-            </View> */}
           </View>
-          <H2
+          <Para
             text={`We're having trouble loading your color recommendations right now. Please try again later or contact support if the issue persists.`}
-            style={styles.h2Calc}
+            style={styles.centerText}
           />
-        </View>
+        </CommonCard>
       ) : (
         <>
-          <View style={styles.calcBox}>
-            <H2 text="Your Numerological Profile" style={styles.centerText} />
-
+          <CommonCard text="Your Numerological Profile">
             <View style={styles.circleRow}>
               <Circle num={psychicNumber} title="Your Psychic Number" />
-              {/* <View style={styles.circleBox}>
-                <Circle num={psychicNumber} />
-                <Text style={styles.circleLabel}>Your Psychic Number</Text>
-              </View> */}
             </View>
-            <H2
+            <Para
               text={`Calculated from your birth date: ${formatDate(
                 dateOfBirth,
               )}`}
-              style={styles.h2Calc}
+              style={styles.centerText}
             />
-          </View>
+          </CommonCard>
 
           {/* Primary Lucky Color */}
           {luckyColors.primary && luckyColors.primary.length > 0 && (
@@ -160,7 +149,7 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
               {/* Primary Lucky Color */}
 
               <>
-                <StatusBox text="Most Recommended" iconName="check" />
+                <StatusBox text="Most Recommended" iconName="check" containerStyle={{padding:ms(10)}} textStyle={{fontSize:ms(14)}} iconSize={16} />
 
                 {luckyColors.primary.map((color, index) => {
                   const bgColor = getColorStyle[color] || color.toLowerCase();

@@ -129,7 +129,7 @@ const LogoColorResults = ({ route }) => {
             </CommonBox>
 
             {/* Note Section */}
-            <Warning text="These color recommendations are based on numerological analysis of your birth date and psychic number." /> 
+            <Warning text=" These color recommendations are based on numerological analysis of your birth date and psychic number." /> 
 
             {/* Numerological Profile */}
             {/* <View style={styles.section}>

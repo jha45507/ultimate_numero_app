@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import { Circle } from '../../../../common/input';
-import { H2 } from '../../../../common/TestTag';
+import { H2, Para } from '../../../../common/TestTag';
 import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../../Wrapper';
 import { Colors } from '../../../../common/color';
@@ -10,6 +10,9 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import AlternateDate from '../../../../utils/AlternateDate';
 import GradientInfoBox from '../../../../common/gradientInfoBox';
+import StatusBox from '../../../../common/statusBox';
+import CommonBox from '../../../../common/commonBox';
+import CommonCard from '../../../../common/commonCard';
 
 
 const LuckyDateResult = ({ route, navigation }) => {
@@ -48,16 +51,6 @@ const LuckyDateResult = ({ route, navigation }) => {
 
   return (
     <Wrapper>
-      {/* TOP BOX */}
-      {/* <View style={styles.topBox}>
-        <Text style={styles.topInfoText}>
-          Based on your birth date{' '}
-          <Text style={styles.mobileNumberText}>{formatDate(dateOfBirth)}</Text>
-          , here's the analysis for your intended purchase date:{' '}
-          <Text style={styles.mobileNumberText}>{formatDate(purchaseDate)}</Text>
-        </Text>
-      </View> */}
-
       <GradientInfoBox
         text={`Based on your birth date`}
         highlightText={`${formatDate(dateOfBirth)}${','}`}
@@ -66,61 +59,36 @@ const LuckyDateResult = ({ route, navigation }) => {
       />
 
       {/* NUMBER CALCULATION BOX */}
-      <View style={styles.calcBox}>
-        <H2 text="Your Selected Date Analysis" style={styles.centerText} />
+          <CommonCard text="Your Selected Date Analysis" >
 
         {/* CIRCLE BOXES */}
         <View style={styles.circleRow}>
           <Circle num={day} title="Selected Day" />
           <Circle num={singleDigitDay}  title="Single Digit Value" titleStyle={{width:moderateScale(100)}}/>
-          {/* <View style={styles.circleBox}>
-            <Circle num={day} />
-            <Text style={styles.circleLabel}>Selected Day</Text>
-          </View>
-          <View style={styles.circleBox}>s
-            <Circle num={singleDigitDay} />
-            <Text style={styles.circleLabel}>Single Digit Value</Text>
-          </View> */}
         </View>
+         <StatusBox
+                    text={isLuckyDay ? 'Lucky Day for Vehicle Purchase' : 'Not Lucky for You'}
+                    textColor={isLuckyDay ? Colors.textGreen700 : Colors.textRed700}
+                    containerBorderColor={isLuckyDay ? Colors.borderGreen300 : Colors.borderRed300}
+                    containerColor={isLuckyDay ? Colors.bgGreen100 : Colors.bgRed100}
+                    showIcon={false}
+                    textStyle={{fontSize:ms(14)}}
+                    containerStyle={{ padding:ms(10),}}
+                  />
 
-        <View
-          style={[
-            styles.statusBox,
-            isLuckyDay ? styles.greenBG2 : styles.redBG2,
-          ]}
-        >
-          <Text
-            style={[
-              styles.statusText,
-              isLuckyDay ? styles.statusGreen : styles.statusRed,
-            ]}
-          >
-            {isLuckyDay ? 'Lucky Day for Vehicle Purchase' : 'Not a Lucky Day'}
-          </Text>
-        </View>
-
-        <Text style={styles.topInfoText}>
-          {`Date: ${formatDate(purchaseDate)}${' | '}Day value reduces to: ${singleDigitDay}`}
-        </Text>
-        <H2
+        <Para style={styles.centerText} text={`Date: ${formatDate(purchaseDate)}${' | '}Day value reduces to: ${singleDigitDay}`}/>
+        <Para
           style={isLuckyDay ? styles.goodInfoText : styles.badInfoText}
           text={
             isLuckyDay
               ? `This date aligns with your energy and supports a smooth purchase, better deals, and long-term satisfaction.`
-              : `This date may bring unexpected delays or added expenses. For the most positive
-              outcome, consider selecting one of your lucky dates.`
+              : `This date may bring unexpected delays or added expenses. For the most positive outcome, consider selecting one of your lucky dates.`
           }
         />
-      </View>
+      </CommonCard>
 
       {/* COMPATIBILITY ANALYSIS BOX */}
-      <View
-        style={[
-          styles.compatBox,
-          styles.blueBorder,
-          //isCompatible ? styles.greenBorder : styles.redBorder,
-        ]}
-      >
+      <CommonBox backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
         {/* <H2 text="Alternate Lucky Dates" style={styles.leftText} /> */}
 
         <AlternateDate luckyDates={luckyNumbers} />
@@ -146,11 +114,11 @@ const LuckyDateResult = ({ route, navigation }) => {
             positive energy alignment and successful outcomes.
           </Text>
         </View> */}
-      </View>
+      </CommonBox>
 
       <Warning
         text={
-          'Lucky dates are calculated based on numerological principles using your birth date and lucky numbers.'
+          ' Lucky dates are calculated based on numerological principles using your birth date and lucky numbers.'
         }
       />
     </Wrapper>
@@ -317,29 +285,56 @@ const styles = StyleSheet.create({
     elevation: 2,
     marginTop: moderateScale(10),
   },
-  goodInfoText: {
-    color: '#15803d',
-    fontSize: 14,
+  // goodInfoText: {
+  //   color: '#15803d',
+  //   fontSize: 14,
+  //   textAlign: 'justify',
+  //   fontWeight: '500',
+  //   lineHeight: 18,
+  //   marginTop: ms(10),
+  // },
+
+  // badMsg: {
+  //   color: '#dc2626',
+  //   fontSize: 11,
+  //   textAlign: 'center',
+  //   marginTop: ms(20),
+  //   fontWeight: '400',
+  //   lineHeight: 18,
+  // },
+  // badInfoText: {
+  //   color: '#b91c1c',
+  //   fontSize: 14,
+  //   textAlign: 'justify',
+  //   fontWeight: '500',
+  //   lineHeight: 18,
+  //   marginTop: ms(10),
+  // },
+   goodInfoText: {
+    color: Colors.textGreen700,
+    fontSize: ms(12),
     textAlign: 'justify',
-    fontWeight: '500',
-    lineHeight: 18,
-    marginTop: ms(10),
+    marginVertical:ms(0)
+    // fontWeight: '500',
+    // lineHeight: 18,
+    // marginTop: ms(10),
   },
 
   badMsg: {
-    color: '#dc2626',
-    fontSize: 11,
+    color: Colors.textRed700,
+    fontSize: ms(12),
     textAlign: 'center',
-    marginTop: ms(20),
-    fontWeight: '400',
-    lineHeight: 18,
+    // marginTop: ms(20),
+    // fontWeight: '400',
+    // lineHeight: 18,
   },
   badInfoText: {
-    color: '#b91c1c',
-    fontSize: 14,
+    color: Colors.textRed700,
+    fontSize:ms(12),
     textAlign: 'justify',
-    fontWeight: '500',
-    lineHeight: 18,
-    marginTop: ms(10),
+    marginVertical:ms(0)
+    // fontWeight: '500',
+    // lineHeight: 18,
+    // marginTop: ms(10),
   },
 });

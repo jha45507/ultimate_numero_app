@@ -116,12 +116,12 @@ const styles = StyleSheet.create({
     borderRadius: ms(5),
   },
   gradientInfoText: {
-    fontSize: fs.m,
+    fontSize: ms(12),
     fontWeight: '500',
     color: Colors.white,
-    lineHeight: 25,
+    lineHeight: 20,
     textAlign: 'justify',
-    padding: ms(15),
+    padding: ms(10),
   },
   highlightText: {
     fontWeight: 'bold',

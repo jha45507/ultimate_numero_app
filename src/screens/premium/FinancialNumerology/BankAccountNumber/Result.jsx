@@ -1,7 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import { Button, Circle } from '../../../../common/input';
-import { H2 } from '../../../../common/TestTag';
+import { H2, Para } from '../../../../common/TestTag';
 import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../../Wrapper';
 import { Colors } from '../../../../common/color';
@@ -111,17 +111,18 @@ const BankAccountResult = ({ route, navigation }) => {
               isCompatible ? Colors.borderGreen300 : Colors.borderRed300
             }
             containerColor={isCompatible ? Colors.bgGreen100 : Colors.bgRed100}
-            containerStyle={{ padding: ms(10), marginHorizontal: ms(50) }}
+            containerStyle={{ padding: ms(10), }}
           />
           <CommonCard
             backgroundColor={isCompatible ? Colors.bgGreen100 : Colors.bgRed100}
           >
-            <H2
+            <Para
               style={{
                 color: isCompatible ? Colors.textGreen700 : Colors.textRed700,
-                textAlign: 'justify',
-                fontSize: 16,
-                fontWeight: '400',
+                //textAlign: 'justify',
+                //fontSize: 16,
+                //fontWeight: '400',
+                marginVertical:ms(0)
               }}
               text={
                 isCompatible
@@ -140,12 +141,10 @@ const BankAccountResult = ({ route, navigation }) => {
           borderColor={Colors.borderBlue300}
           heading="Compatible Account Number Options"
         >
-          <H2
+          <Para
             style={{
               color: Colors.textBlue600,
-              textAlign: 'justify',
-              fontSize: 16,
-              fontWeight: '500',
+              marginVertical:ms(0)
             }}
             text={
               'For optimal financial harmony, choose an account number whose digits sum to any of these numbers:'

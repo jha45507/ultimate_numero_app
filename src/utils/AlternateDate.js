@@ -131,12 +131,12 @@ const styles = StyleSheet.create({
     //marginTop: ms(10),
   },
   blueInfoTitle: {
-    fontSize: fs.m,
+    fontSize: ms(16),
     fontWeight: 'bold',
     color: '#1875d1',
   },
   blueInfoText: {
-    fontSize: 16,
+    fontSize: ms(14),
     fontWeight: 500,
     color: '#1875d1',
     marginTop: ms(10),

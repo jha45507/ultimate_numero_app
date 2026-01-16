@@ -95,7 +95,7 @@ const Vastu = ({ navigation }) => {
                 selectedBorderColor={
                   isSelected ? Colors.borderBlue300 : '#E5E7EB'
                 }
-                selectedBorderWidth={isSelected ? '2' : '1.5'}
+                selectedBorderWidth={isSelected ? 2 : 1.5}
                 subtitle={
                   hasCategories
                     ? `View ${categoriesBySpace[space].length} Vastu categories`

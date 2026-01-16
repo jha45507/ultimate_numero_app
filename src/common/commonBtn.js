@@ -1,6 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
-import { moderateScale } from 'react-native-size-matters';
+import { moderateScale, ms } from 'react-native-size-matters';
 import { fs } from './fontSize';
 import { Colors } from './color';
 
@@ -48,6 +48,6 @@ const styles = StyleSheet.create({
   },
   text: {
     fontWeight: '500',
-    fontSize: fs.sl,
+    fontSize: ms(16),
   },
 });

@@ -404,6 +404,7 @@ const ResultOfNameCorrection = ({ route }) => {
                   />
                   {Object.keys(suggestion.addedLetters).map((part, idx) => (
                     <H2
+                    key={idx}
                       style={{
                         color: Colors.textBlue600,
                         textAlign: 'justify',

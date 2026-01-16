@@ -7,7 +7,7 @@ import {
   Platform,
 } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { moderateScale, ms } from 'react-native-size-matters';
+import { moderateScale, ms, scale } from 'react-native-size-matters';
 import { format } from 'date-fns';
 import Icon from 'react-native-vector-icons/Feather';
 import { Styles } from '../styles/styles';
@@ -219,6 +219,7 @@ export const Number_Input = ({
               borderRadius: ms(8),
               // fontSize: ms(16),
               color: editable ? '#333' : '#666',
+              fontSize:ms(14),
             },
             error && { borderColor: '#ff4444', borderWidth: 1.5 },
             isFocused && !error && { borderColor: '#007AFF' },

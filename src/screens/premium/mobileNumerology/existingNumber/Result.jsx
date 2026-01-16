@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import { Button, Circle } from '../../../../common/input';
-import { H2 } from '../../../../common/TestTag';
+import { H2, Para } from '../../../../common/TestTag';
 import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../../Wrapper';
 import { Colors } from '../../../../common/color';
@@ -10,6 +10,9 @@ import Icon from 'react-native-vector-icons/FontAwesome';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import LinearGradient from 'react-native-linear-gradient';
 import GradientInfoBox from '../../../../common/gradientInfoBox';
+import CommonCard from '../../../../common/commonCard';
+import CommonBox from '../../../../common/commonBox';
+import StatusBox from '../../../../common/statusBox';
 
 const MobileExistingResult = ({ route, navigation }) => {
   const data = route?.params?.data || {};
@@ -36,32 +39,14 @@ const MobileExistingResult = ({ route, navigation }) => {
 
   return (
     <Wrapper>
-      {/* TOP BOX */}
-      {/* <View style={styles.topBox}> */}
-       {/* <LinearGradient
-                      colors={[Colors.primary, Colors.secondary]}
-                      start={{ x: 1, y: 0 }}
-                      end={{ x: 0, y: 1 }}
-                      style={[styles.topBox]}
-                  >
-        <Text style={styles.topInfoText}>
-          Here's the numerological analysis of your mobile number :{' '}
-          <Text style={styles.mobileNumberText}>{mobileNumber}</Text>
-        </Text>
-        </LinearGradient> */}
-
-
+  
       <GradientInfoBox
         text="Here's the numerological analysis of your mobile number:"
         highlightText={mobileNumber}
       />
 
-      {/* </View> */}
-
       {/* NUMBER CALCULATION BOX */}
-      <View style={styles.calcBox}>
-        <H2 text="Number Calculation" style={styles.centerText} />
-
+      <CommonCard  text="Number Calculation" >
         <View style={styles.row}>
           {digits.map((d, index) => (
             <Text key={index} style={styles.number}>
@@ -75,13 +60,11 @@ const MobileExistingResult = ({ route, navigation }) => {
           <Text style={styles.plus}> = </Text>
           <Text style={styles.number}>{total}</Text>
 
-          <H2
-            text={`Sum of all digits  =  ${totalSum}`}
-            style={styles.h2Calc}
+          <Para text={`Sum of all digits  =  ${totalSum}`}
+            // style={styles.h2Calc}
           />
-          <H2
-            text={`Reduced to single digit  =  ${singleDigitSum}`}
-            style={styles.h2Calc}
+          <Para text={`Reduced to single digit  =  ${singleDigitSum}`}
+            // style={styles.h2Calc}
           />
         </View>
 
@@ -90,65 +73,33 @@ const MobileExistingResult = ({ route, navigation }) => {
            <Circle num={psychicNumber} title="Psychic Number" />
            <Circle num={destinyNumber} title="Destiny Number" />
            <Circle num={singleDigitSum} title="Number's Value" />
-          {/* <View style={styles.circleBox}>
-            <Circle num={psychicNumber} />
-            <Text style={styles.circleLabel}>Psychic Number</Text>
-          </View>
-          <View style={styles.circleBox}>
-            <Circle num={destinyNumber} />
-            <Text style={styles.circleLabel}>Destiny Number</Text>
-          </View>
-          <View style={styles.circleBox}>
-            <Circle num={singleDigitSum} />
-            <Text style={styles.circleLabel}>Number's Value</Text>
-          </View> */}
         </View>
-      </View>
+      </CommonCard>
 
       {/* COMPATIBILITY ANALYSIS BOX */}
-      <View
-        style={[
-          styles.compatBox,
-          isCompatible ? styles.greenBorder : styles.redBorder,
-        ]}
-      >
-        <H2 text="Compatibility Analysis" style={styles.leftText} />
-
-        {/* STATUS */}
-        <View
-          style={[
-            styles.statusBox,
-            isCompatible ? styles.greenBG2 : styles.redBG2,
-          ]}
-        >
-          <Icon
-            name={isCompatible ? 'check' : 'close'}
-            size={24}
-            color={isCompatible ? '#166534' : '#991b1b'}
-            style={styles.iconMargin}
-          />
-
-          <Text
-            style={[
-              styles.statusText,
-              isCompatible ? styles.statusGreen : styles.statusRed,
-            ]}
-          >
-            {isCompatible ? 'Compatible Number' : 'Not Compatible'}
-          </Text>
-        </View>
-
-        {/* COMPATIBLE VIEW */}
+      <CommonBox heading="Compatibility Analysis" backgroundColor={isCompatible ? Colors.bgGreen50 : Colors.bgRed50} borderColor={isCompatible ? Colors.borderGreen200 : Colors.borderRed200}>
+        <StatusBox
+                    text={isCompatible ? 'Compatible Number' : 'Not Compatible'}
+                    textColor={isCompatible ? Colors.textGreen700 : Colors.textRed700}
+                    containerBorderColor={isCompatible ? Colors.borderGreen300 : Colors.borderRed300}
+                    containerColor={isCompatible ? Colors.bgGreen100 : Colors.bgRed100}
+                    iconName={isCompatible ? 'check' : 'close'}
+                    iconColor={isCompatible ? Colors.textGreen700 : Colors.textRed700}
+                    showIcon={true}
+                    iconSize={20}
+                    textStyle={{fontSize:ms(14)}}
+                    containerStyle={{ padding:ms(10),}}
+                  />
         {isCompatible ? (
           <>
-            <H2
+            <Para
               text={`Excellent! Your mobile number ${mobileNumber} is perfectly compatible with your psychic number ${psychicNumber} & destiny number ${destinyNumber}.`}
               style={styles.goodMsg}
             />
 
             {/* COMPATIBLE INFO CARD */}
-            <View style={styles.goodInfoCard}>
-              <H2
+            <CommonCard backgroundColor={Colors.bgGreen100} containerStyle={{marginTop: moderateScale(0),paddingVertical:moderateScale(0)}}>
+              <Para
                 style={styles.goodInfoText}
                 text="Your mobile number is fully aligned with your self (Psychic number) and your
                 inner life (Destiny number). This perfect match brings a strong sense of balance
@@ -157,15 +108,10 @@ const MobileExistingResult = ({ route, navigation }) => {
                 professional areas. This number supports your journey of life and empowers you
                 to move forward with clarity and purpose."
               />
-            </View>
+            </CommonCard>
 
             {/* BENEFITS */}
-            <View style={styles.benefitsCard}>
-              <H2
-                style={styles.benefitsTitle}
-                text="Benefits of this number:"
-              />
-
+           <CommonCard text={"Benefits of this number:"} textColor={Colors.textGreen700} backgroundColor={Colors.bgGreen100}>
               {[
                 'Enhances your natural vibrations and energy',
                 'Supports personal and professional growth',
@@ -181,11 +127,11 @@ const MobileExistingResult = ({ route, navigation }) => {
                   <Text style={styles.benefitText}>{item}</Text>
                 </View>
               ))}
-            </View>
+            </CommonCard>
           </>
         ) : (
           <>
-            <H2
+            <Para
               text={`Sum (${singleDigitSum}) doesn't match with your numerology profile. You are advised to choose a mobile number whose total (single-digit) comes to any of your lucky mobile number: ${commonFriendlyNumbers?.join(
                 ', ',
               )}`}
@@ -193,9 +139,9 @@ const MobileExistingResult = ({ route, navigation }) => {
             />
 
             {/* NOT COMPATIBLE EXPLANATION BOX */}
-            <View style={styles.notCompatCard}>
+             <CommonCard backgroundColor={Colors.bgRed100} containerStyle={{marginTop: moderateScale(0),paddingVertical:moderateScale(0)}}>
               {isDestinyCompatible && !isPsychicCompatible && (
-                <H2
+                <Para
                   style={styles.badInfoText}
                   text="This number aligns with your long-term goals and external achievements but
                       doesn’t fully support your self nature and emotional expression. You might face
@@ -207,7 +153,7 @@ const MobileExistingResult = ({ route, navigation }) => {
               )}
 
               {!isDestinyCompatible && isPsychicCompatible && (
-                <H2
+                <Para
                   style={styles.badInfoText}
                   text="This mobile number resonates with your personality, instincts, and emotions,
                       offering comfort and personal connection. However, it may not provide the
@@ -219,7 +165,7 @@ const MobileExistingResult = ({ route, navigation }) => {
               )}
 
               {!isDestinyCompatible && !isPsychicCompatible && (
-                <H2
+                <Para
                   style={styles.badInfoText}
                   text="This number is out of sync with both your inner self and your life path. As a
                       result, you may experience stress, unclear communication, missed opportunities,
@@ -229,7 +175,7 @@ const MobileExistingResult = ({ route, navigation }) => {
                       confidence, and success into your life."
                 />
               )}
-            </View>
+            </CommonCard>
 
             <Button
               text="Find Compatible Numbers"
@@ -237,9 +183,9 @@ const MobileExistingResult = ({ route, navigation }) => {
             />
           </>
         )}
-      </View>
+      </CommonBox>
 
-      <Warning text="Mobile number compatibility is based on numerological calculations with your psychic number & destiny number." />
+      <Warning text=" Mobile number compatibility is based on numerological calculations with your psychic number & destiny number." />
     </Wrapper>
   );
 };
@@ -247,7 +193,6 @@ const MobileExistingResult = ({ route, navigation }) => {
 export default MobileExistingResult;
 
 const styles = StyleSheet.create({
-  //gradient: { borderRadius: ms(5), paddingVertical: ms(15), paddingHorizontal: ms(15) },
   topBox: {
     borderRadius: ms(5),
   },
@@ -360,24 +305,24 @@ const styles = StyleSheet.create({
   },
 
   goodMsg: {
-    color: '#15803d',
-    fontSize: 11,
+    color: Colors.textGreen700,
+    fontSize:ms(12),
     textAlign: 'center',
-    marginTop: ms(20),
-    fontWeight: '400',
-    lineHeight: 18,
+    //marginTop: ms(20),
+    //fontWeight: '400',
+    //lineHeight: 18,
   },
 
   goodInfoCard: {
-    backgroundColor: '#dcfce7',
+    backgroundColor: Colors.bgGreen100,
     padding: moderateScale(15),
     borderRadius: moderateScale(10),
     elevation: 2,
-    marginTop: moderateScale(10),
+    //marginTop: moderateScale(10),
   },
   goodInfoText: {
-    color: '#15803d',
-    fontSize: 14,
+    color: Colors.textGreen700,
+    fontSize: ms(12),
     textAlign: 'justify',
     fontWeight: '500',
     lineHeight: 18,
@@ -397,7 +342,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   benefitRow: {
-    marginTop: ms(20),
+    marginTop: ms(10),
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -409,12 +354,12 @@ const styles = StyleSheet.create({
   },
 
   badMsg: {
-    color: '#dc2626',
-    fontSize: 11,
+    color: Colors.textRed700,
+    fontSize: ms(12),
     textAlign: 'center',
-    marginTop: ms(20),
-    fontWeight: '400',
-    lineHeight: 18,
+    // marginTop: ms(20),
+    // fontWeight: '400',
+    // lineHeight: 18,
   },
 
   notCompatCard: {
@@ -425,8 +370,8 @@ const styles = StyleSheet.create({
     marginTop: moderateScale(10),
   },
   badInfoText: {
-    color: '#b91c1c',
-    fontSize: 14,
+    color: Colors.textRed700,
+    fontSize: ms(12),
     textAlign: 'justify',
     fontWeight: '500',
     lineHeight: 18,

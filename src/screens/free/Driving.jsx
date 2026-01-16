@@ -105,7 +105,7 @@ const Driving = ({ navigation, route }) => {
                     containerColor={isDestinyCompatible ? Colors.bgGreen100 : Colors.bgRed100}
                     showIcon={false}
                     textStyle={{fontSize:ms(12)}}
-                    containerStyle={{ marginHorizontal:ms(0),padding:ms(10) }}
+                    containerStyle={{ marginHorizontal:ms(0),padding:ms(0),paddingHorizontal:ms(5),paddingVertical:ms(5) }}
                  />
                 {isDestinyCompatible ? (                        
                     <Warning showIcon={false} borderColor={Colors.bgGreen50} backgroundColor={Colors.bgGreen100} titleColor={Colors.textGreen700} textColor={Colors.textGreen700} title={`✓ Compatible Result\n`} text={message}/>

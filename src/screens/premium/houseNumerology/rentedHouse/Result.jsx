@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import { Circle } from '../../../../common/input';
-import { H2 } from '../../../../common/TestTag';
+import { H2, Para } from '../../../../common/TestTag';
 import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../../Wrapper';
 import { Colors } from '../../../../common/color';
@@ -9,6 +9,9 @@ import { fs } from '../../../../common/fontSize';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import GradientInfoBox from '../../../../common/gradientInfoBox';
+import CommonCard from '../../../../common/commonCard';
+import StatusBox from '../../../../common/statusBox';
+import CommonBox from '../../../../common/commonBox';
 
 const RentedResult = ({ route, navigation }) => {
   const data = route?.params?.data || {};
@@ -45,26 +48,17 @@ const RentedResult = ({ route, navigation }) => {
 
   return (
     <Wrapper>
-      {/* TOP BOX */}
-      {/* <View style={styles.topBox}>
-        <Text style={styles.topInfoText}>
-          Here's the numerological analysis of your rented house number:{' '}
-          <Text style={styles.mobileNumberText}>{houseNumber}</Text>
-        </Text>
-      </View> */}
       <GradientInfoBox
         text="Here's the numerological analysis of your rented house number :"
         highlightText={houseNumber}
       />
 
       {/* NUMBER CALCULATION BOX */}
-      <View style={styles.calcBox}>
-        <H2 text="Number Calculation" style={styles.centerText} />
-
+      <CommonCard text="Number Calculation" >
         <View style={styles.column}>
-          <H2
+          <Para
             text={`Extracted numbers from ${houseNumber}:`}
-            style={styles.h2Calc}
+            style={styles.centerText}
           />
 
           <View style={styles.row}>
@@ -82,9 +76,9 @@ const RentedResult = ({ route, navigation }) => {
             <Text style={styles.plus}> = </Text>
             <Text style={styles.number}>{total}</Text>
           </View>
-          <H2
+          <Para
             text={`Reduced to single digit  =  ${singleDigitSum}`}
-            style={styles.h2Calc2}
+            style={styles.centerText}
           />
         </View>
 
@@ -92,29 +86,27 @@ const RentedResult = ({ route, navigation }) => {
         <View style={styles.circleRow}>
           <Circle num={singleDigitSum} title="House Number Value" />
           <Circle num={psychicNumber}  title="Your Psychic Number" />
-          {/* <View style={styles.circleBox}>
-            <Circle num={singleDigitSum} />
-            <Text style={styles.circleLabel}>House Number Value</Text>
-          </View>
-          <View style={styles.circleBox}>
-            <Circle num={psychicNumber} />
-            <Text style={styles.circleLabel}>Your Psychic Number</Text>
-          </View> */}
         </View>
-      </View>
+      </CommonCard>
 
       {/* COMPATIBILITY ANALYSIS BOX */}
-      <View
-        style={[
-          styles.compatBox,
-          styles.greenBorder,
-          isCompatible ? styles.greenBorder : styles.redBorder,
-        ]}
-      >
-        <H2 text="Rented House Compatibility" style={styles.leftText} />
+      <CommonBox heading="Rented House Compatibility" backgroundColor={isCompatible ? Colors.bgGreen50 : Colors.bgRed50} borderColor={isCompatible ? Colors.borderGreen200 : Colors.borderRed200}>
+        <StatusBox
+                    text={isCompatible ? 'Perfectly Compatible' : 'Not Compatible'}
+                    textColor={isCompatible ? Colors.textGreen700 : Colors.textRed700}
+                    containerBorderColor={isCompatible ? Colors.borderGreen300 : Colors.borderRed300}
+                    containerColor={isCompatible ? Colors.bgGreen100 : Colors.bgRed100}
+                    iconName={isCompatible ? 'check' : 'close'}
+                    iconColor={isCompatible ? Colors.textGreen700 : Colors.textRed700}
+                    showIcon={true}
+                    iconSize={20}
+                    textStyle={{fontSize:ms(14)}}
+                    containerStyle={{ padding:ms(10),}}
+                  />
+        {/* <H2 text="Rented House Compatibility" style={styles.leftText} /> */}
 
         {/* STATUS */}
-        <View
+        {/* <View
           style={[
             styles.statusBox,
             isCompatible ? styles.greenBG2 : styles.redBG2,
@@ -135,16 +127,16 @@ const RentedResult = ({ route, navigation }) => {
           >
             {isCompatible ? 'Perfectly Compatible' : 'Not Compatible'}
           </Text>
-        </View>
+        </View> */}
 
         {isCompatible ? (
           <>
-            <H2
+            <Para
               text={`Excellent! House number ${houseNumber} (sum = ${singleDigitSum}) is perfectly compatible with your psychic number ${psychicNumber} for ${selectedLabel} rented house.`}
               style={styles.goodMsg}
             />
 
-            <H2
+            <Para
               style={styles.goodInfoText}
               text={`${
                 selectedHouseType === 'existingHouse'
@@ -155,12 +147,12 @@ const RentedResult = ({ route, navigation }) => {
           </>
         ) : (
           <>
-            <H2
+            <Para
               text={`House number ${houseNumber} (sum = ${singleDigitSum}) is not ideally compatible with your psychic number ${psychicNumber} for ${selectedLabel} rented house.`}
               style={styles.badMsg}
             />
 
-            <H2
+            <Para
               style={styles.badInfoText}
               text={`${
                 selectedHouseType === 'existingHouse'
@@ -170,11 +162,11 @@ const RentedResult = ({ route, navigation }) => {
             />
           </>
         )}
-      </View>
+      </CommonBox>
 
       <Warning
         text={
-          'Rented house compatibility is analyzed with your psychic number for short-term residence.\nWhile numerology provides guidance for optimal living conditions, practical factors like location, amenities, and budget should be your primary considerations for rental decisions.'
+          ' Rented house compatibility is analyzed with your psychic number for short-term residence.\nWhile numerology provides guidance for optimal living conditions, practical factors like location, amenities, and budget should be your primary considerations for rental decisions.'
         }
       />
     </Wrapper>
@@ -216,7 +208,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    marginTop: moderateScale(20),
+    //marginTop: moderateScale(20),
     rowGap: ms(10),
     // backgroundColor: '#f4f4f4ff',
     // padding: ms(30),
@@ -315,44 +307,44 @@ const styles = StyleSheet.create({
   },
 
   goodMsg: {
-    color: '#15803d',
-    fontSize: 11,
+    color: Colors.textGreen700,
+    fontSize: ms(12),
     textAlign: 'center',
-    marginTop: ms(20),
-    fontWeight: '400',
-    lineHeight: 18,
+    // marginTop: ms(20),
+    // fontWeight: '400',
+    // lineHeight: 18,
   },
 
-  goodInfoCard: {
-    backgroundColor: '#dcfce7',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    elevation: 2,
-    marginTop: moderateScale(10),
-  },
+  // goodInfoCard: {
+  //   backgroundColor: '#dcfce7',
+  //   padding: moderateScale(15),
+  //   borderRadius: moderateScale(10),
+  //   elevation: 2,
+  //   marginTop: moderateScale(10),
+  // },
   goodInfoText: {
-    color: '#15803d',
-    fontSize: 14,
+    color: Colors.textGreen700,
+    fontSize: ms(12),
     textAlign: 'justify',
-    fontWeight: '500',
-    lineHeight: 18,
-    marginTop: ms(10),
+    // fontWeight: '500',
+    // lineHeight: 18,
+    // marginTop: ms(10),
   },
 
   badMsg: {
-    color: '#dc2626',
-    fontSize: 11,
+    color: Colors.textRed700,
+    fontSize: ms(12),
     textAlign: 'center',
-    marginTop: ms(20),
-    fontWeight: '400',
-    lineHeight: 18,
+    // marginTop: ms(20),
+    // fontWeight: '400',
+    // lineHeight: 18,
   },
   badInfoText: {
-    color: '#b91c1c',
-    fontSize: 14,
+    color: Colors.textRed700,
+    fontSize:ms(12),
     textAlign: 'justify',
-    fontWeight: '500',
-    lineHeight: 18,
-    marginTop: ms(10),
+    // fontWeight: '500',
+    // lineHeight: 18,
+    // marginTop: ms(10),
   },
 });

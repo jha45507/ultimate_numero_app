@@ -151,7 +151,7 @@ const styles = ScaledSheet.create({
         alignItems: 'center',
     },
     close: {
-        fontSize: '18@s',
+        fontSize: scale(18),
         color: '#888',
         fontWeight: 'bold',
         paddingHorizontal: ms(15),
@@ -159,56 +159,56 @@ const styles = ScaledSheet.create({
         // backgroundColor: 'white'
     },
     title: {
-        fontSize: '16@s',
+        fontSize: scale(16),
         fontWeight: '600',
     },
     contentContainer: {
-        padding: '12@s',
+        padding: scale(12),
     },
-    card: {
-        backgroundColor: '#f9f9f9',
-        padding: '10@s',
-        borderRadius: '10@s',
-        marginBottom: '12@s',
-    },
-    sectionTitle: {
-        fontWeight: '600',
-        fontSize: '14@s',
-        marginBottom: '6@s',
-    },
-    paragraph: {
-        fontSize: scale(14),
-        color: Colors.text,
-        marginBottom: moderateScale(10),
-        lineHeight: 25,
-    },
-    remedyTitle: {
-        fontWeight: '600',
-        fontSize: '14@s',
-        color: '#b91c1c',
-        marginBottom: '8@s',
-    },
+    // card: {
+    //     backgroundColor: '#f9f9f9',
+    //     padding: '10@s',
+    //     borderRadius: '10@s',
+    //     marginBottom: '12@s',
+    // },
+    // sectionTitle: {
+    //     fontWeight: '600',
+    //     fontSize: scale(14),
+    //     marginBottom: '6@s',
+    // },
+    // paragraph: {
+    //     fontSize: scale(14),
+    //     color: Colors.text,
+    //     marginBottom: moderateScale(10),
+    //     lineHeight: 25,
+    // },
+    // remedyTitle: {
+    //     fontWeight: '600',
+    //     fontSize: scale(14),
+    //     color: '#b91c1c',
+    //     marginBottom: '8@s',
+    // },
     freqHeader: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
     },
     freqBadge: {
-        paddingHorizontal: '8@s',
-        paddingVertical: '4@s',
-        borderRadius: '12@s',
-        fontSize: '11@s',
+        paddingHorizontal: scale(8),
+        paddingVertical: scale(4),
+        borderRadius: scale(12),
+        fontSize: scale(11),
         fontWeight: '600',
     },
-    footerBtn: {
-        backgroundColor: '#4b5563',
-        padding: '12@s',
-        alignItems: 'center',
-    },
+    // footerBtn: {
+    //     backgroundColor: '#4b5563',
+    //     padding: '12@s',
+    //     alignItems: 'center',
+    // },
     footerBtnText: {
         color: '#fff',
         fontWeight: '600',
-        fontSize: '14@s',
+        fontSize: scale(14),
     },
 
     // Color Themes

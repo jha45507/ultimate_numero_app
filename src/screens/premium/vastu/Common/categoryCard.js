@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     //borderColor: '#E5E7EB',
     justifyContent:"center",alignItems:"left",
     marginRight:10,
-    width:'90%%'
+    //width:'50%'
     
   },
   selectedCard: {

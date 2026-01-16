@@ -28,10 +28,10 @@ const AboutGrid = ({navigation}) => {
                         key={i}
                         source={img}
                         resizeMode="contain"
-                        style={[styles.image, i > 0 && styles.imageSpacing]}
+                        style={[styles.image, (i > 0 && styles.imageSpacing)]}
                     />
                 ))}
-                <Para style={{fontStyle:'italic',textAlign:'justify'}} text={"These visualizations show different ways to understand the Lo Shu Grid. Your personalized grid appears below."}/>
+                <Para style={{fontStyle:"italic"}} text={"These visualizations show different ways to understand the Lo Shu Grid. Your personalized grid appears below."}/>
             </CommonBox>
 
             {/* About Section */}
@@ -48,14 +48,14 @@ const AboutGrid = ({navigation}) => {
                         <View key={index} style={styles.bulletItem}>
                             <Text style={styles.bullet}>{'\u2022'}</Text>
                             <Text style={styles.bulletText}>
-                                <Text style={styles.bold}>{title}:</Text> {desc}
+                                <Text style={styles.bold}>{title}:</Text>{" "}{desc}
                             </Text>
                         </View>
                     ))}
                 </CommonCard>
             </CommonBox>
 
-            <GradientButton  icon={{ type: 'Ionicons', name: 'arrow-back-circle-sharp',size:"22"}} text={"View Your Personal Lo Shu Grid"} style={{width:'100%',marginTop:ms(20)}} onPress={() => navigation.navigate('LoshuGrid')}/>
+            <GradientButton  icon={{ type: 'Ionicons', name: 'arrow-back-circle-sharp',size:scale(22)}} text={"View Your Personal Lo Shu Grid"} style={{width:'100%',marginTop:ms(20)}} onPress={() => navigation.navigate('LoshuGrid')}/>
         </Wrapper>
     );
 };
@@ -63,16 +63,16 @@ const AboutGrid = ({navigation}) => {
 export default AboutGrid;
 
 const styles = StyleSheet.create({
-    card: {
-        elevation: 2,
-        backgroundColor: 'white',
-        padding: moderateScale(15),
-        borderRadius: moderateScale(10),
-        marginTop: moderateScale(20),
-    },
-    centerText: {
-        textAlign: 'center',
-    },
+    // card: {
+    //     elevation: 2,
+    //     backgroundColor: 'white',
+    //     padding: moderateScale(15),
+    //     borderRadius: moderateScale(10),
+    //     marginTop: moderateScale(20),
+    // },
+    // centerText: {
+    //     textAlign: 'center',
+    // },
     image: {
         width: '100%',
         height: moderateScale(250),
@@ -81,21 +81,21 @@ const styles = StyleSheet.create({
     imageSpacing: {
         marginTop: moderateScale(50),
     },
-    caption: {
-        fontSize: scale(12),
-        fontStyle: 'italic',
-        fontWeight: '400',
-        textAlign: 'justify',
-        marginTop: moderateScale(20),
-    },
-    bulletContainer: {
-        backgroundColor: 'white',
-        borderRadius: moderateScale(10),
-        padding: moderateScale(12),
-        borderWidth: 1,
-        borderColor: '#93C5FD',
-        marginTop: moderateScale(10),
-    },
+    // caption: {
+    //     fontSize: scale(12),
+    //     fontStyle: 'italic',
+    //     fontWeight: '400',
+    //     textAlign: 'justify',
+    //     marginTop: moderateScale(20),
+    // },
+    // bulletContainer: {
+    //     backgroundColor: 'white',
+    //     borderRadius: moderateScale(10),
+    //     padding: moderateScale(12),
+    //     borderWidth: 1,
+    //     borderColor: '#93C5FD',
+    //     marginTop: moderateScale(10),
+    // },
     bulletItem: {
         flexDirection: 'row',
         marginBottom: verticalScale(10),
@@ -107,15 +107,15 @@ const styles = StyleSheet.create({
         fontSize: scale(30),
         color: Colors.text,
         marginRight: moderateScale(6),
-        fontWeight: 400,
+        fontWeight: "400",
         //alignItems:'center',
         //lineHeight: 22,
     },
     bulletText: {
-        fontSize: scale(14),
+        fontSize: scale(12),
         color: Colors.text,
         //flex: 1,
-        fontWeight: 400,
+        fontWeight: "400",
         lineHeight: 20,
         textAlign: 'justify',
     },

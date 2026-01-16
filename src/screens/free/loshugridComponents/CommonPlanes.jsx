@@ -142,7 +142,7 @@ const styles = ScaledSheet.create({
     numberText: {
         color: '#fff',
         fontSize: ms(12),
-        fontWeight:'700'
+        fontWeight:'700',
     },
     presentNumber: {
         backgroundColor: Colors.secondary

@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
     elevation: 4,
     //padding: ms(15),
     marginTop: ms(15),
-    borderRadius: ms(5),
+    borderRadius: ms(8),
     borderWidth: 1,
     paddingHorizontal:ms(15),
     paddingVertical:ms(15)

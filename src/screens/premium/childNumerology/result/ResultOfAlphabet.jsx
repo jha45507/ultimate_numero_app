@@ -35,7 +35,7 @@ const ResultOfAlphabet = ({ route }) => {
           <View
             style={{
               flexDirection: 'row',
-              justifyContent: 'flex-start',
+              justifyContent: 'center',
               flexWrap: 'wrap',
             }}
           >
@@ -80,7 +80,7 @@ const ResultOfAlphabet = ({ route }) => {
           <View
             style={{
               flexDirection: 'row',
-              justifyContent: 'flex-start',
+              justifyContent: 'center',
               flexWrap: 'wrap',
             }}
           >

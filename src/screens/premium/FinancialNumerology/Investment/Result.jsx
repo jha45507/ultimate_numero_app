@@ -25,7 +25,7 @@ const InvestmentResult = ({ route, navigation }) => {
 
   const isLongTermGood = data?.isLongTermGood ?? 0;
   const isShortTermGood = data?.isShortTermGood ?? 0;
-
+ 
   const chronologicalAge = data?.chronologicalAge ?? 0;
   const mainAge = data?.mainAge ?? 0;
 

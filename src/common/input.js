@@ -395,7 +395,7 @@ export const PremiumText = ({ text }) => {
         end={{ x: 0, y: 1 }}
         style={{ borderRadius: ms(5) }}
       >
-        <Text style={{ color: 'white', fontSize: fs.m, textAlign: 'justify', padding: ms(15), lineHeight: ms(22), fontWeight: 500 }}>
+        <Text style={{ color: 'white', fontSize: ms(14), textAlign: 'justify', padding: ms(15), lineHeight: ms(22), fontWeight: 500 }}>
           {text}
         </Text>
       </LinearGradient>
@@ -478,7 +478,7 @@ export const ResultLuckyDate = ({ day, month, date, year }) => {
   )
 }
 
-export const LuckyLatters = ({ l, c, b, bc,br = 5,w = 50,h= 50,fsx = fs.sl, }) => {
+export const LuckyLatters = ({ l, c, b, bc,br = 5,w = 40,h= 40,fsx = fs.sl, }) => {
   return (
     <View
       style={{

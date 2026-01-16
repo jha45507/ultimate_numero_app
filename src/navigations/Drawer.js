@@ -15,6 +15,7 @@ import { ms, verticalScale } from 'react-native-size-matters';
 import { AuthContext } from '../functions/AuthContext';
 import { fs } from '../common/fontSize';
 import HomeScreen from '../screens/HomeScreen';
+import GradientButton from '../common/gradientBtn';
 
 // Custom header with back arrow
 const getScreenOptions = (navigation, route) => ({
@@ -90,7 +91,7 @@ const Drawer = () => {
                             </LinearGradient>
                             {/* <DrawerButton onPress={() => props.navigation.navigate('ProfileScreen')} title="Profile" name="user" type="FontAwesome6" /> */}
                             {/* <DrawerButton onPress={() => props.navigation.navigate('Contact')} title="Contact Us" name="contact-page" type="MaterialIcons" /> */}
-                            <Button text="Sign Out" onPress={logout} />
+                            <GradientButton text="Sign Out" onPress={logout} style={{width:'80%',alignSelf:'center', marginTop:ms(20)}} />
                         </ScrollView>
                     </SafeAreaView>
                 </SafeAreaProvider>

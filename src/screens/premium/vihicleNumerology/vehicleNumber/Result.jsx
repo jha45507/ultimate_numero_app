@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import { Circle } from '../../../../common/input';
-import { H2 } from '../../../../common/TestTag';
+import { H2, Para } from '../../../../common/TestTag';
 import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../../Wrapper';
 import { Colors } from '../../../../common/color';
@@ -9,6 +9,9 @@ import { fs } from '../../../../common/fontSize';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import GradientInfoBox from '../../../../common/gradientInfoBox';
+import CommonCard from '../../../../common/commonCard';
+import CommonBox from '../../../../common/commonBox';
+import StatusBox from '../../../../common/statusBox';
 
 const VehicleNumberResult = ({ route, navigation }) => {
   const data = route?.params?.data || {};
@@ -40,27 +43,17 @@ const VehicleNumberResult = ({ route, navigation }) => {
 
   return (
     <Wrapper>
-      {/* TOP BOX */}
-      {/* <View style={styles.topBox}>
-        <Text style={styles.topInfoText}>
-          Here's the numerological analysis of your rented house number:{' '}
-          <Text style={styles.mobileNumberText}>{vehicleNumber}</Text>
-        </Text>
-      </View> */}
-
       <GradientInfoBox
         text="Here's the numerological analysis of your vehicle number :"
         highlightText={vehicleNumber}
       />
 
       {/* NUMBER CALCULATION BOX */}
-      <View style={styles.calcBox}>
-        <H2 text="Number Calculation" style={styles.centerText} />
-
+     <CommonCard text="Number Calculation" >
         <View style={styles.column}>
-          <H2
+          <Para
             text={`Extracted numbers from "${vehicleNumber}":`}
-            style={styles.h2Calc}
+            style={styles.centerText}
           />
 
           <View style={styles.row}>
@@ -79,10 +72,10 @@ const VehicleNumberResult = ({ route, navigation }) => {
             <Text style={styles.number}>{total}</Text>
           </View>
 
-          <H2 text={`Total sum  =  ${totalSum}`} style={styles.h2Calc} />
-          <H2
+          <Para text={`Total sum  =  ${totalSum}`} style={styles.h2Calc} />
+          <Para
             text={`Reduced to single digit  =  ${singleDigitSum}`}
-            style={styles.h2Calc2}
+            style={styles.centerText}
           />
         </View>
 
@@ -91,47 +84,31 @@ const VehicleNumberResult = ({ route, navigation }) => {
           <Circle num={singleDigitSum} title="Vehicle Number Value" />
           <Circle num={psychicNumber}  title="Your Psychic Number" />
           <Circle num={destinyNumber} title="Your Destiny Number" />
-          {/* <View style={styles.circleBox}>
-            <Circle num={singleDigitSum} />
-            <Text style={styles.circleLabel}>Vehicle Number Value</Text>
-          </View>
-          <View style={styles.circleBox}>
-            <Circle num={psychicNumber} />
-            <Text style={styles.circleLabel}>Your Psychic Number</Text>
-          </View>
-          <View style={styles.circleBox}>
-            <Circle num={destinyNumber} />
-            <Text style={styles.circleLabel}>Your Destiny Number</Text>
-          </View> */}
         </View>
-      </View>
+      </CommonCard>
 
       {/* COMPATIBILITY ANALYSIS BOX */}
-      <View
+      {/* <View
         style={[
           styles.compatBox,
           isLucky ? styles.greenBorder : styles.redBorder,
         ]}
       >
-        <H2 text="Vehicle Number Luck Analysis" style={styles.leftText} />
-
-        {/* STATUS */}
-        <View
-          style={[styles.statusBox, isLucky ? styles.greenBG2 : styles.redBG2]}
-        >
-          <Text
-            style={[
-              styles.statusText,
-              isLucky ? styles.statusGreen : styles.statusRed,
-            ]}
-          >
-            {isLucky ? ' Lucky Vehicle Number' : ' Not Lucky for You'}
-          </Text>
-        </View>
+        <H2 text="Vehicle Number Luck Analysis" style={styles.leftText} /> */}
+         <CommonBox heading="Vehicle Number Luck Analysis" backgroundColor={isLucky ? Colors.bgGreen50 : Colors.bgRed50} borderColor={isLucky ? Colors.borderGreen200 : Colors.borderRed200}>
+                  <StatusBox
+                    text={isLucky ? 'Lucky Vehicle Number' : 'Not Lucky for You'}
+                    textColor={isLucky ? Colors.textGreen700 : Colors.textRed700}
+                    containerBorderColor={isLucky ? Colors.borderGreen300 : Colors.borderRed300}
+                    containerColor={isLucky ? Colors.bgGreen100 : Colors.bgRed100}
+                    showIcon={false}
+                    textStyle={{fontSize:ms(14)}}
+                    containerStyle={{ padding:ms(10),}}
+                  />
 
         {isLucky ? (
           <>
-            <H2
+            <Para
               style={styles.goodInfoText}
               text={
                 'Your vehicle number is a perfect energetic match. Expect smoother drives, fewer mechanical surprises, and a confident sense of protection every time you start the engine.'
@@ -140,7 +117,7 @@ const VehicleNumberResult = ({ route, navigation }) => {
           </>
         ) : (
           <>
-            <H2
+            <Para
               style={styles.badInfoText}
               text={
                 'Your vehicle number does not align with your Psychic Number, which could invite avoidable stress, delays, or maintenance issues.'
@@ -148,10 +125,10 @@ const VehicleNumberResult = ({ route, navigation }) => {
             />
           </>
         )}
-      </View>
+      </CommonBox>
 
       <Warning
-        text={`Vehicle number luck is determined by compatibility with your psychic number for optimal energy alignment.`}
+        text={` Vehicle number luck is determined by compatibility with your psychic number for optimal energy alignment.`}
       />
     </Wrapper>
   );
@@ -192,7 +169,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    marginTop: moderateScale(20),
+    //marginTop: moderateScale(20),
     rowGap: ms(10),
   },
   column: {
@@ -289,45 +266,86 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
 
+  // goodMsg: {
+  //   color: '#15803d',
+  //   fontSize: 11,
+  //   textAlign: 'center',
+  //   marginTop: ms(20),
+  //   fontWeight: '400',
+  //   lineHeight: 18,
+  // },
+
+  // goodInfoCard: {
+  //   backgroundColor: '#dcfce7',
+  //   padding: moderateScale(15),
+  //   borderRadius: moderateScale(10),
+  //   elevation: 2,
+  //   marginTop: moderateScale(10),
+  // },
+  // goodInfoText: {
+  //   color: '#15803d',
+  //   fontSize: 14,
+  //   textAlign: 'justify',
+  //   fontWeight: '500',
+  //   lineHeight: 18,
+  //   marginTop: ms(20),
+  // },
+
+  // badMsg: {
+  //   color: '#dc2626',
+  //   fontSize: 11,
+  //   textAlign: 'center',
+  //   marginTop: ms(20),
+  //   fontWeight: '400',
+  //   lineHeight: 18,
+  // },
+  // badInfoText: {
+  //   color: '#b91c1c',
+  //   fontSize: 14,
+  //   textAlign: 'justify',
+  //   fontWeight: '500',
+  //   lineHeight: 18,
+  //   marginTop: ms(20),
+  // },
   goodMsg: {
-    color: '#15803d',
-    fontSize: 11,
+    color: Colors.textGreen700,
+    fontSize: ms(12),
     textAlign: 'center',
-    marginTop: ms(20),
-    fontWeight: '400',
-    lineHeight: 18,
+    // marginTop: ms(20),
+    // fontWeight: '400',
+    // lineHeight: 18,
   },
 
-  goodInfoCard: {
-    backgroundColor: '#dcfce7',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    elevation: 2,
-    marginTop: moderateScale(10),
-  },
+  // goodInfoCard: {
+  //   backgroundColor: '#dcfce7',
+  //   padding: moderateScale(15),
+  //   borderRadius: moderateScale(10),
+  //   elevation: 2,
+  //   marginTop: moderateScale(10),
+  // },
   goodInfoText: {
-    color: '#15803d',
-    fontSize: 14,
+    color: Colors.textGreen700,
+    fontSize: ms(12),
     textAlign: 'justify',
-    fontWeight: '500',
-    lineHeight: 18,
-    marginTop: ms(20),
+    // fontWeight: '500',
+    // lineHeight: 18,
+    // marginTop: ms(10),
   },
 
   badMsg: {
-    color: '#dc2626',
-    fontSize: 11,
+    color: Colors.textRed700,
+    fontSize: ms(12),
     textAlign: 'center',
-    marginTop: ms(20),
-    fontWeight: '400',
-    lineHeight: 18,
+    // marginTop: ms(20),
+    // fontWeight: '400',
+    // lineHeight: 18,
   },
   badInfoText: {
-    color: '#b91c1c',
-    fontSize: 14,
+    color: Colors.textRed700,
+    fontSize:ms(12),
     textAlign: 'justify',
-    fontWeight: '500',
-    lineHeight: 18,
-    marginTop: ms(20),
+    // fontWeight: '500',
+    // lineHeight: 18,
+    // marginTop: ms(10),
   },
 });
