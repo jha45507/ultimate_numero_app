@@ -1,14 +1,11 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import { Circle } from '../../../../common/input';
-import { H2 } from '../../../../common/TestTag';
+import { H2, Para } from '../../../../common/TestTag';
 import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../../Wrapper';
 import { Colors } from '../../../../common/color';
 import { fs } from '../../../../common/fontSize';
-import Icon from 'react-native-vector-icons/FontAwesome';
-import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
-import AlternateDate from '../../../../utils/AlternateDate';
 import GradientInfoBox from '../../../../common/gradientInfoBox';
 import CommonCard from '../../../../common/commonCard';
 import GradientButton from '../../../../common/gradientBtn';
@@ -52,8 +49,7 @@ const InvestmentResult = ({ route, navigation }) => {
       />
 
       {/* User Details */}
-      <CommonCard>
-        <H2 text="Your Details" />
+      <CommonCard text="Your Details">
         <View style={styles.circleRow}>
           <View style={[styles.circleBox,{width:'50%',}]}>
             <H2 text="Name" />
@@ -76,18 +72,6 @@ const InvestmentResult = ({ route, navigation }) => {
            <Circle num={psychicNumber} title="Psychic Number" />
            <Circle num={destinyNumber} title="Destiny Number" />
            <Circle num={mainAge} title="Current Age" />
-          {/* <View style={styles.circleBox}>
-            <Circle num={psychicNumber} />
-            <Text style={styles.circleLabel}>Psychic Number</Text>
-          </View>
-          <View style={styles.circleBox}>
-            <Circle num={destinyNumber} />
-            <Text style={styles.circleLabel}>Destiny Number</Text>
-          </View>
-          <View style={styles.circleBox}>
-            <Circle num={mainAge} />
-            <Text style={styles.circleLabel}>Current Age</Text>
-          </View> */}
         </View>
       </CommonCard>
 
@@ -124,14 +108,15 @@ const InvestmentResult = ({ route, navigation }) => {
               isShortTermGood ? Colors.bgGreen100 : Colors.bgRed100
             }
           >
-            <H2
+            <Para
               style={{
                 color: isShortTermGood
                   ? Colors.textGreen700
                   : Colors.textRed700,
-                textAlign: 'justify',
-                fontSize: 16,
-                fontWeight: '400',
+                // textAlign: 'justify',
+                // fontSize: 16,
+                // fontWeight: '400',
+                marginVertical:(0)
               }}
               text={shortTermDescription}
             />
@@ -166,12 +151,13 @@ const InvestmentResult = ({ route, navigation }) => {
               isLongTermGood ? Colors.bgGreen100 : Colors.bgRed100
             }
           >
-            <H2
+            <Para
               style={{
                 color: isLongTermGood ? Colors.textGreen700 : Colors.textRed700,
-                textAlign: 'justify',
-                fontSize: 16,
-                fontWeight: '400',
+                 marginVertical:(0)
+                // textAlign: 'justify',
+                // fontSize: 16,
+                // fontWeight: '400',
               }}
               text={longTermDescription}
             />
@@ -199,75 +185,6 @@ const InvestmentResult = ({ route, navigation }) => {
 export default InvestmentResult;
 
 const styles = StyleSheet.create({
-  topBox: {
-    backgroundColor: 'white',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    elevation: 2,
-    marginBottom: moderateScale(20),
-  },
-  topInfoText: {
-    fontSize: scale(14),
-    fontWeight: '400',
-    marginVertical: moderateScale(10),
-    color: Colors.text,
-    lineHeight: 25,
-    textAlign: 'center',
-  },
-  mobileNumberText: {
-    fontWeight: 'bold',
-    color: Colors.text,
-  },
-  calcBox: {
-    elevation: 2,
-    backgroundColor: 'white',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    marginTop: moderateScale(20),
-  },
-  centerText: { textAlign: 'center' },
-
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    marginTop: moderateScale(20),
-    rowGap: ms(10),
-    // backgroundColor: '#f4f4f4ff',
-    // padding: ms(30),
-    //borderRadius: ms(10),
-  },
-  column: {
-    flexDirection: 'column',
-    justifyContent: 'center',
-    marginTop: moderateScale(20),
-    backgroundColor: '#f4f4f4ff',
-    padding: ms(15),
-    borderRadius: ms(10),
-  },
-  number: {
-    fontSize: scale(24),
-    fontWeight: '700',
-    color: Colors.black,
-  },
-  plus: {
-    fontSize: scale(22),
-    fontWeight: '400',
-    color: 'grey',
-  },
-  h2Calc: {
-    textAlign: 'center',
-    color: Colors.text,
-    marginTop: moderateScale(10),
-    fontWeight: '500',
-  },
-  h2Calc2: {
-    textAlign: 'center',
-    color: Colors.text,
-    marginTop: moderateScale(20),
-    fontWeight: '500',
-  },
-
   circleRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -276,109 +193,5 @@ const styles = StyleSheet.create({
   },
   circleBox: {
     alignItems: 'center',
-  },
-  circleLabel: {
-    fontSize: fs.s,
-    fontWeight: '500',
-    marginTop: 5,
-  },
-
-  compatBox: {
-    elevation: 4,
-    backgroundColor: 'white',
-    padding: ms(15),
-    marginTop: ms(20),
-    borderRadius: ms(5),
-    borderWidth: 0.5,
-  },
-  greenBorder: {
-    borderColor: '#bbf7d0',
-    backgroundColor: '#f0fdf4',
-  },
-  redBorder: {
-    borderColor: '#fecaca',
-    backgroundColor: '#fef2f2',
-  },
-  blueBorder: {
-    borderColor: '#bfdbfe',
-    backgroundColor: '#dcebfdff',
-  },
-  leftText: { textAlign: 'left' },
-
-  statusBox: {
-    marginTop: ms(20),
-    borderRadius: ms(30),
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'row',
-    padding: ms(15),
-    marginHorizontal: 0,
-    borderWidth: 1,
-  },
-  greenBG2: {
-    backgroundColor: '#dcfce7',
-    borderColor: '#bbf7d0',
-  },
-  redBG2: {
-    backgroundColor: '#fee2e2',
-    borderColor: '#fecaca',
-  },
-  statusText: {
-    fontSize: 20,
-    fontWeight: '600',
-  },
-  statusGreen: { color: '#166534' },
-  statusRed: { color: '#991b1b' },
-  iconMargin: {
-    marginRight: 10,
-  },
-
-  goodMsg: {
-    color: '#15803d',
-    fontSize: 11,
-    textAlign: 'center',
-    marginTop: ms(20),
-    fontWeight: '400',
-    lineHeight: 18,
-  },
-
-  //   goodInfoCard: {
-  //     backgroundColor: '#dcfce7',
-  //     padding: moderateScale(15),
-  //     borderRadius: moderateScale(10),
-  //     elevation: 2,
-  //     marginTop: moderateScale(10),
-  //   },
-  blueInfoCard: {
-    backgroundColor: '#bfdbfe',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    elevation: 2,
-    marginTop: moderateScale(10),
-  },
-  goodInfoText: {
-    color: '#15803d',
-    fontSize: 14,
-    textAlign: 'justify',
-    fontWeight: '500',
-    lineHeight: 18,
-    marginTop: ms(10),
-  },
-
-  badMsg: {
-    color: '#dc2626',
-    fontSize: 11,
-    textAlign: 'center',
-    marginTop: ms(20),
-    fontWeight: '400',
-    lineHeight: 18,
-  },
-  badInfoText: {
-    color: '#b91c1c',
-    fontSize: 14,
-    textAlign: 'justify',
-    fontWeight: '500',
-    lineHeight: 18,
-    marginTop: ms(10),
   },
 });

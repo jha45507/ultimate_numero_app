@@ -5,14 +5,13 @@ import Wrapper from '../../../Wrapper'
 import { Number_Input } from '../../../../common/Number_Input'
 import { moderateScale, ms } from 'react-native-size-matters'
 import { fs } from '../../../../common/fontSize'
-import Icon from '../../../../common/icons'
-import { H2 } from '../../../../common/TestTag'
+import { H2, Para } from '../../../../common/TestTag'
 import { userToken } from '../../../../utils/userToken'
 import axios from 'axios'
 import { API } from '@env'
 import { Colors } from '../../../../common/color'
 import DropDownPicker from 'react-native-dropdown-picker'
-import { Styles } from '../../../../styles/styles'
+import CommonBox from '../../../../common/commonBox'
 
 const Input = ({ navigation }) => {
     const [hDob, setHDob] = useState("");
@@ -127,21 +126,14 @@ const Input = ({ navigation }) => {
             </>
             
             {/* Example Box */}
-            <View style={styles.exampleBox}>
-                <Text style={styles.exampleTitle}>Example formats:</Text>
-
+            <CommonBox titleColor={Colors.textBlue600} containerStyle={{paddingVertical: ms(10),}} heading={"Example formats:"} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
                 <View style={styles.exampleTags}>
                     {['E22', 'A-45', '00B', '#456'].map((item, index) => (
-                        <Text key={index} style={styles.exampleTag}>
-                            {item}
-                        </Text>
+                        <Text key={index} style={styles.exampleTag}>{item}</Text>
                     ))}
                 </View>
-
-                <Text style={styles.exampleNote}>
-                    Enter your house number in any format - we'll extract the numbers automatically
-                </Text>
-            </View>
+                <Para style={{color:Colors.textBlue600,marginVertical:ms(0)}} text="Enter your house number in any format - we'll extract the numbers automatically"/>
+            </CommonBox>
 
             <Button text="Analyze House Compatibility" onPress={submit} />
         </Wrapper>
@@ -151,22 +143,6 @@ const Input = ({ navigation }) => {
 export default Input
 
 const styles = StyleSheet.create({
-    exampleBox: {
-        backgroundColor: Colors.bgBlue50,
-        padding: ms(12),
-        borderRadius: ms(10),
-        borderWidth: 1,
-        borderColor: Colors.borderBlue300,
-        elevation: 2,
-        marginTop: ms(15),
-    },
-    exampleTitle: {
-        fontWeight: '700',
-        fontSize: fs.m,
-        color: '#3B5998',
-        lineHeight: 24,
-        marginBottom: ms(8),
-    },
     exampleTags: {
         flexDirection: 'row',
         flexWrap: 'wrap',
@@ -181,12 +157,6 @@ const styles = StyleSheet.create({
         fontSize: fs.sm,
         fontWeight: '600',
         color: '#2B6CB0',
-    },
-    exampleNote: {
-        fontSize: fs.m,
-        color: Colors.textBlue600,
-        lineHeight: 22,
-        textAlign: 'justify',
     },
     dropdownWrapper: {
         width: '100%',
@@ -205,7 +175,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff',
       },
       text: {
-        fontSize: 14,
+        fontSize: ms(14),
         color: Colors.text,
       },
 });

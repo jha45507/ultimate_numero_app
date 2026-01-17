@@ -286,7 +286,7 @@ export const Warning = ({
           {text && (
             <Text
               style={{
-                fontWeight: '400',
+                fontWeight: '500',
                 fontSize: scale(12),
                 color: textColor,
               }}

@@ -193,7 +193,7 @@ const Stack = () => {
             />
 
             <StackNavigation.Screen
-              options={{ title: 'Adhaar Number Analysis' }}
+              options={{ title: 'Aadhaar Number Analysis' }}
               name="Adhar"
               component={Adhar}
             />

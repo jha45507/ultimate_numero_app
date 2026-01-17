@@ -2,10 +2,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../../Wrapper';
-import GradientInfoBox from '../../../../common/gradientInfoBox';
-import { H2 } from '../../../../common/TestTag';
-import GradientButton from '../../../../common/gradientBtn';
-import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
+import { H2, Para } from '../../../../common/TestTag';
 import { Colors } from '../../../../common/color';
 import { fs } from '../../../../common/fontSize';
 import CommonBox from '../../../../common/commonBox';
@@ -60,30 +57,15 @@ const RemedyForWealthResult = ({ route, navigation }) => {
       {/* Welcome Message */}
       <CommonBox style={{marginTop: ms(0),}} heading={`Hello ${userData?.fullName}!`}>
         <Text style={styles.centerText}>💰</Text>
-        <H2
-          text={`Even if challenges exist, you can strengthen your financial energy with these powerful remedies. These time-tested practices can help attract wealth and remove financial obstacles from your life.`}
-          style={styles.h2Calc}
-        />
+        <Para text={`Even if challenges exist, you can strengthen your financial energy with these powerful remedies. These time-tested practices can help attract wealth and remove financial obstacles from your life.`}/>
       </CommonBox>
 
       {/* Remedies Grid */}
       <CommonBox heading={'Wealth Enhancement Remedies'}>
         {remedies.map((remedy, index) => (
-          <CommonCard backgroundColor={Colors.bgGreen50}>
-            <H2
-              text={`${remedy.icon}${'  '}${remedy.title}`}
-              style={{ color: Colors.textGreen700, fontSize: fs.sl }}
-            />
-            <H2
-              style={{
-                color: Colors.textGreen700,
-                textAlign: 'justify',
-                fontSize: 16,
-                fontWeight: '400',
-                marginTop: ms(10),
-              }}
-              text={remedy.description}
-            />
+          <CommonCard key={index} backgroundColor={Colors.bgGreen50}>
+            <H2 text={`${remedy.icon}${'  '}${remedy.title}`} style={{ color: Colors.textGreen700, fontSize: fs.sl }}/>
+            <Para style={{color: Colors.textGreen700, }} text={remedy.description}/>
           </CommonCard>
         ))}
       </CommonBox>
@@ -91,20 +73,8 @@ const RemedyForWealthResult = ({ route, navigation }) => {
       {/* Important Tips */}
       <CommonBox heading={'Important guidelines'}>
         <CommonCard backgroundColor={Colors.bgBlue100}>
-          <H2
-            text="💡 Consistency is Key"
-            style={{ color: Colors.textBlue600 }}
-          />
-          <H2
-            style={{
-              color: Colors.textBlue600,
-              textAlign: 'justify',
-              fontSize: 15,
-              fontWeight: '400',
-              marginTop: ms(10),
-            }}
-            text="These remedies work best when practiced consistently over time. Start with 1-2 remedies that resonate with you and gradually incorporate others into your daily routine."
-          />
+          <H2 text="💡 Consistency is Key" style={{ color: Colors.textBlue600 }}/>
+          <Para style={{color: Colors.textBlue600, }} text="These remedies work best when practiced consistently over time. Start with 1-2 remedies that resonate with you and gradually incorporate others into your daily routine."/>
         </CommonCard>
       </CommonBox>
     </Wrapper>
@@ -112,15 +82,7 @@ const RemedyForWealthResult = ({ route, navigation }) => {
 };
 
 export default RemedyForWealthResult;
-
 const styles = StyleSheet.create({
-  h2Calc: {
-    textAlign: 'justify',
-    color: Colors.text,
-    marginTop: moderateScale(10),
-    fontWeight: '400',
-    fontSize: 16,
-  },
   centerText: {
     textAlign: 'center',
     fontSize: moderateScale(30),

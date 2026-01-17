@@ -11,6 +11,7 @@ import axios from 'axios'
 import { userToken } from '../../../../utils/userToken'
 import { API } from '@env'
 import { Colors } from '../../../../common/color'
+import CommonBox from '../../../../common/commonBox'
 
 const Input = ({ navigation }) => {
 
@@ -91,17 +92,16 @@ const Input = ({ navigation }) => {
                 <Text style={{ fontSize: fs.sm, fontWeight: 500, color: '#1875d1' }}>This is the name you're considering for after marriage</Text>
             </View>
 
-            <View style={{ backgroundColor: Colors.bgBlue50, padding: ms(20), borderRadius: ms(10), borderWidth: 0.5, borderColor: Colors.borderBlue300, marginTop: ms(20) }}>
-                <Text style={{ fontSize: fs.m, fontWeight: 500, color: '#1875d1' }}>Analysis includes:</Text>
+           <CommonBox titleColor={Colors.textBlue600} containerStyle={{paddingVertical: ms(10),}} heading={"Example formats:"} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
                 {
-                    ["Numerological compatibility analysis", "Name number harmony assessment", "Personalized name suggestions"].map((ele) => (
-                        <View style={{ flexDirection: 'row', alignItems: 'center' }} key={ele}>
+                    ["Numerological compatibility analysis", "Name number harmony assessment", "Personalized name suggestions"].map((ele,index) => (
+                        <View style={{ flexDirection: 'row', alignItems: 'center' }} key={index}>
                             <Icon color="#1875d1" name="dot-single" size={ms(30)} type="Entypo" />
-                            <Text style={{ fontSize: fs.sm, fontWeight: 400, color: '#1875d1' }}>{ele}</Text>
+                            <Text style={{ fontSize: fs.sm, fontWeight: "500", color: '#1875d1' }}>{ele}</Text>
                         </View>
                     ))
                 }
-            </View>
+            </CommonBox>
 
             <Button text="Analyze Name Compatibility" onPress={submit} />
         </Wrapper>
@@ -109,5 +109,3 @@ const Input = ({ navigation }) => {
 }
 
 export default Input
-
-const styles = StyleSheet.create({})

@@ -160,10 +160,6 @@ const HealthNumerologyInput = ({ navigation }) => {
         text=" This analysis is for informational purposes only and should not replace 
                   professional medical advice. Always consult healthcare professionals 
                   for medical concerns."
-        //   backgroundColor="#FDECEA"
-        //   borderColor="#D32F2F"
-        //   titleColor="#B71C1C"
-        //   textColor="#B71C1C"
         iconName="warning-outline"
         iconType="Ionicons"
       />
@@ -172,5 +168,3 @@ const HealthNumerologyInput = ({ navigation }) => {
 };
 
 export default HealthNumerologyInput;
-
-const styles = StyleSheet.create({});

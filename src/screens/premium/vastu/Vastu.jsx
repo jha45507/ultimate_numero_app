@@ -1,17 +1,3 @@
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-
-// const Vastu = () => {
-//     return (
-//         <View>
-//             <Text>Vastu</Text>
-//         </View>
-//     )
-// }
-
-// export default Vastu
-
-// const styles = StyleSheet.create({})
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React, { useState } from 'react';
 import Wrapper from '../../Wrapper';
@@ -48,21 +34,6 @@ const Vastu = ({ navigation }) => {
     if (!categoryData) {
       return;
     }
-
-    // navigate('/vastu/options', {
-    //   data: {
-    //     entries: categoryData.entries,
-    //     category: categoryData.category,
-    //     locationType: selectedSpace,
-    //   },
-    // });
-    // navigation.navigate('VastuOptions', {
-    //   data: {
-    //     entries: categoryData.entries,
-    //     category: categoryData.category,
-    //     locationType: selectedSpace,
-    //   },
-    // });
     navigation.navigate('VastuOptions', {
     entries: categoryData.entries,
     category: categoryData.category,

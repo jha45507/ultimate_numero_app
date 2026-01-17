@@ -51,7 +51,6 @@ export const Dropdown_List = ({
               borderWidth: 1,
               elevation: 1,
               backgroundColor: disabled ? "#f3f3f3ff" : '#fff',
-              // backgroundColor: 'white',
               borderColor: '#ddd',
               flexDirection: 'row',
               alignItems: 'center',
@@ -395,7 +394,7 @@ export const PremiumText = ({ text }) => {
         end={{ x: 0, y: 1 }}
         style={{ borderRadius: ms(5) }}
       >
-        <Text style={{ color: 'white', fontSize: ms(14), textAlign: 'justify', padding: ms(15), lineHeight: ms(22), fontWeight: 500 }}>
+        <Text style={{ color: 'white', fontSize: ms(14), textAlign: 'justify', padding: ms(15), lineHeight: ms(20), fontWeight: "500" }}>
           {text}
         </Text>
       </LinearGradient>

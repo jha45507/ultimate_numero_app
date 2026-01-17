@@ -5,7 +5,6 @@ import { Button, PremiumText } from '../../../../common/input'
 import { H2 } from '../../../../common/TestTag'
 import { Number_Input } from '../../../../common/Number_Input'
 import { ms } from 'react-native-size-matters'
-import Icon from '../../../../common/icons'
 import { fs } from '../../../../common/fontSize'
 import axios from 'axios'
 import { userToken } from '../../../../utils/userToken'
@@ -113,19 +112,6 @@ const PartnersComaptibility = ({ navigation }) => {
                 max={true}
                 ref={pDobRef}
             />
-
-            {/* <View style={{ backgroundColor: '#dcebfdff', padding: ms(20), borderRadius: ms(10), borderWidth: 0.5, borderColor: 'blue', marginTop: ms(20) }}>
-                <Text style={{ fontSize: fs.m, fontWeight: 500, color: '#1875d1' }}>Partnership compatibility analysis includes:</Text>
-                {
-                    ["Overall compatibility score between two partners", "Individual numerological profiles comparison", "Partnership strengths and potential challenges", "Recommendations for successful business collaboration", "Best approach to decision-making and leadership roles"].map((ele) => (
-                        <View style={{ flexDirection: 'row', alignItems: 'center' }} key={ele}>
-                            <Icon color="#1875d1" name="dot-single" size={ms(30)} type="Entypo" />
-                            <Text style={{ fontSize: fs.sm, fontWeight: 400, color: '#1875d1' }}>{ele}</Text>
-                        </View>
-                    ))
-                }
-            </View> */}
-
             <Button text="Check Compatibilty" onPress={submit} />
         </Wrapper>
     )

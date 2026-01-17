@@ -45,5 +45,3 @@ const MerriageNumerology = ({ navigation }) => {
 }
 
 export default MerriageNumerology
-
-const styles = StyleSheet.create({})

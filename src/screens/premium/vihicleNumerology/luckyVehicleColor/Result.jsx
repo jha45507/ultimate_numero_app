@@ -100,14 +100,6 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
 
   return (
     <Wrapper>
-      {/* TOP BOX */}
-      {/* <View style={styles.topBox}>
-        <Text style={styles.topInfoText}>
-          Based on your birth date{' '}
-          <Text style={styles.mobileNumberText}>{formatDate(dateOfBirth)}</Text>
-          , here are your most auspicious vehicle colors.
-        </Text>
-      </View> */}
       <GradientInfoBox
         text={`Based on your birth date`}
         highlightText={`${formatDate(dateOfBirth)}${','}`}
@@ -387,42 +379,15 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
 
           {/* Recommendations */}
           <CommonBox heading="Color Recommendations">
-            <CommonCard backgroundColor={Colors.bgBlue100}>
-              <H2 text="Best Practice:" style={{ color: Colors.textBlue600 }} />
-              <H2
-                style={{
-                  color: Colors.textBlue600,
-                  textAlign: 'left',
-                  fontSize: ms(12),
-                  fontWeight: '400',
-                  marginTop: ms(10),
-                }}
-                text="Choose your primary lucky color for maximum positive energy and protection during your travels."
-              />
+            <CommonCard text="Best Practice:" textStyle={{ color: Colors.textBlue800 }} backgroundColor={Colors.bgBlue50}>
+              <Para style={{color: Colors.textBlue600,}} text="Choose your primary lucky color for maximum positive energy and protection during your travels."/>
             </CommonCard>
-            <CommonCard backgroundColor={Colors.bgOrange50}>
-              <H2
-                text="Alternative options:"
-                style={{ color: Colors.textOrange600 }}
-              />
-              <H2
-                style={{
-                  color: Colors.textOrange600,
-                  textAlign: 'left',
-                  fontSize: ms(12),
-                  fontWeight: '400',
-                  marginTop: ms(10),
-                }}
-                text={`If your primary color isn't available, any of the alternative colors will also bring good fortune.`}
-              />
+            <CommonCard text="Alternative options:" textStyle={{ color: Colors.textOrange600 }} backgroundColor={Colors.bgOrange50}>
+              <Para style={{color: Colors.textOrange600,}} text="If your primary color isn't available, any of the alternative colors will also bring good fortune."/>
             </CommonCard>
           </CommonBox>
 
-          <Warning
-            text={
-              'Rented house compatibility is analyzed with your psychic number for short-term residence.\nWhile numerology provides guidance for optimal living conditions, practical factors like location, amenities, and budget should be your primary considerations for rental decisions.'
-            }
-          />
+          <Warning text={'Rented house compatibility is analyzed with your psychic number for short-term residence.\nWhile numerology provides guidance for optimal living conditions, practical factors like location, amenities, and budget should be your primary considerations for rental decisions.'}/>
         </>
       )}
     </Wrapper>
@@ -430,154 +395,13 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
 };
 
 export default LuckyVehicleColorResult;
-
 const styles = StyleSheet.create({
-  topBox: {
-    backgroundColor: 'white',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    elevation: 2,
-    marginBottom: moderateScale(20),
-  },
-  topInfoText: {
-    fontSize: scale(14),
-    fontWeight: '400',
-    marginVertical: moderateScale(10),
-    color: Colors.text,
-    lineHeight: 25,
-    textAlign: 'justify',
-  },
-  mobileNumberText: {
-    fontWeight: 'bold',
-    color: Colors.text,
-  },
-  calcBox: {
-    elevation: 2,
-    backgroundColor: 'white',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    marginTop: moderateScale(20),
-  },
   centerText: { textAlign: 'center' },
-
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    marginTop: moderateScale(20),
-    rowGap: ms(10),
-    // backgroundColor: '#f4f4f4ff',
-    // padding: ms(30),
-    //borderRadius: ms(10),
-  },
-  column: {
-    flexDirection: 'column',
-    justifyContent: 'center',
-    marginTop: moderateScale(20),
-    backgroundColor: '#f4f4f4ff',
-    padding: ms(15),
-    borderRadius: ms(10),
-  },
-  number: {
-    fontSize: scale(24),
-    fontWeight: '700',
-    color: Colors.black,
-  },
-  plus: {
-    fontSize: scale(22),
-    fontWeight: '400',
-    color: 'grey',
-  },
-  h2Calc: {
-    textAlign: 'center',
-    color: Colors.text,
-    marginTop: moderateScale(20),
-    fontWeight: '500',
-    fontSize: scale(12),
-  },
-  h2Calc2: {
-    textAlign: 'center',
-    color: Colors.text,
-    marginTop: moderateScale(20),
-    fontWeight: '500',
-  },
-
   circleRow: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: moderateScale(20),
-  },
-  circleBox: {
-    alignItems: 'center',
-  },
-  circleLabel: {
-    fontSize: fs.s,
-    fontWeight: '500',
-    marginTop: 5,
-  },
-
-  compatBox: {
-    elevation: 4,
-    backgroundColor: 'white',
-    padding: ms(15),
-    marginTop: ms(20),
-    borderRadius: ms(5),
-    borderWidth: 0.5,
-  },
-  greenBorder: {
-    borderColor: '#bbf7d0',
-    backgroundColor: '#f0fdf4',
-  },
-  redBorder: {
-    borderColor: '#fecaca',
-    backgroundColor: '#fef2f2',
-  },
-  leftText: { textAlign: 'left' },
-
-  statusBox: {
-    marginTop: ms(20),
-    borderRadius: ms(30),
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'row',
-    padding: ms(15),
-    marginHorizontal: 20,
-    borderWidth: 1,
-  },
-  greenBG2: {
-    backgroundColor: '#dcfce7',
-    borderColor: '#bbf7d0',
-  },
-  redBG2: {
-    backgroundColor: '#fee2e2',
-    borderColor: '#fecaca',
-  },
-  statusText: {
-    fontSize: 20,
-    fontWeight: '600',
-  },
-  statusGreen: { color: '#166534' },
-  statusRed: { color: '#991b1b' },
-  iconMargin: {
-    marginRight: 10,
-  },
-
-  goodMsg: {
-    color: '#15803d',
-    fontSize: 11,
-    textAlign: 'center',
-    marginTop: ms(20),
-    fontWeight: '400',
-    lineHeight: 18,
-  },
-
-  goodInfoCard: {
-    backgroundColor: '#dcfce7',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    elevation: 2,
-    marginTop: moderateScale(10),
   },
   title: {
     fontSize: moderateScale(20),
@@ -595,23 +419,6 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     marginTop: ms(10),
   },
-
-  badMsg: {
-    color: '#dc2626',
-    fontSize: 11,
-    textAlign: 'center',
-    marginTop: ms(20),
-    fontWeight: '400',
-    lineHeight: 18,
-  },
-  badInfoText: {
-    color: '#b91c1c',
-    fontSize: 14,
-    textAlign: 'justify',
-    fontWeight: '500',
-    lineHeight: 18,
-    marginTop: ms(10),
-  },
   mainCircle: {
     width: 64,
     height: 64,
@@ -624,26 +431,22 @@ const styles = StyleSheet.create({
     shadowRadius: 1,
     //shadowOffset: { width: 0, height: 2 },
   },
-
   whiteBorder: {
     borderWidth: 2,
     borderColor: '#D1D5DB',
   },
-
   heading: {
     fontSize: 14,
     fontWeight: '600',
     color: '#1E40AF', // blue-800
     textAlign: 'center',
   },
-
   shadeRow: {
     flexDirection: 'row',
     justifyContent: 'center',
     marginTop: 8,
     marginBottom: 12,
   },
-
   shadeBox: {
     width: 16,
     height: 16,
@@ -651,12 +454,10 @@ const styles = StyleSheet.create({
     marginHorizontal: 4,
     opacity:0.7
   },
-
   lightBorder: {
     borderWidth: 1,
     borderColor: '#D1D5DB',
   },
-
   subText: {
     fontSize: 12,
     color: '#2563EB', // blue-600

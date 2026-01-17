@@ -72,7 +72,6 @@ const ContentModal = ({ isOpen, onClose, numeroData, frequency, number }) => {
                 <ScrollView contentContainerStyle={styles.contentContainer}>
                     {/* Number Significance */}
                     <CommonBox heading={"Number Significance"} containerStyle={{marginTop:ms(0)}}>
-                        {/* <H2C text="Number Significance" /> */}
                             {contents?.map((text, index) => (
                                 <Para style={{marginVertical:ms(5),fontSize:ms(14),textAlign:'justify'}} key={index} text={text} />
                             ))}
@@ -85,14 +84,11 @@ const ContentModal = ({ isOpen, onClose, numeroData, frequency, number }) => {
                                 <Icon type="Foundation" name="lightbulb" size={20} color={Colors.textRed700} style={{marginRight:ms(5)}} />
                                 <H2 text={"Remedies & Solutions"} style={{color:Colors.textRed700}}/>
                             </View>
-                            {/* <H2C text="Remedies & Solutions" color="#b91c1c" /> */}
-                            {/* <Text style={styles.remedyTitle}>Remedies & Solutions</Text> */}
                                 {numeroData.remedies.map((remedy, index) => (
                                     <View key={index} style={{flexDirection: 'row',justifyContent:'center',paddingHorizontal:ms(0)}}>
                                         <Icon type="Entypo" name="dot-single" size={30} color={Colors.textRed700} />
                                         <Para style={{marginVertical:ms(5),fontSize:ms(14),width:'95%'}} key={index} text={remedy} />
                                     </View>
-                                   
                                 ))}
                         </CommonBox>
                     )}
@@ -165,29 +161,6 @@ const styles = ScaledSheet.create({
     contentContainer: {
         padding: scale(12),
     },
-    // card: {
-    //     backgroundColor: '#f9f9f9',
-    //     padding: '10@s',
-    //     borderRadius: '10@s',
-    //     marginBottom: '12@s',
-    // },
-    // sectionTitle: {
-    //     fontWeight: '600',
-    //     fontSize: scale(14),
-    //     marginBottom: '6@s',
-    // },
-    // paragraph: {
-    //     fontSize: scale(14),
-    //     color: Colors.text,
-    //     marginBottom: moderateScale(10),
-    //     lineHeight: 25,
-    // },
-    // remedyTitle: {
-    //     fontWeight: '600',
-    //     fontSize: scale(14),
-    //     color: '#b91c1c',
-    //     marginBottom: '8@s',
-    // },
     freqHeader: {
         flexDirection: 'row',
         justifyContent: 'space-between',

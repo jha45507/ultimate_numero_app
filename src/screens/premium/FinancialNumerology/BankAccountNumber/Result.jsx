@@ -6,9 +6,6 @@ import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../../Wrapper';
 import { Colors } from '../../../../common/color';
 import { fs } from '../../../../common/fontSize';
-import Icon from 'react-native-vector-icons/FontAwesome';
-import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
-import LinearGradient from 'react-native-linear-gradient';
 import GradientInfoBox from '../../../../common/gradientInfoBox';
 import CommonCard from '../../../../common/commonCard';
 import GradientButton from '../../../../common/gradientBtn';
@@ -76,12 +73,12 @@ const BankAccountResult = ({ route, navigation }) => {
           <Text style={styles.plus}> = </Text>
           <Text style={styles.number}>{total}</Text>
 
-          <H2
+          <Para
             text={`Sum of all digits  =  ${bankAccountNumberSingleDigit}`}
             style={styles.h2Calc}
           />
           {bankAccountNumberSingleDigit > 9 && (
-            <H2
+            <Para
               text={`Reduced to single digit  =  ${bankAccountNumberSingleDigit}`}
               style={styles.h2Calc}
             />
@@ -143,7 +140,7 @@ const BankAccountResult = ({ route, navigation }) => {
         >
           <Para
             style={{
-              color: Colors.textBlue600,
+              color: Colors.textBlue800,
               marginVertical:ms(0)
             }}
             text={
@@ -195,7 +192,6 @@ export default BankAccountResult;
 
 const styles = StyleSheet.create({
   centerText: { textAlign: 'center' },
-
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -216,12 +212,8 @@ const styles = StyleSheet.create({
     color: Colors.text,
   },
   h2Calc: {
-    textAlign: 'center',
-    color: Colors.text,
-    marginTop: moderateScale(20),
-    fontWeight: '500',
+    fontSize:ms(16)
   },
-
   circleRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',

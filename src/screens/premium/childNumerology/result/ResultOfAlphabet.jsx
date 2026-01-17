@@ -3,7 +3,6 @@ import React from 'react';
 import Wrapper from '../../../Wrapper';
 import { LuckyLatters, PremiumText } from '../../../../common/input';
 import { H2, Para } from '../../../../common/TestTag';
-import { ms } from 'react-native-size-matters';
 import {
   LuckyAndAvoid,
   Warning,
@@ -124,5 +123,3 @@ const ResultOfAlphabet = ({ route }) => {
 };
 
 export default ResultOfAlphabet;
-
-const styles = StyleSheet.create({});

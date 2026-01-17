@@ -1,6 +1,5 @@
 import React from 'react';
 import { StyleSheet, Text, View, FlatList } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
 import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../Wrapper';
 import { Circle, PremiumText } from '../../../common/input';
@@ -38,11 +37,7 @@ const NameCorrectionResult = ({ route }) => {
 
   return (
     <Wrapper>
-      <PremiumText
-        text={`We've analyzed your name based on your birth date: ${formatDate(
-          dob,
-        )}`}
-      />
+      <PremiumText text={`We've analyzed your name based on your birth date: ${formatDate(dob,)}`}/>
 
       <CommonCard text={'Your Numerlology Profile'}>
         {/* CIRCLE BOXES */}
@@ -58,17 +53,7 @@ const NameCorrectionResult = ({ route }) => {
         {isCompatible ? (
           <CommonCard backgroundColor={Colors.bgGreen50}>
             <H2 text={name} style={{ color: Colors.textGreen800 }} />
-            <Para
-              style={{
-                color: Colors.textGreen700,
-                // textAlign: 'justify',
-                // fontSize: 15,
-                fontWeight: '600',
-                // marginTop: ms(10),
-              }}
-              text={`Congratulations! Your name is perfectly compatible with your date of birth.`}
-            />
-
+            <Para style={{color: Colors.textGreen700,fontWeight:'700'}} text={`Congratulations! Your name is perfectly compatible with your date of birth.`}/>
             <>
               {!isFirstLetterLucky ? (
                 <Warning
@@ -78,12 +63,7 @@ const NameCorrectionResult = ({ route }) => {
                 />
               ) : (
                 <Para
-                  style={{
-                    color: Colors.textGreen700,
-                    textAlign: 'justify',
-                    fontSize: 15,
-                    fontWeight: '400',
-                  }}
+                  style={{color: Colors.textGreen700,}}
                   text={`Your name vibrates harmoniously with both your psychic and destiny numbers, creating a balanced energy flow throughout your life.`}
                 />
               )}
@@ -92,15 +72,7 @@ const NameCorrectionResult = ({ route }) => {
         ) : (
           <CommonCard backgroundColor={Colors.bgOrange50}>
             <H2 text={name} style={{ color: Colors.textOrange600 }} />
-            <Para
-              style={{
-                color: Colors.textOrange500,
-                textAlign: 'justify',
-                fontSize: 15,
-                fontWeight: '400',
-              }}
-              text={`Your name is not fully aligned with your numerological profile.\n\nThis misalignment may be causing subtle blockages or challenges in your life path. Consider the correction suggestions below.`}
-            />
+            <Para style={{color: Colors.textOrange500,}} text={`Your name is not fully aligned with your numerological profile.\n\nThis misalignment may be causing subtle blockages or challenges in your life path. Consider the correction suggestions below.`}/>
           </CommonCard>
         )}
       </CommonBox>
@@ -108,13 +80,7 @@ const NameCorrectionResult = ({ route }) => {
       {/* Suggestions Section */}
       {!isCompatible && Object.keys(suggestions).length > 0 && (
         <CommonBox heading={'Name Correction Suggestions'}>
-          <Para
-            style={{
-              textAlign: 'justify',
-              fontWeight: '500',
-            }}
-            text={`Consider these name variations that better align with your numerological profile:`}
-          />
+          <Para style={{marginVertical:(0)}} text={`Consider these name variations that better align with your numerological profile:`}/>
           {Object.entries(suggestions).map(([nameNumber, namesList]) => (
             <View key={nameNumber}>
               <View
@@ -137,14 +103,7 @@ const NameCorrectionResult = ({ route }) => {
                     text={suggestion.newName}
                     style={{ color: Colors.textBlue800 }}
                   />
-                  <H2
-                    style={{
-                      color: Colors.textBlue800,
-                      textAlign: 'justify',
-                      fontSize: 15,
-                      fontWeight: '400',
-                      marginTop: ms(10),
-                    }}
+                  <Para style={{color: Colors.textBlue800,}}
                     text={
                       nameNumber === psychicNumber.toString()
                         ? 'Aligns with your psychic number'
@@ -154,14 +113,7 @@ const NameCorrectionResult = ({ route }) => {
                     }
                   />
                   {Object.keys(suggestion.addedLetters).map((part, idx) => (
-                    <H2
-                      style={{
-                        color: Colors.textBlue600,
-                        textAlign: 'justify',
-                        fontSize: 15,
-                        fontWeight: '400',
-                        marginTop: ms(5),
-                      }}
+                    <Para style={{color: Colors.textBlue600,marginVertical:ms(0)}}
                       text={`Added Letters (in ${part} name): ${suggestion.addedLetters[
                         part
                       ].join(', ')}`}
@@ -172,13 +124,7 @@ const NameCorrectionResult = ({ route }) => {
             </View>
           ))}
 
-          <Para
-            style={{
-              textAlign: 'justify',
-              fontWeight: '500',
-            }}
-            text={`These suggestions maintain the essence of your original name while creating better numerological harmony.`}
-          />
+          <Para text={`These suggestions maintain the essence of your original name while creating better numerological harmony.`}/>
         </CommonBox>
       )}
     </Wrapper>
@@ -188,44 +134,10 @@ const NameCorrectionResult = ({ route }) => {
 export default NameCorrectionResult;
 
 const styles = StyleSheet.create({
-  centerText: { textAlign: 'center' },
-
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    marginTop: moderateScale(20),
-    backgroundColor: '#f4f4f4ff',
-    padding: ms(30),
-    borderRadius: ms(10),
-  },
-  number: {
-    fontSize: scale(24),
-    fontWeight: '700',
-    color: Colors.black,
-  },
-  plus: {
-    fontSize: scale(22),
-    fontWeight: '500',
-    color: Colors.text,
-  },
-  h2Calc: {
-    textAlign: 'center',
-    color: Colors.text,
-    marginTop: moderateScale(20),
-    fontWeight: '500',
-  },
-
   circleRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginTop: moderateScale(20),
-  },
-  commonFriendView: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    marginTop: ms(10),
   },
 });

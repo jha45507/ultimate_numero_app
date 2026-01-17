@@ -5,7 +5,6 @@ import Wrapper from '../../../Wrapper';
 import { Number_Input } from '../../../../common/Number_Input';
 import { moderateScale, ms, scale } from 'react-native-size-matters';
 import { fs } from '../../../../common/fontSize';
-import Icon from '../../../../common/icons';
 import { userToken } from '../../../../utils/userToken';
 import axios from 'axios';
 import { API } from '@env';
@@ -14,8 +13,6 @@ import CommonButton from '../../../../common/commonBtn';
 import GradientButton from '../../../../common/gradientBtn';
 
 const MobileInput1 = ({ navigation }) => {
-  //   const [dob, setDob] = useState('');
-
   const [dateOfBirth, setDateOfBirth] = useState('');
   const [numbers, setNumbers] = useState(['']);
 
@@ -24,19 +21,6 @@ const MobileInput1 = ({ navigation }) => {
   const [error1, setError1] = useState('');
   const [numberErrors, setNumberErrors] = useState(['']);
 
-  // const handlePhoneNumberChange = (index, value) => {
-  //   // Allow only digits and limit to 10 digits
-  //   const regex = /^\d{0,10}$/;
-  //   if (regex.test(value)) {
-  //     //setNumbers(value);
-  //     const updated = [...numbers];
-  //     updated[index] = value;
-  //     setNumbers(updated);
-  //   }
-  //   // const updated = [...numbers];
-  //   // updated[index] = value;
-  //   // setNumbers(updated);
-  // };
   const handlePhoneNumberChange = (index, value) => {
     const regex = /^\d{0,10}$/;
 
@@ -49,14 +33,7 @@ const MobileInput1 = ({ navigation }) => {
     // INDIVIDUAL ERROR HANDLING
     const err = [...numberErrors];
 
-    // if (value.trim() === '') {
-    //   err[index] = ''; // empty → no error yet
-    // } else if (value.length !== 10) {
-    //   err[index] = 'Mobile number must be 10 digits';
-    // } else {
-    //   err[index] = '';
-    // }
-   if (index === 0 && value.trim() === "") {
+  if (index === 0 && value.trim() === "") {
     err[0] = "Mobile number is required"; 
   } else if (value.trim() === "") {
     err[index] = ""; // empty but NOT required
@@ -210,9 +187,6 @@ const MobileInput1 = ({ navigation }) => {
         text="  Enter your mobile number without country code (+91)"
       />
       {numbers.length < 5 && (
-        // <TouchableOpacity onPress={addPhoneField} style={styles.addBtn}>
-        //   <Text style={styles.addBtnText}>+ Add Another Number</Text>
-        // </TouchableOpacity>
          <CommonButton
           title="+ Add Another Number"
           onPress={addPhoneField}

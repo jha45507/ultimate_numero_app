@@ -38,7 +38,6 @@ const boxStyle = {
     borderRadius: moderateScale(10),
     elevation: 2,
     marginBottom: moderateScale(20),
-    // marginTop: moderateScale(20),
 };
 
 const LuckyColor = () => {
@@ -95,73 +94,6 @@ const LuckyColor = () => {
                             </View>
                         ))}
             </CommonBox>
-            {/* <View style={boxStyle}>
-                <Text
-                    style={{
-                        fontSize: scale(14),
-                        color: Colors.text,
-                        lineHeight: 25,
-                        textAlign: 'justify',
-                        marginVertical: moderateScale(10),
-                    }}
-                >
-                    Based on your Psychic Number{' '}
-                    <Text style={{ fontWeight: 'bold' }}>{psychicNumber}</Text>{' '}
-                    (Ruled by <Text style={{ fontWeight: 'bold' }}>{planetName}</Text>), the
-                    following colors are calibrated to enhance your productivity,
-                    decision-making, and emotional alignment.
-                </Text>
-            </View> */}
-
-            {/* Lucky Colors Card */}
-            {/* <View style={boxStyle}>
-                <H2 text="Your Lucky Color" />
-                <Para text="Lucky colors are specific to your numerological profile and can enhance your energy vibration. These colors resonate with your personal frequency and can attract positive energies when used in your daily life." />
-
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: moderateScale(10) }}>
-                    {luckyColors.length > 0 ? (
-                        luckyColors.map((color, index) => {
-                            const bgColor = colorMap[color] || color.toLowerCase();
-                            return (
-                                <View key={index} style={{ alignItems: 'center', marginRight: moderateScale(12), marginBottom: moderateScale(12) }}>
-                                    <View
-                                        style={{
-                                            width: moderateScale(64),
-                                            height: moderateScale(64),
-                                            borderRadius: moderateScale(32),
-                                            backgroundColor: bgColor,
-                                            shadowColor: '#000',
-                                            shadowOffset: { width: 0, height: 2 },
-                                            shadowOpacity: 0.2,
-                                            shadowRadius: 3,
-                                            elevation: 4,
-                                            marginBottom: moderateScale(6),
-                                        }}
-                                    />
-                                    <Text style={{ fontSize: moderateScale(12), fontWeight: '500', textAlign: 'center' }}>{color}</Text>
-                                </View>
-                            );
-                        })
-                    ) : (
-                        <Text style={{ fontSize: scale(13), color: '#999' }}>No lucky colors available</Text>
-                    )}
-                </View>
-            </View> */}
-
-            {/* Tips Card */}
-            {/* <View style={boxStyle}>
-                <H2 text="How to Maximize Impact" />
-                {[
-                    'Align key activities with your lucky days.',
-                    'Wear or carry your power colours during crucial engagements.',
-                    'Avoid conflicting colours/days when clarity and confidence matter most.',
-                ].map((tip, i) => (
-                    <View key={i} style={{ flexDirection: 'row', alignItems: 'baseline', paddingRight: moderateScale(15) }}>
-                        <Text style={{ color: 'green', fontWeight: '900', fontSize: 20 }}>✓</Text>
-                        <Para text={tip} style={{ marginLeft: 10 }} />
-                    </View>
-                ))}
-            </View> */}
         </Wrapper>
     );
 };

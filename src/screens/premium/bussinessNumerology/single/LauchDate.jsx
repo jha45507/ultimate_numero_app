@@ -136,54 +136,6 @@ const LaunchDate = ({ navigation }) => {
             console.log(err);
         }
     };
-
-    // const [error, setError] = useState('');
-    // const [error1, setError1] = useState('');
-
-    // // ✅ Validate only numbers and dashes for date inputs (since it's a DOB field)
-    // const handleDateChange = (index, value) => {
-    //     const updated = [...dobList];
-    //     updated[index] = value;
-    //     setDobList(updated);
-    // };
-
-    // const addDateField = () => {
-    //     if (dobList.length < 5) setDobList([...dobList, '']); // ✅ up to 5 launch dates
-    // };
-
-    // const removeDateField = (index) => {
-    //     if (dobList.length > 1) {
-    //         const updated = [...dobList];
-    //         updated.splice(index, 1);
-    //         setDobList(updated);
-    //     }
-    // };
-
-    // const submit = async () => {
-    //     try {
-    //         if (!dob) return setError('Date of Birth is required')
-    //         if (!dobList) return setError1('Launch Date is required')
-
-    //         let dates = []
-
-    //         for (let i = 0; i < dobList.length; i++) {
-    //             const ele = dobList[i].apiDate;
-    //             dates.push(ele)
-    //         }
-
-    //         let headers = await userToken()
-
-    //         const res = await axios.post(API + 'business/launchDate', { ownerDateOfBirth: dob.apiDate, launchDates: dates }, { headers })
-
-    //         if (res?.data.success) {
-    //             navigation.navigate('LauchDateAnalysis', { data: res.data.data })
-    //         }
-
-    //     } catch (error) {
-    //         console.log(error)
-    //     }
-    // }
-
     return (
         <Wrapper>
             <PremiumText text="Find the most auspicious dates to launch your business based on your numerological profile." />
@@ -241,19 +193,6 @@ const LaunchDate = ({ navigation }) => {
                             />
                          </>
                         )}
-
-            {/* <TouchableOpacity
-                onPress={addDateField}
-                style={[styles.addBtn, { backgroundColor: dobList.length >= 5 ? "#d6d6d6" : "#f0f0f0" }]}
-                disabled={dobList.length >= 5}
-            >
-                <Text style={styles.addBtnText}>+ Add Another Date</Text>
-            </TouchableOpacity>
-
-            <View>
-                <Para text="You can add up to 5 Launch Dates for comparison. Enter the exact Launch Dates as you plan to use them." />
-            </View> */}
-
             <Button text="Find Lucky Launch Dates" onPress={submit} />
         </Wrapper>
     );

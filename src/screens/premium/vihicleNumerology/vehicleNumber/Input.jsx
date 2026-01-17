@@ -8,9 +8,9 @@ import { fs } from '../../../../common/fontSize';
 import { userToken } from '../../../../utils/userToken';
 import axios from 'axios';
 import { API } from '@env';
-import RadioOption from '../../../../common/RadioOption';
 import { Para } from '../../../../common/TestTag';
 import { Colors } from '../../../../common/color';
+import CommonBox from '../../../../common/commonBox';
 
 const VehicleNumberInput = ({ navigation }) => {
   const [dateOfBirth, setDateOfBirth] = useState('');
@@ -50,33 +50,6 @@ const VehicleNumberInput = ({ navigation }) => {
     } else {
       setErrorDob('');
     }
-
-    // if (!vehicleNumber) {
-    //   setErrorVehicleNo(
-    //     'Please enter a valid vehicle number containing at least one digit.',
-    //   );
-    //   return;
-    // } else {
-    //   setErrorVehicleNo('');
-    // }
-    // if (!vehicleNumber) {
-    //   setErrorVehicleNo(
-    //     'Please enter a valid vehicle number containing at least one digit.',
-    //   );
-    //   return;
-    // } else {
-    //   // Now check if it contains at least one digit
-    //   const digits = vehicleNumber.replace(/[^0-9]/g, '');
-
-    //   if (digits.length === 0) {
-    //     setErrorVehicleNo(
-    //       'Please enter a valid vehicle number containing at least one digit.',
-    //     );
-    //     return;
-    //   }
-
-    //   setErrorVehicleNo('');
-    // }
 if (!vehicleNumber) {
   setErrorVehicleNo('Vehicle number is required.');
   return;
@@ -102,10 +75,6 @@ if (!hasAlphabet || !hasDigit) {
 
 // If everything is valid
 setErrorVehicleNo('');
-
-
-
-
     const payload = {
       dateOfBirth: dateOfBirth.apiDate,
       vehicleNumber: vehicleNumber,
@@ -170,8 +139,7 @@ setErrorVehicleNo('');
       />
 
       {/* Example Box */}
-      <View style={styles.exampleBox}>
-        <Text style={styles.exampleTitle}>Examples:</Text>
+     <CommonBox titleColor={Colors.textBlue800} containerStyle={{paddingVertical: ms(10),}} heading={"Examples"} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
 
         <View style={styles.exampleTags}>
           {[
@@ -187,12 +155,7 @@ setErrorVehicleNo('');
             </Text>
           ))}
         </View>
-
-        {/* <Text style={styles.exampleNote}>
-          Enter your vehicle number to check its compatibility with your
-          numerologoical profile.
-        </Text> */}
-      </View>
+      </CommonBox>
 
       <View style={{ marginTop: ms(20) }}></View>
 
@@ -202,24 +165,7 @@ setErrorVehicleNo('');
 };
 
 export default VehicleNumberInput;
-
 const styles = StyleSheet.create({
-  exampleBox: {
-    backgroundColor: Colors.bgBlue50,
-    padding: ms(12),
-    borderRadius: ms(10),
-    borderWidth: 1,
-    borderColor: Colors.borderBlue300,
-    elevation: 2,
-    marginTop: ms(15),
-  },
-  exampleTitle: {
-    fontWeight: '700',
-    fontSize: fs.m,
-    color: '#3B5998',
-    lineHeight: 24,
-    marginBottom: ms(8),
-  },
   exampleTags: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -234,12 +180,5 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#2B6CB0',
     width: '45%',
-  },
-  exampleNote: {
-    fontSize: fs.m,
-    //color: '#795548',
-    color: '#2B6CB0',
-    lineHeight: 22,
-    textAlign: 'left',
   },
 });

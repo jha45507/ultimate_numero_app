@@ -3,8 +3,6 @@ import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 import { Colors } from '../../../../common/color';
 
-
-// const CategoryCard = ({ title, subtitle, selectedSpace, onPress }) => {
 const CategoryCard = ({
   title,
   subtitle,
@@ -19,18 +17,14 @@ const CategoryCard = ({
     <TouchableOpacity
       activeOpacity={0.8}
       onPress={onPress}
-    //   style={[
-    //     styles.card,
-    //     selectedSpace && styles.selectedCard
-    //   ]}
-    style={[
-        styles.card,
-        {
-          borderColor: selectedSpace ? selectedBorderColor : borderColor,
-          borderWidth: selectedSpace ? selectedBorderWidth : borderWidth,
-        },
-      ]}
-    >
+      style={[
+          styles.card,
+          {
+            borderColor: selectedSpace ? selectedBorderColor : borderColor,
+            borderWidth: selectedSpace ? selectedBorderWidth : borderWidth,
+          },
+        ]}
+      >
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.subtitle}>{subtitle}</Text>
     </TouchableOpacity>
@@ -51,11 +45,6 @@ const styles = StyleSheet.create({
     justifyContent:"center",alignItems:"left",
     marginRight:10,
     //width:'50%'
-    
-  },
-  selectedCard: {
-    borderColor: Colors.borderBlue300,
-    borderWidth: 2,
   },
   title: {
     fontSize: moderateScale(20),

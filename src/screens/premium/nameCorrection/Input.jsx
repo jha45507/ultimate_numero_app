@@ -105,5 +105,3 @@ const NameCorrectionInput = ({ navigation }) => {
 };
 
 export default NameCorrectionInput;
-
-const styles = StyleSheet.create({});

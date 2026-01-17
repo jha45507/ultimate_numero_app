@@ -1,11 +1,8 @@
 import React from 'react';
 import { StyleSheet,View } from 'react-native';
-
 import { moderateScale, ms } from 'react-native-size-matters';
 import Wrapper from '../../Wrapper';
 import { Circle, PremiumText } from '../../../common/input';
-import Icon from '../../../common/icons';
-import { fs } from '../../../common/fontSize';
 import CommonCard from '../../../common/commonCard';
 import { H2, Para } from '../../../common/TestTag';
 import { formatDate } from '../../../utils/dateCalculationFunction';
@@ -99,7 +96,6 @@ const LuckyNameResult = ({ route }) => {
         </CommonBox>
        
       )}
-
      <CommonBox>
         <Para style={{textAlign:'center',fontWeight:'500'}} text={`Total Names Analyzed: ${data?.length} | Compatible Names: ${compatibleNames?.length}`}/>
      </CommonBox>

@@ -3,7 +3,7 @@ import { TouchableOpacity, View, Text, StyleSheet } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from './icons';
 import { Colors } from './color';
-import { moderateScale } from 'react-native-size-matters';
+import { moderateScale, ms } from 'react-native-size-matters';
 import { fs } from './fontSize';
 
 export default function GradientButton({
@@ -17,7 +17,7 @@ export default function GradientButton({
   end = { x: 1, y: 0 },
   opacity = 1,
   width,
-  fontSize = fs.sl,
+  fontSize =ms(14),
   color = '#fff',
   fontWeight = '500',
   style,

@@ -57,12 +57,6 @@ const LoshuGrid = ({ navigation }) => {
         );
     };
 
-    // const getNumberColor = (num) => {
-    //     if (num === 0) return "bg-gray-100 text-gray-400";
-    //     if (!loShuData.userDobDigits.includes(num)) return "bg-gradient-to-br from-yellow-100 to-yellow-300 text-yellow-800";
-    //     return "bg-gradient-to-br from-blue-500 to-blue-700 text-white";
-    // };
-  
     const getNumberStyle = (num) => {
         if (loShuData.userDobDigits?.includes(num)) {
         return styles.activeCell;
@@ -99,11 +93,7 @@ const LoshuGrid = ({ navigation }) => {
         setSelectedNumeroData(null);
         setSelectedFrequency(0);
     }
-
-    // Example data for demonstration - replace with actual data in production
-    // const fullName = user?.fullName || "John Doe"; // Placeholder
-    // const dateOfBirth = user?.userDetails?.dob || "1st Jan 1900";
-
+    
     // console.log(loShuData?.uniqueSpouseNumbers)
     // console.log(!loShuData?.uniqueSpouseNumbers?.length > 0)
 
@@ -111,15 +101,10 @@ const LoshuGrid = ({ navigation }) => {
         <Wrapper>
             <GradientButton  icon={{ type: 'Entypo', name: 'info-with-circle',size:scale(22)}} text={"Learn About Lo Shu Grid"} style={{width:'100%'}} onPress={() => navigation.navigate('AboutGrid')}/>
             <CommonBox heading={"Your Lo Shu Grid"}>
-                {/* <View style={styles.gridWrapper}>
-                    <H2 text="Your Lo Shu Grid" style={{ textAlign: 'center' }} /> */}
                     <View style={styles.grid}>
                         {loShuData.grid.map((row, rowIndex) => (
                             <View key={`${rowIndex}`} style={styles.row}>
                                 {row.map((cell, colIndex) => {
-                                    //  const { backgroundColor, color } = getNumberColor(cell);
-                                    //  const isEmpty = !cell;
-                                    //const bgColor = getNumberColor(standardGrid[rowIndex][colIndex]) || Colors.borderGray300;
                                     return (
                                         <TouchableOpacity
                                             key={`${rowIndex}-${colIndex}`}
@@ -135,11 +120,6 @@ const LoshuGrid = ({ navigation }) => {
                                             <Text style={[styles.cellText,]}>
                                                 {displayRepeatedNumbers(cell) || standardGrid[rowIndex][colIndex]}
                                             </Text>
-                                            {/* {displayRepeatedNumbers(cell) || (
-                                                <Text style={[styles.cellText,{color: '#111827'}]}>
-                                                {standardGrid[rowIndex][colIndex]}
-                                                </Text>
-                                                )} */}
                                         </TouchableOpacity>
                                     );
                                 })}
@@ -147,9 +127,7 @@ const LoshuGrid = ({ navigation }) => {
                         ))}
                     </View>
                     <Para style={{marginVertical:ms(20),}} text="Click on the above number to see the number details & remedies." />
-                {/* </View> */}
-                {/* //Show missing numbers */}
-                {/* {loShuData.missingNumbers.length > 0 && !loShuData?.uniqueSpouseNumbers?.length && ( */}
+
                 {(loShuData.missingNumbers && loShuData.missingNumbers.length) > 0 && (!loShuData?.uniqueSpouseNumbers?.length) > 0 && (
                     <View style={styles.missingSection}>
                         <H2C text="Missing Numbers" color={Colors.textRed700} />
@@ -228,25 +206,6 @@ const LoshuGrid = ({ navigation }) => {
 export default LoshuGrid
 
 const styles = StyleSheet.create({
-    container: {
-        marginTop: moderateScale(20),
-        padding: moderateScale(15),
-        backgroundColor: Colors.white,
-        elevation: 2,
-        borderRadius: moderateScale(8),
-    },
-    gridWrapper: {
-        padding: scale(10),
-        backgroundColor: Colors.white,
-        borderRadius: scale(10),
-        marginBottom: verticalScale(16)
-    },
-    title: {
-        textAlign: 'center',
-        fontSize: moderateScale(16),
-        fontWeight: '700',
-        marginBottom: verticalScale(10)
-    },
     grid: {
         justifyContent: 'center',
         paddingVertical: scale(15),
@@ -307,50 +266,16 @@ const styles = StyleSheet.create({
         shadowRadius: 10,
     },
     missingNumberText: {
-        color: '#991b1b',
+        color:Colors.textRed700,
         fontWeight: '600',
         fontSize: scale(18),
     },
     activeCell: {
-    backgroundColor: Colors.textBlue600,
-    color:Colors.white
+        backgroundColor: Colors.textBlue600,
+        color:Colors.white
     },
     inactiveCell: {
-    backgroundColor: '#808080',
-    color:Colors.text
+        backgroundColor: '#808080',
+        color:Colors.text
     },
 });
-
-// export default function LoshuGrid() {
-//     return (
-//         <InsightLayout title="Lo Shu Grid">
-//             <ScrollView contentContainerStyle={{ padding: scale(10) }}>
-//                 {loShuData.uniqueSpouseNumbers?.length > 0 && (
-//                     <View style={{ marginBottom: verticalScale(16) }}>
-//                         <Text style={{ fontSize: moderateScale(14), fontWeight: '600', color: '#b91c1c', marginBottom: scale(6) }}>Spouse Balancing Missing Numbers</Text>
-//                         <Text style={{ color: '#6b7280', marginBottom: scale(6) }}>
-//                             You're missing {loShuData.missingNumbers?.join(', ')}, but your spouse has {loShuData?.uniqueSpouseNumbers?.join(', ')}. You're truly missing:
-//                         </Text>
-//                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
-//                             {loShuData.missingNumbers.filter(num => !loShuData.uniqueSpouseNumbers.includes(num)).map(num => (
-//                                 <TouchableOpacity
-//                                     key={`spouse-${num}`}
-//                                     onPress={() => {
-//                                         const data = findNumeroDataByNumber(numeroData, num);
-//                                         setSelectedNumber(num);
-//                                         setSelectedNumeroData(data);
-//                                         setSelectedFrequency(loShuData.numberFrequency[num] || 0);
-//                                         setIsModalOpen(true);
-//                                     }}
-//                                     style={{ paddingHorizontal: scale(12), paddingVertical: scale(6), margin: scale(4), backgroundColor: '#fecaca', borderRadius: scale(20) }}
-//                                 >
-//                                     <Text style={{ color: '#991b1b', fontWeight: '600' }}>{num}</Text>
-//                                 </TouchableOpacity>
-//                             ))}
-//                         </View>
-//                     </View>
-//                 )}
-//             </ScrollView>
-//         </InsightLayout>
-//     );
-// }

@@ -123,13 +123,13 @@ const Input = ({ navigation }) => {
                     ["Compatibility analysis of your chosen date", "Alternative auspicious dates if needed", "Best time and guidelines for the ceremony",].map((ele) => (
                         <View style={{ flexDirection: 'row', alignItems: 'center' }} key={ele}>
                             <Icon color="#ad1457" name="dot-single" size={ms(30)} type="Entypo" />
-                            <Text style={{ fontSize: fs.sm, fontWeight: 400, color: '#ad1457' }}>{ele}</Text>
+                            <Text style={{ fontSize: fs.sm, fontWeight: '500', color: '#ad1457' }}>{ele}</Text>
                         </View>
                     ))
                 }
             </View>
 
-            <Warning text="This analysis considers both partners' numerological profiles to find the most harmonious date for your union." />
+            <Warning text=" This analysis considers both partners' numerological profiles to find the most harmonious date for your union." />
 
             <Button text="Analyze Marriage Date" onPress={submit} />
         </Wrapper>
@@ -137,5 +137,3 @@ const Input = ({ navigation }) => {
 }
 
 export default Input
-
-const styles = StyleSheet.create({})

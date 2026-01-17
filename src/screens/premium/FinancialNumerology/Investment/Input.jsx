@@ -112,5 +112,3 @@ const InvestmentInput = ({ navigation }) => {
 };
 
 export default InvestmentInput;
-
-const styles = StyleSheet.create({});

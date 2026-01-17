@@ -11,6 +11,7 @@ import { API } from "@env"
 import axios from 'axios'
 import { userToken } from '../../../../utils/userToken'
 import { Colors } from '../../../../common/color'
+import CommonBox from '../../../../common/commonBox'
 
 const Input = ({ navigation }) => {
     const [boyName, setBoyName] = useState('')
@@ -126,8 +127,7 @@ const Input = ({ navigation }) => {
                 ref={girlDobRef}
             />
 
-            <View style={{ backgroundColor: Colors.bgBlue50, padding: ms(20), borderRadius: ms(10), borderWidth: 0.5, borderColor:Colors.borderBlue300, marginTop: ms(20) }}>
-                <Text style={{ fontSize: fs.m, fontWeight: 700, color: Colors.textBlue600 }}>Compatibility analysis includes:</Text>
+            <CommonBox titleColor={Colors.textBlue600} containerStyle={{paddingVertical: ms(10),}} heading={"Compatibility analysis includes:"} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
                 {
                     ["Overall compatibility score and analysis", "Individual numerological profiles", "name and date compatibility breakdown", "Relationship strengths and challenges", "Best dates for marriage and important events"].map((ele) => (
                         <View style={{ flexDirection: 'row', alignItems: 'center' }} key={ele}>
@@ -136,13 +136,10 @@ const Input = ({ navigation }) => {
                         </View>
                     ))
                 }
-            </View>
+            </CommonBox>
 
             <Button text="Check Compatibility" onPress={submit} />
         </Wrapper>
     )
 }
-
 export default Input
-
-const styles = StyleSheet.create({})

@@ -73,34 +73,6 @@ const LuckyNameInput = ({ navigation }) => {
     }
   };
 
-  // ✅ Validate only letters and spaces
-  // const handleNameChange = (index, value) => {
-  //     const regex = /^[a-zA-Z\s]*$/;
-  //     if (!regex.test(value)) {
-  //         ToastAndroid.show(
-  //             'Please enter a valid name (letters and spaces only).',
-  //             ToastAndroid.SHORT
-  //         );
-  //         return;
-  //     }
-
-  //     const updated = [...names];
-  //     updated[index] = value;
-  //     setNames(updated);
-  // };
-
-  // const addNameField = () => {
-  //     if (names.length < 10) setNames([...names, '']);
-  // };
-
-  // const removeNameField = (index) => {
-  //     if (names.length > 1) {
-  //         const updated = [...names];
-  //         updated.splice(index, 1);
-  //         setNames(updated);
-  //     }
-  // };
-
   // ✅ Fetch Lucky & Unlucky Letters
   const fetchLuckyLetters = async () => {
     if (!dob?.apiDate) {
@@ -274,12 +246,10 @@ const LuckyNameInput = ({ navigation }) => {
                 heading={'✨ Lucky Starting Letters'}
                 titleColor={Colors.textGreen700}
               >
-                {/* <Text style={styles.luckyTitle}>✨ Lucky Starting Letters</Text> */}
                 <Text style={styles.luckyDesc}>
                   These letters are particularly auspicious for your baby's
                   first name:
                 </Text>
-                {/* <Para text={`These letters are particularly auspicious for your baby's first name:`} style={{color: Colors.textGreen700}}/> */}
                 <View style={styles.letterWrap}>
                   {luckyLetters.map((l, i) => (
                     <Text key={i} style={styles.luckyLetter}>
@@ -295,14 +265,12 @@ const LuckyNameInput = ({ navigation }) => {
             )}
 
             {unluckyLetters.length > 0 && (
-              // <View style={styles.unluckyBox}>
               <CommonBox
                 backgroundColor={Colors.bgRed50}
                 borderColor={Colors.borderRed200}
                 heading={'⚠️ Avoid These Starting Letters'}
                 titleColor={Colors.textRed700}
               >
-                {/* <Text style={styles.unluckyTitle}>⚠️ Avoid These Starting Letters</Text> */}
                 <Text style={styles.unluckyDesc}>
                   Based on your baby's birth date, avoid starting names with
                   these letters for better numerological harmony:
@@ -378,12 +346,6 @@ const styles = StyleSheet.create({
     marginBottom: moderateScale(10),
     position: 'relative',
   },
-  deleteText: {
-    color: 'red',
-    fontSize: fs.s,
-    fontWeight: 'bold',
-    marginLeft: ms(5),
-  },
   addBtn: {
     backgroundColor: '#f0f0f0',
     padding: moderateScale(10),
@@ -394,19 +356,6 @@ const styles = StyleSheet.create({
   addBtnText: {
     color: '#333',
     fontWeight: '500',
-  },
-  luckyBox: {
-    backgroundColor: '#ECFDF5',
-    borderColor: '#A7F3D0',
-    borderWidth: 1,
-    borderRadius: 10,
-    padding: moderateScale(12),
-    marginTop: moderateScale(15),
-  },
-  luckyTitle: {
-    fontSize: fs.m,
-    color: '#047857',
-    fontWeight: '700',
   },
   luckyDesc: {
     color: '#065F46',
@@ -433,19 +382,6 @@ const styles = StyleSheet.create({
     color: '#065F46',
     fontStyle: 'italic',
     marginTop: 8,
-  },
-  unluckyBox: {
-    backgroundColor: '#FEF2F2',
-    borderColor: '#FECACA',
-    borderWidth: 1,
-    borderRadius: 10,
-    padding: moderateScale(12),
-    marginTop: moderateScale(15),
-  },
-  unluckyTitle: {
-    fontSize: fs.m,
-    color: '#B91C1C',
-    fontWeight: '700',
   },
   unluckyDesc: {
     color: Colors.textRed700,

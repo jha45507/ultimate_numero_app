@@ -133,5 +133,3 @@ const MobileInput = ({ navigation }) => {
 };
 
 export default MobileInput;
-
-const styles = StyleSheet.create({});

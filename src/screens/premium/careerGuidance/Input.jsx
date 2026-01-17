@@ -75,5 +75,3 @@ const CareerGuidanceInput = ({ navigation }) => {
 };
 
 export default CareerGuidanceInput;
-
-const styles = StyleSheet.create({});

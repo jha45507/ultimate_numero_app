@@ -1,6 +1,5 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-//import Icon from 'react-native-vector-icons/MaterialIcons';
 import { ms } from 'react-native-size-matters';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { Colors } from './color';

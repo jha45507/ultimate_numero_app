@@ -8,10 +8,10 @@ import { fs } from '../../../../common/fontSize';
 import { userToken } from '../../../../utils/userToken';
 import axios from 'axios';
 import { API } from '@env';
-import RadioOption from '../../../../common/RadioOption';
 import { Para } from '../../../../common/TestTag';
 import Icon from '../../../../common/icons';
 import { Colors } from '../../../../common/color';
+import CommonBox from '../../../../common/commonBox';
 
 const LuckyDateInput = ({ navigation }) => {
   const [dateOfBirth, setDateOfBirth] = useState('');
@@ -19,7 +19,6 @@ const LuckyDateInput = ({ navigation }) => {
   const [errorDob, setErrorDob] = useState('');
   const [errorPurchase, setErrorPurchase] = useState('');
  
-
   const dobRef = useRef(null);
   const purchaseRef = useRef(null);
 
@@ -110,90 +109,21 @@ const LuckyDateInput = ({ navigation }) => {
       />
 
       {/* Example Box */}
-      <View
-        style={{
-          backgroundColor: Colors.bgBlue50,
-          padding: ms(20),
-          borderRadius: ms(10),
-          borderWidth: 0.5,
-          borderColor: Colors.borderBlue300,
-          marginTop: ms(20),
-        }}
-      >
-        <Text style={{ fontSize: fs.m, fontWeight: 500, color: '#1875d1' }}>
-          What You'll Get:
-        </Text>
+     <CommonBox titleColor={Colors.textBlue600} containerStyle={{paddingVertical: ms(10),}} heading={"What You'll Get:"} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
         {[
           'Most auspicious dates for vehicle purchase',
           'Compatibility rating for each date',
           `Alternative good dates if preferred date isn't available`,
           'Dates to avoid for vehicle purchase',
         ].map(ele => (
-          <View
-            style={{ flexDirection: 'row', alignItems: 'center' }}
-            key={ele}
-          >
-            <Icon
-              color="#1875d1"
-              name="dot-single"
-              size={ms(30)}
-              type="Entypo"
-            />
-            <Text
-              style={{ fontSize: fs.sm, fontWeight: 400, color: '#1875d1' }}
-            >
-              {ele}
-            </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }} key={ele}>
+            <Icon color="#1875d1" name="dot-single" size={ms(30)} type="Entypo"/>
+            <Para text={ele} style={{color: Colors.textBlue600 ,width:'95%',marginVertical:ms(0)}}/>
           </View>
         ))}
-      </View>
-
-      <View style={{ marginTop: ms(20) }}></View>
-
+      </CommonBox>
       <Button text="Find Lucky dates" onPress={submit} />
     </Wrapper>
   );
 };
-
 export default LuckyDateInput;
-
-const styles = StyleSheet.create({
-  exampleBox: {
-    backgroundColor: '#E8F1FC',
-    padding: ms(12),
-    borderRadius: ms(10),
-    borderWidth: 1,
-    borderColor: '#689af8',
-    elevation: 2,
-    marginTop: ms(15),
-  },
-  exampleTitle: {
-    fontWeight: '700',
-    fontSize: fs.m,
-    color: '#3B5998',
-    lineHeight: 24,
-    marginBottom: ms(8),
-  },
-  exampleTags: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: ms(10),
-    marginBottom: ms(10),
-    justifyContent: 'center',
-  },
-  exampleTag: {
-    backgroundColor: '#fff',
-    padding: ms(10),
-    fontSize: fs.sm,
-    fontWeight: '600',
-    color: '#2B6CB0',
-    width: '45%',
-  },
-  exampleNote: {
-    fontSize: fs.m,
-    //color: '#795548',
-    color: '#2B6CB0',
-    lineHeight: 22,
-    textAlign: 'left',
-  },
-});

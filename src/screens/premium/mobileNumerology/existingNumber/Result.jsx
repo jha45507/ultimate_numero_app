@@ -8,7 +8,6 @@ import { Colors } from '../../../../common/color';
 import { fs } from '../../../../common/fontSize';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
-import LinearGradient from 'react-native-linear-gradient';
 import GradientInfoBox from '../../../../common/gradientInfoBox';
 import CommonCard from '../../../../common/commonCard';
 import CommonBox from '../../../../common/commonBox';
@@ -17,10 +16,6 @@ import StatusBox from '../../../../common/statusBox';
 const MobileExistingResult = ({ route, navigation }) => {
   const data = route?.params?.data || {};
   console.log(route?.params?.data);
-
-  // const mobileNumber = data?.mobileNumber?.toString() || '';
-
-  // const digits = mobileNumber.split('').map(n => parseInt(n));
 
   const mobileNumber = data?.mobileNumber?.toString() || 'N/A';
   const digits = Array.isArray(data?.digits) ? data.digits : [];
@@ -124,7 +119,8 @@ const MobileExistingResult = ({ route, navigation }) => {
                     color="#15803d"
                     style={styles.checkIcon}
                   />
-                  <Text style={styles.benefitText}>{item}</Text>
+                  <Para text={item} style={{color:Colors.textGreen700,marginVertical:ms(0)}} />
+                  {/* <Text style={styles.benefitText}>{item}</Text> */}
                 </View>
               ))}
             </CommonCard>
@@ -193,30 +189,6 @@ const MobileExistingResult = ({ route, navigation }) => {
 export default MobileExistingResult;
 
 const styles = StyleSheet.create({
-  topBox: {
-    borderRadius: ms(5),
-  },
-  topInfoText: {
-    fontSize: fs.m,
-    fontWeight: '500',
-    color: Colors.white,
-    lineHeight: 25,
-    textAlign: 'justify',
-    padding:ms(15),
-  },
-  mobileNumberText: {
-    fontWeight: 'bold',
-    color: '#3fff86ff',
-  },
-  calcBox: {
-    elevation: 2,
-    backgroundColor: 'white',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    marginTop: moderateScale(20),
-  },
-  centerText: { textAlign: 'center' },
-
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -242,83 +214,16 @@ const styles = StyleSheet.create({
     marginTop: moderateScale(20),
     fontWeight: '500',
   },
-
   circleRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginTop: moderateScale(20),
   },
-  circleBox: {
-    alignItems: 'center',
-  },
-  circleLabel: {
-    fontSize: fs.s,
-    fontWeight: '500',
-    marginTop: 5,
-  },
-
-  compatBox: {
-    elevation: 4,
-    backgroundColor: 'white',
-    padding: ms(15),
-    marginTop: ms(20),
-    borderRadius: ms(5),
-    borderWidth: 0.5,
-  },
-  greenBorder: {
-    borderColor: '#bbf7d0',
-    backgroundColor: '#f0fdf4',
-  },
-  redBorder: {
-    borderColor: '#fecaca',
-    backgroundColor: '#fef2f2',
-  },
-  leftText: { textAlign: 'left' },
-
-  statusBox: {
-    marginTop: ms(20),
-    borderRadius: ms(30),
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'row',
-    padding: ms(15),
-    marginHorizontal: 20,
-    borderWidth: 1,
-  },
-  greenBG2: {
-    backgroundColor: '#dcfce7',
-    borderColor: '#bbf7d0',
-  },
-  redBG2: {
-    backgroundColor: '#fee2e2',
-    borderColor: '#fecaca',
-  },
-  statusText: {
-    fontSize: 20,
-    fontWeight: '600',
-  },
-  statusGreen: { color: '#166534' },
-  statusRed: { color: '#991b1b' },
-  iconMargin: {
-    marginRight: 10,
-  },
-
   goodMsg: {
     color: Colors.textGreen700,
     fontSize:ms(12),
     textAlign: 'center',
-    //marginTop: ms(20),
-    //fontWeight: '400',
-    //lineHeight: 18,
-  },
-
-  goodInfoCard: {
-    backgroundColor: Colors.bgGreen100,
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    elevation: 2,
-    //marginTop: moderateScale(10),
   },
   goodInfoText: {
     color: Colors.textGreen700,
@@ -327,20 +232,6 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     lineHeight: 18,
   },
-
-  benefitsCard: {
-    backgroundColor: '#dcfce7',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    elevation: 2,
-    marginTop: moderateScale(10),
-  },
-  benefitsTitle: {
-    color: '#15803d',
-    fontSize: 20,
-    textAlign: 'left',
-    fontWeight: '600',
-  },
   benefitRow: {
     marginTop: ms(10),
     flexDirection: 'row',
@@ -348,26 +239,14 @@ const styles = StyleSheet.create({
   },
   checkIcon: { marginRight: 10 },
   benefitText: {
-    color: '#15803d',
+    color: Colors.textGreen600,
     fontSize: 11,
     fontWeight: '400',
   },
-
   badMsg: {
     color: Colors.textRed700,
     fontSize: ms(12),
     textAlign: 'center',
-    // marginTop: ms(20),
-    // fontWeight: '400',
-    // lineHeight: 18,
-  },
-
-  notCompatCard: {
-    backgroundColor: '#fee2e2',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    elevation: 2,
-    marginTop: moderateScale(10),
   },
   badInfoText: {
     color: Colors.textRed700,

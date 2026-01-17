@@ -56,13 +56,11 @@ const Karmic = () => {
                     <View style={styles.row}>
                         {karmicNumbers.psychic && (
                             <View style={styles.circleBox}>
-                                {/* <Sparac text="Psychic Number" /> */}
                                 <Circle num={karmicNumbers.psychic} title={"Psychic Number"}/>
                             </View>
                         )}
                         {karmicNumbers.destiny && (
                             <View style={styles.circleBox}>
-                                {/* <Sparac text="Destiny Number" /> */}
                                 <Circle num={karmicNumbers.destiny} title={"Destiny Number"} />
                             </View>
                         )}
@@ -144,76 +142,6 @@ const Karmic = () => {
             <CommonBox heading="Moving Forward">
                <Warning containerStyle={{marginTop: moderateScale(0),}} showIcon={true} iconColor={Colors.textBlue600} borderColor={Colors.borderBlue300} backgroundColor={Colors.bgBlue50} titleColor={Colors.textBlue800} textColor={Colors.textBlue600} title={`Karmic Wisdom\n`} text={hasKarmicDebt ? `Remember that karmic debts are opportunities for growth and spiritual evolution. By consciously working on these lessons, you can transform challenges into wisdom and create positive karma for future lives.` : `Even without direct karmic debt, remain mindful of your actions and choices. Continue to live with integrity, compassion, and awareness to maintain your clear karmic path and avoid creating new debts.`}/>
             </CommonBox>    
-            
-            
-
-
-            {/* <View style={{ elevation: 2, backgroundColor: 'white', padding: ms(15), borderRadius: ms(10) }}>
-                <Para text="Karmic Debt Numbers (19, 16, 14, 13) indicate unfinished lessons from previous births. They reveal the areas where you’re here to correct past mistakes through humility, discipline, and positiveaction." />
-                {hasKarmicDebt ? (
-                    <>
-                        <H2 text="Your Karmic Number" style={{ textAlign: 'center' }} />
-                        <Circle num={hasKarmicDebt} />
-                        <Disclaimer />
-                    </>
-                ) : (
-                    <>
-                        <Icon color="green" name="done" size={ms(35)} style={{ textAlign: 'center' }} type="MaterialIcons" />
-                        <H2 text="No Direct Karmic Dept" style={{ textAlign: 'center' }} />
-                        <Nodisclaimer />
-                    </>
-                )}
-            </View> */}
-
-            {/* {karmicDebtData.map((debt, index) => (
-                <View key={index}>
-                    <View style={{ elevation: 2, backgroundColor: 'white', padding: ms(15), borderRadius: ms(10), marginTop: ms(20) }}>
-                        <H2 text={`Karmic Insight ${karmicDebtData.length > 1 ? `${index + 1}` : ""}`} />
-                        <Para text={debt.description} />
-                    </View>
-
-                    {debt.challenges?.length > 0 && (
-                        <View style={{ elevation: 2, backgroundColor: 'white', padding: ms(15), borderRadius: ms(10), marginTop: ms(20) }}>
-                            <H2 text="Life Challenges & Lessons" />
-                            {debt.challenges.map((challenge, idx) => (
-                                <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-                                    <Icon color='red' name="dot-fill" size={15} type="Octicons" />
-                                   
-                                    <View style={{ flex: 1, marginLeft: ms(10) }}>
-                                        <Para text={challenge} />
-                                    </View>
-                                </View>
-                            ))}
-                        </View>
-                    )}
-
-                    {debt.remedies?.length > 0 && (
-                        <View style={{ elevation: 2, backgroundColor: 'white', padding: ms(15), borderRadius: ms(10), marginTop: ms(20) }}>
-                            <H2 text="Remedies & Solutions" />
-                            {debt.remedies.map((remedy, idx) => (
-                                <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: ms(5), flexWrap: 'wrap' }}>
-                                    <Text style={{ color: "green", fontWeight: '900', fontSize: 20 }}>✓</Text>
-                                    <View style={{ flex: 1, marginLeft: ms(10) }}>
-                                        <Para text={remedy} />
-                                    </View>
-                                </View>
-                            ))}
-                        </View>
-                    )}
-                </View>
-            ))} */}
-
-            {/* <View style={{ elevation: 2, backgroundColor: 'white', padding: ms(15), borderRadius: ms(10), marginTop: ms(20) }}>
-                <H2 text="Moving Forward" />
-                <Info
-                    text={
-                        hasKarmicDebt ?
-                            "Remember that karmic debts are opportunities for growth and spiritual evolution. By consciously working on these lessons, you can transform challenges into wisdom and create positive karma for future lives."
-                            :
-                            "Even without direct karmic debt, remain mindful of your actions and choices. Continue to live with integrity, compassion, and awareness to maintain your clear karmic path and avoid creating new debts."
-                    }
-                />
-            </View> */}
         </Wrapper>
     );
 };
@@ -227,32 +155,4 @@ const styles = StyleSheet.create({
         marginVertical: vs(10),
     },
     circleBox: { alignItems: "center" },
-    noteText: { fontSize: ms(11), color: "#777", marginTop: vs(4) },
-    compatibilityBox: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-        backgroundColor: "#f9f9f9",
-        padding: s(10),
-        borderRadius: ms(8),
-        alignItems: "center",
-    },
-    destinyCircle: {},
-    destinyText: { color: "#fff", fontWeight: "700" },
-    compatibilityTitle: { fontSize: ms(13), fontWeight: "500", color: "#444" },
-    compatibilityStatus: { fontSize: ms(12), fontWeight: "600", textAlign: 'center' },
-    overallBadge: {
-        borderRadius: ms(20),
-        paddingHorizontal: s(16),
-        paddingVertical: vs(6),
-        marginBottom: vs(10),
-    },
-    overallBadgeText: { color: "#fff", fontWeight: "600" },
-    resultBoxGreen: {
-        backgroundColor: "#E8F5E9",
-        borderColor: "#A5D6A7",
-        borderWidth: 1,
-        padding: s(12),
-        borderRadius: ms(8),
-        // marginTop: vs(10),
-    },
 });

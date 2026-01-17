@@ -3,7 +3,6 @@ import React from 'react'
 import Wrapper from '../../../Wrapper'
 import { PremiumText, ResultLuckyDate } from '../../../../common/input'
 import { H2, Para } from '../../../../common/TestTag'
-import LinearGradient from 'react-native-linear-gradient'
 import { ms } from 'react-native-size-matters'
 import { fs } from '../../../../common/fontSize'
 import { Colors } from '../../../../common/color'
@@ -95,5 +94,3 @@ const ResultOfDateOfBirth = ({ route }) => {
 }
 
 export default ResultOfDateOfBirth
-
-const styles = StyleSheet.create({})

@@ -63,16 +63,6 @@ const AboutGrid = ({navigation}) => {
 export default AboutGrid;
 
 const styles = StyleSheet.create({
-    // card: {
-    //     elevation: 2,
-    //     backgroundColor: 'white',
-    //     padding: moderateScale(15),
-    //     borderRadius: moderateScale(10),
-    //     marginTop: moderateScale(20),
-    // },
-    // centerText: {
-    //     textAlign: 'center',
-    // },
     image: {
         width: '100%',
         height: moderateScale(250),
@@ -81,21 +71,6 @@ const styles = StyleSheet.create({
     imageSpacing: {
         marginTop: moderateScale(50),
     },
-    // caption: {
-    //     fontSize: scale(12),
-    //     fontStyle: 'italic',
-    //     fontWeight: '400',
-    //     textAlign: 'justify',
-    //     marginTop: moderateScale(20),
-    // },
-    // bulletContainer: {
-    //     backgroundColor: 'white',
-    //     borderRadius: moderateScale(10),
-    //     padding: moderateScale(12),
-    //     borderWidth: 1,
-    //     borderColor: '#93C5FD',
-    //     marginTop: moderateScale(10),
-    // },
     bulletItem: {
         flexDirection: 'row',
         marginBottom: verticalScale(10),
@@ -108,8 +83,6 @@ const styles = StyleSheet.create({
         color: Colors.text,
         marginRight: moderateScale(6),
         fontWeight: "400",
-        //alignItems:'center',
-        //lineHeight: 22,
     },
     bulletText: {
         fontSize: scale(12),

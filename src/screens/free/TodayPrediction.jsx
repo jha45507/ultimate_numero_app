@@ -79,43 +79,6 @@ const TodayPrediction = () => {
                     />  
                 )}
             </CommonBox>
-                
-            {/* <View>
-                <Text style={{ fontSize: scale(16), textAlign: 'center', marginBottom: verticalScale(20), fontWeight: 500, color: Colors.secondary }}>
-                    {formate}
-                </Text>
-                <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10) }}>
-                    <H2 text="Your Personal Day Number" style={{ textAlign: 'center' }} />
-                    <Circle num={personalDayNumber} />
-                    <Para text={shortDesc} />
-                </View>
-            </View>
-
-            <View style={{ marginTop: moderateScale(20) }}>
-                <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10) }}>
-                    <H2 text="Today's Predictions" />
-                    {predictionPoints.length > 0 ? (
-                        <FlatList
-                            data={predictionPoints}
-                            keyExtractor={(_, index) => index.toString()}
-                            renderItem={({ item }) => (
-                                <View style={{ flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap' }}>
-                                    <Text style={{ color: "green", fontWeight: '900', fontSize: 20 }}>✓</Text>
-                                    <View style={{ flex: 1, marginLeft: moderateScale(10) }}>
-                                        <Para text={item} />
-                                    </View>
-                                </View>
-                            )}
-                            ItemSeparatorComponent={() => <View style={{ height: moderateScale(0) }} />}
-                        />
-                    ) : (
-                        <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10) }}>
-                            <Text style={{ textAlign: 'center' }}>ℹ️</Text>
-                            <Para text="Positive predictions will appear here once your profile is complete." />
-                        </View>
-                    )}
-                </View>
-            </View> */}
         </Wrapper>
     )
 }

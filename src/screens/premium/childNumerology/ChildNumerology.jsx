@@ -1,14 +1,8 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import Wrapper from '../../Wrapper'
-import { Information } from '../../../common/UsingChaldeanSystemDisclaimer'
-import { moderateScale, ms } from 'react-native-size-matters'
-import { fs } from '../../../common/fontSize'
-import { Colors } from '../../../common/color'
 import { career, child, dates, days, name, numbers, relationship, user } from '../../../common/images'
-import { Para } from '../../../common/TestTag'
 import { PremiumText, Square } from '../../../common/input'
-import LinearGradient from 'react-native-linear-gradient'
 
 const ChildNumerology = ({ navigation }) => {
     return (

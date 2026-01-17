@@ -125,6 +125,7 @@ const Hiring = ({ navigation }) => {
                     placeholder="DD-MM-YYYY"
                     value={eDob}
                     ref={eDobRef}
+                    max={true}
                 />
             </View>
 

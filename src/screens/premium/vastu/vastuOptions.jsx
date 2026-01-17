@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import Wrapper from '../../Wrapper';
 import { PremiumText } from '../../../common/input';
 import { Colors } from '../../../common/color';
-import { H2 } from '../../../common/TestTag';
+import { H2, Para } from '../../../common/TestTag';
 import { moderateScale, ms } from 'react-native-size-matters';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import DropDownPicker from 'react-native-dropdown-picker';
@@ -18,8 +18,6 @@ const VastuOptions = ({ navigation }) => {
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState([]);
 
-  //    const { entries = [], category = 'Vastu Category' } = location.state || {};
-  //const { entries = [], category = 'Vastu Category' } = route.data || {};
   const {
     entries = [],
     category = 'Vastu Category',
@@ -27,10 +25,6 @@ const VastuOptions = ({ navigation }) => {
   } = route.params || {};
   const tag = entries[0]?.tag || '';
 
-  // Get unique options from entries
-  // const uniqueOptions = [...new Set(entries.map(entry => entry.option))].filter(
-  //   Boolean,
-  // );
 
   const uniqueOptions = useMemo(() => {
     return [...new Set(entries.map(entry => entry.option))].filter(Boolean);
@@ -101,18 +95,18 @@ const VastuOptions = ({ navigation }) => {
     <Wrapper>
       <PremiumText text={camelCaseToTitle(category)} />
 
-      <H2
+      <Para
         text={`Select an option to get specific Vastu guidance for your ${camelCaseToTitle(
           category,
         )}.`}
-        style={{ color: Colors.text, paddingTop: ms(10), fontWeight: '500' }}
+        style={{marginVertical:ms(0) }}
       />
 
       {/* Dropdown for Option Selection */}
       <>
-        <H2
+        <Para
           text={`Select ${camelCaseToTitle(tag)}`}
-          style={{ color: Colors.text, paddingTop: ms(20) }}
+          style={{paddingTop: ms(5) }}
         />
 
         <View style={[styles.dropdownWrapper, { zIndex: 1000 }]}>
@@ -195,14 +189,9 @@ const VastuOptions = ({ navigation }) => {
 export default VastuOptions;
 
 const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    paddingTop: ms(20),
-    justifyContent: 'space-between',
-  },
   dropdownWrapper: {
     width: '100%',
-    marginTop: ms(12),
+    //marginTop: ms(12),
   },
   dropdown: {
     borderColor: '#D1D5DB', // gray-300

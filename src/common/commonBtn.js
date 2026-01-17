@@ -1,34 +1,21 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { moderateScale, ms } from 'react-native-size-matters';
-import { fs } from './fontSize';
-import { Colors } from './color';
-
 
 const CommonButton = ({
   title,
   onPress,
-  backgroundColor = '#f0f0f0', // default stays same
-  textColor = "#333",          // default stays same
+  backgroundColor = '#f0f0f0',
+  textColor = '#333',
   style,
   textStyle,
 }) => {
   return (
     <TouchableOpacity
       onPress={onPress}
-      style={[
-        styles.button,
-        { backgroundColor },
-        style,
-      ]}
+      style={[styles.button, { backgroundColor }, style]}
     >
-      <Text
-        style={[
-          styles.text,
-          { color: textColor },
-          textStyle,
-        ]}
-      >
+      <Text style={[styles.text, { color: textColor }, textStyle]}>
         {title}
       </Text>
     </TouchableOpacity>
@@ -48,6 +35,6 @@ const styles = StyleSheet.create({
   },
   text: {
     fontWeight: '500',
-    fontSize: ms(16),
+    fontSize: ms(14),
   },
 });

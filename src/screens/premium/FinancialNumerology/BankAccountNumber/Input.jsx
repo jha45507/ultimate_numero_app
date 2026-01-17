@@ -10,7 +10,6 @@ import { moderateScale, ms, scale } from 'react-native-size-matters';
 import { fs } from '../../../../common/fontSize';
 import Icon from '../../../../common/icons';
 import { Para } from '../../../../common/TestTag';
-import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import { Colors } from '../../../../common/color';
 import CommonButton from '../../../../common/commonBtn';
 const BankAccountInput = ({ navigation }) => {
@@ -198,15 +197,7 @@ const BankAccountInput = ({ navigation }) => {
               size={ms(30)}
               type="Entypo"
             />
-            <Text
-              style={{
-                fontSize: fs.sm,
-                fontWeight: 400,
-                color: Colors.textBlue600,
-              }}
-            >
-              {ele}
-            </Text>
+            <Para text={ele} style={{color: Colors.textBlue600,marginVertical:ms(0)}}/>
           </View>
         ))}
       </View>
@@ -219,44 +210,3 @@ const BankAccountInput = ({ navigation }) => {
 };
 
 export default BankAccountInput;
-
-const styles = StyleSheet.create({
-  exampleBox: {
-    backgroundColor: '#E8F1FC',
-    padding: ms(12),
-    borderRadius: ms(10),
-    borderWidth: 1,
-    borderColor: '#689af8',
-    elevation: 2,
-    marginTop: ms(15),
-  },
-  exampleTitle: {
-    fontWeight: '700',
-    fontSize: fs.m,
-    color: '#3B5998',
-    lineHeight: 24,
-    marginBottom: ms(8),
-  },
-  exampleTags: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: ms(10),
-    marginBottom: ms(10),
-    justifyContent: 'center',
-  },
-  exampleTag: {
-    backgroundColor: '#fff',
-    padding: ms(10),
-    fontSize: fs.sm,
-    fontWeight: '600',
-    color: '#2B6CB0',
-    width: '45%',
-  },
-  exampleNote: {
-    fontSize: fs.m,
-    //color: '#795548',
-    color: '#2B6CB0',
-    lineHeight: 22,
-    textAlign: 'left',
-  },
-});

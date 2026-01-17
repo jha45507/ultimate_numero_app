@@ -12,7 +12,6 @@ import { userToken } from '../../../../utils/userToken';
 import CommonBox from '../../../../common/commonBox';
 import { Colors } from '../../../../common/color';
 import { Para } from '../../../../common/TestTag';
-import { set } from 'date-fns';
 
 const Address = ({ navigation }) => {
     const [dob, setDob] = useState('');
@@ -123,22 +122,6 @@ const Address = ({ navigation }) => {
 export default Address;
 
 const styles = StyleSheet.create({
-    exampleBox: {
-        backgroundColor: '#E8F1FC',
-        padding: ms(12),
-        borderRadius: ms(10),
-        borderWidth: 1,
-        borderColor: '#689af8',
-        elevation: 2,
-        marginTop: ms(15),
-    },
-    exampleTitle: {
-        fontWeight: '700',
-        fontSize: fs.m,
-        color: '#3B5998',
-        lineHeight: 24,
-        marginBottom: ms(8),
-    },
     exampleTags: {
         flexDirection: 'row',
         flexWrap: 'wrap',
@@ -153,11 +136,5 @@ const styles = StyleSheet.create({
         fontSize: fs.sm,
         fontWeight: '600',
         color: '#2B6CB0',
-    },
-    exampleNote: {
-        fontSize: fs.m,
-        color: '#795548',
-        lineHeight: 22,
-        textAlign: 'justify',
     },
 });

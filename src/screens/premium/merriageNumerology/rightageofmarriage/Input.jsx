@@ -10,13 +10,11 @@ import { userToken } from '../../../../utils/userToken'
 import axios from 'axios'
 import { API } from '@env'
 import { Colors } from '../../../../common/color'
+import CommonBox from '../../../../common/commonBox'
 
 const Input = ({ navigation }) => {
     const [name, setName] = useState('')
     const [dob, setDob] = useState('')
-    // const [error, setError] = useState('')
-    // const [error1, setError1] = useState('')
-
     const [errorDob, setErrorDob] = useState('');
     const [errorName, setErrorName] = useState('');
     const dobRef = useRef(null);
@@ -87,12 +85,9 @@ const Input = ({ navigation }) => {
             setErrorDob('Something went wrong. Please try again.');
         }
     };
-
-
     return (
         <Wrapper>
             <PremiumText text="Enter your date of birth to find out the best age window for you to get married." />
-
             <Number_Input
                 label="Full Name"
                 placeholder="Enter Your Full Name"
@@ -103,7 +98,6 @@ const Input = ({ navigation }) => {
                 value={name}
                 ref= {nameRef}
             />
-
             <Number_Input
                 label="Date of Birth"
                 placeholder="DD-MM-YYYY"
@@ -115,23 +109,19 @@ const Input = ({ navigation }) => {
                 value={dob}
                 ref= {dobRef}
             />
-
-            <View style={{ backgroundColor:Colors.bgBlue50, padding: ms(20), borderRadius: ms(10), borderWidth: 0.5, borderColor: Colors.borderBlue300, marginTop: ms(20) }}>
-                <Text style={{ fontSize: fs.m, fontWeight: 600, color: '#1875d1' }}>Analysis includes:</Text>
+             <CommonBox titleColor={Colors.textBlue600} containerStyle={{paddingVertical: ms(10),}} heading={"Analysis includes:"} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
                 {
                     ["Recommended marriage ages","Ages to avoid for marriage"].map((ele) => (
                         <View style={{ flexDirection: 'row', alignItems: 'center' }} key={ele}>
                             <Icon color="#1875d1" name="dot-single" size={ms(30)} type="Entypo" />
-                            <Text style={{ fontSize: fs.sm, fontWeight: 400, color: '#1875d1' }}>{ele}</Text>
+                            <Text style={{ fontSize: fs.sm, fontWeight: "400", color: '#1875d1' }}>{ele}</Text>
                         </View>
                     ))
                 }
-            </View>
+            </CommonBox>
             <Button text="Discover My Marriage Ages" onPress={submit} />
         </Wrapper>
     )
 }
 
 export default Input
-
-const styles = StyleSheet.create({})

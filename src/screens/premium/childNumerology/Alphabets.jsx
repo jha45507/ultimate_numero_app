@@ -62,6 +62,7 @@ const Alphabets = ({ navigation }) => {
             error: errorDob,
             importent: true,
             ref: dobRef,
+            max:true,
           },
         ]}
         process={loading}
@@ -73,5 +74,3 @@ const Alphabets = ({ navigation }) => {
 };
 
 export default Alphabets;
-
-const styles = StyleSheet.create({});

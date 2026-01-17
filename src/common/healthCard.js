@@ -1,9 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { moderateScale } from 'react-native-size-matters';
+import { moderateScale, ms } from 'react-native-size-matters';
 
 import { Colors } from './color';
-import { fs } from './fontSize'; // adjust import if needed
+import { fs } from './fontSize';
 import Icon from './icons';
 
 const HealthCard = ({
@@ -19,15 +19,14 @@ const HealthCard = ({
   titleColor = Colors.grey,
   subtitleColor = Colors.grey,
 
-  titleFontSize = fs.sl,
-  subtitleFontSize = fs.sm,
+  titleFontSize = ms(16),
+  subtitleFontSize = ms(12),
 
   titleFontWeight = '700',
-  subtitleFontWeight = '400',
+  subtitleFontWeight = '500',
 }) => {
   return (
     <View style={[styles.container, { backgroundColor }]}>
-      
       {iconName && (
         <Icon
           type={iconType}
@@ -41,19 +40,36 @@ const HealthCard = ({
       {(title || subtitle) && (
         <View style={styles.textContainer}>
           {title && (
-            <Text style={[styles.title, { color: titleColor,fontSize: titleFontSize,fontWeight: titleFontWeight, }]}>
+            <Text
+              style={[
+                styles.title,
+                {
+                  color: titleColor,
+                  fontSize: titleFontSize,
+                  fontWeight: titleFontWeight,
+                },
+              ]}
+            >
               {title}
             </Text>
           )}
 
           {subtitle && (
-            <Text style={[styles.subtitle, { color: subtitleColor,fontSize: subtitleFontSize, fontWeight: subtitleFontWeight, }]}>
+            <Text
+              style={[
+                styles.subtitle,
+                {
+                  color: subtitleColor,
+                  fontSize: subtitleFontSize,
+                  fontWeight: subtitleFontWeight,
+                },
+              ]}
+            >
               {subtitle}
             </Text>
           )}
         </View>
       )}
-
     </View>
   );
 };
@@ -81,7 +97,6 @@ const styles = StyleSheet.create({
     // fontWeight: '700',
   },
   subtitle: {
-    // fontSize: fs.sm,
     marginTop: moderateScale(2),
   },
 });

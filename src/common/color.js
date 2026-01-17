@@ -9,68 +9,55 @@ export const Colors = {
   error: '#fcc6c2',
   done: '#cafcc2',
   green: 'green',
-  white:'#FFFFFF',
-  highlightColor:"#3fff86ff",
+  white: '#FFFFFF',
+  highlightColor: '#3fff86ff',
 
+  bgGreen50: '#f0fdf4',
+  borderGreen300: '#86efac',
 
-  bgGreen50:"#f0fdf4",
-  borderGreen300:"#86efac",
+  bgRed50: '#fef2f2',
+  borderRed300: '#fca5a5',
 
-  bgRed50:"#fef2f2",
-  borderRed300:"#fca5a5",
+  bgBlue50: '#eff6ff',
+  borderBlue300: '#93c5fd',
 
-  bgBlue50:"#eff6ff",
-  borderBlue300:"#93c5fd",
-  
-  bgGray50:"#f9fafb",
-  bgGray100:"#f5f5f5",
-  borderGray300:"#d1d5db",
-  borderGray200:"#e5e7eb",
+  bgGray50: '#f9fafb',
+  bgGray100: '#f5f5f5',
+  borderGray300: '#d1d5db',
+  borderGray200: '#e5e7eb',
 
-  bgOrange50:"#fff7ed",
-  borderOrange300:"#fdba74",
+  bgOrange50: '#fff7ed',
+  borderOrange300: '#fdba74',
 
-  bgYellow50:"#fefce8",
-  bgYellow100:"#fef9c3",
-  borderYellow200:"#fef08a",
+  bgYellow50: '#fefce8',
+  bgYellow100: '#fef9c3',
+  borderYellow200: '#fef08a',
 
+  bgGreen100: '#dcfce7',
+  bgRed100: '#fee2e2',
+  bgBlue100: '#dbeafe',
+  bgOrange100: '#ffedd5',
+  borderGreen200: '#bbf7d0',
+  borderRed200: '#fecaca',
 
+  textGreen800: '#166534',
+  textGreen700: '#15803d',
 
-  bgGreen100:"#dcfce7",
-  bgRed100:"#fee2e2",
-  bgBlue100:"#dbeafe",
-  bgOrange100:"#ffedd5",
-  borderGreen200:"#bbf7d0",
-  borderRed200:"#fecaca",
-
-  textGreen800:"#166534",
-  textGreen700:"#15803d",
-
-  textRed800:"#991b1b",
-  textRed700:"#b91c1c",
+  textRed800: '#991b1b',
+  textRed700: '#b91c1c',
 
   // textBlue800:"#1e40af",
-  textBlue800:"#2563eb",
-  textBlue600:"#3b82f6",
+  textBlue800: '#2563eb',
+  textBlue600: '#3b82f6',
 
-  textOrange600:"#ea580c",
-  textOrange500:"#f97316",
+  textOrange600: '#ea580c',
+  textOrange500: '#f97316',
 
-  textGreen500:"#22c55e",
-  textGreen600:"#16a34a",
+  textGreen500: '#22c55e',
+  textGreen600: '#16a34a',
 
-  textYellow400:"#facc15",
-  textYellow500:"#eab308",
-  
-  labelColor:"#333",
+  textYellow400: '#facc15',
+  textYellow500: '#eab308',
 
-
-
-
-//  greenBorder: {
-//     borderColor: '#bbf7d0',
-//     backgroundColor: '#f0fdf4',
-//   },
-
-
+  labelColor: '#333',
 };

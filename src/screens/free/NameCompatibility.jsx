@@ -75,7 +75,7 @@ const NameCompatibility = () => {
                 <ParaHighlight highlight1={`1.Soul Urge Number (Heart's Desire Number): ${soulUrge?.soulUrgeNumber}\n`} textAfter={soulUrge?.interpretation || "No description available."}/>
                 <ParaHighlight highlight1={`2.Personality Number: ${personality?.personalityNumber}\n`} textAfter={personality?.interpretation || "No description available."}/>
             </CommonBox>
-            <Warning title={`Important Notice\n`} text={
+            <Warning title={`Important Notice:\n`} text={
                 <ParaHighlight
                 style={{color:"'#795548'"}}
                 textBefore="Our application uses the "
@@ -84,140 +84,15 @@ const NameCompatibility = () => {
                 />
                 }
             />
-
-             {/* <UsingCxhaldeanSystemDisclaimer /> */}
-            {/* <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{ backgroundColor: Colors.primary, padding: moderateScale(10), borderRadius: moderateScale(25) }}>
-                        <Icon color={Colors.secondary} name="user-alt" size={scale(20)} style="" type="FontAwesome5" />
-                    </View>
-                    <View style={{ marginLeft: moderateScale(10) }}>
-                        <Text style={{ fontSize: scale(12), fontWeight: 500, color: Colors.text }}>Full Name</Text>
-                        <Text style={{ fontSize: scale(14), fontWeight: 'bold', color: Colors.heading }}>{fullName}</Text>
-                    </View>
-                </View>
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{ backgroundColor: Colors.primary, padding: moderateScale(10), borderRadius: moderateScale(25) }}>
-                        <Icon color={Colors.secondary} name="calendar" size={scale(20)} style="" type="Ionicons" />
-                    </View>
-                    <View style={{ marginLeft: moderateScale(10) }}>
-                        <Text style={{ fontSize: scale(12), fontWeight: 500, color: Colors.text }}>Date of Birth</Text>
-                        <Text style={{ fontSize: scale(14), fontWeight: 'bold', color: Colors.heading }}>{formatDate(dateOfBirth)}</Text>
-                    </View>
-                </View>
-            </View> */}
-
-            {/* <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: moderateScale(20), elevation: 2, backgroundColor: 'white', paddingBottom: ms(10), paddingHorizontal: ms(10), borderRadius: ms(10) }}>
-                <View>
-                    <Circle num={vitalNumbers.nameNumberChaldean} />
-                    <Text style={{ fontSize: fs.s, fontWeight: 500 }}><Text>Name Number</Text></Text>
-                </View>
-                <View>
-                    <Circle num={vitalNumbers.psychicNumber} />
-                    <Text style={{ fontSize: fs.s, fontWeight: 500 }}>Psychic Number</Text>
-                </View>
-
-                <View>
-                    <Circle num={vitalNumbers.destinyNumber} />
-                    <Text style={{ fontSize: fs.s, fontWeight: 500 }}>Destiny Number</Text>
-                </View>
-            </View> */}
-
-            {/* <View style={{ elevation: 2, backgroundColor: 'white', marginTop: moderateScale(20), borderRadius: moderateScale(15), paddingTop: moderateScale(8) }}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', marginVertical: moderateScale(15) }}>
-                    <Number num={vitalNumbers.psychicNumber} text="Psychic Number" />
-                    <Number num={vitalNumbers.destinyNumber} text="Destiny Number" />
-                </View>
-
-                <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', marginVertical: moderateScale(15) }}>
-                    <Number num={vitalNumbers.nameNumberChaldean} text="Name Number (Chaldean)" />
-                    <Number num={vitalNumbers.nameNumberPythagorean} text="Name Number (Pythagorean)" />
-                </View>
-            </View> */}
-{/* 
-            <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
-                <H2 text="What is Name Number?" />
-                <Para text="A Name Number is calculated by converting the letters of your full name into numbers using a numerology system . It reveals your outward personality, influence, career path, and how others perceive your energy." />
-                <Text
-                    style={{
-                        fontSize: scale(14),
-                        fontWeight: 600,
-                        marginVertical: moderateScale(10),
-                        color: Colors.text,
-                        lineHeight: 25,
-                        textAlign: 'justify',
-                    }}
-                >
-                    In Chaldean Numerology
-                    <Para text=" (used in this app), names are evaluated based on ancient vibrational values." />
-                </Text>
-
-                <Text
-                    style={{
-                        fontSize: scale(14),
-                        fontWeight: 600,
-                        marginVertical: moderateScale(10),
-                        color: Colors.text,
-                        lineHeight: 25,
-                        textAlign: 'justify',
-                    }}
-                >
-                    In Pythagorean Numerology,
-                    <Para text=" names are analyzed using modern Western values. While we show both, all recommendations in this app are based on the Chaldean system." />
-                </Text>
-            </View>
-
-            <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
-                <H2 text="Name Interpretation" />
-                {nameInterpretation?.content?.split("$").map((text, index) => (
-                    <Text
-                        style={{
-                            fontSize: scale(14),
-                            fontWeight: 600,
-                            marginVertical: moderateScale(10),
-                            color: Colors.text,
-                            lineHeight: 25,
-                            textAlign: 'justify',
-                        }}
-                    >
-                        {index === 0 && fullName + " "}
-                        <Para text={text} />
-                    </Text>
-                ))}
-            </View>
-
-            <View style={{ elevation: 2, backgroundColor: 'white', padding: moderateScale(15), borderRadius: moderateScale(10), marginTop: moderateScale(20) }}>
-                <H2 text="Additional Key Numbers in Your Name" />
-
-                <View style={{ marginTop: moderateScale(20) }}>
-                    <Text style={{ fontSize: scale(15), fontWeight: 600, color: Colors.text }}>1. Soul Urge Number (Heart's Desire Number): {soulUrge?.soulUrgeNumber}</Text>
-                    <Para text={soulUrge?.interpretation || "No description available."} />
-                </View>
-
-                <View style={{ marginTop: moderateScale(20) }}>
-                    <Text style={{ fontSize: scale(15), fontWeight: 600, color: Colors.text }}>2. Personality Number: {personality?.personalityNumber}</Text>
-                    <Para text={personality?.interpretation || "No description available."} />
-                </View>
-            </View> */}
-
-           
-            {/* <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginVertical: moderateScale(15) }}>
-                <Circle num={vitalNumbers.destinyNumber} />
-                <Circle num={vitalNumbers.nameNumberChaldean} />
-                <Circle num={vitalNumbers.nameNumberPythagorean} />
-                <Circle num={vitalNumbers.nameNumberPythagorean} />
-            </View> */}
         </Wrapper>
     )
 }
 
 export default NameCompatibility
 const styles = StyleSheet.create({
-  centerText: { textAlign: 'center' },
   circleRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    //alignItems: 'center',
     marginTop: moderateScale(20),
   },
 });

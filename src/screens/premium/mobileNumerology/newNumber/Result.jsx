@@ -6,8 +6,6 @@ import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../../Wrapper';
 import { Colors } from '../../../../common/color';
 import { fs } from '../../../../common/fontSize';
-// import Icon from 'react-native-vector-icons/FontAwesome';
-
 import { Warning } from '../../../../common/UsingChaldeanSystemDisclaimer';
 import Icon from '../../../../common/icons';
 import GradientInfoBox from '../../../../common/gradientInfoBox';
@@ -47,12 +45,6 @@ const MobileNewResult = ({ route, navigation }) => {
       {compatibleNumbers.length > 0 && (
         <CommonBox heading="Compatibility Numbers">
           <Para style={{marginVertical:ms(0)}} text={"These numbers are perfectly compatible with your psychic number and destiny number and will enhance your energy:"}/>
-
-          {/* <Text style={styles.topInfoText}>
-            These numbers are perfectly compatible with your psychic number and
-            destiny number and will enhance your energy:
-          </Text> */}
-
           {compatibleNumbers.map((result, index) => (
             <View
             key={index}
@@ -248,25 +240,6 @@ const MobileNewResult = ({ route, navigation }) => {
 export default MobileNewResult;
 
 const styles = StyleSheet.create({
-  topBox: {
-    backgroundColor: 'white',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    elevation: 2,
-    marginBottom: moderateScale(20),
-  },
-  topInfoText: {
-    fontSize: scale(14),
-    fontWeight: '400',
-    marginVertical: moderateScale(10),
-    color: Colors.text,
-    lineHeight: 25,
-    textAlign: 'justify',
-  },
-  mobileNumberText: {
-    fontWeight: 'bold',
-    color: Colors.text,
-  },
   calcBox: {
     elevation: 2,
     backgroundColor: 'white',
@@ -275,7 +248,6 @@ const styles = StyleSheet.create({
     marginTop: moderateScale(20),
   },
   centerText: { textAlign: 'left' },
-
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -302,29 +274,12 @@ const styles = StyleSheet.create({
     color: 'grey',
     textAlign: 'center',
   },
-  h2Calc: {
-    textAlign: 'center',
-    color: '#15803d',
-    //marginTop: moderateScale(14),
-    fontWeight: '400',
-    fontSize: scale(12),
-  },
-
   circleRow: {
     flexDirection: 'row',
     justifyContent: 'space-evenly',
     alignItems: 'center',
     marginTop: moderateScale(20),
   },
-  circleBox: {
-    alignItems: 'center',
-  },
-  circleLabel: {
-    fontSize: fs.s,
-    fontWeight: '500',
-    marginTop: 5,
-  },
-
   compatBox: {
     elevation: 4,
     backgroundColor: 'white',
@@ -378,17 +333,6 @@ const styles = StyleSheet.create({
     color: Colors.textRed700,
     fontSize: ms(12),
     textAlign: 'center',
-    //marginTop: ms(20),
-    // fontWeight: '400',
-    // lineHeight: 18,
-  },
-
-  notCompatCard: {
-    backgroundColor: '#fee2e2',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    elevation: 2,
-    marginTop: moderateScale(10),
   },
   badInfoText: {
     color: Colors.textRed700,

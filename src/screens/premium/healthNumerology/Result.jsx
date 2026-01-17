@@ -4,7 +4,7 @@ import Wrapper from '../../Wrapper';
 import { Warning } from '../../../common/UsingChaldeanSystemDisclaimer';
 import { Colors } from '../../../common/color';
 import { fs } from '../../../common/fontSize';
-import { H2 } from '../../../common/TestTag';
+import { H2, Para } from '../../../common/TestTag';
 import { moderateScale, ms, scale } from 'react-native-size-matters';
 import GradientInfoBox from '../../../common/gradientInfoBox';
 import { Circle } from '../../../common/input';
@@ -12,7 +12,6 @@ import GradientButton from '../../../common/gradientBtn';
 import CommonBox from '../../../common/commonBox';
 import CommonCard from '../../../common/commonCard';
 import HealthCard from '../../../common/healthCard';
-import Icon from '../../../common/icons';
 import CommonButton from '../../../common/commonBtn';
 
 const HealthNumerologyResult = ({ route, navigation }) => {
@@ -49,38 +48,17 @@ const HealthNumerologyResult = ({ route, navigation }) => {
       />
 
       {/* NUMBER CALCULATION BOX */}
-      <View style={styles.calcBox}>
-        <H2
-          text="Your Numerological Health profile"
-          style={styles.centerText}
-        />
-
+      <CommonCard text="Your Numerological Health profile">
         {/* CIRCLE BOXES */}
         <View style={styles.circleRow}>
           <Circle num={psychicNumber} title={"Psychic Number"}/>
-          {/* <View style={styles.circleBox}>
-            <Circle num={psychicNumber} />
-            <Text style={styles.circleLabel}>Psychic Number</Text>
-          </View> */}
         </View>
-
-        <H2
-          text={`Your psychic number ${psychicNumber} influences your natural health tendencies and provides insights into potential areas of concern and strength.`}
-          style={styles.h2Calc}
-        />
-      </View>
+        <Para text={`Your psychic number ${psychicNumber} influences your natural health tendencies and provides insights into potential areas of concern and strength.`} style={styles.centerText}/>
+      </CommonCard>
       {/* Health Challenges */}
       {healthProblem.length > 0 && (
         <CommonBox heading="Potential Health Areas to Watch">
-          <H2
-            text={`Based on your numerological profile, these are areas that may require extra attention and preventive care:`}
-            style={{
-              color: Colors.text,
-              textAlign: 'left',
-              fontWeight: '400',
-              fontSize: fs.sm,
-            }}
-          />
+          <Para text={`Based on your numerological profile, these are areas that may require extra attention and preventive care:`} style={{marginVertical:ms(0)}}/>
           {healthProblem.map((problem, index) => (
             <HealthCard
               key={index}
@@ -102,15 +80,7 @@ const HealthNumerologyResult = ({ route, navigation }) => {
       {/* Health Remedies */}
       {healthRemedies.length > 0 && (
         <CommonBox heading="Recommended Health Remedies">
-          <H2
-            text={`These natural remedies and lifestyle adjustments are specifically aligned with your numerological profile to support optimal health:`}
-            style={{
-              color: Colors.text,
-              textAlign: 'left',
-              fontWeight: '400',
-              fontSize: fs.sm,
-            }}
-          />
+          <Para text={`These natural remedies and lifestyle adjustments are specifically aligned with your numerological profile to support optimal health:`} style={{marginVertical:ms(0)}}/>
           {healthRemedies.map((remedy, index) => (
             <HealthCard
               key={index}
@@ -125,39 +95,6 @@ const HealthNumerologyResult = ({ route, navigation }) => {
               subtitleColor={Colors.textGreen700}
             />
           ))}
-          {/* <View
-              style={{
-                borderRadius: moderateScale(10),
-                backgroundColor: Colors.bgGreen50,
-                elevation: 2,
-                marginTop: moderateScale(15),
-                padding: moderateScale(15),
-                flexDirection: 'row',
-                justifyContent: 'flex-start',
-                alignItems: 'center',
-                textAlign: 'left',
-                paddingHorizontal: moderateScale(10),
-              }}
-            >
-        
-              <Icon
-                type={'Ionicons'}
-                name={'checkmark-circle'}
-                size={20}
-                color={Colors.textGreen700}
-                style={{ marginRight: moderateScale(5) }}
-              />
-              <View
-                style={{
-                  flexDirection: 'column',
-                  flex: 1,
-                  paddingHorizontal: moderateScale(6),
-                }}
-              >
-                <Text style={{ color: Colors.textGreen700,fontSize:fs.sm,fontWeight:'700' }}>ncdjscns</Text>
-                 <Text style={{ color: Colors.textGreen700,fontSize:fs.sm }}>ncdjscn jdsbcjc j hsbchsbsd hbshcsddb</Text>
-              </View>
-            </View> */}
         </CommonBox>
       )}
 
@@ -188,59 +125,10 @@ const HealthNumerologyResult = ({ route, navigation }) => {
 export default HealthNumerologyResult;
 
 const styles = StyleSheet.create({
-  calcBox: {
-    elevation: 2,
-    backgroundColor: 'white',
-    padding: moderateScale(15),
-    borderRadius: moderateScale(10),
-    marginTop: moderateScale(20),
-  },
   centerText: { textAlign: 'center' },
-
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    marginTop: moderateScale(20),
-    rowGap: ms(10),
-    // backgroundColor: '#f4f4f4ff',
-    // padding: ms(30),
-    //borderRadius: ms(10),
-  },
-  column: {
-    flexDirection: 'column',
-    justifyContent: 'center',
-    marginTop: moderateScale(20),
-    backgroundColor: '#f4f4f4ff',
-    padding: ms(15),
-    borderRadius: ms(10),
-  },
-  number: {
-    fontSize: scale(24),
-    fontWeight: '700',
-    color: Colors.black,
-  },
-
-  h2Calc: {
-    textAlign: 'center',
-    color: Colors.text,
-    marginTop: moderateScale(10),
-    fontWeight: '400',
-    fontSize: 16,
-  },
-
   circleRow: {
     flexDirection: 'row',
     justifyContent: 'space-evenly',
     alignItems: 'center',
-    marginTop: moderateScale(20),
-  },
-  circleBox: {
-    alignItems: 'center',
-  },
-  circleLabel: {
-    fontSize: fs.s,
-    fontWeight: '500',
-    marginTop: 5,
   },
 });
