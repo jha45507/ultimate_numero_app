@@ -1,5 +1,5 @@
-import { Image, KeyboardAvoidingView, StyleSheet, Text, View } from 'react-native'
-import React from 'react'
+import { Image, KeyboardAvoidingView, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import React, { useState } from 'react'
 import { moderateScale, ms, verticalScale } from 'react-native-size-matters'
 import { Number, ScreenButton } from '../common/input'
 import {
@@ -28,10 +28,117 @@ import { fs } from '../common/fontSize';
 import { Colors } from '../common/color';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectUser } from '../store/userSlice';
-import dayjs from 'dayjs';
+import Icon from '../common/icons';
 
 const Services = ({ navigation }) => {
-    const userData = useSelector(selectUser);
+    const user = useSelector(selectUser);
+    const activeSubscription = user?.activeSubscription;
+    console.log("check-user",user);
+    console.log('chekkkk',activeSubscription);
+    
+    const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
+    const isSubscribed = activeSubscription;
+    const [showAll, setShowAll] = useState(true);
+   // const [pendingRoute, setPendingRoute] = useState(null);
+
+    const SERVICES = [
+        {
+            id: 'child',
+            text: 'Child Numerology',
+            source: child,
+            route: 'ChildNumerology',
+        },
+        {
+            id: 'luckyName',
+            text: 'Lucky name',
+            source: relationship,
+            route: 'LuckyNameInput',
+        },
+        {
+            id: 'nameCorrection',
+            text: 'Name Correction',
+            source: dates,
+            route: 'NameCorrectionInput',
+        },
+        {
+            id: 'career',
+            text: 'Career Guidance',
+            source: career,
+            route: 'CareerGuidanceInput',
+        },
+        {
+            id: 'mobile',
+            text: 'Mobile Numerology',
+            source: mobile,
+            route: 'MobileNumerology',
+        },
+        {
+            id: 'house',
+            text: 'House Numerology',
+            source: house,
+            route: 'HouseNumerology',
+        },
+        {
+            id: 'vehicle',
+            text: 'Vehicle Numerology',
+            source: car,
+            route: 'VehicleNumerology',
+        },
+        {
+            id: 'marriage',
+            text: 'Marriage Numerology',
+            source: merriage,
+            route: 'MarriageNumerology',
+        },
+        {
+            id: 'business',
+            text: 'Business Numerology',
+            source: start,
+            route: 'BusinessNemerology',
+        },
+        {
+            id: 'financial',
+            text: 'Financial Numerology',
+            source: yearly,
+            route: 'FinancialNumerology',
+        },
+        {
+            id: 'health',
+            text: 'Health Numerology',
+            source: health,
+            route: 'HealthNumerologyInput',
+        },
+        {
+            id: 'vastu',
+            text: 'Vastu',
+            source: prediction,
+            route: 'Vastu',
+        },
+    ];
+
+    const closeModal = () => {
+        setShowSubscriptionModal(false);
+        //setPendingRoute(null);
+    };
+    // const openModal = () => {
+    //     setShowSubscriptionModal(true);
+    //     //setPendingRoute(null);
+    // };
+
+    const handleServiceClick = (service) => {
+        if (!isSubscribed) {
+        setShowSubscriptionModal(true);
+        return;
+        }
+        navigation.navigate(service.route);
+    };
+    const handleSubscribeNow = () => {
+        setShowSubscriptionModal(false);
+        navigation.navigate('PricingPage');
+    };
+
+    // Display only 6 services initially or all services when showAll is true
+    const displayedServices = showAll ? SERVICES : SERVICES.slice(0, 9);
     return (
         <SafeAreaProvider>
             <SafeAreaView
@@ -44,43 +151,25 @@ const Services = ({ navigation }) => {
                     style={{ flex: 1 }}
                 >
                     <ScrollView contentContainerStyle={styles.scrollContainer}>
-                        {/* <View style={{ padding: moderateScale(15) }}>
-                            <View style={styles.numberContainer1}>
-                                <Text
-                                    style={{
-                                        fontSize: fs.sm,
-                                        fontWeight: 600,
-                                        color: Colors.primary,
-                                    }}
-                                >
-                                    Your Date of Birth: {dayjs(userData?.userDetails.dob).format("DD-MM-YYYY")}
-                                </Text>
-                                <View style={styles.numberContainer}>
-                                    <Number
-                                        num={userData?.userDetails.psychicNumber}
-                                        text={`Psychic \n Number`}
-                                    />
-                                    <Number
-                                        num={userData?.userDetails.destinyNumber}
-                                        text={`Destiny \n Number`}
-                                    />
-                                    <Number
-                                        num={userData?.userDetails.nameNumber}
-                                        text={`Name \n Number`}
-                                    />
-                                </View>
-                            </View>
-                        </View> */}
-
-                        <View
-                            style={{
-                                padding: moderateScale(15),
-                                borderRadius: moderateScale(15),
-                            }}
-                        >
+                        <View style={{padding: moderateScale(15),borderRadius: moderateScale(15),}}>
                             <View style={styles.insightsContainer}>
+                                <>
+                                {/* <TouchableOpacity onPress={openModal}> */}
                                 <H2 text="Premium Services" />
-                                <View style={styles.insightsGrid}>
+                                {/* </TouchableOpacity> */}
+                               <View style={styles.insightsGrid}>
+                                    {displayedServices.map(service => (
+                                        <ScreenButton
+                                        key={service.id}
+                                        onPress={() => handleServiceClick(service)}
+                                        //onPress={() => navigation.navigate(item.route)}
+                                        source={service.source}
+                                        text={service.text}
+                                        />
+                                    ))}
+                                </View>
+
+                                {/* <View style={styles.insightsGrid}>
                                     <ScreenButton
                                         onPress={() => navigation.navigate('ChildNumerology')}
                                         source={child}
@@ -91,16 +180,6 @@ const Services = ({ navigation }) => {
                                         source={relationship}
                                         text={`Lucky name`}
                                     />
-                                    {/* <ScreenButton
-                                        onPress={() => navigation.navigate('NameCorrection')}
-                                        source={dates}
-                                        text={`Name Correction`}
-                                    />
-                                    <ScreenButton
-                                        onPress={() => navigation.navigate('CareerGyidance')}
-                                        source={losu1}
-                                        text={`Career Guidance`}
-                                    /> */}
                                      <ScreenButton
                                         onPress={() => navigation.navigate('NameCorrectionInput')}
                                         source={dates}
@@ -151,11 +230,51 @@ const Services = ({ navigation }) => {
                                         source={prediction}
                                         text={`Vastu`}
                                     />
-                                </View>
+                                </View> */}
+                                </>
                             </View>
                         </View>
                     </ScrollView>
                 </KeyboardAvoidingView>
+
+                 {/* PREMIUM MODAL */}
+                <Modal visible={showSubscriptionModal} transparent animationType="fade" onRequestClose={closeModal}>
+                    <View style={styles.modalOverlay}>
+                        <View style={styles.modalContainer}>
+                            <TouchableOpacity style={styles.closeBtn} onPress={closeModal}>
+                                 <Icon color="#666" name="close-circle" size={ms(24)} type="Ionicons"/>
+                            </TouchableOpacity>
+
+                            <View style={styles.lockCircle}>
+                                <Icon color={Colors.primary} name="lock-closed" size={ms(24)} type="Ionicons"/>
+                            </View>
+
+                            <Text style={styles.modalTitle}>Premium Feature</Text>
+
+                            <Text style={styles.modalDesc}>
+                                This service is available for premium subscribers only. Subscribe now to unlock all numerology services and get personalized insights.
+                            </Text>
+
+                            <View style={styles.benefitsBox}>
+                                <Text style={styles.benefitsTitle}>Premium Benefits:</Text>
+                                <Text style={styles.benefitItem}>✓ Access to all numerology services</Text>
+                                <Text style={styles.benefitItem}>✓ Unlimited calculations</Text>
+                                <Text style={styles.benefitItem}>✓ Personalized insights</Text>
+                                <Text style={styles.benefitItem}>✓ Priority support</Text>
+                            </View>
+
+                            <View style={styles.modalButtons}>
+                                <TouchableOpacity style={styles.laterBtn} onPress={closeModal}>
+                                    <Text style={styles.laterText}>Maybe Later</Text>
+                                </TouchableOpacity>
+
+                                <TouchableOpacity style={styles.subscribeBtn} onPress={handleSubscribeNow}>
+                                    <Text style={styles.subscribeText}>Subscribe Now</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+                    </View>
+                </Modal>
             </SafeAreaView>
         </SafeAreaProvider>
     )
@@ -198,4 +317,104 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         flexWrap: 'wrap',
     },
+
+    modalOverlay: {
+        flex: 1,
+        backgroundColor: 'rgba(0,0,0,0.5)',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 20,
+    },
+    modalContainer: {
+        width: '100%',
+        backgroundColor: 'white',
+        borderRadius: 16,
+        padding: 20,
+    },
+    closeBtn: {
+        position: 'absolute',
+        top: 12,
+        right: 12,
+        zIndex: 10,
+    },
+    lockCircle: {
+        height: 70,
+        width: 70,
+        borderRadius: 35,
+        backgroundColor: '#EDE9FE',
+        justifyContent: 'center',
+        alignItems: 'center',
+        alignSelf: 'center',
+        marginBottom: 10,
+    },
+    modalTitle: {
+        fontSize: 20,
+        fontWeight: '700',
+        textAlign: 'center',
+        marginBottom: 8,
+    },
+    modalDesc: {
+        textAlign: 'center',
+        color:Colors.text,
+        marginBottom: 15,
+        fontWeight:'500'
+    },
+    benefitsBox: {
+        backgroundColor: '#F5F5F5',
+        borderRadius: 10,
+        padding: 12,
+        marginBottom: 15,
+    },
+    benefitsTitle: {
+        fontWeight: '700',
+        marginBottom: 5,
+    },
+    benefitItem: {
+        fontSize: 14,
+        color: Colors.text,
+        marginVertical: 1,
+        fontWeight:'500'
+    },
+    modalButtons: {
+        flexDirection: 'row',
+        gap: 10,
+    },
+    laterBtn: {
+        flex: 1,
+        borderWidth: 1,
+        borderColor: '#ccc',
+        paddingVertical: 12,
+        borderRadius: 8,
+        alignItems: 'center',
+    },
+    laterText: {
+        color: '#444',
+        fontWeight: '600',
+    },
+    subscribeBtn: {
+        flex: 1,
+        backgroundColor: Colors.primary,
+        paddingVertical: 12,
+        borderRadius: 8,
+        alignItems: 'center',
+    },
+    subscribeText: {
+        color: 'white',
+        fontWeight: '700',
+    },
+    proBadge: {
+    position: 'absolute',
+    top: 4,
+    right: 0,
+    backgroundColor: Colors.primary,
+    paddingHorizontal: 4,
+    paddingVertical: 2,
+    borderRadius: 10,
+},
+proText: {
+    color: '#fff',
+    fontSize: 10,
+    fontWeight: '700',
+},
+
 })

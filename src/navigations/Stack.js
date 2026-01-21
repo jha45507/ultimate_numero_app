@@ -107,6 +107,10 @@ import SplashScreen from '../screens/splash/Splash';
 import CareerGuidanceInput from '../screens/premium/careerGuidance/Input';
 import LuckyNameInput from '../screens/premium/luckyName/Input';
 import LuckyNameResult from '../screens/premium/luckyName/Result';
+import PricingPage from '../screens/pricing/pricingPage';
+import SubscriptionStatus from '../screens/paymentStatus/subscriptionPaymentStatus';
+import SubscriptionStatusScreen from '../screens/settings/subscriptionStatusScreen';
+import AccountSetting from '../screens/settings/accountSetting';
 //import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
 
@@ -738,13 +742,38 @@ const Stack = () => {
             />
           {/* Name Correction Numerology Result */}
              <StackNavigation.Screen
+              options={{ title: 'Pricing Page' }}
+              name="PricingPage"
+              component={PricingPage}
+            />
+          </>
+
+           <StackNavigation.Screen
               options={{ title: 'Name Compatibility Results' }}
               name="LuckyNameResult"
               component={LuckyNameResult}
             />
-          </>
 
+            <StackNavigation.Screen
+              options={{ title: 'Subscription' }}
+              name="SubscriptionStatusScreen"
+              component={SubscriptionStatusScreen}
+            />
 
+             <StackNavigation.Screen
+              options={{ title: 'Account Setting' }}
+              name="AccountSetting"
+              component={AccountSetting}
+            />
+
+            <StackNavigation.Screen
+              name="SubscriptionStatus"
+              component={SubscriptionStatus}
+              options={{
+                title: 'Subscription Status',
+                headerBackVisible: false,
+              }}
+            />
         </>
       ) : (
         <>

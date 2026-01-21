@@ -63,8 +63,8 @@ const VALIDATION_PATTERNS = {
 
 const ProfileScreen = ({ navigation, route }) => {
     const dispatch = useDispatch();
-    const user = useSelector(selectUser);
-
+    //const user = useSelector(selectUser);
+    const user = useSelector((state) => state.user.user);
     const [editMode, setEditMode] = useState(false);
     const [loading, setLoading] = useState(false);
     const [verifyEmail, setVerifyEmail] = useState(false);

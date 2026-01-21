@@ -73,7 +73,7 @@ const ContentModal = ({ isOpen, onClose, numeroData, frequency, number }) => {
                     {/* Number Significance */}
                     <CommonBox heading={"Number Significance"} containerStyle={{marginTop:ms(0)}}>
                             {contents?.map((text, index) => (
-                                <Para style={{marginVertical:ms(5),fontSize:ms(14),textAlign:'justify'}} key={index} text={text} />
+                                <Para style={{marginVertical:ms(5),}} key={index} text={text} />
                             ))}
                     </CommonBox>
 
@@ -87,7 +87,7 @@ const ContentModal = ({ isOpen, onClose, numeroData, frequency, number }) => {
                                 {numeroData.remedies.map((remedy, index) => (
                                     <View key={index} style={{flexDirection: 'row',justifyContent:'center',paddingHorizontal:ms(0)}}>
                                         <Icon type="Entypo" name="dot-single" size={30} color={Colors.textRed700} />
-                                        <Para style={{marginVertical:ms(5),fontSize:ms(14),width:'95%'}} key={index} text={remedy} />
+                                        <Para style={{marginVertical:ms(5),width:'95%'}} key={index} text={remedy} />
                                     </View>
                                 ))}
                         </CommonBox>
@@ -104,7 +104,7 @@ const ContentModal = ({ isOpen, onClose, numeroData, frequency, number }) => {
                             </View>
                             <View style={{ marginTop: moderateScale(15) }}>
                                 {repeatingContents?.map((text, index) => (
-                                    <Para style={{marginVertical:ms(5),fontSize:ms(14),textAlign:'justify'}} key={index} text={text} />
+                                    <Para style={{marginVertical:ms(5)}} key={index} text={text} />
                                 ))}
                             </View>
                         </CommonBox>

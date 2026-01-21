@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const initialState = {
   user: null,
   isAuthenticated: false,
+  //token: AsyncStorage.getItem('token') || null,
   token: null, //Extract token from localStorage
   loading: false,
   error: null,
@@ -15,6 +16,7 @@ export const userSlice = createSlice({
   reducers: {
     setUser: (state, action) => {
       state.user = action.payload;
+      //console.log('payload-data',action.payload);
       state.isAuthenticated = !!action.payload;
     },
     setToken: (state, action) => {

@@ -513,6 +513,7 @@ export default function Login({ navigation }) {
                 placeholder="Enter Your Real Date Of Birth"
                 type="dob"
                 label="Date Of Birth"
+                //value={formData.dob}
                 value={formData.dob ? dayjs(formData.dob.apiDate || formData.dob).format("DD-MM-YYYY") : ''}
                 onChangeNumber={(value) => handleFieldChange('dob', value)}
                 importent={true}

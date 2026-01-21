@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React, { useContext, useState } from 'react'
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import ProfileScreen from '../screens/profile/Profile';
 import Contact from '../screens/profile/Contact';
@@ -8,62 +8,75 @@ import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Colors } from '../common/color';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Icon from '../common/icons';
 import LinearGradient from 'react-native-linear-gradient';
 import { ms, verticalScale } from 'react-native-size-matters';
 import { AuthContext } from '../functions/AuthContext';
 import { fs } from '../common/fontSize';
 import HomeScreen from '../screens/HomeScreen';
-import GradientButton from '../common/gradientBtn';
+import DrawerRow from '../common/drawerRow';
+import { useSelector } from 'react-redux';
+import { selectUser } from '../store/userSlice';
+import { H2, Para } from '../common/TestTag';
 
 // Custom header with back arrow
-const getScreenOptions = (navigation, route) => ({
-    headerTitleStyle: {
-        fontSize: fs.l,
-        color: 'black',
-        marginLeft: ms(20)
-    },
-    headerStyle: {
-        backgroundColor: "ghostwhite",
-        height: ms(95)
-    },
-    headerTintColor: Colors.white,
-    // Hide the default drawer toggle (hamburger menu)
-    headerLeft: () => (
-        <TouchableOpacity
-            onPress={() => navigation.goBack()}
-            style={{
-                marginLeft: ms(15),
-                padding: ms(5),
-            }}
-        >
-            <Icon
-                name="arrow-back"
-                type="Ionicons"
-                size={ms(24)}
-                color='black'
-            />
-        </TouchableOpacity>
-    ),
-});
+// const getScreenOptions = (navigation, route) => ({
+//     headerTitleStyle: {
+//         fontSize: fs.l,
+//         color: 'black',
+//         marginLeft: ms(20)
+//     },
+//     headerStyle: {
+//         backgroundColor: "ghostwhite",
+//         height: ms(95)
+//     },
+//     headerTintColor: Colors.white,
+//     // Hide the default drawer toggle (hamburger menu)
+//     headerLeft: () => (
+//         <TouchableOpacity
+//             onPress={() => navigation.goBack()}
+//             style={{
+//                 marginLeft: ms(15),
+//                 padding: ms(5),
+//             }}
+//         >
+//             <Icon
+//                 name="arrow-back"
+//                 type="Ionicons"
+//                 size={ms(24)}
+//                 color='black'
+//             />
+//         </TouchableOpacity>
+//     ),
+// });
 
 const DrawerNavigation = createDrawerNavigator();
 
-const DrawerButton = ({ title, onPress, type, name }) => {
-    return (
-        <>
-            <TouchableOpacity onPress={onPress} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 20, marginTop: 25 }}>
-                <Icon color={Colors.primary} name={name} size={25} type={type} />
-                <Text style={{ marginLeft: 20, fontSize: 16, fontWeight: 600 }}>{title}</Text>
-            </TouchableOpacity>
-            <View style={{ backgroundColor: Colors.background, height: 1, marginTop: 10, marginHorizontal: 20 }}></View>
-        </>
-    )
-}
+// const DrawerButton = ({ title, onPress, type, name }) => {
+//     return (
+//         <>
+//             <TouchableOpacity onPress={onPress} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 20, marginTop: 25 }}>
+//                 <Icon color={Colors.primary} name={name} size={25} type={type} />
+//                 <Text style={{ marginLeft: 20, fontSize: 16, fontWeight: 600 }}>{title}</Text>
+//             </TouchableOpacity>
+//             <View style={{ backgroundColor: Colors.background, height: 1, marginTop: 10, marginHorizontal: 20 }}></View>
+//         </>
+//     )
+// }
 
-const Drawer = () => {
+const Drawer = ({navigation}) => {
     const { logout } = useContext(AuthContext);
+    const user = useSelector(selectUser);
+    const activeSubscription = user?.activeSubscription;
+    const [openSettings, setOpenSettings] = useState(false);
+    const firstLetter = user?.fullName?.trim()?.charAt(0)?.toUpperCase() || 'N';
+    const capitalize = (text) => {
+    if (!text) return '';
+        return text.charAt(0).toUpperCase() + text.slice(1);
+    };
+
+   
     return (
         <DrawerNavigation.Navigator
             screenOptions={{
@@ -82,20 +95,88 @@ const Drawer = () => {
                     marginLeft: ms(20)
                 },
             }}
-            drawerContent={(props) => (
+            drawerContent={(props) => {
+            const goToTab = (tabName) => {
+                props.navigation.navigate('Tabs', {
+                    screen: tabName,
+                });
+                };
+                return (    
                 <SafeAreaProvider>
-                    <SafeAreaView>
+                    {/* <SafeAreaView>
                         <ScrollView>
                             <LinearGradient colors={[Colors.primary, Colors.secondary]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
                                 <Text style={{ color: "white", fontSize: fs.m, fontWeight: 400, textAlign: 'center', paddingVertical: verticalScale(10) }}>Ultimate Nummerology App</Text>
                             </LinearGradient>
-                            {/* <DrawerButton onPress={() => props.navigation.navigate('ProfileScreen')} title="Profile" name="user" type="FontAwesome6" /> */}
-                            {/* <DrawerButton onPress={() => props.navigation.navigate('Contact')} title="Contact Us" name="contact-page" type="MaterialIcons" /> */}
+                            <DrawerButton onPress={() => props.navigation.navigate('ProfileScreen')} title="Profile" name="user" type="FontAwesome6" />
+                            <DrawerButton onPress={() => props.navigation.navigate('Contact')} title="Contact Us" name="contact-page" type="MaterialIcons" />
                             <GradientButton text="Sign Out" onPress={logout} style={{width:'80%',alignSelf:'center', marginTop:ms(20)}} />
+                            <GradientButton text="Settings" onPress={payNow} style={{width:'80%',alignSelf:'center', }} />
+                        </ScrollView>
+                    </SafeAreaView> */}
+                     <SafeAreaView style={{ flex: 1 }}>
+                        <ScrollView>
+                         <Para text={"JC Numero App"} style={{textAlign:'center',color:Colors.primary,fontWeight:'bold',}} />   
+
+                        {/* Header */}
+                        <LinearGradient
+                            colors={['#7B1FA2', '#9C27B0']}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 0 }}
+                            style={styles.header}
+                        >
+                            <View style={styles.profileRow}>
+                            <View style={styles.avatar}>
+                                <Text style={{ color: '#7B1FA2', fontWeight: 'bold' }}>{capitalize(firstLetter)}</Text>
+                            </View>
+                            <View>
+                                <Text style={styles.name}>{capitalize(user?.fullName) || 'N/A' }</Text>
+                                <Text style={styles.member}>{user?.activeSubscription ? 'Premium Member' : 'Free Member'}</Text>
+                            </View>
+                            </View>
+                        </LinearGradient>
+
+                        {/* Menu Items */}
+                        <DrawerRow title="Home" leftIcon="home-outline" onPress={() => goToTab('HomeScreen')}/>
+                        <DrawerRow title="Services" leftIcon="cog-outline" onPress={() => goToTab('Services')} />
+                        {!activeSubscription && (<DrawerRow title="Pricing" leftIcon="currency-inr" onPress={() => navigation.navigate('PricingPage')} />)}
+                        <DrawerRow title="My Profile" leftIcon="account-outline" onPress={() => goToTab('ProfileScreen')} />
+                        <DrawerRow title="Contact Us" leftIcon="help-circle-outline" />
+                        {/* <DrawerRow title="Company" leftIcon="office-building-outline" />
+                        <DrawerRow title="Chat" leftIcon="chat-outline" />
+                        <DrawerRow title="My Reports" leftIcon="file-document-outline" /> */}
+
+                        {/* Settings Accordion */}
+                        <DrawerRow
+                            title="Settings"
+                            leftIcon="cog"
+                            rightIcon={openSettings ? 'chevron-up' : 'chevron-down'}
+                            onPress={() => setOpenSettings(!openSettings)}
+                        />
+
+                        {openSettings && (
+                            <View style={styles.accordion}>
+                                <DrawerRow leftIcon="youtube-subscription" title="Subscription" onPress={() => navigation.navigate('SubscriptionStatusScreen')} />
+                                <DrawerRow leftIcon="account-outline" title="Account" onPress={() => navigation.navigate('AccountSetting')} />
+                                <DrawerRow leftIconType='MaterialIcons' leftIcon="language" title="Language" />
+                                <DrawerRow leftIconType='MaterialIcons' leftIcon="payment" title="Payment" />
+                            </View>
+                        )}
+
+                        {/* Logout */}
+                        <View style={styles.logoutBox}>
+                            <DrawerRow
+                            title="Logout"
+                            leftIcon="logout"
+                            onPress={logout}
+                            />
+                        </View>
+
                         </ScrollView>
                     </SafeAreaView>
                 </SafeAreaProvider>
-            )}
+                );    
+            }}
         >
             <DrawerNavigation.Screen
                 name="Tabs"
@@ -139,3 +220,38 @@ const Drawer = () => {
 }
 
 export default Drawer
+const styles = StyleSheet.create({
+  header: {
+    paddingVertical: 25,
+    paddingHorizontal: 20,
+  },
+  profileRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 15,
+  },
+  avatar: {
+    height: 50,
+    width: 50,
+    borderRadius: 25,
+    backgroundColor: '#E1BEE7',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  name: {
+    color: '#fff',
+    fontSize: 17,
+    fontWeight: '600',
+  },
+  member: {
+    color: '#F3E5F5',
+    fontSize: 13,
+  },
+  accordion: {
+    backgroundColor: '#FAFAFA',
+    paddingLeft: 20,
+  },
+  logoutBox: {
+    marginTop: 30,
+  },
+});

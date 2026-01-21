@@ -1,13 +1,15 @@
-import React, { useEffect } from 'react';
+import React, { useEffect,useState } from 'react';
 import {
   Image,
   KeyboardAvoidingView,
   StyleSheet,
   Text,
-  // TouchableOpacity,
+  TouchableOpacity,
   View,
   Platform,
   ScrollView,
+  Modal,
+  BackHandler,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '../common/color';
@@ -27,7 +29,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { ScreenButton, Number } from '../common/input';
 import { H2 } from '../common/TestTag';
-import { selectUser } from '../store/userSlice';
+import { selectUser, setUser } from '../store/userSlice';
 // import {
 //   calculateCompletionPercentage,
 //   updateProfileCompletionPercentage,
@@ -41,6 +43,7 @@ import { setNumeroData } from '../store/numeroDataSlice';
 import dayjs from 'dayjs';
 
 const HomeScreen = ({ navigation }) => {
+  const [exitModalVisible, setExitModalVisible] = useState(false);
   const dispatch = useDispatch();
 
   const getUserData = async () => {
@@ -85,9 +88,12 @@ const HomeScreen = ({ navigation }) => {
   const authenticate = async () => {
     try {
       const token = await AsyncStorage.getItem('token');
-      const check = await axios.post(API + 'user/auth', { token });
-      if (check.data.success) {
-        dispatch(setUser(check.data.user));
+      console.log('token-chekkkkkk',token);
+      console.log('APII',API);
+      const {data} = await axios.post(API + 'user/auth', { token });
+      console.log('dataaaaa',data);
+      if (data?.success) {
+        dispatch(setUser(data?.user));
       }
     } catch (error) {
       console.log('Authentication failed:', error.response);
@@ -101,6 +107,31 @@ const HomeScreen = ({ navigation }) => {
   useEffect(() => {
     getUserData();
   }, []);
+
+  useEffect(() => {
+  const backAction = () => {
+    setExitModalVisible(true);
+    return true; // prevent default behavior
+  };
+
+  const backHandler = BackHandler.addEventListener(
+    'hardwareBackPress',
+    backAction
+  );
+
+  return () => backHandler.remove();
+  }, []);
+
+  const handleExitYes = () => {
+    setExitModalVisible(false);
+    BackHandler.exitApp();
+  };
+
+  const handleExitNo = () => {
+    setExitModalVisible(false);
+  };
+
+
 
   return (
     <SafeAreaProvider>
@@ -166,15 +197,15 @@ const HomeScreen = ({ navigation }) => {
                 <View style={styles.numberContainer}>
                   <Number
                     num={userData?.userDetails.psychicNumber}
-                    text={`Psychic \n Number`}
+                    text={`Psychic\nNumber`}
                   />
                   <Number
                     num={userData?.userDetails.destinyNumber}
-                    text={`Destiny \n Number`}
+                    text={`Destiny\nNumber`}
                   />
                   <Number
                     num={userData?.userDetails.nameNumber}
-                    text={`Name \n Number`}
+                    text={`Name\nNumber`}
                   />
                 </View>
               </View>
@@ -254,6 +285,38 @@ const HomeScreen = ({ navigation }) => {
             </View>
           </ScrollView>
         </KeyboardAvoidingView>
+        <Modal
+          transparent
+          animationType="fade"
+          visible={exitModalVisible}
+          onRequestClose={handleExitNo}
+        >
+          <View style={styles.modalOverlay}>
+            <View style={styles.modalBox}>
+              <Text style={styles.modalTitle}>Exit App</Text>
+              <Text style={styles.modalText}>
+                Are you sure you want to exit?
+              </Text>
+
+              <View style={styles.modalButtons}>
+                <TouchableOpacity
+                  style={[styles.modalBtn, { backgroundColor: '#ccc' }]}
+                  onPress={handleExitNo}
+                >
+                  <Text>No</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={[styles.modalBtn, { backgroundColor: Colors.primary }]}
+                  onPress={handleExitYes}
+                >
+                  <Text style={{ color: 'white' }}>Yes</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </Modal>
+
       </SafeAreaView>
     </SafeAreaProvider>
   );
@@ -345,4 +408,42 @@ const styles = StyleSheet.create({
     color: Colors.primary,
     textAlign: 'center',
   },
+
+  modalOverlay: {
+  flex: 1,
+  backgroundColor: 'rgba(0,0,0,0.5)',
+  justifyContent: 'center',
+  alignItems: 'center',
+},
+modalBox: {
+  width: '80%',
+  backgroundColor: 'white',
+  borderRadius: 10,
+  padding: 20,
+  alignItems: 'center',
+},
+modalTitle: {
+  fontSize: 18,
+  fontWeight: '700',
+  marginBottom: 10,
+},
+modalText: {
+  fontSize: 14,
+  color: '#555',
+  marginBottom: 20,
+  textAlign: 'center',
+},
+modalButtons: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  width: '100%',
+},
+modalBtn: {
+  flex: 1,
+  padding: 10,
+  borderRadius: 6,
+  alignItems: 'center',
+  marginHorizontal: 5,
+},
+
 });

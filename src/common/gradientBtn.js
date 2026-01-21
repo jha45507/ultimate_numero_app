@@ -17,7 +17,7 @@ export default function GradientButton({
   end = { x: 1, y: 0 },
   opacity = 1,
   width,
-  fontSize =ms(14),
+  fontSize =ms(12),
   color = '#fff',
   fontWeight = '500',
   style,
@@ -75,6 +75,7 @@ export default function GradientButton({
 const styles = StyleSheet.create({
   auto: {
     alignSelf: 'flex-start',
+    marginBottom:ms(10),
   },
   gradient: {
     borderRadius: 8,
