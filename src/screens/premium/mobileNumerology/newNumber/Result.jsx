@@ -228,8 +228,8 @@ const MobileNewResult = ({ route, navigation }) => {
         text="Back to Options"
         onPress={() => navigation.navigate('MobileNumerology')}
         width={'100%'}
-        fontWeight="bold"
-        fontSize={fs.sl}
+        // fontWeight="bold"
+        // fontSize={fs.sl}
         />
       </View>
 

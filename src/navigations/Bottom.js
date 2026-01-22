@@ -40,9 +40,10 @@ const Bottom = () => {
                             : 'none',
                     height: 60 + insets.bottom,
                     paddingBottom: insets.bottom,
-                    backgroundColor: 'ghostwhite',
-                    // borderTopColor: '#ccc',
-                    // borderTopWidth: 0.5,
+                    //backgroundColor: 'ghostwhite',
+                    backgroundColor:'white',
+                    //borderTopColor: '#ccc',
+                    //borderTopWidth: 0.5,
                 },
                 headerStyle: { height: ms(90) }
             })}

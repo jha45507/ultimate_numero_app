@@ -2,7 +2,7 @@ import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { Number_Input } from '../../common/Number_Input';
 import { Button, Dropdown_List } from '../../common/input';
 import { View, ActivityIndicator, ScrollView, KeyboardAvoidingView, StatusBar, Text, TouchableOpacity, Alert, Platform, Modal, Image } from 'react-native';
-import { ms, s, verticalScale } from 'react-native-size-matters';
+import { moderateScale, ms, s, verticalScale } from 'react-native-size-matters';
 import { useSelector, useDispatch } from 'react-redux';
 import { selectUser, setUser } from '../../store/userSlice';
 import axios from 'axios';
@@ -17,7 +17,7 @@ import Icon from '../../common/icons';
 import { setNumeroData } from '../../store/numeroDataSlice';
 import { setNumeroInsights } from '../../store/numeroInsightsSlice';
 import { useFocusEffect } from '@react-navigation/native';
-import { Information } from '../../common/UsingChaldeanSystemDisclaimer';
+import { Information, Warning } from '../../common/UsingChaldeanSystemDisclaimer';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import GradientButton from '../../common/gradientBtn';
 
@@ -414,10 +414,10 @@ const handleLaunchGallery = async () => {
                     {status}
                 </Text>
             )}
+             <Warning containerStyle={{marginTop: moderateScale(0),}} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300} showIcon={false} textColor={Colors.text} title='Note: ' titleColor={Colors.text}  text="Fill all the available details for more accurate numerology insights and predictions." />
+            {/* <Information text="Fill all the available details for more accurate numerology insights and predictions." /> */}
 
-            <Information text="Fill all the available details for more accurate numerology insights and predictions." />
-
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' ,marginTop: moderateScale(10),}}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <TouchableOpacity
                         onPress={openImageModal}
@@ -448,7 +448,6 @@ const handleLaunchGallery = async () => {
                         <View style={{flexDirection:'row',marginTop:ms(5)}}>
                         <GradientButton
                             text="Edit"
-                            fontSize={16}
                             width={85}
                             onPress={() => setEditMode(true)}
                             icon={{ type: 'Entypo', name: 'edit', }}
@@ -458,7 +457,6 @@ const handleLaunchGallery = async () => {
                     <View style={{ flexDirection: 'row', marginTop: ms(5), }}>
                         <GradientButton
                             text="Cancel"
-                            fontSize={16}
                             onPress={() => {
                                 setEditMode(false);
                                 setFieldErrors({});
@@ -468,7 +466,6 @@ const handleLaunchGallery = async () => {
                             />
                             <GradientButton
                             text="Update"
-                            fontSize={16}
                             onPress={saveInfo}
                             icon={{ type: 'MaterialIcons', name: 'save', }}
                             />
@@ -636,11 +633,11 @@ const handleLaunchGallery = async () => {
                 ))}
             </View>
 
-            {editMode && (
+            {/* {editMode && (
                 <View style={{ marginBottom: verticalScale(25) }}>
                     <Button text="Update" onPress={saveInfo} />
                 </View>
-            )}
+            )} */}
 
             <Modal
                 visible={imageModalVisible}
@@ -695,7 +692,7 @@ const Wrap = ({ children, refreshControl }) => {
     return (
         <SafeAreaProvider>
             <SafeAreaView
-                style={Styles.safeArea}
+                style={[Styles.safeArea,{backgroundColor:Colors.white}]}
                 edges={['left', 'right']}
             >
                 <StatusBar

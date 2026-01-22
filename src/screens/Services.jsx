@@ -155,7 +155,15 @@ const Services = ({ navigation }) => {
                             <View style={styles.insightsContainer}>
                                 <>
                                 {/* <TouchableOpacity onPress={openModal}> */}
-                                <H2 text="Premium Services" />
+                                {/* <H2 text="Premium Services" /> */}
+                                <View style={styles.headerRow}>
+                                    <H2 text="Premium Services" />
+                                    {!isSubscribed && (
+                                        <View style={styles.proBadge}>
+                                            <Text style={styles.proText}>PRO</Text>
+                                        </View>
+                                    )}
+                                </View>
                                 {/* </TouchableOpacity> */}
                                <View style={styles.insightsGrid}>
                                     {displayedServices.map(service => (
@@ -402,19 +410,30 @@ const styles = StyleSheet.create({
         color: 'white',
         fontWeight: '700',
     },
+    headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+    },
+
     proBadge: {
-    position: 'absolute',
-    top: 4,
-    right: 0,
-    backgroundColor: Colors.primary,
-    paddingHorizontal: 4,
-    paddingVertical: 2,
-    borderRadius: 10,
-},
-proText: {
-    color: '#fff',
-    fontSize: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 50,
+    backgroundColor: Colors.textPurple900,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3,
+    elevation: 4,
+    },
+
+    proText: {
+    color:Colors.white,
+    fontSize: 12,
     fontWeight: '700',
-},
+    letterSpacing: 1,
+    },
 
 })

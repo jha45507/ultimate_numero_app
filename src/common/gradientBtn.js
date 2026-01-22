@@ -17,9 +17,9 @@ export default function GradientButton({
   end = { x: 1, y: 0 },
   opacity = 1,
   width,
-  fontSize =ms(12),
+  fontSize =ms(14),
   color = '#fff',
-  fontWeight = '500',
+  fontWeight = '600',
   style,
 }) {
   const textOpacity = disabled ? 0.5 : opacity;

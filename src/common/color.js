@@ -58,6 +58,7 @@ export const Colors = {
 
   textYellow400: '#facc15',
   textYellow500: '#eab308',
+  textPurple900:'#581c87',
 
   labelColor: '#333',
 };

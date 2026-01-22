@@ -67,7 +67,7 @@ export const Style = StyleSheet.create({
   },
   buttonText: {
     color: 'white',
-    fontSize: ms(16),
+    fontSize: ms(14),
     fontWeight: '600',
     letterSpacing: 0.5,
   },

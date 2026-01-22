@@ -10,12 +10,8 @@ import {
   //ScrollView,
 } from 'react-native';
 import { useSelector } from 'react-redux';
-//import { useNavigation } from '@react-navigation/native';
-
 import PricingCard from './pricingCard';
 import { API,VITE_RAZORPAY_KEY_ID } from '@env';
-//import { authApi } from '../../utils/api';
-// import { API } from '@env';
 import { createOrderAndMakePayment } from '../../functions/Payment';
 import { H2, Para } from '../../common/TestTag';
 import axios from 'axios';
@@ -110,7 +106,7 @@ useEffect(() => {
           'Subscription Active',
           'You already have an active subscription.'
         );
-        navigation.navigate('SubscriptionStatus');
+        //navigation.navigate('SubscriptionStatus');
         return;
       }
 
@@ -191,7 +187,7 @@ return (
           Contact our support team for more information.
         </Text>
 
-        <TouchableOpacity style={styles.contactBtn}>
+        <TouchableOpacity activeOpacity={0.8} style={styles.contactBtn} onPress={()=> navigation.navigate("ContactUs")}>
           <Text style={styles.contactText}>Contact Us</Text>
         </TouchableOpacity>
       </View>

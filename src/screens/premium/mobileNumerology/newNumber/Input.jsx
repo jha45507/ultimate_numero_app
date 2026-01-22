@@ -196,7 +196,7 @@ const MobileInput1 = ({ navigation }) => {
               text="Analyze Numbers"
               onPress={getData} 
               width={'100%'}
-              fontWeight="bold"
+              //fontWeight="bold"
             />
       {/* <Button text="Analyze Numbers" onPress={getData} /> */}
     </Wrapper>

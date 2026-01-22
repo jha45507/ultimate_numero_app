@@ -41,6 +41,7 @@ import { fs } from '../common/fontSize';
 import { setNumeroInsights } from '../store/numeroInsightsSlice';
 import { setNumeroData } from '../store/numeroDataSlice';
 import dayjs from 'dayjs';
+import ConfirmModal from '../common/confirmModal';
 
 const HomeScreen = ({ navigation }) => {
   const [exitModalVisible, setExitModalVisible] = useState(false);
@@ -285,7 +286,17 @@ const HomeScreen = ({ navigation }) => {
             </View>
           </ScrollView>
         </KeyboardAvoidingView>
-        <Modal
+        <ConfirmModal
+            visible={exitModalVisible}
+            title="Exit App"
+            subtitle="Are you sure you want to exit?"
+            onNo={() => setExitModalVisible(false)}
+            onYes={() => {
+                setExitModalVisible(false);
+                handleExitYes();
+            }}
+        />
+        {/* <Modal
           transparent
           animationType="fade"
           visible={exitModalVisible}
@@ -315,7 +326,7 @@ const HomeScreen = ({ navigation }) => {
               </View>
             </View>
           </View>
-        </Modal>
+        </Modal> */}
 
       </SafeAreaView>
     </SafeAreaProvider>

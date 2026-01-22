@@ -18,7 +18,7 @@ export const Styles = StyleSheet.create({
     marginVertical: verticalScale(8),
   },
   label: {
-    fontSize: fs.m,
+    fontSize: fs.sm,
     color: '#333',
     fontWeight: '600',
     marginBottom: verticalScale(5),
@@ -48,7 +48,7 @@ export const Styles = StyleSheet.create({
     color: '#333',
     paddingHorizontal: ms(10),
     borderRadius: moderateScale(8),
-    height: ms(45),
+    height: ms(40),
     backgroundColor: '#fff',
     elevation: 1,
     shadowColor: '#000',
@@ -180,7 +180,7 @@ export const Styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: 'ghostwhite',
-    // backgroundColor: 'white',
+    //backgroundColor: 'white',
     // backgroundColor: Colors.background || '#f8f9fa',
   },
   keyboardView: {

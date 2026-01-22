@@ -30,7 +30,7 @@ export const Dropdown_List = ({
 
   // Custom arrow icon with margin from right side
   const renderArrowIcon = () => (
-    <View style={{ marginRight: ms(10) }}>
+    <View style={{ marginRight: ms(0) }}>
       <Icon
         color={disabled ? Colors.gray || "#999" : "black"}
         name="down"
@@ -102,10 +102,10 @@ export const Dropdown_List = ({
           borderColor: '#ddd',
         }]}
         dropdownTextStyles={{
-          fontSize: fs.sl,
+          fontSize: fs.sm,
         }}
         inputStyles={{
-          fontSize: fs.sl,
+          fontSize: fs.sm,
           flex: 1,
         }}
         arrowicon={renderArrowIcon()}

@@ -111,6 +111,11 @@ import PricingPage from '../screens/pricing/pricingPage';
 import SubscriptionStatus from '../screens/paymentStatus/subscriptionPaymentStatus';
 import SubscriptionStatusScreen from '../screens/settings/subscriptionStatusScreen';
 import AccountSetting from '../screens/settings/accountSetting';
+import ContactUs from '../screens/settings/contactUs';
+import { TouchableOpacity } from 'react-native';
+import Icon from '../common/icons';
+import { Colors } from '../common/color';
+import { ms } from 'react-native-size-matters';
 //import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
 
@@ -122,11 +127,31 @@ const Stack = () => {
   const initialRoute = isLoggedIn && isLoggedInWithUser ? 'Drawer' : 'SplashScreen';
 
   return (
+    // <StackNavigation.Navigator
+    //   initialRouteName={initialRoute}
+    //   screenOptions={{
+    //     headerTitleStyle: { fontSize: fs.sl }, // custom font size
+    //   }}
+    // >
     <StackNavigation.Navigator
       initialRouteName={initialRoute}
-      screenOptions={{
-        headerTitleStyle: { fontSize: fs.sl }, // custom font size
-      }}
+      screenOptions={({ navigation }) => ({
+        headerStyle: {
+          backgroundColor: Colors.white,
+          elevation: 5, // Android shadow (3D)
+          shadowColor: '#000', // iOS shadow
+          shadowOffset: { width: 0, height: 3 },
+          shadowOpacity: 0.15,
+          shadowRadius: 6,
+          borderBottomWidth: 0,
+        },
+        headerTitleStyle: {fontSize: ms(14),color:Colors.textPurple900,fontWeight:'500'},
+        headerTitleAlign: 'left',
+        headerBackTitleVisible: true,
+        // headerLeft: () => (
+        //     <Icon type="Feather" name="arrow-left" size={30} color={Colors.labelColor} style={{marginRight:10}} />
+        // ),
+      })}
     >
       {isLoggedIn && isLoggedInWithUser ? (
         <>
@@ -151,7 +176,7 @@ const Stack = () => {
 
             <StackNavigation.Screen
               options={{ title: 'Yearly Prediction' }}
-              name="YearlyPrediction"
+              name="YearlyPrediction"x
               component={YearlyPrediction}
             />
 
@@ -764,6 +789,12 @@ const Stack = () => {
               options={{ title: 'Account Setting' }}
               name="AccountSetting"
               component={AccountSetting}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: 'Contact Us' }}
+              name="ContactUs"
+              component={ContactUs}
             />
 
             <StackNavigation.Screen

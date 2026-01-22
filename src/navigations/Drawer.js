@@ -19,6 +19,7 @@ import DrawerRow from '../common/drawerRow';
 import { useSelector } from 'react-redux';
 import { selectUser } from '../store/userSlice';
 import { H2, Para } from '../common/TestTag';
+import ConfirmModal from '../common/confirmModal';
 
 // Custom header with back arrow
 // const getScreenOptions = (navigation, route) => ({
@@ -65,36 +66,55 @@ const DrawerNavigation = createDrawerNavigator();
 //     )
 // }
 
+
 const Drawer = ({navigation}) => {
     const { logout } = useContext(AuthContext);
     const user = useSelector(selectUser);
     const activeSubscription = user?.activeSubscription;
     const [openSettings, setOpenSettings] = useState(false);
     const firstLetter = user?.fullName?.trim()?.charAt(0)?.toUpperCase() || 'N';
+    const [showLogoutModal, setShowLogoutModal] = useState(false);
+
     const capitalize = (text) => {
     if (!text) return '';
         return text.charAt(0).toUpperCase() + text.slice(1);
     };
-
    
     return (
+        <>
         <DrawerNavigation.Navigator
-            screenOptions={{
-                headerStyle: {
-                    backgroundColor: 'ghostwhite',
-                    shadowOpacity: 0,
-                    elevation: 2,
-                    height: ms(90)
-                },
-                drawerStyle: {
-                    width: '75%'
-                },
-                headerTitleStyle: {
-                    fontSize: fs.sl,
-                    color: 'black',
-                    marginLeft: ms(20)
-                },
-            }}
+            // screenOptions={{
+            //     headerStyle: {
+            //         backgroundColor: 'ghostwhite',
+            //         shadowOpacity: 0,
+            //         elevation: 2,
+            //         height: ms(90)
+            //     },
+            //     drawerStyle: {
+            //         width: '75%'
+            //     },
+            //     headerTitleStyle: {
+            //         fontSize: fs.sl,
+            //         color: 'black',
+            //         marginLeft: ms(20)
+            //     },
+            // }}
+            screenOptions={() => ({
+                    headerStyle: {
+                      backgroundColor: Colors.white,
+                      elevation: 5, // Android shadow (3D)
+                      shadowColor: '#000', // iOS shadow
+                      shadowOffset: { width: 0, height: 3 },
+                      shadowOpacity: 0.15,
+                      shadowRadius: 6,
+                      borderBottomWidth: 0,
+                    },
+                    headerTitleStyle: {fontSize: ms(16),color:Colors.textPurple900,fontWeight:'700'},
+                    headerTitleAlign: 'left',
+                    drawerStyle:{
+                        width:'75%'
+                    }
+                  })}
             drawerContent={(props) => {
             const goToTab = (tabName) => {
                 props.navigation.navigate('Tabs', {
@@ -116,7 +136,7 @@ const Drawer = ({navigation}) => {
                     </SafeAreaView> */}
                      <SafeAreaView style={{ flex: 1 }}>
                         <ScrollView>
-                         <Para text={"JC Numero App"} style={{textAlign:'center',color:Colors.primary,fontWeight:'bold',}} />   
+                         <Para text={"JC Numero App"} style={{textAlign:'center',color:Colors.textPurple900,fontWeight:'bold',}} />   
 
                         {/* Header */}
                         <LinearGradient
@@ -141,7 +161,7 @@ const Drawer = ({navigation}) => {
                         <DrawerRow title="Services" leftIcon="cog-outline" onPress={() => goToTab('Services')} />
                         {!activeSubscription && (<DrawerRow title="Pricing" leftIcon="currency-inr" onPress={() => navigation.navigate('PricingPage')} />)}
                         <DrawerRow title="My Profile" leftIcon="account-outline" onPress={() => goToTab('ProfileScreen')} />
-                        <DrawerRow title="Contact Us" leftIcon="help-circle-outline" />
+                        <DrawerRow title="Contact Us" leftIcon="help-circle-outline"  onPress={() => navigation.navigate('ContactUs')}/>
                         {/* <DrawerRow title="Company" leftIcon="office-building-outline" />
                         <DrawerRow title="Chat" leftIcon="chat-outline" />
                         <DrawerRow title="My Reports" leftIcon="file-document-outline" /> */}
@@ -158,8 +178,8 @@ const Drawer = ({navigation}) => {
                             <View style={styles.accordion}>
                                 <DrawerRow leftIcon="youtube-subscription" title="Subscription" onPress={() => navigation.navigate('SubscriptionStatusScreen')} />
                                 <DrawerRow leftIcon="account-outline" title="Account" onPress={() => navigation.navigate('AccountSetting')} />
-                                <DrawerRow leftIconType='MaterialIcons' leftIcon="language" title="Language" />
-                                <DrawerRow leftIconType='MaterialIcons' leftIcon="payment" title="Payment" />
+                                {/* <DrawerRow leftIconType='MaterialIcons' leftIcon="language" title="Language" />
+                                <DrawerRow leftIconType='MaterialIcons' leftIcon="payment" title="Payment" /> */}
                             </View>
                         )}
 
@@ -168,7 +188,7 @@ const Drawer = ({navigation}) => {
                             <DrawerRow
                             title="Logout"
                             leftIcon="logout"
-                            onPress={logout}
+                            onPress={() => setShowLogoutModal(true)}
                             />
                         </View>
 
@@ -186,7 +206,7 @@ const Drawer = ({navigation}) => {
                     let title;
                     switch (routeName) {
                         case 'HomeScreen':
-                            title = 'Home';
+                            title = 'JC Numero App';
                             break;
                         case 'ProfileScreen':
                             title = 'Profile';
@@ -216,7 +236,19 @@ const Drawer = ({navigation}) => {
                 })}
             /> */}
         </DrawerNavigation.Navigator>
+        <ConfirmModal
+            visible={showLogoutModal}
+            title="Logout"
+            subtitle="Are you sure you want to logout?"
+            onNo={() => setShowLogoutModal(false)}
+            onYes={() => {
+                setShowLogoutModal(false);
+                logout();
+            }}
+        />
+        </>
     )
+    
 }
 
 export default Drawer

@@ -181,8 +181,8 @@ const BankAccountResult = ({ route, navigation }) => {
         text="Back to Financial options"
         onPress={() => navigation.navigate('FinancialNumerology')}
         width={'100%'}
-        fontWeight="bold"
-        fontSize={fs.sl}
+        // fontWeight="bold"
+        // fontSize={fs.sl}
       />
     </Wrapper>
   );

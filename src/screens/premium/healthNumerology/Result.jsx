@@ -108,8 +108,8 @@ const HealthNumerologyResult = ({ route, navigation }) => {
         text="Explore More Insights"
         onPress={() => navigation.navigate('HomeScreen')}
         width={'100%'}
-        fontWeight="bold"
-        fontSize={fs.sl}
+        //fontWeight="bold"
+        //fontSize={fs.sl}
       />
       {/* Medical Disclaimer */}
       <Warning

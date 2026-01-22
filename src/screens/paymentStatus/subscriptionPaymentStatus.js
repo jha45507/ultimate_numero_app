@@ -224,7 +224,7 @@ const goToHome = () => {
             ):(
                 <>
                 <GradientButton style={{width:'100%'}} text={"🔄 Retry Payment"} onPress={() => navigation.navigate("PricingPage")}/>
-                <GradientButton style={{width:'100%'}} text={"Contact Support"} onPress={handleAccessDashboard}/>
+                <GradientButton style={{width:'100%'}} text={"Contact Support"} onPress={()=> navigation.navigate("ContactUs")}/>
                 <GradientButton style={{width:'100%'}} text={"Back to Pricing"} onPress={() => navigation.navigate("PricingPage")}/>
                 </>
             )}
