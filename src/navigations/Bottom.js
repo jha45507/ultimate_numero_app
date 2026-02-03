@@ -9,6 +9,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ms } from 'react-native-size-matters';
 import { fs } from '../common/fontSize';
 import ProfileScreen from '../screens/profile/Profile';
+import NumerologyReports from '../screens/reportsSection/numerology_reports';
+import CoursePage from '../screens/courseSection/coursePage';
 
 const Iconstyle = (type, name, lebal) => {
     return {
@@ -34,7 +36,8 @@ const Bottom = () => {
                     display:
                         route.name === 'HomeScreen' ||
                             route.name === 'Services' ||
-                            // route.name === 'Learn' ||
+                            route.name === 'NumerologyReports' ||
+                            route.name === 'CoursePage' ||
                             route.name === 'ProfileScreen'
                             ? 'flex'
                             : 'none',
@@ -66,17 +69,17 @@ const Bottom = () => {
                 options={Iconstyle('FontAwesome6', 'book-open-reader', 'Learn')}
             /> */}
 
-            {/* <Tab.Screen
-                name="Report"
-                component={Learn}
-                options={Iconstyle('FontAwesome6', 'book-open-reader', 'Report')}
-            /> */}
+            <Tab.Screen
+                name="NumerologyReports"
+                component={NumerologyReports}
+                options={Iconstyle('MaterialCommunityIcons', 'book-open-page-variant', 'Reports')}
+            />
 
-            {/* <Tab.Screen
-                name="Pricing"
-                component={Learn}
-                options={Iconstyle('FontAwesome6', 'book-open-reader', 'Pricing')}
-            /> */}
+            <Tab.Screen
+                name="CoursePage"
+                component={CoursePage}
+                options={Iconstyle('Ionicons', 'bag-handle', 'Course')}
+            />
 
             <Tab.Screen
                 name="ProfileScreen"

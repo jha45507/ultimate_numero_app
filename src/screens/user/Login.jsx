@@ -23,6 +23,7 @@ import { Styles } from '../../styles/styles';
 import { fs } from '../../common/fontSize';
 import { Number_Input } from '../../common/Number_Input';
 import dayjs from 'dayjs';
+import { ms } from 'react-native-size-matters';
 
 const VALIDATION_PATTERNS = {
   fullName: {
@@ -550,6 +551,7 @@ export default function Login({ navigation }) {
           text="SEND OTP"
           disabled={isSendOtpDisabled}
           onPress={handleSendOtp}
+          containerStyle={{marginTop: ms(15),}}
         />
       )}
     </Wrap>

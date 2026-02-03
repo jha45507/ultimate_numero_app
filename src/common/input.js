@@ -138,11 +138,11 @@ export const UserScreenImage1 = ({ source, text }) => {
   );
 };
 
-export const Button = ({ text, onPress, disabled = false }) => {
+export const Button = ({ text, onPress, disabled = false,containerStyle }) => {
   return (
     <TouchableOpacity onPress={onPress} disabled={disabled}>
       <LinearGradient
-        style={Style.button}
+        style={[Style.button, containerStyle]}
         colors={[Colors.primary, Colors.secondary]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}

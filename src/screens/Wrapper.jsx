@@ -6,10 +6,10 @@ import { moderateScale, ms, verticalScale } from 'react-native-size-matters'
 import { bg1 } from '../common/images'
 import { Colors } from '../common/color'
 
-const Wrapper = ({ children, refreshing, onRefresh }) => {
+const Wrapper = ({ children, refreshing, onRefresh,backgroundColor= "ghostwhite" }) => {
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right', 'bottom']}>
+      <SafeAreaView style={[styles.safeArea, { backgroundColor }]} edges={['top', 'left', 'right', 'bottom']}>
         <StatusBar
           translucent={false}
           backgroundColor={Colors.primary || '#000'}
@@ -23,12 +23,29 @@ const Wrapper = ({ children, refreshing, onRefresh }) => {
           keyboardVerticalOffset={verticalScale(-20)}
           style={{ flex: 1 }}
         >
+        {/* <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 80 : 0} // ✅ positive offset only
+        > */}
           <ScrollView
+            refreshControl={
+              onRefresh ? (
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+              ) : null
+            }
+            keyboardShouldPersistTaps="handled"   // ✅ important
+            showsVerticalScrollIndicator={false}
+            //bounces={false}
+            //overScrollMode="never"
+            contentContainerStyle={styles.scrollContainer}
+          >
+          {/* <ScrollView
             refreshControl={
               <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
             }
             contentContainerStyle={styles.scrollContainer}
-          >
+          > */}
             {/* <Image
               source={bg1}
               resizeMode="contain"
@@ -49,11 +66,11 @@ export default Wrapper
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "ghostwhite",
+    // backgroundColor: "ghostwhite",
   },
   scrollContainer: {
     flexGrow: 1,
-    paddingBottom: verticalScale(30),
+    paddingBottom: verticalScale(20),
   },
   innerView: {
     paddingHorizontal: 20,

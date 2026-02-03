@@ -2,6 +2,7 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { API } from '@env'; // from .env file
+import useSWR from "swr";
 
 // Create base axios instance
 const apiClient = axios.create({
@@ -26,27 +27,46 @@ export const api = async (method, url, data = {}, config = {}) => {
 };
 
 // ✅ Auth function (adds token automatically)
-export const authApi = async (method, url, data = {}, config = {}) => {
-  try {
-    const token = await AsyncStorage.getItem('token');
-    if (!token) {
-      throw new Error('No token found in storage');
+// export const authApi = async (method, url, data = {}, config = {}) => {
+//   try {
+//     const token = await AsyncStorage.getItem('token');
+//     if (!token) {
+//       throw new Error('No token found in storage');
+//     }
+
+//     const response = await apiClient({
+//       method,
+//       url,
+//       data,
+//       headers: {
+//         Authorization: `Bearer ${token}`,
+//         ...(config.headers || {}),
+//       },
+//       ...config,
+//     });
+
+//     return response.data;
+//   } catch (error) {
+//     console.log('Auth API Error:', error?.response?.data || error.message);
+//     throw error;
+//   }
+// };
+
+export const authApi = axios.create({
+    baseURL: API,
+});
+
+export const authFetcher = async (url) => {
+    const { data } = await authApi.get(url);
+    return data;
+}
+
+
+export function useAuthApi(url) {
+    const { data, error, isLoading } = useSWR(url, authFetcher)
+    return {
+        data,   
+        isLoading,
+        isError: error
     }
-
-    const response = await apiClient({
-      method,
-      url,
-      data,
-      headers: {
-        Authorization: `Bearer ${token}`,
-        ...(config.headers || {}),
-      },
-      ...config,
-    });
-
-    return response.data;
-  } catch (error) {
-    console.log('Auth API Error:', error?.response?.data || error.message);
-    throw error;
-  }
-};
+}

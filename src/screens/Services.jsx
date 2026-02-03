@@ -150,7 +150,7 @@ const Services = ({ navigation }) => {
                     keyboardVerticalOffset={verticalScale(-20)}
                     style={{ flex: 1 }}
                 >
-                    <ScrollView contentContainerStyle={styles.scrollContainer}>
+                    <ScrollView contentContainerStyle={styles.scrollContainer} bounces={false}>
                         <View style={{padding: moderateScale(15),borderRadius: moderateScale(15),}}>
                             <View style={styles.insightsContainer}>
                                 <>

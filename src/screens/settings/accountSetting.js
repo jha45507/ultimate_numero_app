@@ -11,9 +11,9 @@ import GradientButton from '../../common/gradientBtn'
 const AccountSetting = ({navigation}) => {
     const handleAccessProfile = () => {
         navigation.navigate('Drawer', {
-            screen: 'Bottom',
+            screen: 'Tabs',
             params: {
-            screen: 'Profile',
+            screen: 'ProfileScreen',
             },
         });
         };

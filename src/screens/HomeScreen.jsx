@@ -145,7 +145,7 @@ const HomeScreen = ({ navigation }) => {
           keyboardVerticalOffset={verticalScale(-20)}
           style={{ flex: 1 }}
         >
-          <ScrollView contentContainerStyle={styles.scrollContainer}>
+          <ScrollView contentContainerStyle={styles.scrollContainer} bounces={false}>
             <Image
               source={bg1}
               resizeMode="cover"

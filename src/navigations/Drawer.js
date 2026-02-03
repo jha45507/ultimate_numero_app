@@ -135,7 +135,7 @@ const Drawer = ({navigation}) => {
                         </ScrollView>
                     </SafeAreaView> */}
                      <SafeAreaView style={{ flex: 1 }}>
-                        <ScrollView>
+                        <ScrollView bounces={false}>
                          <Para text={"JC Numero App"} style={{textAlign:'center',color:Colors.textPurple900,fontWeight:'bold',}} />   
 
                         {/* Header */}
@@ -143,7 +143,7 @@ const Drawer = ({navigation}) => {
                             colors={['#7B1FA2', '#9C27B0']}
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 0 }}
-                            style={styles.header}
+                            //style={styles.header}
                         >
                             <View style={styles.profileRow}>
                             <View style={styles.avatar}>
@@ -161,6 +161,7 @@ const Drawer = ({navigation}) => {
                         <DrawerRow title="Services" leftIcon="cog-outline" onPress={() => goToTab('Services')} />
                         {!activeSubscription && (<DrawerRow title="Pricing" leftIcon="currency-inr" onPress={() => navigation.navigate('PricingPage')} />)}
                         <DrawerRow title="My Profile" leftIcon="account-outline" onPress={() => goToTab('ProfileScreen')} />
+                        <DrawerRow title="My Reports" leftIcon="book-open-page-variant"  onPress={() => navigation.navigate('AllUserReports')}/>
                         <DrawerRow title="Contact Us" leftIcon="help-circle-outline"  onPress={() => navigation.navigate('ContactUs')}/>
                         {/* <DrawerRow title="Company" leftIcon="office-building-outline" />
                         <DrawerRow title="Chat" leftIcon="chat-outline" />
@@ -208,6 +209,12 @@ const Drawer = ({navigation}) => {
                         case 'HomeScreen':
                             title = 'JC Numero App';
                             break;
+                        case 'NumerologyReports':
+                            title = 'Numerology Reports';
+                            break;
+                        case 'CoursePage':
+                            title = 'Course';
+                            break;        
                         case 'ProfileScreen':
                             title = 'Profile';
                             break;
@@ -254,13 +261,15 @@ const Drawer = ({navigation}) => {
 export default Drawer
 const styles = StyleSheet.create({
   header: {
-    paddingVertical: 25,
-    paddingHorizontal: 20,
+    // paddingVertical: 25,
+    //paddingHorizontal: 20,
   },
   profileRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 15,
+    paddingHorizontal: 20,
+    paddingVertical: 25,
   },
   avatar: {
     height: 50,

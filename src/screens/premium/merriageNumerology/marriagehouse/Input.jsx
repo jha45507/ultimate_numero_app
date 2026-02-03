@@ -52,7 +52,7 @@ const Input = ({ navigation }) => {
         setError2('');
         setError3('');
 
-        if (!hDob || !hDob.apiDate) return setError("Date of birthis Required");
+        if (!hDob || !hDob.apiDate) return setError("Date of birth is Required");
         if (!wDob || !wDob.apiDate) return setError1("Date of birth is Required");
         if (!house || house.trim() === '') return setError2("House Number is Required");
         if (!selectedOption) return setError3('Housing status is required');

@@ -28,10 +28,11 @@ const ConfirmModal = ({
       <View style={styles.overlay}>
         <View style={styles.container}>
           {/* Header */}
-          <LinearGradient
-            colors={[Colors.primary, Colors.secondary]}
-            style={styles.header}
-          >
+         <LinearGradient 
+                    colors={[Colors.primary, Colors.secondary,]} 
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 0 }}
+                    >
             <Text style={styles.title}>{title}</Text>
           </LinearGradient>
 
@@ -78,6 +79,7 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '600',
     textAlign: 'center',
+    padding:10
   },
   subtitle: {
     padding: 16,

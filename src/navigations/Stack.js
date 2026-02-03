@@ -116,6 +116,10 @@ import { TouchableOpacity } from 'react-native';
 import Icon from '../common/icons';
 import { Colors } from '../common/color';
 import { ms } from 'react-native-size-matters';
+import ReportDetails from '../screens/reportsSection/reportDetails';
+import ReportPaymentStatus from '../screens/paymentStatus/reportPaymentStatus';
+import AllUserReports from '../screens/reportsSection/allUserReports';
+import CourseDetails from '../screens/courseSection/courseDetails';
 //import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
 
@@ -797,11 +801,37 @@ const Stack = () => {
               component={ContactUs}
             />
 
+             <StackNavigation.Screen
+              options={{ title: 'Report Details' }}
+              name="ReportDetails"
+              component={ReportDetails}
+            />
+
+             <StackNavigation.Screen
+              options={{ title: 'My Reports' }}
+              name="AllUserReports"
+              component={AllUserReports}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: 'Course Details' }}
+              name="CourseDetails"
+              component={CourseDetails}
+            />
+
             <StackNavigation.Screen
               name="SubscriptionStatus"
               component={SubscriptionStatus}
               options={{
                 title: 'Subscription Status',
+                headerBackVisible: false,
+              }}
+            />
+            <StackNavigation.Screen
+              name="ReportPaymentStatus"
+              component={ReportPaymentStatus}
+              options={{
+                title: 'Report Payment Status',
                 headerBackVisible: false,
               }}
             />

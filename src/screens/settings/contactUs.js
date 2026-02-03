@@ -178,9 +178,9 @@ const ContactUs = () => {
         <View style={styles.infoSection}>
           <Text style={styles.infoTitle}>Contact Information</Text>
 
-          <InfoRow label="Address" value="123 Numerology Lane, New Delhi, India" icontype="Feather" iconName="map-pin" />
-          <InfoRow label="Phone" value="+91 98765 43210" icontype="Feather" iconName="phone" />
-          <InfoRow label="Email" value="support@jcnumerology.com" icontype="Feather" iconName="mail" />
+          <InfoRow label="Address" value="JK House, 32, Block 14A, WEA, Karol Bagh, New Delhi, India - 110005" icontype="Feather" iconName="map-pin" />
+          <InfoRow label="Phone" value="+91-8130555256, +91-9910673939" icontype="Feather" iconName="phone" />
+          <InfoRow label="Email" value="contact@jcnumeroapp.org" icontype="Feather" iconName="mail" />
           <InfoRow label="Business Hours" value="Mon - Fri: 9AM - 5PM" icontype="MaterialCommunityIcons" iconName="clock-time-four-outline" />
 
           <Text style={styles.followTitle}>Follow Us</Text>

@@ -53,9 +53,10 @@ const SubscriptionStatus = ({ route, navigation }) => {
 
   const handleAccessDashboard = () => {
   navigation.navigate('Drawer', {
-    screen: 'Bottom',
+    //screen: 'Bottom',
+    screen: 'Tabs',
     params: {
-      screen: 'Services',
+      screen: 'HomeScreen',
     },
   });
 };

@@ -130,6 +130,7 @@ useEffect(() => {
         userData,
         user,
         callbackUrl,
+        "subscription",
         navigation,
       );
     } catch (err) {

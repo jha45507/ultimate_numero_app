@@ -154,7 +154,7 @@ export const Styles = StyleSheet.create({
 
   // Login styles
   otpContainer: {
-    marginVertical: verticalScale(20),
+    marginVertical: verticalScale(15),
   },
   otpPinContainer: {
     borderWidth: 1,
