@@ -120,6 +120,7 @@ import ReportDetails from '../screens/reportsSection/reportDetails';
 import ReportPaymentStatus from '../screens/paymentStatus/reportPaymentStatus';
 import AllUserReports from '../screens/reportsSection/allUserReports';
 import CourseDetails from '../screens/courseSection/courseDetails';
+import VideoEnrollPaymentStatus from '../screens/paymentStatus/videoEnrollPaymentStatus';
 //import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
 
@@ -832,6 +833,14 @@ const Stack = () => {
               component={ReportPaymentStatus}
               options={{
                 title: 'Report Payment Status',
+                headerBackVisible: false,
+              }}
+            />
+            <StackNavigation.Screen
+              name="VideoEnrollPaymentStatus"
+              component={VideoEnrollPaymentStatus}
+              options={{
+                title: 'Video Enrollment Status',
                 headerBackVisible: false,
               }}
             />

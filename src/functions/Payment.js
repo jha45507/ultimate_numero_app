@@ -68,14 +68,22 @@ export const createOrderAndMakePayment = async (
         },
         {headers}
       );
-      console.log("check-data",response?.data);
+      console.log("check-payment-response-data",response);
+      console.log("check--response-data",response?.data);
        if (response?.data?.success) {
-
+        //Video Subscription
+        if(type === "videoPay"){
+          navigation.navigate('VideoEnrollPaymentStatus', {
+          data: response.data.data,
+        });
+        }
+        //Report Subscription
         if(type === "report"){
           navigation.navigate('ReportPaymentStatus', {
           data: response.data.data,
         });
         }
+        //Premium Services Subscription
         if(type === "subscription"){
           navigation.navigate('SubscriptionStatus', {
           data: response.data.data,

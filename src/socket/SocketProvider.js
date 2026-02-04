@@ -1,88 +1,98 @@
-import React, {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
-import { io } from 'socket.io-client';
-import { API } from '@env';
-import { useSelector } from 'react-redux';
-import { selectUser } from '../store/userSlice';
+import {
+    createContext,
+    useContext,
+    useEffect,
+    useRef,
+    useState,
+} from "react";
+
+
+import { io } from "socket.io-client";
+import { useSelector } from "react-redux";
+import { selectUser } from "../store/userSlice";
+import {VITE_SOCKET_PATH} from '@env';
+
 
 const SocketContext = createContext({
-  socket: null,
-  emit: () => {},
+    socket: null,
+    emit: () => { },
 });
 
 export const useSocket = () => {
-  const context = useContext(SocketContext);
-  if (!context) {
-    throw new Error('useSocket must be used within SocketProvider');
-  }
-  return context;
+    const context = useContext(SocketContext);
+    if (!context) {
+        throw new Error("useSocket must be used within SocketProvider");
+    }
+    return context;
 };
 
-export const SocketProvider = ({ children }) => {
-  const socketRef = useRef(null);
-  const [socket, setSocket] = useState(null);
-  const user = useSelector(selectUser);
+export function SocketProvider({ children }) {
 
-  useEffect(() => {
-    // 🚫 No user → disconnect socket
-    if (!user?._id) {
-      if (socketRef.current) {
-        socketRef.current.disconnect();
-        socketRef.current = null;
-        setSocket(null);
-      }
-      return;
-    }
-     const domain = API || "http://localhost:4001/";
-    // ✅ Create socket
-    const newSocket = io(domain, {
-      auth: { user },            // SAME as WEB
-      reconnection: true,
-      reconnectionAttempts: 5,
-      reconnectionDelay: 1000,
-    });
+    const socketRef = useRef(null);
+    const [socket, setSocket] = useState(null);
+    const user = useSelector(selectUser);
 
-    socketRef.current = newSocket;
-    setSocket(newSocket);
+    useEffect(() => {
 
-    // 🔁 Same as WEB
-    newSocket.emit('setup', user);
+        // If no user, disconnect socket
+        if (!user?._id) {
+            if (socketRef.current) {
+                socketRef.current.disconnect();
+                socketRef.current = null;
+                setSocket(null);
+            }
+            return;
+        }
 
-    newSocket.on('connected', () => {
-      console.log('✅ Socket connected');
-    });
+        const domain = VITE_SOCKET_PATH || "http://localhost:4001/";
 
-    newSocket.on('disconnect', (reason) => {
-      console.log('❌ Socket disconnected:', reason);
-    });
+        const newSocket = io(domain, {
+            auth: { user },                 //In Backend, access via socket.handshake.auth
+            reconnection: true,
+            reconnectionAttempts: 5,
+            reconnectionDelay: 1000,
+        });
+        
 
-    newSocket.on('connect_error', (error) => {
-      //console.error('SocketError:', error.message);
-    });
+        socketRef.current = newSocket;
+        setSocket(newSocket);
 
-    return () => {
-      newSocket.disconnect();
-      setSocket(null);
+        newSocket.emit("setup", user);
+
+        newSocket.on("connected", () => {
+            console.log("Connected to Socket.IO server");
+        });
+
+
+        newSocket.on("disconnect", (reason) => {
+            console.log("Disconnected from Socket.IO server:", reason);
+           
+        });
+
+        newSocket.on("connect_error", (error) => {
+            console.error("Socket connection error:", error);
+        
+        });
+
+        return () => {
+            newSocket.disconnect();
+            setSocket(null);
+        };
+    }, [user]);
+
+
+    // Helper to safely emit events
+    const emit = (event, ...args) => {
+        if (socketRef.current?.connected) {
+            socketRef.current.emit(event, ...args);
+        } else {
+            console.warn(`Cannot emit "${event}": Socket not connected`);
+        }
     };
-  }, [user]);
 
-  // 🔐 Safe emit helper (same as WEB)
-  const emit = (event, ...args) => {
-    if (socketRef.current?.connected) {
-      socketRef.current.emit(event, ...args);
-    } else {
-      console.warn(`Cannot emit "${event}" – socket not connected`);
-    }
-  };
-
-  return (
-    <SocketContext.Provider value={{ socket, emit }}>
-      {children}
-    </SocketContext.Provider>
-  );
-};
+    return (
+        <SocketContext.Provider value={{ socket, emit }}>
+            {children}
+        </SocketContext.Provider>
+    );
+}

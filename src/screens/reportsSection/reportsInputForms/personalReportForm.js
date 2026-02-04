@@ -275,12 +275,12 @@ if (hasError) return; // 🚫 STOP HERE – modal will NOT open
       houseType: selectedHTypeOption,
 
       dob: dateOfBirth.apiDate,          // ✅ STRING
-      spouseDOB: spouseDob?.apiDate || null,
+      spouseDOB: spouseDob?.apiDate || "",
 
-      aadharNumber:  aadharNumber || null,
-      passportNumber:passportNumber || null,
-      drivingLicenseNumber:drivingNumber || null,
-      accountNumber: bankNumber || null,
+      aadharNumber: aadharNumber || "",
+      passportNumber: passportNumber || "",
+      drivingLicenseNumber: drivingNumber || "",
+      accountNumber: bankNumber || "",
     };
 
   console.log('Submitting payload:', payload);

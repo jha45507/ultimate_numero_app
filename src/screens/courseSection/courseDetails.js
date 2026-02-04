@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, StyleSheet, ActivityIndicator, Alert,Pressable ,Text,FlatList, Image} from 'react-native';
+import { View, StyleSheet, ActivityIndicator, Alert,Pressable ,Text,FlatList, Image,ScrollView} from 'react-native';
 import Wrapper from '../Wrapper';
 import { H2, Para } from '../../common/TestTag';
 import { Colors } from '../../common/color';
@@ -15,6 +15,8 @@ import Icon from '../../common/icons';
 import CommonCard from '../../common/commonCard';
 import Video from 'react-native-video';
 import { Button } from '../../common/input';
+import SubscriptionModal from './common/courseModal';
+import CourseSubscriptionModal from './common/courseModal';
 
 
 const CourseDetails = ({route,navigation}) => {
@@ -31,14 +33,15 @@ const CourseDetails = ({route,navigation}) => {
     const [loading, setLoading] = useState(true);
     const [paymentLoading, setPaymentLoading] = useState(false);
     const [showSubscriptionAlert, setShowSubscriptionAlert] = useState(false);
-    const [isCourseInfoExpanded, setIsCourseInfoExpanded] = useState(false);
     const user = useSelector(selectUser);
     const [collapsed, setCollapsed] = useState(false);
 
     useEffect(() => {
       fetchCourseDetails();
     }, [slug]);
+
     const fetchCourseDetails = async () => {
+      //setLoading(true);
         try {
           setLoading(true);
 
@@ -59,7 +62,7 @@ const CourseDetails = ({route,navigation}) => {
             const initialVideo = freeVideos?.length > 0 ? freeVideos[0] : course.videos[0];
             setCurrentVideo(initialVideo);
           } else {
-            navigation.navigate('CoursePage'); // Redirect to course list if course not found
+            navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'CoursePage' } }); // Redirect to course list if course not found
           }
       
         } catch (error) {
@@ -67,7 +70,7 @@ const CourseDetails = ({route,navigation}) => {
         } finally {
           setLoading(false);
         }
-      };
+    };
 
 
   const handleVideoClick = (video) => {
@@ -127,7 +130,7 @@ const CourseDetails = ({route,navigation}) => {
       const callbackUrl = `${API}enrollments/verify-payment`;
 
       // Call payment API
-      await createOrderAndMakePayment(paymentData, userData, user, callbackUrl);
+      await createOrderAndMakePayment(paymentData, userData, user, callbackUrl, "videoPay",navigation);
       //await createOrderAndMakePayment(paymentData, userData, user, callbackUrl, "report",navigation);
 
     } catch (error) {
@@ -154,8 +157,8 @@ const CourseDetails = ({route,navigation}) => {
     return (
       <Wrapper backgroundColor="white">
         <View style={styles.centerContainer}>
-          <Para text={'Course Not Found'} />
-          <Button text={"Back to Courses"} onPress={() => navigation.navigate('CoursePage')}/>
+          <H2 text={'Course Not Found'} />
+          <Button containerStyle={{width:200}} text={"Back to Courses"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'CoursePage' } })}/>
         </View>
       </Wrapper>
     );
@@ -186,6 +189,9 @@ const CourseDetails = ({route,navigation}) => {
               paused={true}
               onLoad={() => console.log('Video Loaded')}
               onError={(e) => console.log('Video Error 👉', e)}
+              //muted={false}
+              onPictureInPictureStatusChanged={false}
+              poster={currentVideo ? `${VITE_PUBLIC_ASSET}${currentVideo.s3BasePath}/thumbnail.jpg` : null}
             />
 
             <Para
@@ -249,22 +255,44 @@ const CourseDetails = ({route,navigation}) => {
                     <H2 text={courseData.rating} style={styles.statNumber} />
                     <Para style={{marginVertical: moderateScale(0),}} text="Rating" />
                   </View>
-                </View>
-
-                <View style={[styles.statsRow,{borderTopWidth: 0,paddingTop: ms(0),}]}>
-                   {enrollmentDetails && (
+                    {enrollmentDetails && (
                     <>
+                    <View style={styles.statBox}>
+                      <H2 text={`${enrollmentDetails.progress || 0}%`} style={styles.statNumber} />
                     <Para style={{marginVertical: moderateScale(0),}} text="Progress" />
-                    <H2 text={`${enrollmentDetails.progress || 0}%`} style={styles.statNumber} />
+                    
+                    </View>
                     </>
                    )}
                    {enrollmentDetails?.expiryDate && (
                     <>
-                    <Para style={{marginVertical: moderateScale(0),}} text="Days Left" />
+                    <View style={styles.statBox}>
                     <H2 text={Math.ceil((new Date(enrollmentDetails.expiryDate) - new Date()) / (1000 * 60 * 60 * 24))} />
+                    <Para style={{marginVertical: moderateScale(0),}} text="Days Left" />
+                    </View>
                     </>
                    )}
                 </View>
+
+                {/* <View style={[styles.statsRow,{borderTopWidth: 0,paddingTop: ms(0),}]}>
+                   {enrollmentDetails && (
+                    <>
+                    <View style={styles.statBox}>
+                      <H2 text={`${enrollmentDetails.progress || 0}%`} style={styles.statNumber} />
+                    <Para style={{marginVertical: moderateScale(0),}} text="Progress" />
+                    
+                    </View>
+                    </>
+                   )}
+                   {enrollmentDetails?.expiryDate && (
+                    <>
+                    <View style={styles.statBox}>
+                    <H2 text={Math.ceil((new Date(enrollmentDetails.expiryDate) - new Date()) / (1000 * 60 * 60 * 24))} />
+                    <Para style={{marginVertical: moderateScale(0),}} text="Days Left" />
+                    </View>
+                    </>
+                   )}
+                </View> */}
               </>
             )}
       </CommonCard>
@@ -290,6 +318,11 @@ const CourseDetails = ({route,navigation}) => {
             />
           )}
         /> */}
+         <ScrollView
+            showsVerticalScrollIndicator={false}
+            nestedScrollEnabled={true}
+            style={{ maxHeight: ms(300) }} // 👈 approx height for 3 cards
+          >
 
         <View style={{marginTop:ms(20)}}>
           {videos
@@ -308,11 +341,7 @@ const CourseDetails = ({route,navigation}) => {
               />
             ))}
         </View>
-
-
-
-
-
+        </ScrollView>
 
          {!enrollmentDetails && !courseData.isEnrolled && (
           <>
@@ -334,12 +363,24 @@ const CourseDetails = ({route,navigation}) => {
             </View>
 
             {/* Buy button */}
-            <Button text={paymentLoading ? "Processing..." : "Buy Now"}/>
+            <Button text={paymentLoading ? "Processing..." : "Buy Now"} onPress={handlePayment}/>
             <Para text={`🔒 Secure payment`} style={{textAlign:"center"}}/>
           </>
           )} 
 
       </CommonCard>
+
+      <CourseSubscriptionModal
+        visible={showSubscriptionAlert}
+        course={courseData}
+        loading={paymentLoading}
+        onClose={() => setShowSubscriptionAlert(false)}
+        onBuy={() => {
+          handlePayment();
+          setShowSubscriptionAlert(false);
+        }}
+      />
+
 
       {/* <CourseInfoCard course={course} /> */}
     </Wrapper>
@@ -355,8 +396,15 @@ const VideoListItem = ({ video, isActive, onPress, isLocked }) => {
 
   return (
     <Pressable
-      disabled={isLocked}
-      onPress={() => onPress(video)}
+      //disabled={isLocked}
+      // onPress={() => onPress(video)}\
+      onPress={() => {
+        if (isLocked) {
+          onPress(video); // this will open modal
+        } else {
+          onPress(video); // this will play video
+        }
+      }}
       style={[
         styles.container,
         isActive && styles.activeContainer,
@@ -503,7 +551,8 @@ const styles = StyleSheet.create({
 
 video: {
   width: '100%',
-  height: '100%',
+  // height: '100%',
+  aspectRatio: 16 / 9,
   backgroundColor: '#000',
 },
 
@@ -604,6 +653,9 @@ bottomRow: {
   premium: {
     color: '#EA580C',
   },
-
-
+   centerContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 });

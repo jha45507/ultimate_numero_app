@@ -34,50 +34,6 @@ const AllUserReports = ({ navigation }) => {
     fetchUserReports();
   }, []);
 
-  useEffect(() => {
-  if (!socket) return;
-
-  // 📄 Report Ready
-  socket.on('reportReady', data => {
-    console.log('📄 Report Ready:', data);
-
-    const { reportId, pdfUrl } = data;
-
-    setUserReports(prev =>
-      prev.map(report =>
-        report._id === reportId
-          ? { ...report, pdfStatus: 'generated', pdfUrl }
-          : report
-      )
-    );
-  });
-
-  // ❌ Report Failed
-  socket.on('reportFailed', data => {
-    console.log('❌ Report Failed:', data);
-
-    const { reportId, message } = data;
-
-    setUserReports(prev =>
-      prev.map(report =>
-        report._id === reportId
-          ? {
-              ...report,
-              pdfStatus: 'failed',
-              errorMessage: message,
-            }
-          : report
-      )
-    );
-  });
-
-  return () => {
-    socket.off('reportReady');
-    socket.off('reportFailed');
-  };
-  }, [socket]);
-
-
   const fetchUserReports = async (isRefresh = false) => {
     try {
       //setLoading(true);
@@ -97,14 +53,6 @@ const AllUserReports = ({ navigation }) => {
       });
       console.log('Full Axios Response:', response);
       console.log('Response Data:', response.data);
-      //const { data } = response;
-
-      // if (data?.success) {
-      //   console.log('Reports Array:', data.data);
-      //   setUserReports(data.data || []);
-      // } else {
-      //   setError(data?.message || 'Failed to fetch reports');
-      // }
 
       if (response.data.success) {
           setUserReports(response.data.data || []);
@@ -120,10 +68,52 @@ const AllUserReports = ({ navigation }) => {
     }
   };
 
+  useEffect(() => {
+
+    if (!socket) return;
+
+    // Listen for report ready notification
+    socket.on('reportReady', (data) => {
+      console.log('Report is ready!', data);
+      const {reportId, pdfUrl} = data;
+      
+      // Update the specific report in the list
+      setUserReports(prevReports => 
+        prevReports.map(report => 
+          report._id === reportId 
+            ? { ...report, pdfStatus: 'generated', pdfUrl: pdfUrl }
+            : report
+        )
+      );
+    });
+
+    // Listen for report failed notification
+    socket.on('reportFailed', (data) => {
+      console.error('Report generation failed', data);
+      const {reportId, message} = data;
+      
+      // Update the specific report status to failed
+      setUserReports(prevReports => 
+        prevReports.map(report => 
+          report._id === reportId 
+            ? { ...report, pdfStatus: 'failed', errorMessage: message }
+            : report
+        )
+      );
+    });
+
+    // Cleanup on unmount
+    return () => {
+      socket.off('reportReady');
+      socket.off('reportFailed');
+    };
+
+  }, [socket]);
+
   const onRefresh = useCallback(() => {
   console.log('👇 User pulled down to refresh');
   fetchUserReports(true);
-}, []);
+  }, []);
 
 
   if (loading) {
@@ -143,7 +133,7 @@ const AllUserReports = ({ navigation }) => {
         <CommonBox heading="Error">
           <Para text={error} />
           <CommonButton
-            text="Browse More Reports"
+            title="Browse More Reports"
             onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}
           />
         </CommonBox>
@@ -191,127 +181,127 @@ const AllUserReports = ({ navigation }) => {
     }
   };
 
-const handleDownloadReport = async (url, reportId, reportName = 'Numerology_Report') => {
-  if (!url) {
-    Alert.alert('Error', 'Report URL not available');
-    return;
-  }
+  const handleDownloadReport = async (url, reportId, reportName = 'Numerology_Report') => {
+    if (!url) {
+      Alert.alert('Error', 'Report URL not available');
+      return;
+    }
 
-  try {
-    setDownloadingId(reportId);
-    setDownloadProgress(0);
+    try {
+      setDownloadingId(reportId);
+      setDownloadProgress(0);
 
-    // const hasPermission = await requestStoragePermission();
-    // if (!hasPermission) {
-    //   setDownloadingId(null);
-    //   Alert.alert('Permission Denied', 'Storage permission required');
-    //   return;
-    // }
+      // const hasPermission = await requestStoragePermission();
+      // if (!hasPermission) {
+      //   setDownloadingId(null);
+      //   Alert.alert('Permission Denied', 'Storage permission required');
+      //   return;
+      // }
 
-    if (Platform.OS === 'android') {
-      const hasPermission = await requestStoragePermission();
-      if (!hasPermission) {
-        setDownloadingId(null);
-        Alert.alert('Permission Denied', 'Storage permission required');
-        return;
+      if (Platform.OS === 'android') {
+        const hasPermission = await requestStoragePermission();
+        if (!hasPermission) {
+          setDownloadingId(null);
+          Alert.alert('Permission Denied', 'Storage permission required');
+          return;
+        }
       }
-    }
 
-    const fileName = `${reportName.replace(/\s+/g, '_')}_${Date.now()}.pdf`;
+      const fileName = `${reportName.replace(/\s+/g, '_')}_${Date.now()}.pdf`;
 
-    const downloadPath =
-      Platform.OS === 'android'
-        ? `${RNFS.DownloadDirectoryPath}/${fileName}`
-        : `${RNFS.DocumentDirectoryPath}/${fileName}`;
+      const downloadPath =
+        Platform.OS === 'android'
+          ? `${RNFS.DownloadDirectoryPath}/${fileName}`
+          : `${RNFS.DocumentDirectoryPath}/${fileName}`;
 
-    const options = {
-      fromUrl: url,
-      toFile: downloadPath,
+      const options = {
+        fromUrl: url,
+        toFile: downloadPath,
 
-      progressDivider: 5,
+        progressDivider: 5,
 
-      /** 🔥 VERY IMPORTANT FOR iOS */
-      //progressInterval: 50, // very low for smooth updates
+        /** 🔥 VERY IMPORTANT FOR iOS */
+        //progressInterval: 50, // very low for smooth updates
 
-      progress: res => {
-        //if (!res.contentLength) return; // iOS safety
-        const progressPercent = Math.floor(
-          (res.bytesWritten / res.contentLength) * 100
-        );
-        //   if (progressPercent !== progressRef.current) {
-        //   progressRef.current = progressPercent;
-        //   setDownloadProgress(progressPercent);
-        // }
-        setDownloadProgress(progressPercent);
-      },
-
-      ...(Platform.OS === 'android' && {
-        begin: () => {
-          // Android will automatically show notification
+        progress: res => {
+          //if (!res.contentLength) return; // iOS safety
+          const progressPercent = Math.floor(
+            (res.bytesWritten / res.contentLength) * 100
+          );
+          //   if (progressPercent !== progressRef.current) {
+          //   progressRef.current = progressPercent;
+          //   setDownloadProgress(progressPercent);
+          // }
+          setDownloadProgress(progressPercent);
         },
-      }),
-    };
 
-    const result = await RNFS.downloadFile(options).promise;
-
-    setDownloadingId(null);
-    setDownloadProgress(0);
-
-    // if (result.statusCode === 200) {
-    //   // Alert.alert(
-    //   //   'Download Successful ✅',
-    //   //   Platform.OS === 'android'
-    //   //     ? 'Report downloaded. Check your Downloads folder.'
-    //   //     : 'Report downloaded successfully.',
-    //   //   [{ text: 'OK' }]
-    //   // );
-    // } 
-    // else {
-    //   Alert.alert('Download Failed', 'Unable to download report');
-    // }
-    if (result.statusCode === 200) {
-    if (Platform.OS === 'ios') {
-      Alert.alert(
-        'Download Successful ✅',
-        'Do you want to save this report to Files?',
-        [
-          {
-            text: 'Cancel',
-            style: 'cancel',
+        ...(Platform.OS === 'android' && {
+          begin: () => {
+            // Android will automatically show notification
           },
-          {
-            text: 'Save to Files',
-            onPress: async () => {
-              try {
-                await Share.open({
-                  url: `file://${downloadPath}`,
-                  type: 'application/pdf',
-                  saveToFiles: true,
-                });
-              } catch (err) {
-                // user cancelled share – no action needed
-              }
+        }),
+      };
+
+      const result = await RNFS.downloadFile(options).promise;
+
+      setDownloadingId(null);
+      setDownloadProgress(0);
+
+      // if (result.statusCode === 200) {
+      //   // Alert.alert(
+      //   //   'Download Successful ✅',
+      //   //   Platform.OS === 'android'
+      //   //     ? 'Report downloaded. Check your Downloads folder.'
+      //   //     : 'Report downloaded successfully.',
+      //   //   [{ text: 'OK' }]
+      //   // );
+      // } 
+      // else {
+      //   Alert.alert('Download Failed', 'Unable to download report');
+      // }
+      if (result.statusCode === 200) {
+      if (Platform.OS === 'ios') {
+        Alert.alert(
+          'Download Successful ✅',
+          'Do you want to save this report to Files?',
+          [
+            {
+              text: 'Cancel',
+              style: 'cancel',
             },
-          },
-        ]
-      );
+            {
+              text: 'Save to Files',
+              onPress: async () => {
+                try {
+                  await Share.open({
+                    url: `file://${downloadPath}`,
+                    type: 'application/pdf',
+                    saveToFiles: true,
+                  });
+                } catch (err) {
+                  // user cancelled share – no action needed
+                }
+              },
+            },
+          ]
+        );
+      } else {
+        Alert.alert(
+          'Download Successful ✅',
+          'Report downloaded. Check your Downloads folder.',
+          [{ text: 'OK' }]
+        );
+      }
     } else {
-      Alert.alert(
-        'Download Successful ✅',
-        'Report downloaded. Check your Downloads folder.',
-        [{ text: 'OK' }]
-      );
+      Alert.alert('Download Failed', 'Unable to download report');
     }
-  } else {
-    Alert.alert('Download Failed', 'Unable to download report');
-  }
 
-  } catch (error) {
-    setDownloadingId(null);
-    setDownloadProgress(0);
-    Alert.alert('Error', 'Something went wrong while downloading');
-  }
-};
+    } catch (error) {
+      setDownloadingId(null);
+      setDownloadProgress(0);
+      Alert.alert('Error', 'Something went wrong while downloading');
+    }
+  };
 
 
   return (
@@ -327,7 +317,7 @@ const handleDownloadReport = async (url, reportId, reportName = 'Numerology_Repo
         colors={[Colors.primary]}         // Android
       />
     }
-  >
+    >
       <H2 text={'My Numerology Reports'} style={{ textAlign: 'center' }} />
       <Para
         style={{ textAlign: 'center', fontWeight: '500' }}

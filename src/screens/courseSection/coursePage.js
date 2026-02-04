@@ -86,12 +86,12 @@ const CoursePage = ({navigation}) => {
   navigation.navigate('CourseDetails', {
     slug: course?.slug,
     data: course,
-  });
-};
+    });
+  };
 
 
   return (
-    <Wrapper backgroundColor={Colors.white}>
+    <Wrapper >
       <CourseSlider data={sliderData} />
 
       <H2
