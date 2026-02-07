@@ -14,6 +14,7 @@ import GradientButton from "../../common/gradientBtn";
 import { Colors } from "../../common/color";
 import Icon from "../../common/icons";
 import { useAuthApi } from "../../utils/api";
+import { PremiumText } from "../../common/input";
 
 
 const NumerologyReports  = ({navigation}) => {
@@ -38,12 +39,13 @@ const NumerologyReports  = ({navigation}) => {
 
     return (
         <Wrapper>
+            <PremiumText text={"Unlock the secrets of your numbers with comprehensive reports tailored to your life's journey. Get insights into personality, relationships, career, and more."}/>
 
              {/* Introduction */}
             <CommonBox containerStyle={{ marginTop: ms(0),}}>
-                <Para style={{marginVertical:ms(0)}}  text={`Unlock the secrets of your numbers with comprehensive reports tailored to your life's journey. Get insights into personality, relationships, career, and more.`} />
-                <H2 text={'Numerology Reports'} style={{marginVertical:ms(10)}}/>
-                <Para style={{marginVertical:ms(0)}} text={"Specialized reports for deeper insights into specific areas of your life"}/>
+                {/* <Para style={{marginVertical:ms(0)}}  text={`Unlock the secrets of your numbers with comprehensive reports tailored to your life's journey. Get insights into personality, relationships, career, and more.`} /> */}
+                <H2 text={'Numerology Reports'} />
+                <Para style={{marginVertical:ms(5)}} text={"Specialized reports for deeper insights into specific areas of your life"}/>
             </CommonBox>
 
             <>

@@ -162,6 +162,7 @@ const Drawer = ({navigation}) => {
                         {!activeSubscription && (<DrawerRow title="Pricing" leftIcon="currency-inr" onPress={() => navigation.navigate('PricingPage')} />)}
                         <DrawerRow title="My Profile" leftIcon="account-outline" onPress={() => goToTab('ProfileScreen')} />
                         <DrawerRow title="My Reports" leftIcon="book-open-page-variant"  onPress={() => navigation.navigate('AllUserReports')}/>
+                        <DrawerRow title="My Downloads" leftIcon="download-circle"  onPress={() => navigation.navigate('DownloadScreen')}/>
                         <DrawerRow title="Contact Us" leftIcon="help-circle-outline"  onPress={() => navigation.navigate('ContactUs')}/>
                         {/* <DrawerRow title="Company" leftIcon="office-building-outline" />
                         <DrawerRow title="Chat" leftIcon="chat-outline" />

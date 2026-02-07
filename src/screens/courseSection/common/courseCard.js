@@ -22,7 +22,8 @@ const CourseCard = ({
   price,
   oldPrice,
   onPress,
-  duration, 
+  duration,
+  // isEnrolled 
 }) => {
   return (
     <TouchableOpacity activeOpacity={0.8} onPress={onPress} style={styles.card}>
@@ -49,18 +50,18 @@ const CourseCard = ({
         {/* Info Row */}
         <View style={styles.infoRow}>
           <View style={styles.infoItem}>
-            <Icon name="account-outline" size={ms(14)} color={Colors.gray} />
+            <Icon name="account-outline" size={ms(14)} color={Colors.text} />
             <Text style={styles.infoText}>{author}</Text>
           </View>
 
           <View style={styles.infoItem}>
-            <Icon name="calendar-outline" size={ms(14)} color={Colors.gray} />
+            <Icon name="calendar-outline" size={ms(14)} color={Colors.text} />
             <Text style={styles.infoText}>{updatedAt}</Text>
           </View>
         </View>
 
         <View style={styles.infoItem}>
-          <Icon name="clock-outline" size={ms(14)} color={Colors.gray} />
+          <Icon name="clock-outline" size={ms(14)} color={Colors.text} />
           <Text style={styles.infoText}>{access}</Text>
         </View>
 
@@ -84,11 +85,17 @@ const CourseCard = ({
 
 
           <View style={styles.priceRow}>
-            <Text style={styles.price}>₹{price}</Text>
+            <Text style={styles.price}>{price}</Text>
             {oldPrice && (
               <Text style={styles.oldPrice}>₹{oldPrice}</Text>
             )}
           </View>
+          {/* <View style={styles.priceRow}>
+            <Text style={[styles.price,isEnrolled && styles.enrolledPrice,]}>{price}</Text>
+            {!isEnrolled && oldPrice && (
+              <Text style={styles.oldPrice}>₹{oldPrice}</Text>
+            )}
+          </View> */}
         </View>
       </View>
     </TouchableOpacity>
@@ -126,23 +133,23 @@ const styles = StyleSheet.create({
     color: Colors.black,
   },
   subtitle: {
-    fontSize: ms(13),
-    color: Colors.gray,
+    fontSize: ms(12),
+    color: Colors.text,
     marginVertical: ms(6),
   },
   infoRow: {
     flexDirection: 'row',
-    marginTop: ms(8),
+    marginTop: ms(0),
   },
   infoItem: {
     flexDirection: 'row',
     alignItems: 'center',
     marginRight: ms(14),
-    marginTop: ms(4),
+    marginTop: ms(8),
   },
   infoText: {
     fontSize: ms(12),
-    color: Colors.gray,
+    color: Colors.text,
     marginLeft: ms(6),
   },
   bottomRow: {
@@ -188,5 +195,8 @@ const styles = StyleSheet.create({
     color: Colors.white,
     fontSize: ms(12),
     fontWeight: '600',
+  },
+  enrolledPrice: {
+    color: Colors.textGreen600, // or Colors.success
   },
 });

@@ -135,9 +135,10 @@ const CoursePage = ({navigation}) => {
                 updatedAt={course?.updatedAt ? `Updated ${formatDate(course.updatedAt)}` : ''}
                 access={course?.validity ? `${course.validity} days access` : 'Lifetime access'}
                 rating={course?.rating || 0}
-                price={course?.price?.INR ? `${course.price.INR}` : 'FREE'}
-                oldPrice={course?.originalPrice?.INR ? `${course.originalPrice.INR}` : null}
+                price={course.isEnrolled ? "Enrolled" : ("₹"+course?.price?.INR || 'FREE')}
+                oldPrice={course.isEnrolled ? "" : (course?.originalPrice?.INR ? `${course.originalPrice.INR}` : null)}
                 onPress={() => handleCoursePress(course)}
+                //isEnrolled={course.isEnrolled}
                 // onPress={() => navigation.navigate(`CourseDetails/${course?.slug}`,{data: course,})}
               />
             ))
