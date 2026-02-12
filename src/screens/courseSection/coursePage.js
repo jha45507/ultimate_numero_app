@@ -9,7 +9,9 @@ import CourseCard from './common/courseCard';
 import { userToken } from '../../utils/userToken';
 import { formatDate } from '../../utils/dateCalculationFunction';
 import axios from 'axios';
-import { API,VITE_PUBLIC_ASSET } from '@env';
+import { API,VITE_PUBLIC_ASSET,VITE_AWS_S3_FOLDER_PATH } from '@env';
+
+const awsURL = VITE_PUBLIC_ASSET + VITE_AWS_S3_FOLDER_PATH;
 
 const CoursePage = ({navigation}) => {
   const [courses, setCourses] = useState([]);
@@ -127,7 +129,7 @@ const CoursePage = ({navigation}) => {
                 //key={course?.slug || index}
                 key={course?._id || index}
                 //image={require('../../images/logo.png')}
-                image={course?.thumbnailS3Key ? { uri: `${VITE_PUBLIC_ASSET}${course.thumbnailS3Key}` } : require('../../images/logo.png')}
+                image={course?.thumbnailS3Key ? { uri: `${awsURL}/courses/loshugrid/${course.thumbnailS3Key}` } : require('../../images/logo.png')}
                 duration={formatDuration(course.courseDuration)}
                 title={course?.title || 'Untitled Course'}
                 subtitle={course?.description || ''}

@@ -62,8 +62,10 @@ export const Number_Input = ({
 
   const handleDateChange = useCallback(
     (event, selectedDate) => {
-      setShowDatePicker(Platform.OS === 'ios');
-
+      //setShowDatePicker(Platform.OS === 'ios');31
+      if (Platform.OS !== 'ios') {
+        setShowDatePicker(false);
+      }
       if (selectedDate && event.type === 'set') {
         try {
           if (type === 'dob') {

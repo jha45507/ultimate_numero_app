@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback, useLayoutEffect,useRef } from 'react';
-import { TouchableWithoutFeedback,StatusBar,SafeAreaView,View, StyleSheet, ActivityIndicator, Alert,Pressable ,Text,FlatList, Image,ScrollView, TouchableOpacity,AppState} from 'react-native';
+import { Platform,TouchableWithoutFeedback,StatusBar,SafeAreaView,View, StyleSheet, ActivityIndicator, Alert,Pressable ,Text,FlatList, Image,ScrollView, TouchableOpacity,AppState} from 'react-native';
 import Wrapper from '../Wrapper';
 import { H2, Para } from '../../common/TestTag';
 import { Colors } from '../../common/color';
@@ -9,7 +9,7 @@ import { selectUser } from '../../store/userSlice';
 // import { useSelector } from 'react-redux';
 import { userToken } from '../../utils/userToken';
 import axios from 'axios';
-import { API,VITE_PUBLIC_ASSET } from '@env';
+import { API,VITE_PUBLIC_ASSET,VITE_AWS_S3_FOLDER_PATH } from '@env';
 import { createOrderAndMakePayment } from '../../functions/Payment';
 import Icon from '../../common/icons';
 import CommonCard from '../../common/commonCard';
@@ -23,6 +23,8 @@ import { downloadVideo } from '../myDownloads/downloadService';
 
 import { useDispatch, useSelector } from 'react-redux';
 import { saveProgress,clearProgress } from '../../store/videoPlayerSlice';
+
+const awsURL = VITE_PUBLIC_ASSET + VITE_AWS_S3_FOLDER_PATH;
 
 
 
@@ -392,7 +394,7 @@ const CourseDetails = ({route,navigation}) => {
             <View style={isFullscreen ? styles.fullscreenContainer : styles.videoContainer}>
               <Video
                 ref={videoRef}
-                source={{uri: currentVideo ? `${VITE_PUBLIC_ASSET}${currentVideo.s3BasePath}/stream/master.m3u8` : null}}
+                source={{uri: currentVideo ? `${awsURL}/courses/loshugrid/${currentVideo.s3BasePath}/stream/master.m3u8` : null}}
                 //uri: currentVideo?.videoUrl?.startsWith('http') ? currentVideo.videoUrl : `${VITE_PUBLIC_ASSET}${currentVideo.videoUrl}`,}}
                 //style={styles.video}
                 style={isFullscreen ? styles.videoFullscreen : styles.video}
@@ -436,7 +438,7 @@ const CourseDetails = ({route,navigation}) => {
                   setIsPaused(true); //for not autoplay
                 }}
                 onPictureInPictureStatusChanged={false}
-                poster={currentVideo ? `${VITE_PUBLIC_ASSET}${currentVideo.s3BasePath}/thumbnail.jpg` : null}
+                poster={currentVideo ? `${awsURL}/courses/loshugrid/${currentVideo.s3BasePath}/thumbnail.jpg` : null}
               />
 
               {/* 🔹 LOADER UI */}
@@ -452,6 +454,15 @@ const CourseDetails = ({route,navigation}) => {
                 <TouchableOpacity onPress={toggleFullscreen} style={[styles.fullscreenBtn,{bottom: isFullscreen ? 55 : 35,}]}>
                   <Icon name={isFullscreen ? 'minimize' : 'maximize'} type="Feather" size={20} color="#fff"/>
                 </TouchableOpacity>
+              )}
+              {Platform.OS === 'android' && (
+                <>
+                  {showOverlay || canShowControls && (
+                    <TouchableOpacity onPress={toggleFullscreen} style={[styles.fullscreenBtn,{top: isFullscreen ? 20 : 10,}]}>
+                      <Icon name={isFullscreen ? 'minimize' : 'maximize'} type="Feather" size={20} color="#fff"/>
+                    </TouchableOpacity>
+                  )}
+              </>
               )}
               {/* 🔹 Title Overlay */}
                 {currentVideo?.title && (
@@ -642,7 +653,7 @@ const VideoListItem = ({ video, isActive, onPress, isLocked, isDownloaded,
         {/* Thumbnail */}
         <Image
           source={{
-            uri: `${VITE_PUBLIC_ASSET}${video.s3BasePath}/thumbnail.jpg`,
+            uri: `${awsURL}/courses/loshugrid/${video.s3BasePath}/thumbnail.jpg`,
           }}
           style={styles.thumbnail}
           resizeMode="cover"

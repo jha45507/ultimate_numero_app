@@ -258,8 +258,10 @@ export default function Login({ navigation }) {
         countryCode,
         phone: phoneNumber,
         otp,
-        dob: formData.dob?.apiDate || formData.dob,
+        dob: formData.dob?.apiDate,
+        //dob: formData.dob?.apiDate || formData.dob,
       });
+      console.log("Check register-payload",response);
 
       if (response.data.success) {
         await logedin(response.data.token);
@@ -515,8 +517,10 @@ export default function Login({ navigation }) {
                 type="dob"
                 label="Date Of Birth"
                 //value={formData.dob}
-                value={formData.dob ? dayjs(formData.dob.apiDate || formData.dob).format("DD-MM-YYYY") : ''}
-                onChangeNumber={(value) => handleFieldChange('dob', value)}
+                // value={formData.dob ? dayjs(formData.dob.apiDate || formData.dob).format("DD-MM-YYYY") : ''}
+                // onChangeNumber={(value) => handleFieldChange('dob', value)}
+                value={formData.dob}
+                onChangeNumber={(date) => handleFieldChange('dob', date)}
                 importent={true}
                 error={fieldErrors.dob}
                 max={true}

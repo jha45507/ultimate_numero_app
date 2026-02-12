@@ -1,11 +1,11 @@
-import { Image, Text, TouchableOpacity, View } from 'react-native';
+import { Dimensions, Image, ImageBackground, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { SelectList } from 'react-native-dropdown-select-list';
 
 import { Style } from '../styles/style';
 import { Colors } from './color';
 import { moderateScale, ms, scale, verticalScale } from 'react-native-size-matters';
-import { H1 } from './TestTag';
+import { BannerHeading, H1 } from './TestTag';
 import { fs } from './fontSize';
 import { Styles } from '../styles/styles';
 import Icon from './icons';
@@ -385,20 +385,21 @@ export const Square = ({ text, source, onPress }) => {
   )
 }
 
-export const PremiumText = ({ text }) => {
+export const PremiumText = ({ text,containerStyle = {},textStyle = {}, onPress,}) => {
+  const Wrapper = onPress ? Pressable : View;
   return (
-    <View style={{ backgroundColor: 'white', borderRadius: ms(5), elevation: 5, marginBottom: ms(15), borderRadius: ms(5),}}>
+    <Wrapper onPress={onPress} style={[  { backgroundColor: 'white', borderRadius: ms(5), elevation: 5, marginBottom: ms(15), borderRadius: ms(5), }, containerStyle]}>
       <LinearGradient
         colors={[Colors.primary, Colors.secondary]}
         start={{ x: 1, y: 0 }}
         end={{ x: 0, y: 1 }}
         style={{ borderRadius: ms(5) }}
       >
-        <Text style={{ color: 'white', fontSize: ms(14), textAlign: 'justify', padding: ms(15), lineHeight: ms(20), fontWeight: "500" }}>
+        <Text style={[{ color: 'white', fontSize: ms(14), textAlign: 'justify', padding: ms(15), lineHeight: ms(20), fontWeight: "500" }, textStyle]}>
           {text}
         </Text>
       </LinearGradient>
-    </View>
+    </Wrapper>
   )
 }
 
@@ -476,6 +477,11 @@ export const ResultLuckyDate = ({ day, month, date, year }) => {
     </LinearGradient>
   )
 }
+
+export const Banner = ({ source, text }) =>
+    <ImageBackground style={{width: '100%',justifyContent: 'center',alignItems: 'center',height: Dimensions.get('window').height / 2.5,marginTop: ms(-100),}} resizeMode="cover" source={source}>
+        <BannerHeading text={text} />
+    </ImageBackground>
 
 export const LuckyLatters = ({ l, c, b, bc,br = 5,w = 40,h= 40,fsx = fs.sl, }) => {
   return (

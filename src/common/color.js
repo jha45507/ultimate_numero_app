@@ -11,6 +11,12 @@ export const Colors = {
   green: 'green',
   white: '#FFFFFF',
   highlightColor: '#3fff86ff',
+  gray: "#808080",
+  orange: "#FFA500",
+  purple: "#800080",
+  theme: '#490099',
+  red: 'red',
+  blue: 'blue',
 
   bgGreen50: '#f0fdf4',
   borderGreen300: '#86efac',

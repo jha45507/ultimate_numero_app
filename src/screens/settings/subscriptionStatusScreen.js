@@ -11,6 +11,7 @@ import { selectUser } from '../../store/userSlice'
 import Icon from '../../common/icons'
 import GradientButton from '../../common/gradientBtn'
 import StatusBox from '../../common/statusBox'
+import { Button } from '../../common/input'
 
 const SubscriptionStatusScreen = ({navigation}) => {
     const insights = useSelector(selectNumeroInsights);
@@ -142,7 +143,7 @@ const SubscriptionStatusScreen = ({navigation}) => {
             <CommonBox containerStyle={{justifyContent:'center'}}>
                 <H2 text={"No Active Subscription"} style={{color:Colors.labelColor}}/>
                 <Para text={`You don't have an active subscription. Upgrade to access premium features.`}/>
-                <GradientButton text={"VIEW PLANS"} onPress={() => navigation.navigate('PricingPage')}/>
+                <Button containerStyle={{marginTop:ms(10)}} text={"VIEW PLANS"} onPress={() => navigation.navigate('PricingPage')}/>
 
             </CommonBox>
             )}

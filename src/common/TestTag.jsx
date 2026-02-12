@@ -63,6 +63,19 @@ export const Para = ({ text, style }) => (
     {text}
   </Text>
 );
+
+export const SmallPara = ({text}) => (
+  <Text
+    style={{
+      fontSize: fs.s,
+      marginVertical: ms(5),
+      textAlign: 'justify',
+      color: Colors.labelColor,
+      fontFamily: 'Poppins-Regular',
+    }}>
+    {text}
+  </Text>
+);
 export const ParaHighlight = ({
   highlight1,
   highlight2,
@@ -140,6 +153,21 @@ export const H3 = ({ text }) => (
       color: Colors.black,
     }}
   >
+    {text}
+  </Text>
+);
+
+export const BannerHeading = ({text}) => (
+  <Text
+    style={{
+      fontSize: fs.m,
+      color: Colors.white,
+      marginTop: ms(100),
+      textAlign: 'center',
+      paddingHorizontal: ms(20),
+      fontFamily: 'Poppins-Medium',
+      fontWeight: '600',
+    }}>
     {text}
   </Text>
 );

@@ -72,7 +72,7 @@ const RemedyForWealthResult = ({ route, navigation }) => {
 
       {/* Important Tips */}
       <CommonBox heading={'Important guidelines'}>
-        <CommonCard backgroundColor={Colors.bgBlue100}>
+        <CommonCard backgroundColor={Colors.bgBlue50}>
           <H2 text="💡 Consistency is Key" style={{ color: Colors.textBlue600 }}/>
           <Para style={{color: Colors.textBlue600, }} text="These remedies work best when practiced consistently over time. Start with 1-2 remedies that resonate with you and gradually incorporate others into your daily routine."/>
         </CommonCard>

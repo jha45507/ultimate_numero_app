@@ -238,7 +238,7 @@ const ContactUs = () => {
 
                 <Number_Input
                   label="Message"
-                  placeholder="Enter your name"
+                  placeholder="Enter your message"
                   type="multiline"
                   //importent={true}
                   error={errorMessage}

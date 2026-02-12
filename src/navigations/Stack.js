@@ -122,6 +122,11 @@ import AllUserReports from '../screens/reportsSection/allUserReports';
 import CourseDetails from '../screens/courseSection/courseDetails';
 import VideoEnrollPaymentStatus from '../screens/paymentStatus/videoEnrollPaymentStatus';
 import DownloadScreen from '../screens/myDownloads/downloadScreen';
+import BookAppointment from '../screens/appointmentSection/appointment';
+import ConsultationPaymentStatus from '../screens/paymentStatus/consultationPaymentStatus';
+import AskYourQuestion from '../screens/askYourQuestionSection/askYourQuestion';
+import ReviewYourQuestion from '../screens/askYourQuestionSection/reviewYourQuestion';
+import AskQuesPaymentStatus from '../screens/paymentStatus/askQuesPaymentStatus';
 //import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
 
@@ -845,10 +850,47 @@ const Stack = () => {
                 headerBackVisible: false,
               }}
             />
+
+            <StackNavigation.Screen
+              name="ConsultationPaymentStatus"
+              component={ConsultationPaymentStatus}
+              options={{
+                title: 'Consultation Payment Status',
+                headerBackVisible: false,
+              }}
+            />
+
+            <StackNavigation.Screen
+              name="AskQuesPaymentStatus"
+              component={AskQuesPaymentStatus}
+              options={{
+                title: 'Ask Your Question Payment Status',
+                headerBackVisible: false,
+              }}
+            />
+
             <StackNavigation.Screen
               options={{ title: 'My Downloads' }}
               name="DownloadScreen"
               component={DownloadScreen}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: 'Appointment' }}
+              name="BookAppointment"
+              component={BookAppointment}
+            />
+
+             <StackNavigation.Screen
+              options={{ title: 'Ask Your Question' }}
+              name="AskYourQuestion"
+              component={AskYourQuestion}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: 'Review Your Question' }}
+              name="ReviewYourQuestion"
+              component={ReviewYourQuestion}
             />
         </>
       ) : (

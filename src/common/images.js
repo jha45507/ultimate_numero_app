@@ -28,3 +28,88 @@ export const start = require("../images/Start-up.png")
 export const prediction = require("../images/todayPredictions.png")
 export const user = require("../images/user.png")
 export const yearly = require("../images/yearlyPredictions.png")
+
+
+
+export const BannerImage = require('../../assets/images/png/dashboard_top_bg.webp')
+
+export const Nature = require('../../assets/images/png/nature.webp')
+
+export const Advance = require('../../assets/images/png/ad.webp')
+
+export const Prra = require('../../assets/images/png/prra.webp')
+
+export const Fun = require('../../assets/images/png/fun.webp')
+
+export const Gems = require('../../assets/images/png/gems.webp')
+
+export const IThink = require('../../assets/images/png/i-th.webp')
+
+export const Vastu = require('../../assets/images/png/vastu.webp')
+
+export const Medi = require('../../assets/images/png/medi.webp')
+
+export const Chak = require('../../assets/images/png/chak.webp')
+
+export const Succ = require('../../assets/images/png/succ.webp')
+
+export const Right = require('../../assets/images/png/right.png')
+
+export const Rungs = require('../../assets/images/png/rugs.webp')
+
+export const Yellow_car = require('../../assets/images/png/ic_yellow_card.png')
+
+export const Dash = require('../../assets/images/png/dashboard_bottom_bg.webp')
+
+export const Cal = require('../../assets/images/png/cal_bg.png')
+
+export const Knowab = require('../../assets/images/png/dashboard_center_bg.webp')
+
+// export const Yourself1 = require('../../assets/images/png/yourself1.')
+
+export const Ic_db_yourself = require('../../assets/images/png/ic_yourself.png')
+export const Ic_db_rel = require('../../assets/images/png/ic_relationships.png')
+export const Ic_db_com = require('../../assets/images/png/ic_compatibility.png')
+
+export const DashTop = require('../../assets/images/png/dashboard_top_bg.webp')
+
+export const Ic_yourself = require('../../assets/images/png/ic_yourself.png')
+export const Ic_investment = require('../../assets/images/png/ic_investment.png')
+export const Ic_cloth = require('../../assets/images/png/ic_cloth.png')
+export const Ic_fruit = require('../../assets/images/png/ic_fruit.png')
+export const Ic_gemstone = require('../../assets/images/png/ic_gemstone.png')
+export const Ic_karmic = require('../../assets/images/png/ic_karmic.png')
+export const Ic_alphabet = require('../../assets/images/png/ic_alphabet.png')
+export const Ic_city = require('../../assets/images/png/ic_city.png')
+
+export const Ic_lifepartner = require('../../assets/images/png/ic_lifepartner.png')
+export const Ic_child = require('../../assets/images/png/ic_child.png')
+export const Ic_name_dob = require('../../assets/images/png/ic_name_dob.png')
+
+export const Ic_company = require('../../assets/images/png/ic_company.png')
+export const Ic_address = require('../../assets/images/png/ic_address.png')
+export const Ic_with_child_dob = require('../../assets/images/png/ic_with_child_dob.png')
+export const Ic_brand = require('../../assets/images/png/ic_brand.png')
+export const Ic_country = require('../../assets/images/png/ic_country.png')
+export const Ic_mobile_number = require('../../assets/images/png/ic_mobile_number.png')
+export const Ic_vehicle_number = require('../../assets/images/png/ic_vehicle_number.png')
+export const Email_compatibility = require('../../assets/images/png/email_compatibility.png')
+
+export const Mr_jc = require('../../assets/images/png/mr_jc.png')
+export const BgImg4 = require('../../assets/images/png/dashboard_bottom_bg.webp')
+export const Jc = require('../../assets/images/png/ic_jc.png')
+export const Appoinment = require('../../assets/images/png/personal_appoinment.webp')
+
+export const Akash = require('../../assets/images/png/Founder-of-Aakash-Education.png')
+export const Hospital = require('../../assets/images/png/Dr.-J.C.-Chaudhry-is--a-prominent-figure-at-Akash-Healthcare..png')
+export const JK = require('../../assets/images/png/Dr.-J-C-Chaudhry’s-vast-experience-in-numerology.png')
+export const Devi = require('../../assets/images/png/Maa-Vaishno-Devi-Dham.png')
+
+export const loader = require('../../assets/images/png/loader_gif.gif')
+
+export const manoj = require('../../assets/images/png/manoj.png')
+export const siddhant = require('../../assets/images/png/siddhant.png')
+export const harish = require('../../assets/images/png/harish.png')
+
+export const intro = require('../../assets/images/png/intro_1.webp')
+export const intro1 = require('../../assets/images/png/login.webp')

@@ -51,7 +51,7 @@ const NumerologyReports  = ({navigation}) => {
             <>
               {/* {reports?.map((report) => ( */}
               {reports?.map((report, index) => {
-               if (index !== 4) return null;
+               if (index !== 5) return null;
                return (
 
                 <CommonBox  key={report.id} heading={report.title} titleStyle={{marginBottom: ms(0),}}>
