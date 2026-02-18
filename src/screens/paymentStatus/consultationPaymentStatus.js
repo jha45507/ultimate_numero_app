@@ -1,7 +1,7 @@
 import axios from 'axios';
-import { API } from '@env';
+import { API,BOOKAPI } from '@env';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { ms, s,moderateScale } from 'react-native-size-matters';
+import { ms, s,moderateScale, scale } from 'react-native-size-matters';
 import { fs } from '../../common/fontSize';
 import React, { useState,useCallback,useEffect } from 'react';
 import { View, Text, StyleSheet,BackHandler, ActivityIndicator,Alert } from 'react-native';
@@ -14,14 +14,15 @@ import GradientButton from '../../common/gradientBtn';
 import { Warning } from '../../common/UsingChaldeanSystemDisclaimer';
 import { useFocusEffect } from '@react-navigation/native';
 import CommonButton from '../../common/commonBtn';
+import { userToken } from '../../utils/userToken';
 
 const ConsultationPaymentStatus = ({ route,navigation }) => {
-    // const { id, category } = route?.params || {};
+    const { id, category } = route?.params || {};
     // const navigation = useNavigation();
 
-    // const [paymentData, setPaymentData] = useState(null);
-    // const [user, setUser] = useState(null);
-    // const [loading, setLoading] = useState(true);
+    const [paymentData, setPaymentData] = useState(null);
+    const [user, setUser] = useState(null);
+    const [loading, setLoading] = useState(true);
 
     // const getAuthHeaders = async () => {
     //     try {
@@ -42,81 +43,81 @@ const ConsultationPaymentStatus = ({ route,navigation }) => {
     //     }
     // };
 
-    // const fetchPaymentAndConfirm = async () => {
-    //     try {
-    //         const token = await AsyncStorage.getItem('token');
-    //         const storedNumber = await AsyncStorage.getItem('number');
-    //         if (!id || !category || !token) return;
+    const fetchPaymentAndConfirm = async () => {
+        try {
+            const token = await AsyncStorage.getItem('token');
+            // const storedNumber = await AsyncStorage.getItem('number');
+            const storedNumber = user?.phone || '';
+            if (!id || !category || !token) return;
 
-    //         if (storedNumber) {
-    //             const userRes = await axios.get(`${API}websiteuser/${storedNumber}`);
-    //             if (userRes?.data?.success) {
-    //                 setUser(userRes.data);
-    //             }
-    //         }
+            if (storedNumber) {
+                const userRes = await axios.get(`${BOOKAPI}websiteuser/${storedNumber}`);
+                if (userRes?.data?.success) {
+                    setUser(userRes.data);
+                }
+            }
 
-    //         let endpoint = '';
-    //         let confirmationPath = '';
+            let endpoint = '';
+            let confirmationPath = '';
 
-    //         switch (category) {
-    //             case 'ask-your-question':
-    //                 endpoint = `pay/ask-question/orders/${id}`;
-    //                 confirmationPath = '/question';
-    //                 break;
-    //             case 'Report':
-    //             case 'Report Payment':
-    //                 endpoint = `report/${id}`;
-    //                 confirmationPath = '/report';
-    //                 break;
-    //             case 'appointment':
-    //                 endpoint = `userAppointment/appointment/orders/${id}`;
-    //                 confirmationPath = '/appointment';
-    //                 break;
-    //             default:
-    //                 console.log('Invalid category:', category);
-    //                 return;
-    //         }
+            switch (category) {
+                case 'ask-your-question':
+                    endpoint = `pay/ask-question/orders/${id}`;
+                    confirmationPath = '/question';
+                    break;
+                case 'Report':
+                case 'Report Payment':
+                    endpoint = `report/${id}`;
+                    confirmationPath = '/report';
+                    break;
+                case 'appointment':
+                    endpoint = `userAppointment/appointment/orders/${id}`;
+                    confirmationPath = '/appointment';
+                    break;
+                default:
+                    console.log('Invalid category:', category);
+                    return;
+            }
 
-    //         const fullUrl = `${API}${endpoint}`;
-    //         const res = await axios.get(fullUrl);
-    //         if (res?.data?.success) {
-    //             const data = res.data.data;
-    //             setPaymentData(data);
+            const fullUrl = `${BOOKAPI}${endpoint}`;
+            const res = await axios.get(fullUrl);
+            if (res?.data?.success) {
+                const data = res.data.data;
+                setPaymentData(data);
+                console.log("check-paymentData",data);
 
-    //             const headers = await getAuthHeaders();
-    //             await axios.post(
-    //                 `${API}app/payment/confirmation${confirmationPath}`,
-    //                 { id: data?.order_id },
-    //                 { headers }
-    //             );
-    //         }
-    //     } catch (error) {
-    //         console.log('Network or API error:', error);
-    //         Alert.alert('Error', 'Something went wrong while confirming payment.');
-    //     } finally {
-    //         setLoading(false);
-    //     }
-    // };
+                // const headers = await getAuthHeaders();
+                const headers = await userToken();
+                await axios.post(
+                    `${BOOKAPI}app/payment/confirmation${confirmationPath}`,
+                    { id: data?.order_id },
+                    { headers }
+                );
+            }
+        } catch (error) {
+            console.log('Network or API error:', error);
+            Alert.alert('Error', 'Something went wrong while confirming payment.');
+        } finally {
+            setLoading(false);
+        }
+    };
 
-    // useEffect(() => {
-    //     fetchPaymentAndConfirm();
-    // }, [id, category]);
+    useEffect(() => {
+        fetchPaymentAndConfirm();
+    }, [id, category]);
 
-    // const email =
-    //     user?.account?.email_id ||
-    //     paymentData?.report?.email ||
-    //     'your registered email';
+    const email = paymentData?.userData?.userAccount?.email_id || 'your registered email';
 
-    // if (loading) {
-    //     return (
-    //         <Wrap heading="Payment Confirmation">
-    //             <View style={styles.loadingContainer}>
-    //                 <ActivityIndicator size="large" color="#fff" />
-    //                 <Text style={styles.text}>Processing your payment...</Text>
-    //             </View>
-    //         </Wrap>
-    //     );
-    // }
+     if (loading) {
+      return (
+        <Wrapper backgroundColor="white">
+          <CommonBox heading="Payment Confirmation" >
+            <ActivityIndicator size="large" color={Colors.primary} />
+            <Para text={'Processing your payment...'} />
+          </CommonBox>
+        </Wrapper>
+      );
+    }
     const isPaymentCompleted = 'true';
 
     return (
@@ -147,7 +148,7 @@ const ConsultationPaymentStatus = ({ route,navigation }) => {
             color={isPaymentCompleted ? Colors.textGreen700 : Colors.textRed700}
             />
             <H2 text={isPaymentCompleted ? "Payment Successful!" : "Payment Failed"} style={{color:isPaymentCompleted ? Colors.textGreen700 : Colors.textRed700 }}/>
-            <Para style={{textAlign:'center'}} text={isPaymentCompleted ? "Your booking is successful and a confirmation email has been sent to rahul@gmail.com" : "We couldn't process your payment. Please try again or contact our support team."}/>
+            <Para style={{textAlign:'center',fontSize:scale(11)}} text={isPaymentCompleted ? `Your booking is successful and a confirmation email has been sent to ${email}` : "We couldn't process your payment. Please try again or contact our support team."}/>
         </CommonBox>
         
         {/* Payment Details */}
@@ -155,15 +156,13 @@ const ConsultationPaymentStatus = ({ route,navigation }) => {
             {/* Plan Name */}
             <View style={styles.row}>
                 <Text style={styles.label}>Order ID:</Text>
-                {/* <Text style={styles.value}>₹{paymentData?.amountPaid}</Text> */}
+                <Text style={styles.value}>{paymentData?.order_id || '-'}</Text>
             </View>
 
             {/* Duration */}
             <View style={styles.row}>
                 <Text style={styles.label}>Amount:</Text>
-                {/* <Text style={[styles.value,{color:isPaymentCompleted ? Colors.textGreen700 : Colors.textRed700}]}>
-                {capitalize(paymentData?.paymentStatus || 'N/A')}
-                </Text> */}
+                <Text style={styles.value}>{paymentData?.amount || '-'} {paymentData?.currency || ''}</Text>
             </View>
 
         </CommonBox>
@@ -173,7 +172,7 @@ const ConsultationPaymentStatus = ({ route,navigation }) => {
             {isPaymentCompleted ? (
                 <>
                   <GradientButton style={{width:'100%'}} text={"Browse more Consultation"} onPress={() => navigation.navigate("BookAppointment")}/>
-                  <CommonButton style={{marginTop: moderateScale(0),marginBottom: 0,}}  title={"Go to Home"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'Homescreen' } })}/>
+                  <CommonButton style={{marginTop: moderateScale(0),marginBottom: 0,}}  title={"Go to Home"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'HomeScreen' } })}/>
                 </>
             ):(
                 <>

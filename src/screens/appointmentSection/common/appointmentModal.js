@@ -25,7 +25,9 @@ import { Colors } from '../../../common/color';
 import { Button, Loading } from '../../../common/input';
 import CountriesName from './countryName';
 import { Warning } from '../../../common/UsingChaldeanSystemDisclaimer';
-import { paySubmit } from '../../../functions/Payment';
+import { selectUser } from '../../../store/userSlice';
+import { useSelector } from 'react-redux';
+import { bookConsultationPayment } from '../../../functions/consultationPayment';
 
 const AppointmentModal = ({
   modalVisible,
@@ -43,6 +45,7 @@ const AppointmentModal = ({
   const [selectedCountry, setSelectedCountry] = useState("IN");
   const [loading, setLoading] = useState(false);
   const [paymentLoading, setPaymentLoading] = useState(false);
+  const user = useSelector(selectUser);
 
   const allowedDates = useMemo(
     () =>
@@ -162,40 +165,86 @@ const AppointmentModal = ({
 //     }
 //   };
 
-const handlePayment = () => {
-    const price = details?.total_price?.split(' ')[0];
-    const currentCountry = selectedCountry || country;
+// const handlePayment = () => {
+//     try {
+//     const price = details?.total_price?.split(' ')[0];
+//     const currentCountry = selectedCountry || country;
 
-    if (!selectedDate) return Alert.alert('Please select a date');
-    if (!selectedSlot) return Alert.alert('Please select a slot');
-    if (currentCountry !== 'IN' && category === 'Face To Face') {
-      return Alert.alert(
-        'Face To Face Consultation is only available in India',
-      );
-    }
+//     if (!selectedDate) return Alert.alert('Please select a date');
+//     if (!selectedSlot) return Alert.alert('Please select a slot');
+//     if (currentCountry !== 'IN' && category === 'Face To Face') {
+//       return Alert.alert(
+//         'Face To Face Consultation is only available in India',
+//       );
+//     }
 
-    paySubmit(
+//     bookConsultationPayment(
+//       selectedDate,
+//       selectedSlot,
+//       timing,
+//       category,
+//       currentCountry,
+//       price,
+//       user,
+//       navigation,
+//       setLoading,
+//     );
+//        } catch (error) {
+//          console.log(error.message);
+//          Alert.alert("Error processing payment. Please try again.");
+//          setPaymentLoading(false);
+//     } finally {
+//          setPaymentLoading(false);
+//     }
+//   //   navigation.navigate('ConsultationPaymentStatus', 
+//   //     {
+//   //     selectedDate,
+//   //     selectedSlot,
+//   //     timing,
+//   //     category,
+//   //     country: selectedCountry || country,
+//   //     price: details?.total_price?.split(' ')[0],
+//   //   }
+//   // );
+//   setModalVisible(false)
+//   };
+
+const handlePayment = async () => {
+  const price = details?.total_price?.split(' ')[0];
+  const currentCountry = selectedCountry || country;
+
+  if (!selectedDate) return Alert.alert('Please select a date');
+  if (!selectedSlot) return Alert.alert('Please select a slot');
+
+  if (currentCountry !== 'IN' && category === 'Face To Face') {
+    return Alert.alert(
+      'Face To Face Consultation is only available in India',
+    );
+  }
+
+  try {
+    setLoading(true); // ✅ start loading
+
+    await bookConsultationPayment(
       selectedDate,
       selectedSlot,
       timing,
       category,
       currentCountry,
       price,
+      user,
       navigation,
       setLoading,
+      setModalVisible // ✅ pass this
     );
-    navigation.navigate('ConsultationPaymentStatus', 
-      {
-      selectedDate,
-      selectedSlot,
-      timing,
-      category,
-      country: selectedCountry || country,
-      price: details?.total_price?.split(' ')[0],
-    }
-  );
-  setModalVisible(false)
-  };
+
+  } catch (error) {
+    console.log(error);
+    setLoading(false);
+    Alert.alert("Payment failed. Try again.");
+  }
+};
+
 
   return (
     <Modal
@@ -307,7 +356,7 @@ const handlePayment = () => {
                     details={details}
                     country={selectedCountry || country}
                   />
-
+{/* 
                   {loading ? (
                     <Loading />
                   ) : (
@@ -317,7 +366,13 @@ const handlePayment = () => {
                         onPress={handlePayment}
                       />
                     </View>
-                  )}
+                  )} */}
+                  <Button
+                      text={loading ? "Processing..." : "MAKE ONLINE PAYMENT"}
+                      onPress={handlePayment}
+                      disabled={loading}
+                    />
+
                   <Warning containerStyle={{marginBottom:ms(20)}} title='Note: ' text={`For written report (soft copy), INR 20,000/- will be charged. Report will be available within 4 days post payment.`}/>
 
                   {/* <Text style={styles.note}>
@@ -375,7 +430,7 @@ const handlePayment = () => {
                     country={selectedCountry || country}
                   />
 
-                  {loading ? (
+                  {/* {loading ? (
                     <Loading />
                   ) : (
                     <View style={{ paddingBottom: ms(15) }}>
@@ -384,7 +439,14 @@ const handlePayment = () => {
                         onPress={handlePayment}
                       />
                     </View>
-                  )}
+                  )} */}
+                  <Button
+                    text={loading ? "Processing..." : "MAKE ONLINE PAYMENT"}
+                    onPress={handlePayment}
+                    disabled={loading}
+                  />
+                  {/* <View style={{matrginBottom:20}}></View> */}
+
 
                    <Warning containerStyle={{marginBottom:ms(20)}} title='Note: ' text={`For written report (soft copy), INR 20,000/- will be charged. Report will be available within 4 days post payment.`}/>
 
@@ -443,7 +505,7 @@ const handlePayment = () => {
                     country={selectedCountry || country}
                   />
 
-                  {loading ? (
+                  {/* {loading ? (
                     <Loading />
                   ) : (
                     <View style={{ paddingBottom: ms(15) }}>
@@ -452,7 +514,13 @@ const handlePayment = () => {
                         onPress={handlePayment}
                       />
                     </View>
-                  )}
+                  )} */}
+                  <Button
+                    text={loading ? "Processing..." : "MAKE ONLINE PAYMENT"}
+                    onPress={handlePayment}
+                    disabled={loading}
+                  />
+
                 </View>
               )}
 
@@ -519,6 +587,7 @@ const styles = StyleSheet.create({
   },
   inner: {
     paddingHorizontal: ms(15),
+    paddingBottom:20,
   },
   header: {
     flexDirection: 'row',

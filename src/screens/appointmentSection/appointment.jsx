@@ -9,14 +9,18 @@ import Wrapper from '../Wrapper';
 import AppointmentCard from './common/appointmentCard';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
+import { useSelector } from 'react-redux';
+import { selectUser } from '../../store/userSlice';
 
 const BookAppointment = ({navigation }) => {
     const [user, setUser] = useState('');
     const countryCode = user?.user?.country === 'India' ? 'IN' : 'AE';
+    const userData = useSelector(selectUser);
 
     useEffect(() => {
         const getuserData = async () => {
-            const storedNumber = await AsyncStorage.getItem('number');
+            // const storedNumber = await AsyncStorage.getItem('number');
+             const storedNumber = userData?.phone || '';
             // const token = await AsyncStorage.getItem('token');
             const token = await AsyncStorage.getItem('token');
             const headers = {

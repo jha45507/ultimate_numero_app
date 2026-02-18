@@ -394,6 +394,7 @@ const CourseDetails = ({route,navigation}) => {
             <View style={isFullscreen ? styles.fullscreenContainer : styles.videoContainer}>
               <Video
                 ref={videoRef}
+                //repeat={true}
                 source={{uri: currentVideo ? `${awsURL}/courses/loshugrid/${currentVideo.s3BasePath}/stream/master.m3u8` : null}}
                 //uri: currentVideo?.videoUrl?.startsWith('http') ? currentVideo.videoUrl : `${VITE_PUBLIC_ASSET}${currentVideo.videoUrl}`,}}
                 //style={styles.video}
@@ -407,8 +408,12 @@ const CourseDetails = ({route,navigation}) => {
                 muted={false}
                 onLoad={(meta) => {durationRef.current = meta.duration;}}
                 onLoadStart={() => {console.log('⏳ Video load start');
-                setVideoLoading(true);
-                setCanShowControls(false);
+                // setVideoLoading(true);
+                // setCanShowControls(false);
+                 if (!hasRestoredRef.current) {
+                    setVideoLoading(true);
+                    setCanShowControls(false);
+                  }
                 }}
                 onReadyForDisplay={() => {
                   if (!hasRestoredRef.current) {
@@ -431,11 +436,15 @@ const CourseDetails = ({route,navigation}) => {
                 }}
 
                 onEnd={() => {
+                  console.log("🔁 RESTARTING VIDEO");
                   dispatch(clearProgress(currentVideo._id));
-                  console.log(
-                    `✅ COMPLETED → ${currentVideo.title}`
-                  );
-                  setIsPaused(true); //for not autoplay
+                  console.log(`✅ COMPLETED → ${currentVideo.title}`);
+
+                   // 👇 Instant restart without reload
+                  videoRef.current?.seek(0);
+                  setIsPaused(false); // auto play again
+                  
+                  //setIsPaused(true); //for not autoplay
                 }}
                 onPictureInPictureStatusChanged={false}
                 poster={currentVideo ? `${awsURL}/courses/loshugrid/${currentVideo.s3BasePath}/thumbnail.jpg` : null}
@@ -601,7 +610,7 @@ const CourseDetails = ({route,navigation}) => {
 
               {/* Buy button */}
               <Button text={paymentLoading ? "Processing..." : "Buy Now"} onPress={handlePayment}/>
-              <Para text={`🔒 Secure payment`} style={{textAlign:"center"}}/>
+              <Para text={`🔒 Secure payment`} style={{textAlign:"center",marginBottom:20}}/>
           </CommonCard>
         )} 
         </SafeAreaView>

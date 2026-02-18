@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   ScrollView,
   StyleSheet,
+  Alert,
 } from 'react-native';
 import Icon from '../../common/icons';
 import { Colors } from '../../common/color';
@@ -13,12 +14,15 @@ import { ms } from 'react-native-size-matters';
 import GradientButton from '../../common/gradientBtn';
 import { Number_Input } from '../../common/Number_Input';
 import axios from 'axios';
+import { API, } from '@env';
+import { useSelector } from 'react-redux';
+import { selectUser } from '../../store/userSlice';
 
 const ContactUs = () => {
-    const [name, setName] = useState()
-    const [email, setEmail] = useState()
-    const [subject, setSubject] = useState()
-    const [message, setMessage] = useState()
+    const [name, setName] = useState('')
+    const [email, setEmail] = useState('')
+    const [subject, setSubject] = useState('')
+    const [message, setMessage] = useState('')
     
     const [errorName, setErrorName] = useState()
     const [errorEmail, setErrorEmail] = useState()
@@ -29,21 +33,10 @@ const ContactUs = () => {
     const subjectRef = useRef(null);
     const messageRef = useRef(null);
 
-    const [formData, setFormData] = useState({
-      name: '',
-      email: '',
-      subject: '',
-      message: '',
-    });
+    const user = useSelector(selectUser);
+    //console.log("check-user",user);
 
   const [submitStatus, setSubmitStatus] = useState(null);
-
-  // const handleChange = (key, value) => {
-  //   setFormData(prev => ({
-  //     ...prev,
-  //     [key]: value,
-  //   }));
-  // };
 
   const resetForm = () => {
   // Clear values
@@ -68,102 +61,158 @@ const ContactUs = () => {
   messageRef.current?.blur();
 };
 
-  const handleSubmit = async () => {
-
+const handleSubmit = async () => {
   console.log('---- VALIDATION START ----');
 
+  // Clear errors
   setErrorName('');
   setErrorEmail('');
   setErrorSubject('');
   setErrorMessage('');
-
   setSubmitStatus(null);
 
-  // Name
+  // ===== VALIDATION =====
   if (!name || !name.trim()) {
     setErrorName('Name is required');
-    console.log('Validation Failed: Name missing');
     return;
   }
 
-  // Email
   if (!email || !email.trim()) {
     setErrorEmail('Email is required');
-    console.log('Validation Failed: Email missing');
     return;
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email.trim())) {
     setErrorEmail('Enter valid email address');
-    console.log('Validation Failed: Invalid email');
     return;
   }
 
-  // Subject
   if (!subject || !subject.trim()) {
     setErrorSubject('Subject is required');
-    console.log('Validation Failed: Subject missing');
     return;
   }
 
-  // Message
-  // if (!message || !message.trim()) {
-  //   setErrorMessage('Message is required');
-  //   console.log('Validation Failed: Message missing');
-  //   return;
-  // }
+  // ===== PREPARE PAYLOAD =====
+  const payload = {
+    name: name.trim(),
+    email: email.trim(),
+    subject: subject.trim(),
+    message: message?.trim() || '',
+    countryCode: user?.countryCode || '',
+    phone: user?.phone || '',
+  };
 
-  console.log('✔ All validations passed');
+  console.log('Validation passed. Payload:', payload);
 
-  // SUCCESS (no API call)
-  setSubmitStatus('success');
-  resetForm();
+  try {
+    const res = await axios.post(API + 'contact-us', payload);
+    console.log('API Response:', res.data);
 
-  setTimeout(() => {
-  setSubmitStatus(null);   // ✅ only message clears
-  }, 2000);
-  // Optional: reset form
-  // setName('');
-  // setEmail('');
-  // setSubject('');
-  // setMessage('');
+    if (res?.data?.success) {
+      // ✅ SHOW SUCCESS ONLY AFTER API SUCCESS
+      Alert.alert('Success',res?.data?.message || 'Your message has been sent successfully!');
+      // setSubmitStatus('success');
 
-  // const payload = {
-  //   name: name.trim(),
-  //   email: email.trim(),
-  //   subject: subject.trim(),
-  //   message: message.trim(),
-  // };
+      // Reset form AFTER success
+      resetForm();
 
-  // try {
-  //   const res = await axios.post(API + 'contact-us', payload);
+      // setTimeout(() => {
+      //   setSubmitStatus(null);
+      // }, 3000);
+    } else {
+      Alert.alert('Error', 'Something went wrong. Please try again.');
+    }
 
-  //   if (res.data?.success) {
-  //     // reset + success action
-  //   }
-  // } catch (err) {
-  //   console.log(err);
-  // }
+  } catch (err) {
+    console.log('API ERROR:', err);
+    Alert.alert('Error', 'Server error. Please try again later.');
+  }
 };
 
 
-  // const handleSubmit = () => {
-  //   console.log('Form submitted:', formData);
+//   const handleSubmit = async () => {
 
-  //   setSubmitStatus('success');
+//   console.log('---- VALIDATION START ----');
 
-  //   setFormData({
-  //     name: '',
-  //     email: '',
-  //     subject: '',
-  //     message: '',
-  //   });
+//   setErrorName('');
+//   setErrorEmail('');
+//   setErrorSubject('');
+//   setErrorMessage('');
 
-  //   setTimeout(() => {
-  //     setSubmitStatus(null);
-  //   }, 5000);
-  // };
+//   setSubmitStatus(null);
+
+//   // Name
+//   if (!name || !name.trim()) {
+//     setErrorName('Name is required');
+//     console.log('Validation Failed: Name missing');
+//     return;
+//   }
+
+//   // Email
+//   if (!email || !email.trim()) {
+//     setErrorEmail('Email is required');
+//     console.log('Validation Failed: Email missing');
+//     return;
+//   }
+
+//   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+//   if (!emailRegex.test(email.trim())) {
+//     setErrorEmail('Enter valid email address');
+//     console.log('Validation Failed: Invalid email');
+//     return;
+//   }
+
+//   // Subject
+//   if (!subject || !subject.trim()) {
+//     setErrorSubject('Subject is required');
+//     console.log('Validation Failed: Subject missing');
+//     return;
+//   }
+
+//   // Message
+//   // if (!message || !message.trim()) {
+//   //   setErrorMessage('Message is required');
+//   //   console.log('Validation Failed: Message missing');
+//   //   return;
+//   // }
+
+//   console.log('✔ All validations passed');
+
+//   // SUCCESS (no API call)
+//   setSubmitStatus('success');
+//   resetForm();
+
+//   setTimeout(() => {
+//   setSubmitStatus(null);   // ✅ only message clears
+//   }, 2000);
+//   // Optional: reset form
+//   setName('');
+//   setEmail('');
+//   setSubject('');
+//   setMessage('');
+
+//   const payload = {
+//     name: name.trim(),
+//     email: email.trim(),
+//     subject: subject.trim(),
+//     message: message.trim(),
+//     countryCode: user.countryCode || '',
+//     phone: user.phone || '',
+//   };
+
+//   try {
+//     const res = await axios.post(API + 'contact-us', payload);
+
+//     if (res.data?.success) {
+//       console.log('API Response:', res.data);
+//       Alert.alert('Success', 'Your message has been sent successfully!');
+//       // reset + success action
+//     }
+//   } catch (err) {
+//     console.log(err);
+//   }
+// };
 
   return (
    <ScrollView

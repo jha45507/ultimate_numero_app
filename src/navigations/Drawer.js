@@ -135,7 +135,7 @@ const Drawer = ({navigation}) => {
                         </ScrollView>
                     </SafeAreaView> */}
                      <SafeAreaView style={{ flex: 1 }}>
-                        <ScrollView bounces={false}>
+                        {/* <ScrollView bounces={false}> */}
                          <Para text={"JC Numero App"} style={{textAlign:'center',color:Colors.textPurple900,fontWeight:'bold',}} />   
 
                         {/* Header */}
@@ -155,7 +155,7 @@ const Drawer = ({navigation}) => {
                             </View>
                             </View>
                         </LinearGradient>
-
+                         <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
                         {/* Menu Items */}
                         <DrawerRow title="Home" leftIcon="home-outline" onPress={() => goToTab('HomeScreen')}/>
                         <DrawerRow title="Services" leftIcon="cog-outline" onPress={() => goToTab('Services')} />

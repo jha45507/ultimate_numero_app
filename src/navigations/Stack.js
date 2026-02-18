@@ -127,6 +127,7 @@ import ConsultationPaymentStatus from '../screens/paymentStatus/consultationPaym
 import AskYourQuestion from '../screens/askYourQuestionSection/askYourQuestion';
 import ReviewYourQuestion from '../screens/askYourQuestionSection/reviewYourQuestion';
 import AskQuesPaymentStatus from '../screens/paymentStatus/askQuesPaymentStatus';
+import Paypal from '../functions/Paypal';
 //import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
 
@@ -891,6 +892,11 @@ const Stack = () => {
               options={{ title: 'Review Your Question' }}
               name="ReviewYourQuestion"
               component={ReviewYourQuestion}
+            />
+            <StackNavigation.Screen
+              options={{ title: 'Payment with Paypal' }}
+              name="Paypal"
+              component={Paypal}
             />
         </>
       ) : (

@@ -39,6 +39,8 @@ const ReviewYourQuestion = ({ navigation, route }) => {
     const country = route?.params?.country;
 
     const user = useSelector(selectUser);
+    console.log('check-question-id:', question_id);
+    console.log('check-country:', country);
 
     //console.log('check user in review question', user)
 
@@ -53,10 +55,11 @@ const ReviewYourQuestion = ({ navigation, route }) => {
 
     const getAnswer = async () => {
         try {
-            // const headers = await userToken();
-            const headers = await getAuthHeaders();
+            const headers = await userToken();
+            //const headers = await getAuthHeaders();
             //console.log('🔑 TOKEN HEADERS:', headers);
             const res = await axios.get(`${BOOKAPI}ask/getans/${question_id}`,{ headers, });
+            console.log('get answer response:', res.data);
             if (res?.data?.success) {
                 setAnswer(res.data.data.answer);
             }
@@ -73,7 +76,7 @@ const ReviewYourQuestion = ({ navigation, route }) => {
             const currencyCode = country === 'IN' ? 'INR' : 'USD';
             console.log('🌍 Fetching currency details for:', currencyCode);
             const res = await axios.get(`${BOOKAPI}askpayment/${currencyCode}`);
-            console.log('Currency details response:', res);
+            console.log('Currency details response:', res.data);
 
             if (res?.data?.success) {
                 setCurrency(res.data.data[0]);
@@ -105,13 +108,13 @@ const ReviewYourQuestion = ({ navigation, route }) => {
             setLoading(true);
             const amount = currency?.askPrice;
             const curren = currency?.askCurrency;
-            await paySubmit(number, question_id, answer, country, userQuery, amount, curren, navigation, setLoading);
-            navigation.navigate('AskQuesPaymentStatus', {
-                question_id,
-                country,
-                userQuery,
-                answer,
-            });
+            await paySubmit(number, question_id, answer, country, userQuery,user, amount, curren, navigation, setLoading);
+            // navigation.navigate('AskQuesPaymentStatus', {
+            //     question_id,
+            //     country,
+            //     userQuery,
+            //     answer,
+            // });
         } catch (err) {
             console.log(err);
             setLoading(false);
@@ -182,15 +185,15 @@ const ReviewYourQuestion = ({ navigation, route }) => {
                 <Text style={styles.value}>{`${day}-${month}-${year}`}</Text>
               </View>
 
-              <View style={styles.row}>
+              {/* <View style={styles.row}>
                 <Text style={styles.label}>Time of Birth</Text>
-                {/* <Text style={styles.value}>{user?.userDetails?.timeOfBirth || 'N/A'}</Text> */}
+                <Text style={styles.value}>{user?.userDetails?.timeOfBirth || 'N/A'}</Text>
               </View>
 
               <View style={styles.row}>
                 <Text style={styles.label}>Place of Birth</Text>
-                {/* <Text style={styles.value}>{user?.userDetails?.placeOfBirth || 'N/A'}</Text> */}
-              </View>
+                <Text style={styles.value}>{user?.userDetails?.placeOfBirth || 'N/A'}</Text>
+              </View> */}
 
             </CommonBox>
             
@@ -210,7 +213,7 @@ const ReviewYourQuestion = ({ navigation, route }) => {
             
             <CommonCard text={`Price : ${price}`}>
                 <Para text={`After making the payment, your question will be answered by Dr. J C Chaudhry within 7 working days.`}/>
-                {loading ? <Loading/> : <Button text="MAKE ONLINE PAYMENT" onPress={handlePayment}containerStyle={{marginTop: ms(0),}}/>}
+                {loading ? <Loading/> : <Button text="MAKE ONLINE PAYMENT" onPress={handlePayment} containerStyle={{marginTop: ms(0),}}/>}
             </CommonCard>
 
             <CommonBox titleStyle={{marginBottom: ms(0),}} heading={`Numerology Helped Many – Know How`}>

@@ -7,8 +7,9 @@ import {
   RefreshControl,
   BackHandler,
   View,
+  Linking,
 } from 'react-native';
-import { Button, LinkText, Loading } from '../../common/input';
+import { Button, Loading } from '../../common/input';
 import Phone_Number from '../../common/Phone_Number';
 import Wrap from '../Wrap';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -23,7 +24,8 @@ import { Styles } from '../../styles/styles';
 import { fs } from '../../common/fontSize';
 import { Number_Input } from '../../common/Number_Input';
 import dayjs from 'dayjs';
-import { ms } from 'react-native-size-matters';
+import { ms, verticalScale } from 'react-native-size-matters';
+import CommonButton from '../../common/commonBtn';
 
 const VALIDATION_PATTERNS = {
   fullName: {
@@ -55,6 +57,7 @@ export default function Login({ navigation }) {
     fullName: '',
     email: '',
     dob: null,
+    password: '',
   });
 
   // UI states
@@ -63,6 +66,8 @@ export default function Login({ navigation }) {
   const [error, setError] = useState('');
   const [otpSent, setOtpSent] = useState(false);
   const [seconds, setSeconds] = useState(0);
+  const [loginMode, setLoginMode] = useState('otp'); // 'otp' | 'password'
+
 
   // Validation states
   const [phoneError, setPhoneError] = useState('');
@@ -70,9 +75,73 @@ export default function Login({ navigation }) {
   const [userType, setUserType] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
 
+
+  const handleForgotPassword = useCallback(() => {
+    const url = 'https://www.jcchaudhry.com/numerology/updatepassword';
+
+    Linking.canOpenURL(url).then((supported) => {
+      if (supported) {
+        Linking.openURL(url);
+      } else {
+        Alert.alert('Error', 'Cannot open this link');
+      }
+    });
+  }, []);
+
+  const isPasswordValid = useMemo(() => {
+  if (!formData.password) return false;
+  if (formData.password.startsWith(' ')) return false;
+  if (formData.password.length < 6) return false;
+  if (formData.password.length > 25) return false;
+  if (phoneError) return false;
+  if (!phoneNumber) return false;
+
+  return true;
+}, [formData.password, phoneNumber, phoneError]);
+
+
+
+
+  const handlePasswordLogin = useCallback(async () => {
+  if (!validatePhoneNumber(phoneNumber)) return false;
+
+  if (!formData.password) {
+    setFieldErrors(prev => ({
+      ...prev,
+      password: 'Password is required'
+    }));
+    return false;
+  }
+
+  try {
+    const response = await axios.post(`${API}user/login-password`, {
+      countryCode: countryCode.replace('+', ''),
+      phone: phoneNumber,
+      password: formData.password,
+    });
+
+    if (response.data.success) {
+      await logedin(response.data.token);
+      dispatch(setToken(response.data.token));
+      dispatch(setUser(response.data.user));
+      Alert.alert('Success', 'Login successful!');
+      return true;
+    } else {
+      Alert.alert('Error', response.data.message || 'Login failed');
+      return false;
+    }
+  } catch (error) {
+    const errorMessage =
+      error?.response?.data?.message || 'Something went wrong';
+    Alert.alert('Error', errorMessage);
+    return false;
+  }
+}, [phoneNumber, formData.password, countryCode, logedin, dispatch, validatePhoneNumber]);
+
+
   // Check if field is required
   const isRequiredField = useCallback((fieldName) => {
-    const required = ['fullName', 'email', 'dob'];
+    const required = ['fullName', 'email', 'dob', 'password'];
     return required.includes(fieldName);
   }, []);
 
@@ -82,6 +151,7 @@ export default function Login({ navigation }) {
       fullName: 'Full Name',
       email: 'Email Address',
       dob: 'Date of Birth',
+      password: 'Password',
     };
     return labels[fieldName] || fieldName;
   }, []);
@@ -91,6 +161,26 @@ export default function Login({ navigation }) {
     if (!value && isRequiredField(fieldName)) {
       return `${getFieldLabel(fieldName)} is required`;
     }
+
+     // 🔹 PASSWORD VALIDATION
+  if (fieldName === 'password') {
+    if (!value) return 'Password is required';
+
+    if (value.startsWith(' ')) {
+      return 'Password cannot start with space';
+    }
+
+// 🔹 Remove ALL spaces for length calculation
+  const trimmedEndValue = value.replace(/\s/g, '');
+
+    if (trimmedEndValue.length > 25) {
+      return 'Password cannot exceed 25 characters';
+    }
+
+    if (trimmedEndValue.length < 6) {
+      return 'Password must be at least 6 characters (excluding spaces)';
+    }
+  }
 
     if (value && VALIDATION_PATTERNS[fieldName]) {
       const { pattern, message } = VALIDATION_PATTERNS[fieldName];
@@ -193,7 +283,7 @@ export default function Login({ navigation }) {
       }
     } catch (error) {
       const errorMessage =
-        error.response?.data?.message ||
+        error?.response?.data?.message ||
         error.message ||
         'Something went wrong';
       setError(errorMessage);
@@ -259,6 +349,7 @@ export default function Login({ navigation }) {
         phone: phoneNumber,
         otp,
         dob: formData.dob?.apiDate,
+        password: formData.password,
         //dob: formData.dob?.apiDate || formData.dob,
       });
       console.log("Check register-payload",response);
@@ -281,31 +372,92 @@ export default function Login({ navigation }) {
   }, [formData, phoneNumber, otp, countryCode, logedin, dispatch, validateAllFields]);
 
   // Main submit function
+  // const submit = useCallback(async () => {
+  //   if (!validatePhoneNumber(phoneNumber)) return;
+  //   if (!countryCode) {
+  //     Alert.alert('Error', 'Please select a country code');
+  //     return;
+  //   }
+  //   if (!otp || otp.length !== 6) {
+  //     setOtpError('Please enter valid 6-digit OTP');
+  //     return;
+  //   }
+
+  //   setLoading(true);
+  //   setError('');
+  //   setOtpError('');
+
+  //   let success = false;
+
+  //   if (userType === 'login') {
+  //     success = await handleLogin();
+  //   } else if (userType === 'register') {
+  //     success = await handleRegister();
+  //   }
+
+  //   setLoading(false);
+  // }, [phoneNumber, countryCode, otp, userType, validatePhoneNumber, handleLogin, handleRegister]);
   const submit = useCallback(async () => {
-    if (!validatePhoneNumber(phoneNumber)) return;
-    if (!countryCode) {
-      Alert.alert('Error', 'Please select a country code');
+  if (!validatePhoneNumber(phoneNumber)) return;
+
+  if (!countryCode) {
+    Alert.alert('Error', 'Please select a country code');
+    return;
+  }
+
+  setLoading(true);
+  setError('');
+  setOtpError('');
+
+  let success = false;
+
+  // 🔹 PASSWORD LOGIN FLOW
+  if (loginMode === 'password') {
+
+    if (!formData.password) {
+      setFieldErrors(prev => ({
+        ...prev,
+        password: 'Password is required'
+      }));
+      setLoading(false);
       return;
     }
+
+    success = await handlePasswordLogin();
+  }
+
+  // 🔹 OTP LOGIN / REGISTER FLOW (YOUR ORIGINAL LOGIC)
+  else {
+
     if (!otp || otp.length !== 6) {
       setOtpError('Please enter valid 6-digit OTP');
+      setLoading(false);
       return;
     }
-
-    setLoading(true);
-    setError('');
-    setOtpError('');
-
-    let success = false;
 
     if (userType === 'login') {
       success = await handleLogin();
-    } else if (userType === 'register') {
+    } 
+    else if (userType === 'register') {
       success = await handleRegister();
     }
+  }
 
-    setLoading(false);
-  }, [phoneNumber, countryCode, otp, userType, validatePhoneNumber, handleLogin, handleRegister]);
+  setLoading(false);
+
+}, [
+  loginMode,
+  phoneNumber,
+  countryCode,
+  otp,
+  userType,
+  formData.password,
+  validatePhoneNumber,
+  handleLogin,
+  handleRegister,
+  handlePasswordLogin,
+]);
+
 
   // Utility functions
   const onRefresh = useCallback(async () => {
@@ -320,6 +472,7 @@ export default function Login({ navigation }) {
       fullName: '',
       email: '',
       dob: null,
+      password: '',
     });
     setFieldErrors({});
     setUserType('');
@@ -338,6 +491,7 @@ export default function Login({ navigation }) {
       fullName: '',
       email: '',
       dob: null,
+      password: '',
     });
     setFieldErrors({});
     setUserType('');
@@ -421,7 +575,8 @@ export default function Login({ navigation }) {
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
       }
     >
-      {otpSent && (
+      {/* {otpSent && ( */}
+      {otpSent && loginMode === 'otp' && (
         <View
           style={{
             flexDirection: 'row',
@@ -431,7 +586,8 @@ export default function Login({ navigation }) {
           }}
         >
           <Text style={{ color: 'green', fontWeight: '500', fontSize: fs.s }}>
-            OTP Sent{'   '}
+            {/* OTP Sent{'   '} */}
+            {`OTP Sent   `}
           </Text>
           <TouchableOpacity onPress={handleEditNumber} activeOpacity={0.7}>
             <Text
@@ -452,10 +608,60 @@ export default function Login({ navigation }) {
         onChangeNumber={handlePhoneChange}
         value={phoneNumber}
         error={phoneError}
-        disabled={otpSent ? false : true}
+        disabled={!otpSent}
+        //disabled={otpSent ? false : true}
       />
 
-      {otpSent && (
+      {loginMode === 'password' && (
+      <>
+        <Number_Input
+          onChangeNumber={(value) =>
+            handleFieldChange('password', value)
+          }
+          placeholder="Enter Your Password"
+          value={formData.password}
+          type="password"
+          label="Password"
+          importent={true}
+          error={fieldErrors.password}
+          maxLength={25}
+          style={{marginVertical: verticalScale(0),}}
+        />
+         <TouchableOpacity
+              onPress={handleForgotPassword}
+              activeOpacity={0.7}
+              style={{
+                alignSelf: 'flex-end',
+                marginTop: 10,
+              }}
+            >
+              <Text
+                style={{
+                  color: Colors.primary,
+                  fontSize: fs.s,
+                  fontWeight: '500',
+                }}
+              >
+                Forgot Password?
+              </Text>
+            </TouchableOpacity>
+
+        {/* <TouchableOpacity
+          onPress={() => {
+            setLoginMode('otp');
+            setFormData(prev => ({ ...prev, password: '' }));
+          }}
+          style={{ alignSelf: 'center', marginTop: 10 }}
+        >
+          <Text style={{ color: Colors.primary }}>
+            Login with OTP instead
+          </Text>
+        </TouchableOpacity> */}
+      </>
+    )}
+
+      {/* {otpSent && ( */}
+      {loginMode === 'otp' && otpSent && (
         <>
           <OtpInput
             numberOfDigits={6}
@@ -525,12 +731,23 @@ export default function Login({ navigation }) {
                 error={fieldErrors.dob}
                 max={true}
               />
+
+              <Number_Input
+                onChangeNumber={(value) => handleFieldChange('password', value)}
+                placeholder="Enter Your password"
+                value={formData.password}
+                type="password"
+                label="Password"
+                importent={true}
+                maxLength={25}
+                error={fieldErrors.password}
+              />
             </>
           )}
         </>
       )}
 
-      {error && (
+      {error ? (
         <Text style={[
           Styles.errorText,
           {
@@ -540,9 +757,9 @@ export default function Login({ navigation }) {
         ]}>
           {error}
         </Text>
-      )}
+      ):null}
 
-      {loading ? (
+      {/* {loading ? (
         <Loading />
       ) : otpSent ? (
         <Button
@@ -557,7 +774,167 @@ export default function Login({ navigation }) {
           onPress={handleSendOtp}
           containerStyle={{marginTop: ms(15),}}
         />
-      )}
+      )} */}
+      {loading ? (
+      <Loading />
+    ) : loginMode === 'password' ? (
+      // <Button
+      //   text="SUBMIT"
+      //   onPress={submit}
+      //   containerStyle={{ marginTop: ms(15) }}
+      // />
+      <>
+    <Button
+      text="SUBMIT"
+      onPress={submit}
+      disabled={!isPasswordValid}
+      containerStyle={{ marginTop: ms(15) }}
+    />
+
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginVertical: 15,
+          }}
+        >
+          {/* Left Line */}
+          <View
+            style={{
+              flex: 1,
+              height: 1,
+              backgroundColor: '#ccc',
+            }}
+          />
+
+          {/* OR Text */}
+          <Text
+            style={{
+              marginHorizontal: 10,
+              fontWeight: '700',
+              color: '#555',
+            }}
+          >
+            OR
+          </Text>
+
+          {/* Right Line */}
+          <View
+            style={{
+              flex: 1,
+              height: 1,
+              backgroundColor: '#ccc',
+            }}
+          />
+        </View>
+
+    {/* 🔹 Login with OTP Instead (Below Submit) */}
+    <TouchableOpacity
+      onPress={() => {
+        setLoginMode('otp');
+        setFormData(prev => ({ ...prev, password: '' }));
+      }}
+      activeOpacity={0.7}
+      style={{
+        alignSelf: 'center',
+        //marginTop: 15,
+      }}
+    >
+      <Text
+        style={{
+          color: Colors.primary,
+          fontWeight: '600',
+        }}
+      >
+        Login with OTP instead
+      </Text>
+    </TouchableOpacity>
+  </>
+    ) : otpSent ? (
+      <Button
+        text={userType === 'register' ? 'REGISTER' : 'LOGIN'}
+        onPress={submit}
+        disabled={isSubmitDisabled}
+      />
+    ) : (
+      <>
+        <Button
+          text="SEND OTP"
+          disabled={isSendOtpDisabled}
+          onPress={handleSendOtp}
+          containerStyle={{ marginTop: ms(15) }}
+        />
+
+        {/* 🔹 OR SECTION */}
+        {/* <Text
+          style={{
+            textAlign: 'center',
+            marginVertical: 15,
+            fontWeight: '600',
+          }}
+        >
+          OR
+        </Text> */}
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginVertical: 15,
+          }}
+        >
+          {/* Left Line */}
+          <View
+            style={{
+              flex: 1,
+              height: 1,
+              backgroundColor: '#ccc',
+            }}
+          />
+
+          {/* OR Text */}
+          <Text
+            style={{
+              marginHorizontal: 10,
+              fontWeight: '700',
+              color: '#555',
+            }}
+          >
+            OR
+          </Text>
+
+          {/* Right Line */}
+          <View
+            style={{
+              flex: 1,
+              height: 1,
+              backgroundColor: '#ccc',
+            }}
+          />
+        </View>
+
+
+        <TouchableOpacity
+          onPress={() => setLoginMode('password')}
+          activeOpacity={0.7}
+          style={{ alignSelf: 'center' }}
+        >
+          <Text
+            style={{
+              color: Colors.primary,
+              fontWeight: '600',
+            }}
+          >
+            Login with Password
+          </Text>
+        </TouchableOpacity>
+        {/* <CommonButton
+          title="Login with Password"
+          onPress={() => setLoginMode('password')}
+          style={{ marginTop: ms(0),marginBottom: 0, }}
+        /> */}
+      </>
+    )}
+
     </Wrap>
   );
 }

@@ -2,8 +2,9 @@ import axios from 'axios';
 import { BOOKAPI, VITE_RAZORPAY_KEY_ID } from '@env';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import RazorpayCheckout from 'react-native-razorpay';
+import { Alert } from 'react-native';
 
-export const paySubmit = async (number, question_id, answer, selectedCountry, userQuery, amount, curren, navigation, setLoading) => {
+export const paySubmit = async (number, question_id, answer, country, userQuery,user, amount, curren, navigation, setLoading) => {
     try {
         const token = await AsyncStorage.getItem('token'); // ✅ await
         const headers = {
@@ -17,7 +18,7 @@ export const paySubmit = async (number, question_id, answer, selectedCountry, us
             {
                 number, question_id,
                 text: answer,
-                country: selectedCountry,
+                country: country,
                 details: userQuery,
                 amount,
                 curren,
@@ -26,30 +27,39 @@ export const paySubmit = async (number, question_id, answer, selectedCountry, us
             },
             { headers }
         )
+         console.log("Req-data:", req?.data);
 
         if (req?.data.success) {
-            if (req?.data.info.currency === "USD") {
-                const paypalUrl = req.data.data.links[1].href;
-                navigation.navigate('Paypal', { url: paypalUrl });
-                setLoading(false)
-            }
-            else {
+            // if (req?.data.info.currency === "USD") {
+            //     const paypalUrl = req.data.data.links[1].href;
+            //     navigation.navigate('Paypal', { url: paypalUrl });
+            //     setLoading(false)
+            // }
+            // else {
                 try {
                     let options = {
                         description: 'Consultation',
                         image: 'https://i.imgur.com/3g7nmJC.jpg',
-                        currency: 'INR',
+                         currency: curren || 'INR', // ✅ dynamic currency
+                        //currency: 'INR',
                         key: VITE_RAZORPAY_KEY_ID,
-                        amount: req.data.data.amount,
+                        amount: amount,
+                        //amount: req.data.data.amount,
                         name: 'Chaudhry Nummero Privet Limited',
                         order_id: req.data.data.id,//Replace this with an order_id created using Orders BOOKAPI.
+                        // prefill: {
+                        //     email: req.data.info.userData.userAccount.email_id,
+                        //     contact: req.data.info.userData.userAccount.country_code + req.data.info.userData.userAccount.mobile_number,
+                        //     name: req.data.info.userData.user.full_name
+                        // },
                         prefill: {
-                            email: req.data.info.userData.userAccount.email_id,
-                            contact: req.data.info.userData.userAccount.country_code + req.data.info.userData.userAccount.mobile_number,
-                            name: req.data.info.userData.user.full_name
+                            email: user?.email || '',
+                            contact: user?.phone || '',
+                            name: user?.fullName || '',
                         },
                         theme: { color: '#53a20e' }
                     }
+                    console.log("Opening Razorpay with options:", options);
 
                     RazorpayCheckout.open(options).then(async (data) => {
                         console.log(data)
@@ -58,14 +68,15 @@ export const paySubmit = async (number, question_id, answer, selectedCountry, us
                                 ...data,
                                 "destination": "MobileApp"
                             });
-                            console.log(payDone)
+                            console.log("check-paydone-data-ask",payDone)
 
                             if (payDone.status === 200) {
-                                navigation.navigate('Response', {
+                                navigation.navigate('AskQuesPaymentStatus', {
                                     id: payDone.data.id,
                                     category: payDone.data.category
                                 });
                             }
+                             Alert.alert('Success', 'Payment successful 🎉');
                         } catch (error) {
                             console.log("Success BOOKAPI Error:", error);
                         } finally {
@@ -101,7 +112,7 @@ export const paySubmit = async (number, question_id, answer, selectedCountry, us
                     setLoading(false)
                     console.log("3", error)
                 }
-            }
+            // }
         }
         else {
             setLoading(false)

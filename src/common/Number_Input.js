@@ -253,7 +253,7 @@ export const Number_Input = ({
             {
               position: 'absolute',
               right: ms(15),
-              top: ms(42), // Adjust based on label height
+              top: ms(55), // Adjust based on label height
               zIndex: 1,
             }
           ]}
