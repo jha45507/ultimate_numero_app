@@ -2,7 +2,6 @@ import React, { useRef, useState } from "react";
 import {
   StyleSheet,
   Text,
-  ToastAndroid,
   TouchableOpacity,
   View,
   Alert,

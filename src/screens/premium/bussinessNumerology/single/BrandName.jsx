@@ -1,9 +1,9 @@
 import {
   StyleSheet,
   Text,
-  ToastAndroid,
   TouchableOpacity,
   View,
+  Alert,
 } from 'react-native';
 import React, { useRef, useState } from 'react';
 import Wrapper from '../../../Wrapper';
@@ -161,7 +161,7 @@ const BrandName = ({ navigation }) => {
       }
     } catch (error) {
       console.log(error);
-      ToastAndroid.show('Something went wrong', ToastAndroid.SHORT);
+      Alert.alert("Something went wrong",);
     }
   };
 

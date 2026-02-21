@@ -2,9 +2,9 @@ import React, { useRef, useState } from "react";
 import {
   StyleSheet,
   Text,
-  ToastAndroid,
   TouchableOpacity,
   View,
+  Alert,
 } from "react-native";
 import axios from "axios";
 import { API } from "@env";
@@ -154,7 +154,7 @@ const Address = ({ navigation }) => {
       }
     } catch (error) {
       console.log(error);
-      ToastAndroid.show("Something went wrong", ToastAndroid.SHORT);
+      Alert.alert("Something went wrong",);
     }
   };
 

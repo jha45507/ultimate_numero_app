@@ -3,9 +3,9 @@ import {
   View,
   Text,
   TouchableOpacity,
-  ToastAndroid,
   StyleSheet,
   ScrollView,
+  Alert,
 } from 'react-native';
 import axios from 'axios';
 import Modal from 'react-native-modal';
@@ -73,42 +73,11 @@ const ChildLuckyName = ({ navigation }) => {
     }
   };
 
-  // ✅ Validate only letters and spaces
-  // const handleNameChange = (index, value) => {
-  //     const regex = /^[a-zA-Z\s]*$/;
-  //     if (!regex.test(value)) {
-  //         ToastAndroid.show(
-  //             'Please enter a valid name (letters and spaces only).',
-  //             ToastAndroid.SHORT
-  //         );
-  //         return;
-  //     }
-
-  //     const updated = [...names];
-  //     updated[index] = value;
-  //     setNames(updated);
-  // };
-
-  // const addNameField = () => {
-  //     if (names.length < 10) setNames([...names, '']);
-  // };
-
-  // const removeNameField = (index) => {
-  //     if (names.length > 1) {
-  //         const updated = [...names];
-  //         updated.splice(index, 1);
-  //         setNames(updated);
-  //     }
-  // };
-
   // ✅ Fetch Lucky & Unlucky Letters
   const fetchLuckyLetters = async () => {
     if (!dob?.apiDate) {
       setError(true);
-      ToastAndroid.show(
-        'Please select a valid date of birth.',
-        ToastAndroid.SHORT,
-      );
+      Alert.alert("Please select a valid date of birth.",);
       return;
     }
 
@@ -124,7 +93,7 @@ const ChildLuckyName = ({ navigation }) => {
       }
     } catch (error) {
       console.log('Error fetching lucky letters:', error);
-      ToastAndroid.show('Error fetching lucky letters.', ToastAndroid.SHORT);
+      Alert.alert("Error fetching lucky letters.",);
     }
   };
 
@@ -208,36 +177,6 @@ const ChildLuckyName = ({ navigation }) => {
     setUnluckyLetters([]);
     setIsVisible(false);
   };
-
-  // const handleSubmit = async () => {
-  //     const validNames = names.filter((n) => n.trim() !== '');
-  //     if (!dob || validNames.length === 0) {
-  //         ToastAndroid.show('Please enter DOB and at least one name.', ToastAndroid.SHORT);
-  //         return;
-  //     }
-
-  //     const payload = {
-  //         dateOfBirth: dob.apiDate,
-  //         names: validNames,
-  //     };
-
-  //     setIsSubmitting(true);
-  //     try {
-  //         const { data } = await axios.post(`${API}name/lucky-name`,
-  //             // dateOfBirth: dob.apiDate,
-  //             // names: validNames,
-  //             payload
-  //         );
-  //         if (data?.success) {
-  //             navigation.navigate('ResultOfLuckyName', { data: data.data,dob: payload.dateOfBirth,});
-  //         }
-  //     } catch (error) {
-  //         console.log('Error submitting form:', error);
-  //         ToastAndroid.show('Error submitting form. Try again later.', ToastAndroid.SHORT);
-  //     } finally {
-  //         setIsSubmitting(false);
-  //     }
-  // };
 
   return (
     <Wrapper>

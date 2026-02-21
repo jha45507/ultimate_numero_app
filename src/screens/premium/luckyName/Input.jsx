@@ -6,6 +6,7 @@ import {
   ToastAndroid,
   StyleSheet,
   ScrollView,
+  Alert,
 } from 'react-native';
 import axios from 'axios';
 import Modal from 'react-native-modal';
@@ -77,10 +78,11 @@ const LuckyNameInput = ({ navigation }) => {
   const fetchLuckyLetters = async () => {
     if (!dob?.apiDate) {
       setError(true);
-      ToastAndroid.show(
-        'Please select a valid date of birth.',
-        ToastAndroid.SHORT,
-      );
+      Alert.alert("Please select a valid date of birth.",);
+      // ToastAndroid.show(
+      //   'Please select a valid date of birth.',
+      //   ToastAndroid.SHORT,
+      // );
       return;
     }
 
@@ -96,7 +98,8 @@ const LuckyNameInput = ({ navigation }) => {
       }
     } catch (error) {
       console.log('Error fetching lucky letters:', error);
-      ToastAndroid.show('Error fetching lucky letters.', ToastAndroid.SHORT);
+      Alert.alert("Error fetching lucky letters.",);
+      // ToastAndroid.show('Error fetching lucky letters.', ToastAndroid.SHORT);
     }
   };
 
