@@ -172,14 +172,25 @@ const ReportDetails  = ({navigation}) => {
       <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white, }}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === 'ios' ? 'padding' : "height"}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
       >
-      <ScrollView
+      {/* <ScrollView
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         contentInsetAdjustmentBehavior="never"
         contentContainerStyle={{ paddingBottom: 20,paddingHorizontal:20,paddingTop:20 }}
+      > */}
+       <ScrollView
+        keyboardShouldPersistTaps="handled"
+        //keyboardDismissMode="interactive"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          flexGrow: 1,
+          paddingHorizontal: 20,
+          paddingTop: 20,
+          paddingBottom: 90, // IMPORTANT (space for keyboard)
+        }}
       >
         {report && !loading && !error && (
             <>

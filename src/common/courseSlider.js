@@ -218,17 +218,17 @@ const CourseSlider = ({ data = [] }) => {
   return (
     <View>
      <FlatList
-  ref={flatListRef}
-  data={data}
-  renderItem={renderItem}
-  keyExtractor={item => item.id}
-  horizontal
-  showsHorizontalScrollIndicator={false}
-  snapToInterval={SNAP_INTERVAL}
-  decelerationRate="fast"
-  contentContainerStyle={{ paddingHorizontal: GAP / 2 }}
-  onMomentumScrollEnd={onScrollEnd}
-/>
+        ref={flatListRef}
+        data={data}
+        renderItem={renderItem}
+        keyExtractor={item => item.id}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        snapToInterval={SNAP_INTERVAL}
+        decelerationRate="fast"
+        contentContainerStyle={{ paddingHorizontal: GAP / 2 }}
+        onMomentumScrollEnd={onScrollEnd}
+      />
 
 
       {/* Pagination Dots */}
@@ -270,8 +270,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.white,
     marginTop: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
+    // justifyContent: 'center',
+    // alignItems: 'center',
+    textAlign: 'center',   // Important
+    //width: '100%',         // Keeps wrapping centered
+    //paddingHorizontal: 10, // Optional spacing
     fontWeight: '500',
   },
   dotsContainer: {

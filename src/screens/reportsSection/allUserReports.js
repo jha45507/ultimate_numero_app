@@ -307,8 +307,8 @@ const AllUserReports = ({ navigation }) => {
   return (
     // <Wrapper backgroundColor='white'>
     <ScrollView
-    style={{ flex: 1, backgroundColor: 'white',paddingHorizontal:20,paddingTop:20 }}
-    contentContainerStyle={{ paddingBottom: 20 }}
+    style={{ flex: 1, backgroundColor: 'white',paddingHorizontal:20,paddingTop:10 }}
+    contentContainerStyle={{ paddingBottom: 50 }}
     refreshControl={
       <RefreshControl
         refreshing={refreshing}

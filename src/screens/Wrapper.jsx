@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   },
   scrollContainer: {
     flexGrow: 1,
-    paddingBottom: verticalScale(20),
+    paddingBottom: verticalScale(120),
   },
   innerView: {
     paddingHorizontal: 20,

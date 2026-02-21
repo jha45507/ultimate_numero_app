@@ -146,9 +146,9 @@ const Drawer = ({navigation}) => {
                             //style={styles.header}
                         >
                             <View style={styles.profileRow}>
-                            <View style={styles.avatar}>
+                            {/* <View style={styles.avatar}>
                                 <Text style={{ color: '#7B1FA2', fontWeight: 'bold' }}>{capitalize(firstLetter)}</Text>
-                            </View>
+                            </View> */}
                             <View>
                                 <Text style={styles.name}>{capitalize(user?.fullName) || 'N/A' }</Text>
                                 <Text style={styles.member}>{user?.activeSubscription ? 'Premium Member' : 'Free Member'}</Text>

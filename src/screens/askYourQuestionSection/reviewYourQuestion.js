@@ -103,7 +103,9 @@ const ReviewYourQuestion = ({ navigation, route }) => {
 
     const handlePayment = async () => {
         try {
-            const number = await AsyncStorage.getItem('number');
+            //const number = await AsyncStorage.getItem('number');
+            const number = user.phone || '';
+            console.log('check-number',number);
            //if (!number) return navigation.navigate('Login');
             setLoading(true);
             const amount = currency?.askPrice;

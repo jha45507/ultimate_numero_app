@@ -30,8 +30,9 @@ export const paySubmit = async (number, question_id, answer, country, userQuery,
             if (req?.data.info.currency === "USD") {
                 const paypalUrl = req.data.data.links[1].href;
                 console.log('🔗 PayPal URL:', paypalUrl);
-                navigation.navigate('Paypal', { url: paypalUrl,navigation });
                 setLoading(false)
+                navigation.navigate('Paypal', { url: paypalUrl,navigation });
+                // setLoading(false)
             }
             else {
                 try {

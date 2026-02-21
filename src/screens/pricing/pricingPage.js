@@ -17,15 +17,18 @@ import { H2, Para } from '../../common/TestTag';
 import axios from 'axios';
 import { userToken } from '../../utils/userToken';
 import { selectUser } from '../../store/userSlice';
+import { Colors } from '../../common/color';
 
 
 const PricingPage = ({navigation}) => {
   const user = useSelector(selectUser);
   const [plans, setPlans] = useState([]);
   const [paymentLoading, setPaymentLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
 const fetchPaymentData = async () => {
   try {
+    setIsLoading(true); // START LOADER
     const headers = await userToken();
     console.log('🔑 TOKEN HEADERS:', headers);
     const response = await axios.get(API + 'subscription-plans', {headers});
@@ -41,6 +44,8 @@ const fetchPaymentData = async () => {
       error.response?.data || error.message
     );
     setPlans([]);
+  } finally {
+    setIsLoading(false); // STOP LOADER
   }
 };
 
@@ -141,13 +146,13 @@ useEffect(() => {
     }
   };
 
-//   if (isLoading) {
-//     return (
-//       <View style={styles.center}>
-//         <ActivityIndicator size="large" />
-//       </View>
-//     );
-//   }
+  if (isLoading) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
 
 //   if (error) {
 //     return (
@@ -210,6 +215,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    color:Colors.primary,
   },
   errorText: {
     color: 'red',
@@ -237,6 +243,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 8,
+    marginBottom:30
   },
   contactText: {
     color: '#fff',

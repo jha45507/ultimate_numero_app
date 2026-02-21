@@ -339,7 +339,7 @@ const handleConfirmSubmit = async () => {
       const fullName = `${finalPayload.firstName.trim()}${finalPayload.middleName ? ' ' + finalPayload.middleName.trim() : ''} ${finalPayload.lastName.trim()}`;
 
       //console.log('✅ FINAL PAYLOAD', finalRequestPayload);
-
+      //setShowVerificationModal(false);
       await handlePayment({ ...finalPayload, fullName });
       setIsSubmitting(false);
       setShowVerificationModal(false);
@@ -634,7 +634,7 @@ const handleConfirmSubmit = async () => {
 
       <Button text="Submit" onPress={submit} />
 
-      <Modal visible={showVerificationModal} transparent animationType="fade">
+      <Modal visible={showVerificationModal} transparent animationType="fade"  statusBarTranslucent>
         <View style={styles.overlay}>
           <View style={styles.container}>
             <LinearGradient 
