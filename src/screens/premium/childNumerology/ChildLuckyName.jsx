@@ -143,7 +143,7 @@ const ChildLuckyName = ({ navigation }) => {
 
     // ✅ FILTER FILLED NAMES
     //const filledNames = names.filter(n => n.trim() !== '');
-    const filledNames = names.map(n => n.trim()).filter(n => n !== '');
+    const filledNames = names.map(n => n.replace(/\s+/g, ' ').trim()).filter(n => n !== '');
 
     // ✅ AT LEAST ONE NAME REQUIRED
     if (filledNames.length === 0) {

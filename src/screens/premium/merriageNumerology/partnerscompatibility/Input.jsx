@@ -39,7 +39,12 @@ const Input = ({ navigation }) => {
         girlDobRef.current?.blur();
         girlNameRef.current?.blur();
       }
-
+    
+    const validateFullName = (value, min = 2, max = 100) => {
+        const regex = new RegExp(`^[a-zA-Z\\s]{${min},${max}}$`);
+        return regex.test(value.trim());
+    };
+  
     const submit = async () => {
         
         setError('');
@@ -47,9 +52,13 @@ const Input = ({ navigation }) => {
         setError2('');
         setError3('');
 
-        if (!boyName || boyName.trim() === '') return setError("Name is Required")
+        // if (!boyName || boyName.trim() === '') return setError("Name is Required")
+        if (!boyName || !boyName.trim()) {return setError('Full Name is required');}
+        if (!validateFullName(boyName)) {return setError('Name must contain only letters and spaces (2-100 characters)');}
         if (!boyDob || !boyDob.apiDate) return setError1("Date of birth is Required")
-        if (!girlName || girlName.trim() === '') return setError2("Name is Required")
+        // if (!girlName || girlName.trim() === '') return setError2("Name is Required")
+        if (!girlName || !girlName.trim()) {return setError2('Full Name is required');}
+        if (!validateFullName(girlName)) {return setError2('Name must contain only letters and spaces (2-100 characters)');}
         if (!girlDob || !girlDob.apiDate) return setError3("Date of birth is Required")
 
         const payload = {
@@ -87,7 +96,11 @@ const Input = ({ navigation }) => {
                 type='text'
                 importent={true}
                 value={boyName}
-                onChangeNumber={setBoyName}
+                onChangeNumber={(v) => {
+                const clean = v.replace(/[^a-zA-Z\s]/g, '');
+                setBoyName(clean);
+                }}
+                //onChangeNumber={setBoyName}
                 error={error}
                 ref={boyNameRef}
 
@@ -111,7 +124,11 @@ const Input = ({ navigation }) => {
                 type='text'
                 importent={true}
                 error={error2}
-                onChangeNumber={setGirlName}
+                onChangeNumber={(v) => {
+                const clean = v.replace(/[^a-zA-Z\s]/g, '');
+                setGirlName(clean);
+                }}
+                //onChangeNumber={setGirlName}
                 value={girlName}
                 ref={girlNameRef}
             />

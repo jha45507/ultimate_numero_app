@@ -23,6 +23,12 @@ const BankAccountInput = ({ navigation }) => {
   const nameRef = useRef(null);
   const bankRef = useRef(null);
 
+  const validateFullName = (value, min = 2, max = 100) => {
+    const regex = new RegExp(`^[a-zA-Z\\s]{${min},${max}}$`);
+    return regex.test(value.trim());
+  };
+
+
   const getData = async () => {
     console.log('---- VALIDATION START ----');
 
@@ -32,11 +38,20 @@ const BankAccountInput = ({ navigation }) => {
 
     // STEP 1: Validate mobile
 
+    // if (!name || !name.trim()) {
+    //   setErrorName('Full Name is required');
+    //   console.log('Validation Failed: Full Name missing');
+    //   return;
+    // }
+    // ✅ Validate name
     if (!name || !name.trim()) {
-      setErrorName('Full Name is required');
-      console.log('Validation Failed: Full Name missing');
-      return;
+        return setErrorName('Full Name is required');
     }
+
+    if (!validateFullName(name)) {
+        return setErrorName('Name must contain only letters and spaces (2-100 characters)');
+    }
+
     if (!dateOfBirth || !dateOfBirth.apiDate) {
       setErrorDob('Date of Birth is required');
       console.log('Validation Failed: DOB missing');
@@ -117,7 +132,11 @@ const BankAccountInput = ({ navigation }) => {
         label="Full Name"
         type="text"
         placeholder="Enter Your full name"
-        onChangeNumber={setName}
+        onChangeNumber={(v) => {
+          const clean = v.replace(/[^a-zA-Z\s]/g, '');
+          setName(clean);
+        }}
+        //onChangeNumber={setName}
         value={name}
         error={errorName}
         importent={true}

@@ -177,6 +177,12 @@ const handleBankChange = (v) => {
     bankRef.current?.blur();
   };
 
+  const validateName = (value, min = 2, max = 50) => {
+  const regex = new RegExp(`^[a-zA-Z\\s]{${min},${max}}$`);
+  return regex.test(value.trim());
+};
+
+
   
   const submit = async () => {
   // clear all errors
@@ -199,8 +205,37 @@ const handleBankChange = (v) => {
   // --------------------
 
   // REQUIRED
-  if (!firstName.trim()) return setErrorFirstName('First name is required');
-  if (!lastName.trim()) return setErrorLastName('Last name is required');
+  // if (!firstName.trim()) return setErrorFirstName('First name is required');
+  // if (!lastName.trim()) return setErrorLastName('Last name is required');
+  // --------------------
+// NAME VALIDATION
+// --------------------
+
+if (!firstName.trim()) {
+  setErrorFirstName('First name is required');
+  return;
+}
+
+if (!validateName(firstName)) {
+  setErrorFirstName('First name must contain only letters (2-50 characters)');
+  return;
+}
+
+if (middleName && !validateName(middleName)) {
+  setErrorMiddleName('Middle name must contain only letters (2-50 characters)');
+  return;
+}
+
+if (!lastName.trim()) {
+  setErrorLastName('Last name is required');
+  return;
+}
+
+if (!validateName(lastName)) {
+  setErrorLastName('Last name must contain only letters (2-50 characters)');
+  return;
+}
+
   //if (!dateOfBirth) return setErrorDob('Date of birth is required');
   if (!dateOfBirth || !dateOfBirth.apiDate) {
       setErrorDob('Date of Birth is required');
@@ -288,45 +323,7 @@ if (hasError) return; // 🚫 STOP HERE – modal will NOT open
   setFinalPayload(payload);
   setIsConfirmed(false);
   setShowVerificationModal(true);
-
-//   try {
-//     const headers = await userToken();
-
-//     const { data } = await axios.post(
-//       API + 'personal/report',
-//       payload,
-//       { headers }
-//     );
-
-//     if (data?.success) {
-//       resetFields();
-//       navigation.navigate('PersonalReportResult', { data: data.data });
-//     }
-//   } catch (error) {
-//     console.log('Submit error:', error);
-//   }
 };
-
-// const handleConfirmSubmit = async () => {
-//   if (!isConfirmed) {
-//     Alert.alert('Please confirm your details');
-//     return;
-//   }
-//   try {
-//     setIsSubmitting(true);
-//     //const headers = await userToken();
-//      const fullName = `${finalPayload.firstName.trim()}${finalPayload.middleName ? ' ' + finalPayload.middleName.trim() : ''} ${finalPayload.lastName.trim()}`;
-
-//      await handlePayment({ ...finalPayload, fullName });
-//      setIsSubmitting(false);
-//      setShowVerificationModal(false);
-//      resetFields();
-//   } catch (error) {
-//     console.log('Submit error:', error);
-//   } finally {
-//     setIsSubmitting(false);
-//   }
-// };
 
 
 const handleConfirmSubmit = async () => {

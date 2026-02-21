@@ -1,7 +1,7 @@
 import RazorpayCheckout from 'react-native-razorpay';
 import axios from 'axios';
 import { Alert } from 'react-native';
-import { API, VITE_RAZORPAY_KEY_ID, BOOKAPI } from '@env';
+import { API,AZKAR_VITE_RAZORPAY_KEY_ID,  } from '@env';
 import { userToken } from '../utils/userToken';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 //import { useNavigation } from '@react-navigation/native';
@@ -34,7 +34,7 @@ export const createOrderAndMakePayment = async (
 
     // 3️⃣ Razorpay options
     const options = {
-      key: VITE_RAZORPAY_KEY_ID, // must not be undefined
+      key: AZKAR_VITE_RAZORPAY_KEY_ID, // must not be undefined
       amount: order.amount,
       currency: 'INR',
       name: 'JC Chaudhary Numerology App',

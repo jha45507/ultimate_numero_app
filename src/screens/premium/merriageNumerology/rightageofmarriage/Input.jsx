@@ -20,6 +20,12 @@ const Input = ({ navigation }) => {
     const dobRef = useRef(null);
     const nameRef = useRef(null);
 
+    const validateFullName = (value, min = 2, max = 100) => {
+    const regex = new RegExp(`^[a-zA-Z\\s]{${min},${max}}$`);
+    return regex.test(value.trim());
+    };
+
+
     const submit = async () => {
         // Reset previous errors
         setErrorName('');
@@ -28,6 +34,9 @@ const Input = ({ navigation }) => {
         // ✅ Validate name
         if (!name || name.trim() === '') {
             return setErrorName('Name is required');
+        }
+        if (!validateFullName(name)) {
+            return setErrorName('Name must contain only letters and spaces (2-100 characters)');
         }
 
         // ✅ Validate DOB
@@ -94,7 +103,11 @@ const Input = ({ navigation }) => {
                 type='text'
                 importent={true}
                 error={errorName}
-                onChangeNumber={setName}
+                onChangeNumber={(v) => {
+                const clean = v.replace(/[^a-zA-Z\s]/g, '');
+                setName(clean);
+                }}
+                //onChangeNumber={setName}
                 value={name}
                 ref= {nameRef}
             />

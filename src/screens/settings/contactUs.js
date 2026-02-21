@@ -7,6 +7,8 @@ import {
   ScrollView,
   StyleSheet,
   Alert,
+   KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import Icon from '../../common/icons';
 import { Colors } from '../../common/color';
@@ -61,6 +63,12 @@ const ContactUs = () => {
   messageRef.current?.blur();
 };
 
+const validateName = (value, min = 2, max = 50) => {
+  const regex = new RegExp(`^[a-zA-Z\\s]{${min},${max}}$`);
+  return regex.test(value.trim());
+};
+
+
 const handleSubmit = async () => {
   console.log('---- VALIDATION START ----');
 
@@ -72,10 +80,21 @@ const handleSubmit = async () => {
   setSubmitStatus(null);
 
   // ===== VALIDATION =====
+  // if (!name || !name.trim()) {
+  //   setErrorName('Name is required');
+  //   return;
+  // }
+  // ===== NAME VALIDATION =====
   if (!name || !name.trim()) {
     setErrorName('Name is required');
     return;
   }
+
+  if (!validateName(name)) {
+    setErrorName('Name must contain only letters and spaces (2-50 characters)');
+    return;
+  }
+
 
   if (!email || !email.trim()) {
     setErrorEmail('Email is required');
@@ -92,6 +111,28 @@ const handleSubmit = async () => {
     setErrorSubject('Subject is required');
     return;
   }
+
+  // if (message.trim().length < 10) {
+  //   Alert.alert('Please enter messsage','If you enter a message, it must be at least 10 characters long');
+  //   return; // ⛔ Stop API call
+  // }
+
+  // ===== MESSAGE VALIDATION =====
+    if (!message || !message.trim()) {
+      setErrorMessage('Message is required');
+       //Alert.alert('Validation Error', 'Message is required');
+      return;
+    }
+
+    if (message.trim().length < 10) {
+      setErrorMessage('Message must be at least 10 characters long');
+  //       Alert.alert(
+  //   'Validation Error',
+  //   'Message must be at least 10 characters long'
+  // );
+      return;
+    }
+
 
   // ===== PREPARE PAYLOAD =====
   const payload = {
@@ -130,96 +171,18 @@ const handleSubmit = async () => {
   }
 };
 
-
-//   const handleSubmit = async () => {
-
-//   console.log('---- VALIDATION START ----');
-
-//   setErrorName('');
-//   setErrorEmail('');
-//   setErrorSubject('');
-//   setErrorMessage('');
-
-//   setSubmitStatus(null);
-
-//   // Name
-//   if (!name || !name.trim()) {
-//     setErrorName('Name is required');
-//     console.log('Validation Failed: Name missing');
-//     return;
-//   }
-
-//   // Email
-//   if (!email || !email.trim()) {
-//     setErrorEmail('Email is required');
-//     console.log('Validation Failed: Email missing');
-//     return;
-//   }
-
-//   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-//   if (!emailRegex.test(email.trim())) {
-//     setErrorEmail('Enter valid email address');
-//     console.log('Validation Failed: Invalid email');
-//     return;
-//   }
-
-//   // Subject
-//   if (!subject || !subject.trim()) {
-//     setErrorSubject('Subject is required');
-//     console.log('Validation Failed: Subject missing');
-//     return;
-//   }
-
-//   // Message
-//   // if (!message || !message.trim()) {
-//   //   setErrorMessage('Message is required');
-//   //   console.log('Validation Failed: Message missing');
-//   //   return;
-//   // }
-
-//   console.log('✔ All validations passed');
-
-//   // SUCCESS (no API call)
-//   setSubmitStatus('success');
-//   resetForm();
-
-//   setTimeout(() => {
-//   setSubmitStatus(null);   // ✅ only message clears
-//   }, 2000);
-//   // Optional: reset form
-//   setName('');
-//   setEmail('');
-//   setSubject('');
-//   setMessage('');
-
-//   const payload = {
-//     name: name.trim(),
-//     email: email.trim(),
-//     subject: subject.trim(),
-//     message: message.trim(),
-//     countryCode: user.countryCode || '',
-//     phone: user.phone || '',
-//   };
-
-//   try {
-//     const res = await axios.post(API + 'contact-us', payload);
-
-//     if (res.data?.success) {
-//       console.log('API Response:', res.data);
-//       Alert.alert('Success', 'Your message has been sent successfully!');
-//       // reset + success action
-//     }
-//   } catch (err) {
-//     console.log(err);
-//   }
-// };
-
   return (
+   <KeyboardAvoidingView
+    style={{ flex: 1 }}
+    behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    keyboardVerticalOffset={Platform.OS === 'ios' ? 80 : 0}
+   >
    <ScrollView
         style={{ flex: 1 }}
         contentContainerStyle={{ flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
+        bounces={false}
         >
 
       <View style={styles.card}>
@@ -289,19 +252,24 @@ const handleSubmit = async () => {
                   label="Message"
                   placeholder="Enter your message"
                   type="multiline"
-                  //importent={true}
+                  importent={true}
                   error={errorMessage}
-                  onChangeNumber={setMessage}
+                  onChangeNumber={(text) => {
+                    setMessage(text);
+                    if (errorMessage) setErrorMessage('');
+                  }}
+                  //onChangeNumber={setMessage}
                   value={message}
                   ref={messageRef}
                 />
-                <View style={{marginTop:100}}></View>
+                <View style={{marginTop:90}}></View>
 
           <GradientButton style={{marginBottom:ms(30)}} text={"Send Message"} width={'100%'} onPress={handleSubmit}/>
         
         </View>
       </View>
     </ScrollView>
+    </KeyboardAvoidingView>
   );
 };
 

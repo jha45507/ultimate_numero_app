@@ -73,7 +73,9 @@ const AskQuesPaymentStatus = ({ route, navigation }) => {
       }
 
       const fullUrl = `${BOOKAPI}${endpoint}`;
+      console.log("check-fullurl",fullUrl)
       const res = await axios.get(fullUrl);
+      console.log("check-fullurl-res",res)
       if (res?.data?.success) {
         const data = res.data.data;
         setPaymentData(data);
@@ -104,7 +106,7 @@ const AskQuesPaymentStatus = ({ route, navigation }) => {
   if (loading) {
     return (
       <Wrapper backgroundColor="white">
-        <CommonBox heading="Payment Confirmation">
+        <CommonBox heading="Payment Confirmation" containerStyle={{alignItems:'center',justifyContent:'center'}}>
           <ActivityIndicator size="large" color={Colors.primary} />
           <Para text={'Processing your payment...'} />
         </CommonBox>

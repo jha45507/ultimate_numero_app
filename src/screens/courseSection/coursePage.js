@@ -117,7 +117,7 @@ const CoursePage = ({navigation}) => {
           style={{ marginTop: ms(30) }}
         />
       ) : (
-        <View style={{ paddingHorizontal: ms(16) }}>
+        <View style={{ paddingHorizontal: ms(8) }}>
           {courses.length === 0 ? (
             <Para
               text="No courses available"

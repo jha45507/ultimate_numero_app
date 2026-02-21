@@ -3,15 +3,11 @@ import { BOOKAPI, VITE_RAZORPAY_KEY_ID } from '@env';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import RazorpayCheckout from 'react-native-razorpay';
 import { Alert } from 'react-native';
+import { userToken } from '../utils/userToken';
 
 export const paySubmit = async (number, question_id, answer, country, userQuery,user, amount, curren, navigation, setLoading) => {
     try {
-        const token = await AsyncStorage.getItem('token'); // ✅ await
-        const headers = {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-            Accept: '*/*',
-        };
+        const headers = await userToken();
 
         let req = await axios.post(
             BOOKAPI + 'pay/topayment',
@@ -23,24 +19,26 @@ export const paySubmit = async (number, question_id, answer, country, userQuery,
                 amount,
                 curren,
                 "destination": "MobileApp",
-                appointment_type_id: "android"
+                appointment_type_id: Platform.OS === 'ios' ? 'ios' : 'android',
+                //appointment_type_id: "android"
             },
             { headers }
         )
          console.log("Req-data:", req?.data);
 
         if (req?.data.success) {
-            // if (req?.data.info.currency === "USD") {
-            //     const paypalUrl = req.data.data.links[1].href;
-            //     navigation.navigate('Paypal', { url: paypalUrl });
-            //     setLoading(false)
-            // }
-            // else {
+            if (req?.data.info.currency === "USD") {
+                const paypalUrl = req.data.data.links[1].href;
+                console.log('🔗 PayPal URL:', paypalUrl);
+                navigation.navigate('Paypal', { url: paypalUrl,navigation });
+                setLoading(false)
+            }
+            else {
                 try {
                     let options = {
                         description: 'Consultation',
                         image: 'https://i.imgur.com/3g7nmJC.jpg',
-                         currency: curren || 'INR', // ✅ dynamic currency
+                        currency: curren || 'INR', // ✅ dynamic currency
                         //currency: 'INR',
                         key: VITE_RAZORPAY_KEY_ID,
                         amount: amount,
@@ -112,7 +110,7 @@ export const paySubmit = async (number, question_id, answer, country, userQuery,
                     setLoading(false)
                     console.log("3", error)
                 }
-            // }
+            }
         }
         else {
             setLoading(false)

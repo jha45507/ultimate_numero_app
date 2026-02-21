@@ -70,6 +70,11 @@ const BrandName = ({ navigation }) => {
       setBrandNameErrors(updatedErrors);
     }
   };
+  const validateFullName = (value, min = 2, max = 100) => {
+    const regex = new RegExp(`^[a-zA-Z\\s]{${min},${max}}$`);
+    return regex.test(value.trim());
+  };
+
 
   const resetFields = () => {
     setOwnerName('');
@@ -89,9 +94,17 @@ const BrandName = ({ navigation }) => {
     setDobError('');
     setBrandNameErrors([...brandNameErrors]);
 
-    if (!ownerName.trim()) {
-      setOwnerError('Full Name is required');
-      return;
+    // if (!ownerName.trim()) {
+    //   setOwnerError('Full Name is required');
+    //   return;
+    // }
+    // ✅ Validate name
+    if (!ownerName || !ownerName.trim()) {
+        return setOwnerError('Full Name is required');
+    }
+
+    if (!validateFullName(ownerName)) {
+        return setOwnerError('Name must contain only letters and spaces (2-100 characters)');
     }
 
     if (!dob?.apiDate) {
@@ -124,7 +137,8 @@ const BrandName = ({ navigation }) => {
     if (hasError) return;
 
     const payload = {
-      ownerName: ownerName.trim(),
+      //ownerName: ownerName.trim(),
+      ownerName: ownerName.replace(/\s+/g, ' ').trim(),
       ownerDateOfBirth: dob.apiDate,
       brandNames: filledBrandNames,
     };
@@ -162,7 +176,11 @@ const BrandName = ({ navigation }) => {
         label="Full Name"
         placeholder="Enter Your Full Name"
         value={ownerName}
-        onChangeNumber={setOwnerName}
+        onChangeNumber={(v) => {
+          const clean = v.replace(/[^a-zA-Z\s]/g, '');
+          setOwnerName(clean);
+        }}
+        //onChangeNumber={setOwnerName}
         error={ownerError}
         importent
         ref={ownerNameRef}

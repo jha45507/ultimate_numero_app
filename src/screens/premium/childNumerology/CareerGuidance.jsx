@@ -14,17 +14,36 @@ const CareerGuidance = ({ navigation }) => {
   const dobRef = useRef(null);
   const nameRef = useRef(null);
 
+  const validateFullName = (value, min = 2, max = 100) => {
+  const regex = new RegExp(`^[a-zA-Z\\s]{${min},${max}}$`);
+  return regex.test(value.trim());
+  };
+
+
   const getData = async () => {
     console.log('---- VALIDATION START ----');
 
     setErrorName('');
     setErrorDob('');
 
+    // if (!name || !name.trim()) {
+    //   setErrorName('Full Name is required');
+    //   console.log('Validation Failed: Full Name missing');
+    //   return;
+    // }
+    // ===== FULL NAME VALIDATION =====
     if (!name || !name.trim()) {
       setErrorName('Full Name is required');
       console.log('Validation Failed: Full Name missing');
       return;
     }
+
+    if (!validateFullName(name)) {
+      setErrorName('Name must contain only letters and spaces (2-100 characters)');
+      console.log('Validation Failed: Invalid name format');
+      return;
+    }
+
 
     if (!dob || !dob.apiDate) {
       setErrorDob('Date of Birth is required');
@@ -73,7 +92,11 @@ const CareerGuidance = ({ navigation }) => {
             placeholder: 'Enter Your Full Name',
             value: name,
             type: 'text',
-            state: setName,
+            state: (v) => {
+              const clean = v.replace(/[^a-zA-Z\s]/g, '');
+              setName(clean);
+            },
+            //state: setName,
             error: errorName,
             importent: true,
             ref: nameRef,

@@ -132,9 +132,10 @@ const Address = ({ navigation }) => {
       const headers = await userToken();
 
       const payload = {
-        businessAddress: address.trim(),
+        businessAddress: address.replace(/\s+/g, ' ').trim(),
         partners: partners.map(p => ({
-          name: p.name.trim(),
+          //name: p.name.trim(),
+          name: p.name.replace(/\s+/g, ' ').trim(),
           dateOfBirth: p.dob.apiDate,
         })),
       };

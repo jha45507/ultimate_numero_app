@@ -41,6 +41,11 @@ const Input = ({ navigation }) => {
         dobRef.current?.blur();
       }
 
+    const validateFullName = (value, min = 2, max = 100) => {
+        const regex = new RegExp(`^[a-zA-Z\\s]{${min},${max}}$`);
+        return regex.test(value.trim());
+    };
+  
     const submit = async () => {
 
         setError('');
@@ -48,10 +53,17 @@ const Input = ({ navigation }) => {
         setError2('');
         setError3('');
 
-        if (!name || name.trim() === '') return setError("Husband name is Required")
-        if (!name1 || name1.trim() === '') return setError1("Wife name is Required")
+        // if (!name || name.trim() === '') return setError("Husband name is Required")
+        // if (!name1 || name1.trim() === '') return setError1("Wife name is Required")
+        if (!name || !name.trim()) {return setError('Husband Name is required');}
+        if (!validateFullName(name)) {return setError('Name must contain only letters and spaces (2-100 characters)');}
+        if (!name1 || !name1.trim()) {return setError1('Wife Name is required');}
+        if (!validateFullName(name1)) {return setError1('Name must contain only letters and spaces (2-100 characters)');}
+
         if (!dob || !dob.apiDate) return setError2("Date of Birth is Required")
-        if (!name2 || name2.trim() === '') return setError3("Proposed name is Required")
+        if (!name2 || !name2.trim()) {return setError3('Proposed Name is required');}
+        if (!validateFullName(name2)) {return setError3('Name must contain only letters and spaces (2-100 characters)');}
+        //if (!name2 || name2.trim() === '') return setError3("Proposed name is Required")
 
         const payload = {
             husbandName: name.replace(/\s+/g, ' ').trim(),
@@ -81,14 +93,14 @@ const Input = ({ navigation }) => {
             <PremiumText text="Discover the most auspicious name for the wife after marriage using numerological guidance." />
 
             <H2 text="Husband Details" />
-            <Number_Input ref={nameRef} label="Full Name" placeholder="Enter Husband's Full Name" type='text' importent={true} error={error} value={name} onChangeNumber={setName} />
+            <Number_Input ref={nameRef} label="Full Name" placeholder="Enter Husband's Full Name" type='text' importent={true} error={error} value={name} onChangeNumber={(v) => {const clean = v.replace(/[^a-zA-Z\s]/g, '');setName(clean);}} />
 
             <H2 text="Wife Details" style={{ marginTop: 30 }} />
-            <Number_Input ref={name1Ref}label="Full Name (Current)" placeholder="Enter Wife's Full Name" type='text' importent={true} error={error1} value={name1} onChangeNumber={setName1} />
+            <Number_Input ref={name1Ref}label="Full Name (Current)" placeholder="Enter Wife's Full Name" type='text' importent={true} error={error1} value={name1} onChangeNumber={(v) => {const clean = v.replace(/[^a-zA-Z\s]/g, '');setName1(clean);}} />
             <Number_Input ref={dobRef}label="Date of Birth" placeholder="DD-MM-YYYY" type='dob' importent={true} max={true} error={error2} value={dob} onChangeNumber={setDob} />
 
             <View style={{ marginVertical: ms(20) }}>
-                <Number_Input ref={name2Ref}label="Proposed Name After Marriage" placeholder="Enter Proposed Name After Marriage" type='text' importent={true} error={error3} value={name2} onChangeNumber={setName2} />
+                <Number_Input ref={name2Ref}label="Proposed Name After Marriage" placeholder="Enter Proposed Name After Marriage" type='text' importent={true} error={error3} value={name2} onChangeNumber={(v) => {const clean = v.replace(/[^a-zA-Z\s]/g, '');setName2(clean);}} />
                 <Text style={{ fontSize: fs.sm, fontWeight: 500, color: '#1875d1' }}>This is the name you're considering for after marriage</Text>
             </View>
 

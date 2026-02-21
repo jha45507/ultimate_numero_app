@@ -460,14 +460,14 @@ const CourseDetails = ({route,navigation}) => {
                 </View>
               )}
               {showOverlay && canShowControls && (
-                <TouchableOpacity onPress={toggleFullscreen} style={[styles.fullscreenBtn,{bottom: isFullscreen ? 55 : 35,}]}>
+                <TouchableOpacity onPress={toggleFullscreen} style={[styles.fullscreenBtn,{bottom: isFullscreen ? 55 : 35,right: isFullscreen ? 35: 10}]}>
                   <Icon name={isFullscreen ? 'minimize' : 'maximize'} type="Feather" size={20} color="#fff"/>
                 </TouchableOpacity>
               )}
               {Platform.OS === 'android' && (
                 <>
                   {showOverlay || canShowControls && (
-                    <TouchableOpacity onPress={toggleFullscreen} style={[styles.fullscreenBtn,{top: isFullscreen ? 20 : 10,}]}>
+                    <TouchableOpacity onPress={toggleFullscreen} style={[styles.fullscreenBtn,{top: isFullscreen ? 20 : 10,right: isFullscreen ? 35: 10}]}>
                       <Icon name={isFullscreen ? 'minimize' : 'maximize'} type="Feather" size={20} color="#fff"/>
                     </TouchableOpacity>
                   )}

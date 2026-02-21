@@ -155,10 +155,10 @@ export const Button = ({ text, onPress, disabled = false,containerStyle }) => {
   );
 };
 
-export const Loading = () => {
+export const Loading = ({containerStyle}) => {
   return (
     <LinearGradient
-      style={Style.button}
+      style={[Style.button,containerStyle]}
       colors={[Colors.primary, Colors.secondary]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 0 }}

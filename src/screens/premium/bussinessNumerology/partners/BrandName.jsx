@@ -5,6 +5,7 @@ import {
   ToastAndroid,
   TouchableOpacity,
   View,
+  Alert,
 } from "react-native";
 import Wrapper from "../../../Wrapper";
 import { Button, PremiumText } from "../../../../common/input";
@@ -130,9 +131,9 @@ const resetFields = () => {
     if (hasError) return;
 
     const payload = {
-      brandName: brandName.trim(),
+      brandName: brandName.replace(/\s+/g, ' ').trim(),
       partners: partners.map((p) => ({
-        name: p.name.trim(),
+        name: p.name.replace(/\s+/g, ' ').trim(),
         dateOfBirth: p.dob.apiDate,
       })),
     };
@@ -153,7 +154,7 @@ const resetFields = () => {
       }
     } catch (error) {
       console.log(error);
-      ToastAndroid.show("Something went wrong", ToastAndroid.SHORT);
+      Alert.alert("Something went wrong",);
     }
   };
 

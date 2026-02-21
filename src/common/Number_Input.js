@@ -273,7 +273,8 @@ export const Number_Input = ({
         <Text style={{
           color: '#ff4444',
           fontSize: ms(12),
-          marginTop: ms(4),
+          marginTop: type === 'multiline' ? ms(90) : ms(4),
+          //marginTop: ms(4),
           marginLeft: ms(5),
           fontWeight: '400'
         }}>

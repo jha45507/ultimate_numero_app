@@ -109,12 +109,6 @@ const ReviewYourQuestion = ({ navigation, route }) => {
             const amount = currency?.askPrice;
             const curren = currency?.askCurrency;
             await paySubmit(number, question_id, answer, country, userQuery,user, amount, curren, navigation, setLoading);
-            // navigation.navigate('AskQuesPaymentStatus', {
-            //     question_id,
-            //     country,
-            //     userQuery,
-            //     answer,
-            // });
         } catch (err) {
             console.log(err);
             setLoading(false);
@@ -213,7 +207,7 @@ const ReviewYourQuestion = ({ navigation, route }) => {
             
             <CommonCard text={`Price : ${price}`}>
                 <Para text={`After making the payment, your question will be answered by Dr. J C Chaudhry within 7 working days.`}/>
-                {loading ? <Loading/> : <Button text="MAKE ONLINE PAYMENT" onPress={handlePayment} containerStyle={{marginTop: ms(0),}}/>}
+                {loading ? <Loading containerStyle={{marginTop: ms(0),}}/> : <Button text="MAKE ONLINE PAYMENT" onPress={handlePayment} containerStyle={{marginTop: ms(0),}}/>}
             </CommonCard>
 
             <CommonBox titleStyle={{marginBottom: ms(0),}} heading={`Numerology Helped Many – Know How`}>

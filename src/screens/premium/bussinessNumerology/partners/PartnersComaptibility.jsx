@@ -36,21 +36,29 @@ const PartnersComaptibility = ({ navigation }) => {
             pNameRef.current?.blur();
             pDobRef.current?.blur();
         }        
+    const validateFullName = (value, min = 2, max = 100) => {
+        const regex = new RegExp(`^[a-zA-Z\\s]{${min},${max}}$`);
+        return regex.test(value.trim());
+    };
 
     const submit = async () => {
         setError('');
         setError1('');
         setError2('');
         setError3('');
-        if (!name || name.trim() === '') return setError('First Partner Name is Required')
+        //if (!name || name.trim() === '') return setError('First Partner Name is Required')
+        if (!name || !name.trim()) {return setError('Full Name is required');}
+        if (!validateFullName(name)) {return setError('Name must contain only letters and spaces (2-100 characters)');}
         if (!dob || !dob.apiDate) return setError1('First Partner Date of Birth is Required')
-        if (!pName || pName.trim() === '') return setError2('Second Partner Name is Required')
+        // if (!pName || pName.trim() === '') return setError2('Second Partner Name is Required')
+        if (!pName || !pName.trim()) {return setError2('Second Partner Name is required');}
+        if (!validateFullName(pName)) {return setError2('Name must contain only letters and spaces (2-100 characters)');}
         if (!pDob || !pDob.apiDate) return setError3('Second Partner Date of Birth is Required')
         try {
             
 
-            const partner1 = { name: name, dateOfBirth: dob.apiDate }
-            const partner2 = { name: pName, dateOfBirth: pDob.apiDate }
+            const partner1 = { name: name.replace(/\s+/g, ' ').trim(), dateOfBirth: dob.apiDate }
+            const partner2 = { name: pName.replace(/\s+/g, ' ').trim(), dateOfBirth: pDob.apiDate }
 
             let headers = await userToken()
 
@@ -72,7 +80,11 @@ const PartnersComaptibility = ({ navigation }) => {
                 label="Full Name"
                 error={error}
                 importent={true}
-                onChangeNumber={setName}
+                //onChangeNumber={setName}
+                onChangeNumber={(v) => {
+                const clean = v.replace(/[^a-zA-Z\s]/g, '');
+                setName(clean);
+                }}
                 value={name}
                 type='text'
                 placeholder="Enter First Partner's Full name"
@@ -95,7 +107,11 @@ const PartnersComaptibility = ({ navigation }) => {
                 label="Full Name"
                 error={error2}
                 importent={true}
-                onChangeNumber={setPName}
+                //onChangeNumber={setPName}
+                onChangeNumber={(v) => {
+                const clean = v.replace(/[^a-zA-Z\s]/g, '');
+                setPName(clean);
+                }}
                 value={pName}
                 type='text'
                 placeholder="Enter Second Partner's Full name"

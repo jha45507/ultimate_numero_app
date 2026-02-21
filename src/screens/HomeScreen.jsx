@@ -1,4 +1,4 @@
-import React, { useEffect,useState } from 'react';
+import React, { useCallback, useEffect,useState } from 'react';
 import {
   Image,
   KeyboardAvoidingView,
@@ -42,6 +42,7 @@ import { setNumeroInsights } from '../store/numeroInsightsSlice';
 import { setNumeroData } from '../store/numeroDataSlice';
 import dayjs from 'dayjs';
 import ConfirmModal from '../common/confirmModal';
+import { useFocusEffect } from '@react-navigation/native';
 
 const HomeScreen = ({ navigation }) => {
   const [exitModalVisible, setExitModalVisible] = useState(false);
@@ -109,19 +110,36 @@ const HomeScreen = ({ navigation }) => {
     getUserData();
   }, []);
 
-  useEffect(() => {
-  const backAction = () => {
-    setExitModalVisible(true);
-    return true; // prevent default behavior
-  };
+  // useEffect(() => {
+  // const backAction = () => {
+  //   setExitModalVisible(true);
+  //   return true; // prevent default behavior
+  // };
 
-  const backHandler = BackHandler.addEventListener(
-    'hardwareBackPress',
-    backAction
+  // const backHandler = BackHandler.addEventListener(
+  //   'hardwareBackPress',
+  //   backAction
+  // );
+
+  // return () => backHandler.remove();
+  // }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      const backAction = () => {
+        setExitModalVisible(true);
+        return true; // prevent default back behavior
+      };
+
+      const subscription = BackHandler.addEventListener(
+        'hardwareBackPress',
+        backAction
+      );
+
+      return () => subscription.remove(); // remove when screen unfocus
+    }, [])
   );
 
-  return () => backHandler.remove();
-  }, []);
 
   const handleExitYes = () => {
     setExitModalVisible(false);

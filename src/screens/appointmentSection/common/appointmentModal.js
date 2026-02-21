@@ -116,12 +116,24 @@ const AppointmentModal = ({
     }
   };
 
+  const getFinalCountryCode = () => {
+    if (selectedCountry === 'IN') {
+      return 'IN';
+    } else {
+      return 'AE';
+    }
+  };
+
   const fetchPaymentDetails = async () => {
     try {
-      const res = await axios.get(
-        `${BOOKAPI}paymentDetails/query?category=${category}&country=${selectedCountry}&time=${timing}`,
-      );
+      const finalCountry = getFinalCountryCode();
+      //  const finalCountry = selectedCountry === 'IN' ? 'IN' : 'AE';
+      const url = `${BOOKAPI}paymentDetails/query?category=${category}&country=${finalCountry}&time=${timing}`;
+      console.log("print-url",url)
+      const res = await axios.get(url);
+      console.log("Payment API:", res);
       if (res?.data?.success) setDetails(res.data.data || {});
+      console.log('check-payment-details',res?.data)
     } catch (err) {
       console.log('Payment fetch error', err);
     }
@@ -209,10 +221,10 @@ const AppointmentModal = ({
 //   setModalVisible(false)
 //   };
 
-const handlePayment = async () => {
+const handlePayment =  () => {
   const price = details?.total_price?.split(' ')[0];
   const currentCountry = selectedCountry || country;
-
+  console.log('ckeck--curr-country',currentCountry);
   if (!selectedDate) return Alert.alert('Please select a date');
   if (!selectedSlot) return Alert.alert('Please select a slot');
 
@@ -224,8 +236,7 @@ const handlePayment = async () => {
 
   try {
     setLoading(true); // ✅ start loading
-
-    await bookConsultationPayment(
+     bookConsultationPayment(
       selectedDate,
       selectedSlot,
       timing,
@@ -356,7 +367,7 @@ const handlePayment = async () => {
                     details={details}
                     country={selectedCountry || country}
                   />
-{/* 
+                  {/* 
                   {loading ? (
                     <Loading />
                   ) : (
