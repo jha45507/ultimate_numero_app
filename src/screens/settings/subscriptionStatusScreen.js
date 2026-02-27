@@ -12,12 +12,17 @@ import Icon from '../../common/icons'
 import GradientButton from '../../common/gradientBtn'
 import StatusBox from '../../common/statusBox'
 import { Button } from '../../common/input'
+import { getCurrencySymbol } from '../../functions/Payment'
 
 const SubscriptionStatusScreen = ({navigation}) => {
     const insights = useSelector(selectNumeroInsights);
     const user = useSelector(selectUser);
     const activeSubscription = user?.activeSubscription;
     const plan = activeSubscription?.plan || {};
+
+    const isIndian = String(user?.countryCode) === '91';
+    const currency = isIndian ? 'INR' : 'USD';
+    const currencySymbol = isIndian ? '₹' : '$';
 
     // Format duration helper
     const formatDuration = (durationDays) => {
@@ -54,6 +59,8 @@ const SubscriptionStatusScreen = ({navigation}) => {
         features: plan?.features || []
     };
 
+    //  {getCurrencySymbol(currency)}{course.price?.[currency] || "FREE"}
+
     const handleCancelSubscription = () => {
         if (window.confirm('Are you sure you want to cancel your subscription? You will lose access to premium features at the end of your billing period.')) {
             // TODO: Implement API call to cancel subscription
@@ -82,7 +89,7 @@ const SubscriptionStatusScreen = ({navigation}) => {
             <H2 text={"Subscription Management"} style={{color:Colors.labelColor,textAlign:'left'}}/>
             <Para text={"Manage your subscription plan and billing preferences"}/>
              {/* Current Plan Card */}
-            <CommonBox heading="Yearly plan">
+            <CommonBox heading={subscriptionData.plan || "N/A"}>
                 <StatusBox
                     containerColor={subscriptionData?.status === 'active' ? Colors.textGreen700 : Colors.textRed700}
                     containerBorderColor={subscriptionData?.status === 'active' ? Colors.textGreen700 : Colors.textRed700}
@@ -116,8 +123,8 @@ const SubscriptionStatusScreen = ({navigation}) => {
                 </View>
                 {activeSubscription?.amountPaid && (
                 <View style={styles.row}>
-                    <Text style={styles.label}>{subscriptionData?.status === 'active' ? 'Expires On' : 'Next Billing Date'}</Text>
-                    <Text style={styles.value}>₹{activeSubscription.amountPaid}</Text>
+                    <Text style={styles.label}>Amount Paid</Text>
+                    <Text style={styles.value}>{getCurrencySymbol(activeSubscription?.currency)}{activeSubscription?.amountPaid}</Text>
                 </View>
                 )}
             </CommonBox>

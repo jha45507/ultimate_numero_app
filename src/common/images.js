@@ -29,6 +29,22 @@ export const prediction = require("../images/todayPredictions.png")
 export const user = require("../images/user.png")
 export const yearly = require("../images/yearlyPredictions.png")
 
+export const IOSbg = require("../images/iosHomeBg.png")
+export const sunImage = require("../images/sunImage.png")
+export const newLogo = require("../images/newLogo.png")
+
+export const aadhar = require("../images/aadhaar.png")
+export const drivingLicense = require("../images/dl.png")
+export const luckyColor = require("../images/luckyColor.png")
+export const passport = require("../images/passport.png")
+export const nameCompatibility = require("../images/nameCompatible.png")
+
+export const business = require("../images/business.png")
+export const financeImg = require("../images/finance.png")
+export const vastuImg = require("../images/vastu.png")
+export const luckyName = require("../images/luckyName.png")
+
+
 
 
 export const BannerImage = require('../../assets/images/png/dashboard_top_bg.webp')

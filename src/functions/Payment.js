@@ -1,6 +1,6 @@
 import RazorpayCheckout from 'react-native-razorpay';
 import axios from 'axios';
-import { Alert } from 'react-native';
+import { Alert, Linking } from 'react-native';
 import { API,AZKAR_VITE_RAZORPAY_KEY_ID,  } from '@env';
 import { userToken } from '../utils/userToken';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -11,7 +11,7 @@ export const createOrderAndMakePayment = async (
   paymentData,
   userData,
   user,
-  callbackUrl,
+  //callbackUrl,
   type,
   navigation
 ) => {
@@ -27,6 +27,29 @@ export const createOrderAndMakePayment = async (
     );
     console.log("check-res",response)
     const order = response.data?.data;
+    console.log("chec-order",order);
+
+    const paymentGateway = response?.data?.paymentGateway;
+    console.log('check-gateway',paymentGateway)
+
+     // ── PayPal ──────────────────────────────────────────────────────────────
+        if (paymentGateway === "paypal") {
+            if (!order?.approvalUrl) {
+                console.error("PayPal approvalUrl missing in response");
+                return;
+            }
+            console.log("PayPal approvalUrl:", order.approvalUrl);
+            navigation.navigate("ServicesPaypal", {
+                url: order.approvalUrl,
+                type: type,
+            });
+            // try {
+            //      Linking.openURL(order.approvalUrl);
+            // } catch (error) {
+            //     console.error("Error opening PayPal:", error);
+            // }
+            return;
+        }
 
     if (!order?.id) {
       throw new Error('Order creation failed');
@@ -36,7 +59,7 @@ export const createOrderAndMakePayment = async (
     const options = {
       key: AZKAR_VITE_RAZORPAY_KEY_ID, // must not be undefined
       amount: order.amount,
-      currency: 'INR',
+      currency: order.currency,
       name: 'JC Chaudhary Numerology App',
       description: 'Subscription Payment',
       order_id: order.id,
@@ -56,8 +79,10 @@ export const createOrderAndMakePayment = async (
 
     console.log("Payment success:", paymentResult);
 
+    const callbackUrl = `${API}payment/razorpay/verifyPayment`;
+    console.log("callback-url:", callbackUrl);
     const callbackUrlWithParams = `${callbackUrl}?orderId=${order.id}&platform=mobile`;
-     console.log("callback-url:", callbackUrlWithParams);
+    console.log("callback-url-with-params:", callbackUrlWithParams);
 
     if (callbackUrl) {
       const response = await axios.post(callbackUrlWithParams,
@@ -69,7 +94,7 @@ export const createOrderAndMakePayment = async (
         },
         {headers}
       );
-      console.log("check-payment-response-data",response);
+      //console.log("check-payment-response-data",response);
       console.log("check--response-data",response?.data);
        if (response?.data?.success) {
         //Video Subscription
@@ -118,3 +143,9 @@ export const createOrderAndMakePayment = async (
     // }
   }
 };
+
+export const getCurrencySymbol = (currency) => {
+    if (currency === "INR") return "₹";
+    else if (currency === "USD") return "$";
+    return "N/A";
+}

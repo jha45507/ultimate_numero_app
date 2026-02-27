@@ -7,23 +7,7 @@ const Paypal = ({ route,navigation }) => {
     const url = route.params?.url;
     //const navigation = useNavigation();
     const webViewRef = useRef(null);
-    console.log('PayPal URL:', url);
-
-    // const handleShouldStartLoadWithRequest = (navState) => {
-    //     const url = navState.url;
-    //     const query = url.split("?")[1].split("&")
-    //     const category = query[0].split("=")[1]
-    //     const id = query[1].split("=")[1];
-        
-    //     if (url.includes('/success')) {
-    //         if (category && id) {
-    //             navigation.navigate('AskQuesPaymentStatus', { id: id, category: category })
-    //             return false;
-    //         }
-    //     }
-    //     return true;
-    // };
-    
+    console.log('PayPal URL:', url);    
 
     const handleShouldStartLoadWithRequest = (navState) => {
     const url = navState.url;

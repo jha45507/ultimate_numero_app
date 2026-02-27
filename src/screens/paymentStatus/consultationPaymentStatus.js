@@ -172,13 +172,15 @@ const ConsultationPaymentStatus = ({ route,navigation }) => {
             {isPaymentCompleted ? (
                 <>
                   <GradientButton style={{width:'100%'}} text={"Browse more Consultation"} onPress={() => navigation.navigate("BookAppointment")}/>
+                   <GradientButton style={{width:'100%'}} text={"Go to My Bookings"} onPress={() => navigation.navigate("MyBookingScreen")}/> 
                   <CommonButton style={{marginTop: moderateScale(0),marginBottom: 0,}}  title={"Go to Home"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'HomeScreen' } })}/>
                 </>
             ):(
                 <>
                 <GradientButton style={{width:'100%'}} text={"🔄 Retry Payment"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/>
                 <GradientButton style={{width:'100%'}} text={"Contact Support"} onPress={()=> navigation.navigate("ContactUs")}/>
-                <GradientButton style={{width:'100%'}} text={"Back to Reports"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/>
+                <GradientButton style={{width:'100%'}} text={"Back to Consultation"} onPress={() => navigation.navigate("BookAppointment")}/>
+                {/* <GradientButton style={{width:'100%'}} text={"Back to Reports"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/> */}
                 </>
             )}
                 
@@ -221,7 +223,7 @@ const styles = StyleSheet.create({
     color: '#6b7280', // gray-600
   },
   value: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '700',
     color: Colors.text,
   },

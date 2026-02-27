@@ -129,6 +129,11 @@ import ReviewYourQuestion from '../screens/askYourQuestionSection/reviewYourQues
 import AskQuesPaymentStatus from '../screens/paymentStatus/askQuesPaymentStatus';
 import Paypal from '../functions/Paypal';
 import ConsultationPaypal from '../functions/consultaionPaypal';
+import ServicesPaypal from '../functions/ServicesPaypal';
+import MyBookingScreen from '../screens/myBookings/myBookings';
+import ReportPay from '../screens/myBookings/reportPay';
+import ConsultationReportPaypal from '../functions/consultationReportPaypal';
+import ConsultationReportPayStatus from '../screens/paymentStatus/consultationReportPayStatus';
 //import MobileResult from '../screens/premium/mobileNumerology/existingnumber/Result';
 const StackNavigation = createNativeStackNavigator();
 
@@ -870,11 +875,30 @@ const Stack = () => {
                 headerBackVisible: false,
               }}
             />
+            <StackNavigation.Screen
+              name="ConsultationReportPayStatus"
+              component={ConsultationReportPayStatus}
+              options={{
+                title: 'Consulation Report Payment Status',
+                headerBackVisible: false,
+              }}
+            />
 
             <StackNavigation.Screen
               options={{ title: 'My Downloads' }}
               name="DownloadScreen"
               component={DownloadScreen}
+            />
+             <StackNavigation.Screen
+              options={{ title: 'My Bookings' }}
+              name="MyBookingScreen"
+              component={MyBookingScreen}
+            />
+
+            <StackNavigation.Screen
+              options={{ title: 'Consultation Report' }}
+              name="ReportPay"
+              component={ReportPay}
             />
 
             <StackNavigation.Screen
@@ -903,6 +927,16 @@ const Stack = () => {
               options={{ title: 'Payment with Paypal' }}
               name="ConsultationPaypal"
               component={ConsultationPaypal}
+            />
+             <StackNavigation.Screen
+              options={{ title: 'Payment with Paypal' }}
+              name="ServicesPaypal"
+              component={ServicesPaypal}
+            />
+            <StackNavigation.Screen
+              options={{ title: 'Payment with Paypal' }}
+              name="ConsultationReportPaypal"
+              component={ConsultationReportPaypal}
             />
         </>
       ) : (

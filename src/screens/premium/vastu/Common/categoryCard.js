@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     flex: 0,
     backgroundColor: Colors.white,
     borderRadius: moderateScale(14),
-    paddingHorizontal:moderateScale(10),
+    paddingHorizontal:moderateScale(8),
     paddingVertical:moderateScale(16),
     borderWidth: 1.5,
     //borderColor: '#E5E7EB',
@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     //width:'50%'
   },
   title: {
-    fontSize: moderateScale(20),
+    fontSize: moderateScale(16),
     fontWeight: '700',
     color: Colors.heading,
     // marginBottom: moderateScale(6),

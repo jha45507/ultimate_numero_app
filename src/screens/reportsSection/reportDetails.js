@@ -60,6 +60,10 @@ const ReportDetails  = ({navigation}) => {
   console.log("Received slug:", slug);
   console.log("Received reportId:", reportId);
 
+  const isIndian = String(user?.countryCode) === '91';
+  const currency = isIndian ? 'INR' : 'USD';
+  const currencySymbol = isIndian ? '₹' : '$';
+
   const FormComponent = reportForms[slug];
 
   // Fetch report details
@@ -114,8 +118,9 @@ const ReportDetails  = ({navigation}) => {
 
       // Proceed with payment processing
       const paymentData = {
-        amount: report.price,
-        notes:["report"]
+        amount: report.price?.[currency],
+        notes:["report"],
+        platform: "mobile",
       }
       
       const userData = {
@@ -125,10 +130,10 @@ const ReportDetails  = ({navigation}) => {
 
       console.log('Check-final-payload',userData);
 
-      const callbackUrl = `${API}userReports/verify-payment`;
+      // const callbackUrl = `${API}userReports/verify-payment`;
 
       // Call payment API
-      await createOrderAndMakePayment(paymentData, userData, user, callbackUrl, "report",navigation);
+      await createOrderAndMakePayment(paymentData, userData, user, "report",navigation);
 
     } catch (error) {
       console.log(error.message);
@@ -202,9 +207,9 @@ const ReportDetails  = ({navigation}) => {
                             <Para style={{color:Colors.textGreen700,fontSize:ms(20),fontWeight:'900'}} text={"FREE"}/>
                         ):(
                         <>
-                            <H2C style={{color:Colors.black,fontSize:ms(30)}} text={`₹${report.price || "N/A"}`}/>
-                                {report?.originalPrice ? (
-                                    <Para style={{marginLeft:ms(10),textDecorationLine: 'line-through',fontSize:ms(18),marginVertical:ms(0),marginTop:5}} text={`₹${report?.originalPrice || "N/A" }`}/>  
+                            <H2C style={{color:Colors.black,fontSize:ms(30)}} text={`${currencySymbol}${report?.price?.[currency]}`}/>
+                                {report.originalPrice?.[currency] ? (
+                                    <Para style={{marginLeft:ms(10),textDecorationLine: 'line-through',fontSize:ms(18),marginVertical:ms(0),marginTop:5}} text={`${currencySymbol}${report?.originalPrice?.[currency]}`}/>  
                                 ):null}
                         </>
                         )}
@@ -238,6 +243,9 @@ const ReportDetails  = ({navigation}) => {
                       report={report}
                       onBack={() => setShowForm(false)}
                       handlePayment={handlePayment}
+                      currencySymbol={currencySymbol}
+                      currency={currency}
+                      price={report.price?.[currency]}
                     />
                      <CommonButton
                         style={{ marginBottom: 0,marginLeft:0}}

@@ -18,6 +18,7 @@ import ReportStatusButton from '../../common/reportStatusBtn';
 import RNFS from 'react-native-fs';
 import { useSocket } from '../../socket/SocketProvider';
 import Share from 'react-native-share';
+import { getCurrencySymbol } from '../../functions/Payment';
 
 const AllUserReports = ({ navigation }) => {
   const [userReports, setUserReports] = useState([]);
@@ -323,6 +324,7 @@ const AllUserReports = ({ navigation }) => {
         style={{ textAlign: 'center', fontWeight: '500' }}
         text={'Access and download all your purchased numerology reports'}
       />
+      <CommonButton style={{marginTop: moderateScale(0),marginBottom: 0,}}  title={"Browse more Reports"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/>
 
       {/* Empty State */}
       {userReports.length === 0 ? (
@@ -350,15 +352,35 @@ const AllUserReports = ({ navigation }) => {
               />
               <View style={styles.row}>
                 <Text style={styles.label}>Amount Paid</Text>
-                <Text style={styles.value}>₹{report.amountPaid || 'N/A'}</Text>
+                <Text style={styles.value}>{getCurrencySymbol(report?.currency)}{report.amountPaid}</Text>
               </View>
 
               {/* Start Date */}
-              {report?.razorpay_order_id && (
+              {/* {report?.razorpay_order_id && (
               <View style={styles.row}>
                 <Text style={styles.label}>Order ID</Text>
                 <Text style={styles.value}>{report?.razorpay_order_id || "N/A"}</Text>
               </View>
+              )} */}
+              {/* Order ID (Razorpay OR PayPal OR fallback) */}
+
+              {(
+                report?.razorpay_order_id ||
+                report?.paypal_order_id ||
+                report?._id
+              ) && (
+
+              <View style={styles.row}>
+                <Text style={styles.label}>Order ID</Text>
+
+                <Text style={styles.value}>
+                  {report?.razorpay_order_id ||
+                  report?.paypal_order_id ||
+                  report?._id}
+                </Text>
+
+              </View>
+
               )}
 
               {/* Status & Action Buttons */}

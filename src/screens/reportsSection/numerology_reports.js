@@ -3,6 +3,7 @@ import {
     View,
     Text,
     StyleSheet,
+    ActivityIndicator
 } from "react-native";
 import Wrapper from "../Wrapper";
 import CommonBox from "../../common/commonBox";
@@ -15,12 +16,15 @@ import { Colors } from "../../common/color";
 import Icon from "../../common/icons";
 import { useAuthApi } from "../../utils/api";
 import { PremiumText } from "../../common/input";
+import { selectUser } from "../../store/userSlice";
+import { useSelector } from "react-redux";
 
 
 const NumerologyReports  = ({navigation}) => {
 
     const [reports, setReports] = useState([]);
     const { data, error, isLoading } = useAuthApi('/reports/active');
+    const user = useSelector(selectUser);
 
     // If API call to fetch reports was successful, update the reports state
     if (data && data.success && !error && !isLoading && reports.length === 0) {
@@ -37,6 +41,10 @@ const NumerologyReports  = ({navigation}) => {
         });
     }, [navigation]);
 
+    const isIndian = String(user?.countryCode) === '91';
+    const currency = isIndian ? 'INR' : 'USD';
+    const currencySymbol = isIndian ? '₹' : '$';
+
     return (
         <Wrapper>
             <PremiumText text={"Unlock the secrets of your numbers with comprehensive reports tailored to your life's journey. Get insights into personality, relationships, career, and more."}/>
@@ -47,18 +55,24 @@ const NumerologyReports  = ({navigation}) => {
                 <H2 text={'Numerology Reports'} />
                 <Para style={{marginVertical:ms(5)}} text={"Specialized reports for deeper insights into specific areas of your life"}/>
             </CommonBox>
-
+            {isLoading ? (
+                <View style={styles.loaderContainer}>
+                    <ActivityIndicator size="large" color={Colors.primary} />
+                    <Text style={styles.loaderText}>Loading Reports...</Text>
+                </View>
+            ) : (
             <>
               {/* {reports?.map((report) => ( */}
               {reports?.map((report, index) => {
+                console.log("report-data",report);
                if (index !== 5) return null;
                return (
 
                 <CommonBox  key={report.id} heading={report.title} titleStyle={{marginBottom: ms(0),}}>
                     <View style={{flexDirection:'row', alignItems: 'center'}}>
-                        <H2C style={{color:Colors.black,fontSize:ms(20)}} text={`₹${report.price || "FREE"}`}/>
-                         {report.originalPrice && (
-                            <Para style={{marginLeft:ms(10),textDecorationLine: 'line-through',fontSize:ms(12),marginVertical:ms(0),marginTop:5}} text={`₹${report.originalPrice}`}/>  
+                        <H2C style={{color:Colors.black,fontSize:ms(20)}} text={`${currencySymbol}${report.price?.[currency] || "FREE"}`}/>
+                        {report.originalPrice?.[currency] && (
+                            <Para style={{marginLeft:ms(10),textDecorationLine: 'line-through',fontSize:ms(12),marginVertical:ms(0),marginTop:5}} text={`${currencySymbol}${report.originalPrice?.[currency] || "N/A"}`}/>  
                          )}
                     </View>
 
@@ -84,6 +98,7 @@ const NumerologyReports  = ({navigation}) => {
                })}
             {/* ))}  */}
             </>
+            )}
 
            
 
@@ -148,5 +163,16 @@ const styles = StyleSheet.create({
     },
     numberView:{
         justifyContent:'center',alignItems:'center',marginBottom:ms(20)
-    }
+    },
+    loaderContainer: {
+    justifyContent: "center",
+    alignItems: "center",
+    marginVertical: ms(40),
+},
+
+loaderText: {
+    marginTop: ms(10),
+    fontSize: ms(14),
+    color: Colors.black,
+},
 });

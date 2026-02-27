@@ -87,7 +87,7 @@ const CourseCard = ({
           <View style={styles.priceRow}>
             <Text style={styles.price}>{price}</Text>
             {oldPrice && (
-              <Text style={styles.oldPrice}>₹{oldPrice}</Text>
+              <Text style={styles.oldPrice}>{oldPrice}</Text>
             )}
           </View>
           {/* <View style={styles.priceRow}>

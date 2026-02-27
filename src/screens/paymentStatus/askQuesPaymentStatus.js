@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
     color: '#6b7280', // gray-600
   },
   value: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '700',
     color: Colors.text,
   },

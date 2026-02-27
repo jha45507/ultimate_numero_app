@@ -56,6 +56,10 @@ const CourseDetails = ({route,navigation}) => {
     const dispatch = useDispatch();
     const videoRef = useRef(null);
 
+    const isIndian = String(user?.countryCode) === '91';
+    const currency = isIndian ? 'INR' : 'USD';
+    const currencySymbol = isIndian ? '₹' : '$';
+
     const progressMap = useSelector(
     state => state.videoPlayer.progressByVideoId
   );
@@ -341,8 +345,9 @@ const CourseDetails = ({route,navigation}) => {
 
         // Proceed with payment processing
         const paymentData = {
-          amount: course.price.INR,
-          notes: ["course"]
+          amount: course.price?.[currency] || 0,
+          notes: ["course"],
+          platform: "mobile",
         }
 
         const userData = {
@@ -350,10 +355,10 @@ const CourseDetails = ({route,navigation}) => {
           courseId: course._id,
         }
 
-        const callbackUrl = `${API}enrollments/verify-payment`;
+        //const callbackUrl = `${API}enrollments/verify-payment`;
 
         // Call payment API
-        await createOrderAndMakePayment(paymentData, userData, user, callbackUrl, "videoPay",navigation);
+        await createOrderAndMakePayment(paymentData, userData, user, "videoPay",navigation);
         //await createOrderAndMakePayment(paymentData, userData, user, callbackUrl, "report",navigation);
 
       } catch (error) {
@@ -566,7 +571,7 @@ const CourseDetails = ({route,navigation}) => {
       
           {/* Video List Sidebar */}
           <CommonCard text={"Course Content"} textColor={{color:Colors.black}} containerStyle={{marginTop: moderateScale(5),paddingVertical: moderateScale(5),borderRadius: moderateScale(0),}}>
-            <View style={{marginTop:ms(20)}}>
+            <View style={{marginTop:ms(20),marginBottom:30}}>
               {videos
                 ?.sort((a, b) => a.order - b.order)
                 ?.map((video) => (
@@ -595,9 +600,9 @@ const CourseDetails = ({route,navigation}) => {
               <View style={styles.bottomRow}>
                 <Text style={styles.ratingText}>Price:</Text>
                 <View style={styles.priceRow}>
-                  <Text style={styles.price}>₹{course.price.INR || "FREE"}</Text>
+                  <Text style={styles.price}>{currencySymbol}{course.price?.[currency] || "FREE"}</Text>
                     {course.originalPrice && (
-                      <Text style={styles.oldPrice}>₹{course.originalPrice.INR}</Text>
+                      <Text style={styles.oldPrice}>{currencySymbol}{course.originalPrice?.[currency]}</Text>
                     )}
                 </View>
               </View>

@@ -10,6 +10,8 @@ import {
   ScrollView,
   Modal,
   BackHandler,
+  ImageBackground,
+  Dimensions
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '../common/color';
@@ -24,11 +26,19 @@ import {
   month,
   yearly,
   karmic,
+  IOSbg,
+  newLogo,
+  sunImage,
+  aadhar,
+  passport,
+  drivingLicense,
+  luckyColor,
+  nameCompatibility,
 } from '../common/images';
 // import CircularProgress from 'react-native-circular-progress-indicator';
 import { useDispatch, useSelector } from 'react-redux';
 import { ScreenButton, Number } from '../common/input';
-import { H2 } from '../common/TestTag';
+import { H2, Para } from '../common/TestTag';
 import { selectUser, setUser } from '../store/userSlice';
 // import {
 //   calculateCompletionPercentage,
@@ -43,10 +53,13 @@ import { setNumeroData } from '../store/numeroDataSlice';
 import dayjs from 'dayjs';
 import ConfirmModal from '../common/confirmModal';
 import { useFocusEffect } from '@react-navigation/native';
+import CommonCard from '../common/commonCard';
+//const API =`https://staging.api.jcnumeroapp.org/api/v1/`
 
 const HomeScreen = ({ navigation }) => {
   const [exitModalVisible, setExitModalVisible] = useState(false);
   const dispatch = useDispatch();
+  const { height } = Dimensions.get('window');
 
   const getUserData = async () => {
     try {
@@ -163,6 +176,37 @@ const HomeScreen = ({ navigation }) => {
           keyboardVerticalOffset={verticalScale(-20)}
           style={{ flex: 1 }}
         >
+        {/* IOS Home Screen Design */} 
+         {Platform.OS === 'ios' && (
+          <ImageBackground source={IOSbg} resizeMode="cover" style={styles.headerBackground}>
+            {/* Logo */}
+            <ScrollView contentContainerStyle={[styles.scrollContainer,{paddingHorizontal:20,alignItems:'center'}]} bounces={false} >
+            <Image source={newLogo} style={styles.logo} resizeMode="contain"/>
+            <Text style={styles.greeting}>Hi, {userData?.fullName}</Text>
+            <Text style={styles.quote}>{`Take a deep breathe; let the right numbers\nshape your day with clarity and positivity`}</Text>
+            
+            <View style={styles.quoteCard}>  
+              <Text style={styles.quoteText}>Success is always for those persons who know they can achieve it.</Text>
+              <Text style={styles.author}>— Dr. J C Chaudhry</Text>
+            </View>
+            <CommonCard containerStyle={{paddingVertical: moderateScale(0),}}>
+              <View style={{alignItems:'center'}}>
+                <Image source={sunImage} style={styles.sunImage} resizeMode="contain"/>
+                <H2 text={"Daily Prediction"} style={{fontSize:scale(14)}}/>
+              </View>
+              <Para style={{fontSize:scale(10),lineHeight:15, marginVertical: moderateScale(5),}} text={"In today's prediction, we shall consider the date/single number of date for 2nd March prediction"}/>
+              <Para style={{fontSize:scale(10),lineHeight:15, marginVertical: moderateScale(5),}} text={"This number 2 is ruled by Moon"}/>
+              <Para style={{fontSize:scale(10),lineHeight:15, marginVertical: moderateScale(5),}} text={"People born on the 1, 10, 19, 28, 3, 12, 21, 30, 4, 13, 22, 31, 7, 16, 25, 8, 17, 26, 9, 18, 27 will have a good day today. Visiting a place of worship will bring you peace and clarity"}/>
+              <Para style={{fontSize:scale(10),lineHeight:15, marginVertical: moderateScale(5),}} text={"People born on the 2, 11, 20, 29, 5, 14, 23, 6, 15, 24 will have an average day today. Travel plans today may face unexpected obstacles"}/>
+            </CommonCard>
+            <CommonCard containerStyle={{paddingVertical: moderateScale(5),}}>
+              <Para style={{fontSize:scale(10),lineHeight:15, marginVertical: moderateScale(5),}} text={"Numerology, as taught by Dr. JC Chaudhry, is the study of how numbers influence human life. It explains how your date of birth and name carry specific vibrations that shape your personality, opportunities, and life direction. By understanding these numbers, you gain clarity,alignment, and better control over your decisions."}/>
+            </CommonCard>
+            </ScrollView>
+            </ImageBackground>
+         )}
+        {/* Android Home Screen Design */}
+        {Platform.OS === 'android' && (
           <ScrollView contentContainerStyle={styles.scrollContainer} bounces={false}>
             <Image
               source={bg1}
@@ -247,11 +291,11 @@ const HomeScreen = ({ navigation }) => {
                   <ScreenButton
                     onPress={() => navigation.navigate('LuckyNumber')}
                     source={numbers}
-                    text={`Know your lucky number and date`}
+                    text={`Know your lucky number and days`}
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('LuckyColor')}
-                    source={dates}
+                    source={luckyColor}
                     text={`Know your lucky color`}
                   />
                   <ScreenButton
@@ -261,7 +305,7 @@ const HomeScreen = ({ navigation }) => {
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('NameComaptibility')}
-                    source={user}
+                    source={nameCompatibility}
                     text={`Name Compatibility`}
                   />
                   <ScreenButton
@@ -286,66 +330,35 @@ const HomeScreen = ({ navigation }) => {
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('Adhar')}
-                    source={numbers}
+                    source={aadhar}
                     text={`Aadhaar Card`}
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('Passport')}
-                    source={numbers}
+                    source={passport}
                     text={`Passport Number`}
                   />
                   <ScreenButton
                     onPress={() => navigation.navigate('Driving')}
-                    source={numbers}
+                    source={drivingLicense}
                     text={`Driving License`}
                   />
                 </View>
               </View>
             </View>
           </ScrollView>
-        </KeyboardAvoidingView>
+        )} 
+        </KeyboardAvoidingView> 
         <ConfirmModal
             visible={exitModalVisible}
             title="Exit App"
             subtitle="Are you sure you want to exit?"
             onNo={() => setExitModalVisible(false)}
             onYes={() => {
-                setExitModalVisible(false);
+                setExitModalVisible(false); 
                 handleExitYes();
             }}
         />
-        {/* <Modal
-          transparent
-          animationType="fade"
-          visible={exitModalVisible}
-          onRequestClose={handleExitNo}
-        >
-          <View style={styles.modalOverlay}>
-            <View style={styles.modalBox}>
-              <Text style={styles.modalTitle}>Exit App</Text>
-              <Text style={styles.modalText}>
-                Are you sure you want to exit?
-              </Text>
-
-              <View style={styles.modalButtons}>
-                <TouchableOpacity
-                  style={[styles.modalBtn, { backgroundColor: '#ccc' }]}
-                  onPress={handleExitNo}
-                >
-                  <Text>No</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={[styles.modalBtn, { backgroundColor: Colors.primary }]}
-                  onPress={handleExitYes}
-                >
-                  <Text style={{ color: 'white' }}>Yes</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-        </Modal> */}
-
       </SafeAreaView>
     </SafeAreaProvider>
   );
@@ -360,7 +373,7 @@ const styles = StyleSheet.create({
   },
   scrollContainer: {
     flexGrow: 1,
-    paddingBottom: ms(10),
+    paddingBottom: ms(20),
   },
   innerView: {
     paddingHorizontal: 20,
@@ -474,5 +487,64 @@ modalBtn: {
   alignItems: 'center',
   marginHorizontal: 5,
 },
+headerBackground: {
+  flex: 1,
+  width: '100%',
+  justifyContent: 'flex-start',
+  alignItems: 'center',
+  paddingTop: verticalScale(15),
+},
+logo: {
+  width: scale(120),
+  height: verticalScale(80),
+},
+sunImage:{
+  width: scale(30),
+  height: verticalScale(30),
+},
+greeting: {
+  fontSize: scale(18),
+  fontWeight: '700',
+  color: 'white',
+  marginTop: verticalScale(8),
+},
 
+quote: {
+  fontSize: scale(12),
+  textAlign: 'center',
+  color: 'white',
+  marginTop: verticalScale(5),
+  //paddingHorizontal: scale(20),
+  fontWeight:'500'
+},
+
+quoteCard: {
+  borderWidth: 0.7,
+  borderColor: '#ffffff',
+  borderStyle: 'dashed',
+  borderTopRightRadius: 15,
+  borderBottomLeftRadius: 15,
+  paddingVertical: 5,
+  paddingHorizontal: 20,
+  marginTop:165,
+  backgroundColor:'transparant',
+  justifyContent:'center',
+  alignItems:'center',
+  width:'80%'
+},
+
+quoteText: {
+  color:Colors.white,
+  fontSize: scale(12),
+  textAlign: 'center',
+  fontWeight: '700'
+},
+
+author: {
+  marginTop: 5,
+  textAlign: 'center',
+  color: '#fff',
+  fontSize: scale(8),
+  fontWeight: '600'
+},
 });

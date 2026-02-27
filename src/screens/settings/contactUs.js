@@ -264,7 +264,7 @@ const handleSubmit = async () => {
                 />
                 <View style={{marginTop:90}}></View>
 
-          <GradientButton style={{marginBottom:ms(30)}} text={"Send Message"} width={'100%'} onPress={handleSubmit}/>
+          <GradientButton style={{marginBottom:ms(50)}} text={"Send Message"} width={'100%'} onPress={handleSubmit}/>
         
         </View>
       </View>

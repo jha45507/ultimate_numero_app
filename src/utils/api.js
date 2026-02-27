@@ -3,7 +3,7 @@ import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { API } from '@env'; // from .env file
 import useSWR from "swr";
-
+//const API =`https://staging.api.jcnumeroapp.org/api/v1/`
 // Create base axios instance
 const apiClient = axios.create({
   baseURL: API,

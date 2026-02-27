@@ -20,6 +20,17 @@ import {
     car,
     merriage,
     start,
+    karmic,
+    luckyColor,
+    nameCompatibility,
+    aadhar,
+    passport,
+    drivingLicense,
+    luckyName,
+    business,
+    finance,
+    vastuImg,
+    financeImg,
 } from '../common/images';
 import { H2 } from '../common/TestTag';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
@@ -29,11 +40,12 @@ import { Colors } from '../common/color';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectUser } from '../store/userSlice';
 import Icon from '../common/icons';
+import dayjs from 'dayjs';
 
 const Services = ({ navigation }) => {
-    const user = useSelector(selectUser);
-    const activeSubscription = user?.activeSubscription;
-    console.log("check-user",user);
+    const userData = useSelector(selectUser);
+    const activeSubscription = userData?.activeSubscription;
+    console.log("check-userData",userData);
     console.log('chekkkk',activeSubscription);
     
     const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
@@ -51,13 +63,13 @@ const Services = ({ navigation }) => {
         {
             id: 'luckyName',
             text: 'Lucky name',
-            source: relationship,
+            source: luckyName,
             route: 'LuckyNameInput',
         },
         {
             id: 'nameCorrection',
             text: 'Name Correction',
-            source: dates,
+            source: nameCompatibility,
             route: 'NameCorrectionInput',
         },
         {
@@ -93,13 +105,13 @@ const Services = ({ navigation }) => {
         {
             id: 'business',
             text: 'Business Numerology',
-            source: start,
+            source: business,
             route: 'BusinessNemerology',
         },
         {
             id: 'financial',
             text: 'Financial Numerology',
-            source: yearly,
+            source: financeImg,
             route: 'FinancialNumerology',
         },
         {
@@ -111,7 +123,7 @@ const Services = ({ navigation }) => {
         {
             id: 'vastu',
             text: 'Vastu',
-            source: prediction,
+            source: vastuImg,
             route: 'Vastu',
         },
     ];
@@ -151,7 +163,105 @@ const Services = ({ navigation }) => {
                     style={{ flex: 1 }}
                 >
                     <ScrollView contentContainerStyle={styles.scrollContainer} bounces={false}>
+                     
                         <View style={{padding: moderateScale(15),borderRadius: moderateScale(15),}}>
+                            {Platform.OS === 'ios' && (
+                                <>
+                                   <View style={{marginBottom:20}}>
+                                      <View style={styles.numberContainer1}>
+                                        <Text
+                                          style={{
+                                            fontSize: fs.sm,
+                                            fontWeight: '600',
+                                            color: Colors.primary,
+                                          }}
+                                        >
+                                          Your Date of Birth: {dayjs(userData?.userDetails.dob).format("DD-MM-YYYY")}
+                                        </Text>
+                                        <View style={styles.numberContainer}>
+                                          <Number
+                                            num={userData?.userDetails.psychicNumber}
+                                            text={`Psychic\nNumber`}
+                                          />
+                                          <Number
+                                            num={userData?.userDetails.destinyNumber}
+                                            text={`Destiny\nNumber`}
+                                          />
+                                          <Number
+                                            num={userData?.userDetails.nameNumber}
+                                            text={`Name\nNumber`}
+                                          />
+                                        </View>
+                                      </View>
+                                    </View>
+                                          <View style={styles.insightsContainer}>
+                                            <H2 text="Numerology Insights" />
+                                            <View style={styles.insightsGrid}>
+                                              <ScreenButton
+                                                onPress={() => navigation.navigate('Knowabout')}
+                                                source={user}
+                                                text={`Know about yourself`}
+                                              />
+                                              <ScreenButton
+                                                onPress={() => navigation.navigate('LuckyNumber')}
+                                                source={numbers}
+                                                text={`Know your lucky number and days`}
+                                              />
+                                              <ScreenButton
+                                                onPress={() => navigation.navigate('LuckyColor')}
+                                                source={luckyColor}
+                                                text={`Know your lucky color`}
+                                              />
+                                              <ScreenButton
+                                                onPress={() => navigation.navigate('LoshuGrid')}
+                                                source={losu1}
+                                                text={`Lo Shu grid`}
+                                              />
+                                              <ScreenButton
+                                                onPress={() => navigation.navigate('NameComaptibility')}
+                                                source={nameCompatibility}
+                                                text={`Name Compatibility`}
+                                              />
+                                              <ScreenButton
+                                                onPress={() => navigation.navigate('TodayPrediction')}
+                                                source={prediction}
+                                                text={`Today's prediction`}
+                                              />
+                                              <ScreenButton
+                                                onPress={() => navigation.navigate('MonthlyPrediction')}
+                                                source={month}
+                                                text={`This month prediction`}
+                                              />
+                                              <ScreenButton
+                                                onPress={() => navigation.navigate('YearlyPrediction')}
+                                                source={yearly}
+                                                text={`This year prediction`}
+                                              />
+                                              <ScreenButton
+                                                onPress={() => navigation.navigate('Karmic')}
+                                                source={karmic}
+                                                text={`Karmic Debt`}
+                                              />
+                                              <ScreenButton
+                                                onPress={() => navigation.navigate('Adhar')}
+                                                source={aadhar}
+                                                text={`Aadhaar Card`}
+                                              />
+                                              <ScreenButton
+                                                onPress={() => navigation.navigate('Passport')}
+                                                source={passport}
+                                                text={`Passport Number`}
+                                              />
+                                              <ScreenButton
+                                                onPress={() => navigation.navigate('Driving')}
+                                                source={drivingLicense}
+                                                text={`Driving License`}
+                                              />
+                                            </View>
+                                          </View>
+                                          </>
+                                          )}
+                                        
                             <View style={styles.insightsContainer}>
                                 <>
                                 {/* <TouchableOpacity onPress={openModal}> */}
@@ -305,6 +415,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         // backgroundColor: 'ghostwhite',
         borderRadius: moderateScale(10),
+        marginBottom:20
     },
     insightsGrid: {
         flexDirection: 'row',

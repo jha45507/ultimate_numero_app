@@ -86,7 +86,7 @@ const Phone_Number = ({ country, onChangeNumber, value, error, disabled }) => {
 
   return (
     <View
-      style={[Styles.container, { flexDirection: 'row', alignItems: 'center' }]}
+      style={[Styles.container, { flexDirection: 'row', alignItems: 'center',justifyContent:'center' ,}]}
     >
       <TouchableOpacity
         onPress={() => setShow(true)}
@@ -98,7 +98,8 @@ const Phone_Number = ({ country, onChangeNumber, value, error, disabled }) => {
           withFlag
           withCallingCode
           withFilter
-          withFlagButton={false}
+          //withFlagButton={false}
+          //withCallingCodeButton
           visible={show}
           onClose={() => setShow(false)}
           onSelect={handleCountrySelect}

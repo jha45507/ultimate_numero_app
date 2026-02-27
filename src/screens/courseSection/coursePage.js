@@ -10,12 +10,15 @@ import { userToken } from '../../utils/userToken';
 import { formatDate } from '../../utils/dateCalculationFunction';
 import axios from 'axios';
 import { API,VITE_PUBLIC_ASSET,VITE_AWS_S3_FOLDER_PATH } from '@env';
+import { selectUser } from '../../store/userSlice';
+import { useSelector } from 'react-redux';
 
 const awsURL = VITE_PUBLIC_ASSET + VITE_AWS_S3_FOLDER_PATH;
 
 const CoursePage = ({navigation}) => {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(false);
+  const user = useSelector(selectUser);
 
    const formatDuration = (minutes) => {
     const hours = Math.floor(minutes / 60);
@@ -91,6 +94,10 @@ const CoursePage = ({navigation}) => {
     });
   };
 
+  const isIndian = String(user?.countryCode) === '91';
+  const currency = isIndian ? 'INR' : 'USD';
+  const currencySymbol = isIndian ? '₹' : '$';
+
 
   return (
     <Wrapper >
@@ -137,8 +144,8 @@ const CoursePage = ({navigation}) => {
                 updatedAt={course?.updatedAt ? `Updated ${formatDate(course.updatedAt)}` : ''}
                 access={course?.validity ? `${course.validity} days access` : 'Lifetime access'}
                 rating={course?.rating || 0}
-                price={course.isEnrolled ? "Enrolled" : ("₹"+course?.price?.INR || 'FREE')}
-                oldPrice={course.isEnrolled ? "" : (course?.originalPrice?.INR ? `${course.originalPrice.INR}` : null)}
+                price={course.isEnrolled ? "Enrolled" : (`${currencySymbol}${course.price?.[currency]}` || 'FREE')}
+                oldPrice={course.isEnrolled ? "" : (course?.originalPrice ? `${currencySymbol}${course.originalPrice?.[currency]}` : null)}
                 onPress={() => handleCoursePress(course)}
                 //isEnrolled={course.isEnrolled}
                 // onPress={() => navigation.navigate(`CourseDetails/${course?.slug}`,{data: course,})}

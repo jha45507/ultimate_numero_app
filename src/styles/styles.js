@@ -125,17 +125,17 @@ export const Styles = StyleSheet.create({
 
   // Phone_Number styles
   codeBox: {
-    width: screenWidth * 0.25,
+    width: screenWidth * 0.30,
     borderWidth: 1,
     borderColor: '#ddd',
     borderRadius: moderateScale(8),
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     height: ms(45),
     paddingHorizontal: scale(8),
     backgroundColor: '#fff',
-    marginRight: scale(10),
+    marginRight: scale(5),
     elevation: 1,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },

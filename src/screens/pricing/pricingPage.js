@@ -77,19 +77,34 @@ useEffect(() => {
     return '#7c3aed';
   };
 
-  const transformedPlans = plans.map((plan) => ({
-    title: plan.name,
-    price: `₹${plan.price?.INR}`,
-    originalPrice: plan.originalPrice?.INR
-      ? `₹${plan.originalPrice.INR}`
-      : null,
-    discount: calculateDiscount(plan.originalPrice?.INR, plan.price?.INR),
-    duration: formatDuration(plan.durationDays),
-    features: plan.features || [],
-    popular: plan.isPopular || false,
-    color: getColorScheme(plan.name, plan.isPopular),
-    planId: plan._id,
-  }));
+  const isIndian = String(user?.countryCode) === '91';
+  const currency = isIndian ? 'INR' : 'USD';
+  const currencySymbol = isIndian ? '₹' : '$';
+
+  // const transformedPlans = plans.map((plan) => ({
+  //   title: plan.name,
+  //   price: `₹${plan.price?.INR}`,
+  //   originalPrice: plan.originalPrice?.INR
+  //     ? `₹${plan.originalPrice.INR}`
+  //     : null,
+  //   discount: calculateDiscount(plan.originalPrice?.INR, plan.price?.INR),
+  //   duration: formatDuration(plan.durationDays),
+  //   features: plan.features || [],
+  //   popular: plan.isPopular || false,
+  //   color: getColorScheme(plan.name, plan.isPopular),
+  //   planId: plan._id,
+  // }));
+   const transformedPlans = plans.map(plan => ({
+        title: plan.name,
+        price: `${currencySymbol}${plan.price?.[currency]}`,
+        originalPrice: plan.originalPrice?.[currency] ? `${currencySymbol}${plan.originalPrice[currency]}` : null,
+        discount: calculateDiscount(plan.originalPrice?.[currency], plan.price?.[currency]),
+        duration: formatDuration(plan.durationDays),
+        features: plan.features || [],
+        popular: plan.isPopular || false,
+        color: getColorScheme(plan.name, plan.isPopular),
+        planId: plan._id
+    }));
 
   const handlePayment = async (planId) => {
     try {
@@ -118,8 +133,10 @@ useEffect(() => {
       //setPaymentLoading(true);
 
       const paymentData = {
-        amount: selectedPlan.price.INR,
+        //amount: selectedPlan.price.INR,
+        amount: selectedPlan.price[currency],
         notes: ['subscription'],
+        platform: "mobile",
       };
 
       const userData = {
@@ -127,14 +144,14 @@ useEffect(() => {
         planId: selectedPlan._id,
       };
 
-      const callbackUrl = API + `subscriptions/verify-payment`;
-      console.log('check-callback',callbackUrl)
+      // const callbackUrl = API + `subscriptions/verify-payment`;
+      // console.log('check-callback',callbackUrl)
 
       await createOrderAndMakePayment(
         paymentData,
         userData,
         user,
-        callbackUrl,
+        //callbackUrl,
         "subscription",
         navigation,
       );

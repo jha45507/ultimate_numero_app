@@ -11,6 +11,7 @@ import { Warning } from '../../common/UsingChaldeanSystemDisclaimer';
 import { useFocusEffect } from '@react-navigation/native';
 import CommonButton from '../../common/commonBtn';
 import { Button } from '../../common/input';
+import { getCurrencySymbol } from '../../functions/Payment';
 
 const VideoEnrollPaymentStatus = ({ route, navigation }) => {
   const paymentData = route?.params?.data || {};
@@ -18,13 +19,13 @@ const VideoEnrollPaymentStatus = ({ route, navigation }) => {
   console.log("check-course-data",paymentData?.course);
 
   useFocusEffect(
-  useCallback(() => {
-    const onBackPress = () => {
-      goToHome();
-      return true;
-    };
-    BackHandler.addEventListener('hardwareBackPress', onBackPress);
-    }, [])
+    useCallback(() => {
+      const onBackPress = () => {
+        goToHome();
+        return true;
+      };
+      BackHandler.addEventListener('hardwareBackPress', onBackPress);
+      }, [])
   );
 
   const capitalize = (text) => {
@@ -117,7 +118,7 @@ const goToHome = () => {
             {/* Plan Name */}
             <View style={styles.row}>
                 <Text style={styles.label}>Amount Paid</Text>
-                <Text style={styles.value}>₹{paymentData?.amountPaid || ""}</Text>
+                <Text style={styles.value}>{getCurrencySymbol(paymentData?.currency)}{paymentData?.amountPaid}</Text>
             </View>
 
             {/* Duration */}
@@ -129,24 +130,52 @@ const goToHome = () => {
             </View>
 
             {/* Start Date */}
-           {paymentData?.razorpay_order_id && (
+           {/* {paymentData?.razorpay_order_id && (
                 <View style={styles.row}>
                 <Text style={styles.label}>Order ID</Text>
                 <Text style={styles.value}>
                     {paymentData.razorpay_order_id || ""}
                 </Text>
                 </View>
-            )}
+            )} */}
+             {(paymentData?.razorpay_order_id ||
+                          paymentData?.paypal_order_id ||
+                          paymentData?._id) && (
+            
+                          <View style={styles.row}>
+                            <Text style={styles.label}>Order ID</Text>
+            
+                            <Text style={styles.value}>
+                              {paymentData?.razorpay_order_id ||
+                              paymentData?.paypal_order_id ||
+                              paymentData?._id}
+                            </Text>
+                          </View>
+            
+                        )}
 
             {/* End Date */}
-            {paymentData?.razorpay_payment_id && (
+            {/* {paymentData?.razorpay_payment_id && (
                 <View style={styles.row}>
                 <Text style={styles.label}>Payment ID</Text>
                 <Text style={[styles.value,]}>
                     {paymentData.razorpay_payment_id || ""}
                 </Text>
                 </View>
-            )}
+            )} */}
+             {(paymentData?.razorpay_payment_id ||
+                            paymentData?.paypal_payment_id) && (
+            
+                            <View style={styles.row}>
+                              <Text style={styles.label}>Payment ID</Text>
+            
+                              <Text style={styles.value}>
+                                {paymentData?.razorpay_payment_id ||
+                                paymentData?.paypal_payment_id}
+                              </Text>
+                            </View>
+            
+                          )}
         </CommonBox>
 
         {/* Action Buttons */}
@@ -200,7 +229,7 @@ const styles = StyleSheet.create({
     color: '#6b7280', // gray-600
   },
   value: {
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: '700',
     color: Colors.text,
   },

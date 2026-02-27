@@ -83,13 +83,13 @@ const styles = StyleSheet.create({
     marginLeft: moderateScale(12),
   },
   title: {
-    fontSize: moderateScale(16),
+    fontSize: moderateScale(14),
     fontWeight: '600',
     color: '#333',
   },
   subtitle: {
     marginTop: 5,
-    fontSize: moderateScale(13),
+    fontSize: moderateScale(12),
     color: Colors.text,
   },
   arrow: {

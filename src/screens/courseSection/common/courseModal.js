@@ -12,6 +12,9 @@ import { Colors } from '../../../common/color';
 import Icon from '../../../common/icons';
 import { H2, Para } from '../../../common/TestTag';
 import CommonCard from '../../../common/commonCard';
+import { useSelector } from 'react-redux';
+import { selectUser } from '../../../store/userSlice';
+import { getCurrencySymbol } from '../../../functions/Payment';
 
 
 const CourseSubscriptionModal = ({
@@ -21,6 +24,10 @@ const CourseSubscriptionModal = ({
   loading,
   course,
 }) => {
+  const user = useSelector(selectUser);
+  const isIndian = String(user?.countryCode) === '91';
+    const currency = isIndian ? 'INR' : 'USD';
+    const currencySymbol = isIndian ? '₹' : '$';
   return (
     <Modal
       visible={visible}
@@ -57,11 +64,14 @@ const CourseSubscriptionModal = ({
               <Text style={styles.label}>Course Price:</Text>
               <View style={styles.priceRow}>
                 <Text style={styles.price}>
-                  ₹{course?.price?.INR || 'FREE'}
+                  {/* ₹{course?.price?.INR || 'FREE'} */}
+                  {/* {currencySymbol}{course.price?.[currency] || "FREE"} */}
+                  {getCurrencySymbol(currency)}{course.price?.[currency] || "FREE"}
                 </Text>
-                {course?.originalPrice?.INR && (
+                 {course.originalPrice?.[currency] && (
                   <Text style={styles.oldPrice}>
-                    ₹{course.originalPrice.INR}
+                    {/* ₹{course.originalPrice.INR} */}
+                    {getCurrencySymbol(currency)}{course.originalPrice?.[currency]}
                   </Text>
                 )}
               </View>
