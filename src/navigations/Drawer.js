@@ -165,7 +165,7 @@ const Drawer = ({navigation}) => {
                         <DrawerRow title="My Bookings" leftIcon="account"  onPress={() => navigation.navigate('MyBookingScreen')}/> 
                         {/* <DrawerRow title="My Downloads" leftIcon="download-circle"  onPress={() => navigation.navigate('DownloadScreen')}/> */}
                         <DrawerRow title="Contact Us" leftIcon="help-circle-outline"  onPress={() => navigation.navigate('ContactUs')}/>
-                        <DrawerRow title="Book Appointmnet" leftIcon="handshake-o" leftIconType='FontAwesome'  onPress={() => navigation.navigate('BookAppointment')}/>
+                        <DrawerRow title="Book Appointment" leftIcon="handshake-o" leftIconType='FontAwesome'  onPress={() => navigation.navigate('BookAppointment')}/>
                         <DrawerRow title="Ask Your Question" leftIcon="person-circle-question" leftIconType='FontAwesome6'  onPress={() => navigation.navigate('AskYourQuestion')}/>
                         {/* <DrawerRow title="Company" leftIcon="office-building-outline" />
                         <DrawerRow title="Chat" leftIcon="chat-outline" />

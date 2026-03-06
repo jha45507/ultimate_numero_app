@@ -142,7 +142,8 @@ const Stack = () => {
   const isLoggedInWithUser = useSelector(selectIsAuthenticated);
 
   if (isLoggedInWithUser === null && isLoggedIn === undefined) return null;
-  const initialRoute = isLoggedIn && isLoggedInWithUser ? 'Drawer' : 'SplashScreen';
+   const initialRoute = isLoggedIn && isLoggedInWithUser ? 'Drawer' : 'SplashScreen';
+  //const initialRoute = 'SplashScreen';
 
   return (
     // <StackNavigation.Navigator
@@ -942,13 +943,13 @@ const Stack = () => {
       ) : (
         <>
         <StackNavigation.Screen
-          name="Login"
-          component={Login}
+          name="SplashScreen"
+          component={SplashScreen}
           options={{ headerShown: false }}
         />
         <StackNavigation.Screen
-          name="SplashScreen"
-          component={SplashScreen}
+          name="Login"
+          component={Login}
           options={{ headerShown: false }}
         />
         </>

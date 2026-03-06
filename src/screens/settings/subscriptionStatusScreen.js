@@ -19,6 +19,7 @@ const SubscriptionStatusScreen = ({navigation}) => {
     const user = useSelector(selectUser);
     const activeSubscription = user?.activeSubscription;
     const plan = activeSubscription?.plan || {};
+    console.log("check-plan",plan);
 
     const isIndian = String(user?.countryCode) === '91';
     const currency = isIndian ? 'INR' : 'USD';
@@ -50,10 +51,13 @@ const SubscriptionStatusScreen = ({navigation}) => {
         plan: plan?.name || 'No Plan',
         status: activeSubscription ? 'active' : 'inactive',
         nextBillingDate: getNextBillingDate(),
-        amount: plan?.price?.INR ? `₹${plan.price.INR}` : 'Free',
-        originalAmount: plan?.originalPrice?.INR ? `₹${plan.originalPrice.INR}` : null,
+        amount: plan?.price?.[currency] ? `${getCurrencySymbol(currency)}${plan.price[currency]}` : 'Free',
+        originalAmount: plan?.originalPrice?.[currency] ? `${getCurrencySymbol(currency)}${plan.originalPrice[currency]}` : null,
+        // amount: plan?.price?.INR ? `₹${plan.price.INR}` : 'Free',
+        // originalAmount: plan?.originalPrice?.INR ? `₹${plan.originalPrice.INR}` : null,
         period: formatDuration(plan?.durationDays),
-        paymentId: activeSubscription?.razorpay_payment_id ? `${activeSubscription.razorpay_payment_id}` : 'N/A',
+        paymentId:activeSubscription?.razorpay_payment_id || activeSubscription?.paypal_payment_id || 'N/A',
+        //paymentId: activeSubscription?.razorpay_payment_id ? `${activeSubscription.razorpay_payment_id}` : 'N/A',
         startDate: activeSubscription?.startDate,
         endDate: activeSubscription?.endDate,
         features: plan?.features || []
@@ -61,18 +65,18 @@ const SubscriptionStatusScreen = ({navigation}) => {
 
     //  {getCurrencySymbol(currency)}{course.price?.[currency] || "FREE"}
 
-    const handleCancelSubscription = () => {
-        if (window.confirm('Are you sure you want to cancel your subscription? You will lose access to premium features at the end of your billing period.')) {
-            // TODO: Implement API call to cancel subscription
-            console.log('Cancel subscription API call needed');
-        }
-    };
+    // const handleCancelSubscription = () => {
+    //     if (window.confirm('Are you sure you want to cancel your subscription? You will lose access to premium features at the end of your billing period.')) {
+    //         // TODO: Implement API call to cancel subscription
+    //         console.log('Cancel subscription API call needed');
+    //     }
+    // };
 
-    const handleToggleAutoRenew = () => {
-        setAutoRenew(!autoRenew);
-        // TODO: Implement API call to update auto-renew setting
-        console.log('Update auto-renew API call needed');
-    };
+    // const handleToggleAutoRenew = () => {
+    //     setAutoRenew(!autoRenew);
+    //     // TODO: Implement API call to update auto-renew setting
+    //     console.log('Update auto-renew API call needed');
+    // };
 
     const formatDate = (dateString) => {
     if (!dateString) return 'N/A';
@@ -175,7 +179,7 @@ const styles =StyleSheet.create({
     color: '#6b7280', // gray-600
   },
   value: {
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: '700',
     color: Colors.text,
   },
