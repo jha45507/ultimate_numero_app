@@ -1,4 +1,13 @@
-import { StyleSheet, Text, View,Modal, ScrollView, TouchableOpacity, Pressable, Alert } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Modal,
+  ScrollView,
+  TouchableOpacity,
+  Pressable,
+  Alert,
+} from 'react-native';
 import React, { useRef, useState } from 'react';
 import axios from 'axios';
 import { API } from '@env';
@@ -18,14 +27,12 @@ import CommonCard from '../../../common/commonCard';
 import Icon from '../../../common/icons';
 import { formatDate } from '../../../utils/dateCalculationFunction';
 
-const PersonalReportForm = ({ navigation,report, onBack, handlePayment }) => {
+const PersonalReportForm = ({ navigation, report, onBack, handlePayment }) => {
   const [showVerificationModal, setShowVerificationModal] = useState(false);
   const [isConfirmed, setIsConfirmed] = useState(false);
   const [finalPayload, setFinalPayload] = useState(null);
 
-
   const [isSubmitting, setIsSubmitting] = useState(false);
-
 
   const [house, setHouse] = useState('');
   const [selectedOption, setSelectedOption] = useState(null);
@@ -48,7 +55,7 @@ const PersonalReportForm = ({ navigation,report, onBack, handlePayment }) => {
   const [errorPassport, setErrorPassport] = useState('');
   const [errorDriving, setErrorDriving] = useState('');
   const [errorBank, setErrorBank] = useState('');
-  
+
   const [firstName, setFirstName] = useState('');
   const [middleName, setMiddleName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -59,7 +66,6 @@ const PersonalReportForm = ({ navigation,report, onBack, handlePayment }) => {
   const [passportNumber, setPassportNumber] = useState('');
   const [drivingNumber, setDrivingNumber] = useState('');
   const [bankNumber, setBankNumber] = useState('');
-
 
   const firstNameRef = useRef(null);
   const middleNameRef = useRef(null);
@@ -73,68 +79,58 @@ const PersonalReportForm = ({ navigation,report, onBack, handlePayment }) => {
   const passportRef = useRef(null);
   const drivingRef = useRef(null);
   const bankRef = useRef(null);
-  
 
+  //   const handlePhoneNumberChange = value => {
+  //     const regex = /^\d{0,15}$/;
+  //     if (regex.test(value)) {
+  //       setPhoneNumber(value);
+  //     }
+  //   };
 
+  const validatePhone = v => /^\d{8,15}$/.test(v);
 
-//   const handlePhoneNumberChange = value => {
-//     const regex = /^\d{0,15}$/;
-//     if (regex.test(value)) {
-//       setPhoneNumber(value);
-//     }
-//   };
+  const validateAlphaNumericWithBoth = v => {
+    if (v.length > 25) return false;
+    const hasLetter = /[a-zA-Z]/.test(v);
+    const hasNumber = /\d/.test(v);
+    const onlyAlphaNum = /^[a-zA-Z0-9]+$/.test(v);
 
+    return hasLetter && hasNumber && onlyAlphaNum;
+  };
 
-const validatePhone = (v) => /^\d{8,15}$/.test(v);
+  const handleAadharChange = v => {
+    const val = v.replace(/\D/g, '').slice(0, 12); // only digits + max 12
+    setAadharNumber(val);
+    if (val.length === 12 || val.length === 0) setErrorAadhar('');
+  };
 
+  const handlePassportChange = v => {
+    const val = v.replace(/[^a-zA-Z0-9]/g, '').slice(0, 25);
+    setPassportNumber(val);
 
-const validateAlphaNumericWithBoth = (v) => {
-  if (v.length > 25) return false;
-  const hasLetter = /[a-zA-Z]/.test(v);
-  const hasNumber = /\d/.test(v);
-  const onlyAlphaNum = /^[a-zA-Z0-9]+$/.test(v);
+    if (val && !validateAlphaNumericWithBoth(val)) {
+      setErrorPassport('Must contain letters and numbers only');
+    } else {
+      setErrorPassport('');
+    }
+  };
 
-  return hasLetter && hasNumber && onlyAlphaNum;
-};
+  const handleDrivingChange = v => {
+    const val = v.replace(/[^a-zA-Z0-9]/g, '').slice(0, 25);
+    setDrivingNumber(val);
 
+    if (val && !validateAlphaNumericWithBoth(val)) {
+      setErrorDriving('Must contain letters and numbers only');
+    } else {
+      setErrorDriving('');
+    }
+  };
 
-
-const handleAadharChange = (v) => {
-  const val = v.replace(/\D/g, '').slice(0, 12); // only digits + max 12
-  setAadharNumber(val);
-  if (val.length === 12 || val.length === 0) setErrorAadhar('');
-};
-
-const handlePassportChange = (v) => {
-  const val = v.replace(/[^a-zA-Z0-9]/g, '').slice(0, 25);
-  setPassportNumber(val);
-
-  if (val && !validateAlphaNumericWithBoth(val)) {
-    setErrorPassport('Must contain letters and numbers only');
-  } else {
-    setErrorPassport('');
-  }
-};
-
-
-const handleDrivingChange = (v) => {
-  const val = v.replace(/[^a-zA-Z0-9]/g, '').slice(0, 25);
-  setDrivingNumber(val);
-
-  if (val && !validateAlphaNumericWithBoth(val)) {
-    setErrorDriving('Must contain letters and numbers only');
-  } else {
-    setErrorDriving('');
-  }
-};
-
-
-const handleBankChange = (v) => {
-  const val = v.replace(/\D/g, '').slice(0, 18); // only digits + max 18
-  setBankNumber(val);
-  setErrorBank('');
-};
-
+  const handleBankChange = v => {
+    const val = v.replace(/\D/g, '').slice(0, 18); // only digits + max 18
+    setBankNumber(val);
+    setErrorBank('');
+  };
 
   const [items, setItems] = useState([
     //{ label: 'Select Housing Status', value: '' },
@@ -143,27 +139,26 @@ const handleBankChange = (v) => {
     // { label: 'Company Provided', value: 'Rented' },
   ]);
 
-
   const [itemsType, setItemsType] = useState([
     { label: 'Existing House', value: 'Existing' },
     { label: 'New House', value: 'New' },
   ]);
 
   const resetFields = () => {
-    setFirstName('')
-    setMiddleName('')
-    setLastName('')
-    setDateOfBirth('')
-    setPhoneNumber('')
+    setFirstName('');
+    setMiddleName('');
+    setLastName('');
+    setDateOfBirth('');
+    setPhoneNumber('');
     setHouse('');
     setSelectedOption(null);
     setSelectedHTypeOption(null);
-    setSpouseDob('')
-    setAadharNumber('')
-    setPassportNumber('')
-    setDrivingNumber('')
-    setBankNumber('')
-    
+    setSpouseDob('');
+    setAadharNumber('');
+    setPassportNumber('');
+    setDrivingNumber('');
+    setBankNumber('');
+
     firstNameRef.current?.blur();
     middleNameRef.current?.blur();
     lastNameRef.current?.blur();
@@ -178,129 +173,135 @@ const handleBankChange = (v) => {
   };
 
   const validateName = (value, min = 2, max = 50) => {
-  const regex = new RegExp(`^[a-zA-Z\\s]{${min},${max}}$`);
-  return regex.test(value.trim());
-};
+    const regex = new RegExp(`^[a-zA-Z\\s]{${min},${max}}$`);
+    return regex.test(value.trim());
+  };
 
-
-  
   const submit = async () => {
-  // clear all errors
-  setErrorFirstName('');
-  setErrorMiddleName('');
-  setErrorLastName('');
-  setErrorDob('');
-  setErrorPhone('');
-  setErrorHouse('');
-  setErrorHouseStatus('');
-  setErrorHouseStatusType('');
-  setErrorSpouseDob('');
-  setErrorAadhar('');
-  setErrorPassport('');
-  setErrorDriving('');
-  setErrorBank('');
+    // clear all errors
+    setErrorFirstName('');
+    setErrorMiddleName('');
+    setErrorLastName('');
+    setErrorDob('');
+    setErrorPhone('');
+    setErrorHouse('');
+    setErrorHouseStatus('');
+    setErrorHouseStatusType('');
+    setErrorSpouseDob('');
+    setErrorAadhar('');
+    setErrorPassport('');
+    setErrorDriving('');
+    setErrorBank('');
 
-  // --------------------
-  // REQUIRED VALIDATION
-  // --------------------
+    // --------------------
+    // REQUIRED VALIDATION
+    // --------------------
 
-  // REQUIRED
-  // if (!firstName.trim()) return setErrorFirstName('First name is required');
-  // if (!lastName.trim()) return setErrorLastName('Last name is required');
-  // --------------------
-// NAME VALIDATION
-// --------------------
+    // REQUIRED
+    // if (!firstName.trim()) return setErrorFirstName('First name is required');
+    // if (!lastName.trim()) return setErrorLastName('Last name is required');
+    // --------------------
+    // NAME VALIDATION
+    // --------------------
 
-if (!firstName.trim()) {
-  setErrorFirstName('First name is required');
-  return;
-}
+    if (!firstName.trim()) {
+      setErrorFirstName('First name is required');
+      return;
+    }
 
-if (!validateName(firstName)) {
-  setErrorFirstName('First name must contain only letters (2-50 characters)');
-  return;
-}
+    if (!validateName(firstName)) {
+      setErrorFirstName(
+        'First name must contain only letters (2-50 characters)',
+      );
+      return;
+    }
 
-if (middleName && !validateName(middleName)) {
-  setErrorMiddleName('Middle name must contain only letters (2-50 characters)');
-  return;
-}
+    if (middleName && !validateName(middleName)) {
+      setErrorMiddleName(
+        'Middle name must contain only letters (2-50 characters)',
+      );
+      return;
+    }
 
-if (!lastName.trim()) {
-  setErrorLastName('Last name is required');
-  return;
-}
+    if (!lastName.trim()) {
+      setErrorLastName('Last name is required');
+      return;
+    }
 
-if (!validateName(lastName)) {
-  setErrorLastName('Last name must contain only letters (2-50 characters)');
-  return;
-}
+    if (!validateName(lastName)) {
+      setErrorLastName('Last name must contain only letters (2-50 characters)');
+      return;
+    }
 
-  //if (!dateOfBirth) return setErrorDob('Date of birth is required');
-  if (!dateOfBirth || !dateOfBirth.apiDate) {
+    //if (!dateOfBirth) return setErrorDob('Date of birth is required');
+    if (!dateOfBirth || !dateOfBirth.apiDate) {
       setErrorDob('Date of Birth is required');
       console.log('Validation Failed: DOB missing');
       return;
-  }
-  if (!phone || !validatePhone(phone)) return setErrorPhone('Enter valid phone number');
-  if (!house.trim()) return setErrorHouse('House number is required');
-  if (!selectedOption) return setErrorHouseStatus('Housing status is required');
-  if (!selectedHTypeOption) return setErrorHouseStatusType('House type is required');
+    }
+    if (!phone || !validatePhone(phone))
+      return setErrorPhone('Enter valid phone number');
+    if (!house.trim()) return setErrorHouse('House number is required');
+    if (!selectedOption)
+      return setErrorHouseStatus('Housing status is required');
+    if (!selectedHTypeOption)
+      return setErrorHouseStatusType('House type is required');
 
-let hasError = false;
+    let hasError = false;
 
-if (aadharNumber) {
-  if (!/^\d{12}$/.test(aadharNumber)) {
-    setErrorAadhar('Aadhar must be exactly 12 digits');
-    hasError = true;
-  }
-}
+    if (aadharNumber) {
+      if (!/^\d{12}$/.test(aadharNumber)) {
+        setErrorAadhar('Aadhar must be exactly 12 digits');
+        hasError = true;
+      }
+    }
 
-if (passportNumber) {
-  if (!validateAlphaNumericWithBoth(passportNumber)) {
-    setErrorPassport('Passport must contain both letters and numbers');
-    hasError = true;
-  }
-}
+    if (passportNumber) {
+      if (!validateAlphaNumericWithBoth(passportNumber)) {
+        setErrorPassport('Passport must contain both letters and numbers');
+        hasError = true;
+      }
+    }
 
-if (drivingNumber) {
-  if (!validateAlphaNumericWithBoth(drivingNumber)) {
-    setErrorDriving('Driving license must contain both letters and numbers');
-    hasError = true;
-  }
-}
+    if (drivingNumber) {
+      if (!validateAlphaNumericWithBoth(drivingNumber)) {
+        setErrorDriving(
+          'Driving license must contain both letters and numbers',
+        );
+        hasError = true;
+      }
+    }
 
+    if (bankNumber) {
+      if (!/^\d{9,18}$/.test(bankNumber)) {
+        setErrorBank('Bank account must be 9 to 18 digits');
+        hasError = true;
+      }
+    }
 
-if (bankNumber) {
-  if (!/^\d{9,18}$/.test(bankNumber)) {
-    setErrorBank('Bank account must be 9 to 18 digits');
-    hasError = true;
-  }
-}
+    if (hasError) return; // 🚫 STOP HERE – modal will NOT open
 
-if (hasError) return; // 🚫 STOP HERE – modal will NOT open
+    // --------------------
+    // PAYLOAD
+    // --------------------
 
-  // --------------------
-  // PAYLOAD
-  // --------------------
+    // const payload = {
+    //   firstName,
+    //   middleName,
+    //   lastName,
+    //   dateOfBirth,
+    //   phone,
+    //   houseNumber: house.trim(),
+    //   housingStatus: selectedOption,
+    //   houseType: selectedHTypeOption,
 
-  // const payload = {
-  //   firstName,
-  //   middleName,
-  //   lastName,
-  //   dateOfBirth,
-  //   phone,
-  //   houseNumber: house.trim(),
-  //   housingStatus: selectedOption,
-  //   houseType: selectedHTypeOption,
-
-  //   spouseDob: spouseDob || null,
-  //   aadharNumber: aadharNumber || null,
-  //   passportNumber: passportNumber || null,
-  //   drivingNumber: drivingNumber || null,
-  //   bankNumber: bankNumber || null,
-  // };
-  const payload = {
+    //   spouseDob: spouseDob || null,
+    //   aadharNumber: aadharNumber || null,
+    //   passportNumber: passportNumber || null,
+    //   drivingNumber: drivingNumber || null,
+    //   bankNumber: bankNumber || null,
+    // };
+    const payload = {
       firstName,
       middleName,
       lastName,
@@ -309,24 +310,23 @@ if (hasError) return; // 🚫 STOP HERE – modal will NOT open
       housingStatus: selectedOption,
       houseType: selectedHTypeOption,
 
-      dob: dateOfBirth.apiDate,          // ✅ STRING
-      spouseDOB: spouseDob?.apiDate || "",
+      dob: dateOfBirth.apiDate, // ✅ STRING
+      spouseDOB: spouseDob?.apiDate || '',
 
-      aadharNumber: aadharNumber || "",
-      passportNumber: passportNumber || "",
-      drivingLicenseNumber: drivingNumber || "",
-      accountNumber: bankNumber || "",
+      aadharNumber: aadharNumber || '',
+      passportNumber: passportNumber || '',
+      drivingLicenseNumber: drivingNumber || '',
+      accountNumber: bankNumber || '',
     };
 
-  console.log('Submitting payload:', payload);
-  // 👉 STORE PAYLOAD AND OPEN MODAL
-  setFinalPayload(payload);
-  setIsConfirmed(false);
-  setShowVerificationModal(true);
-};
+    console.log('Submitting payload:', payload);
+    // 👉 STORE PAYLOAD AND OPEN MODAL
+    setFinalPayload(payload);
+    setIsConfirmed(false);
+    setShowVerificationModal(true);
+  };
 
-
-const handleConfirmSubmit = async () => {
+  const handleConfirmSubmit = async () => {
     if (!isConfirmed) {
       Alert.alert('Please confirm your details');
       return;
@@ -336,7 +336,9 @@ const handleConfirmSubmit = async () => {
       setIsSubmitting(true);
 
       //const fullName = `${finalPayload.firstName} ${finalPayload.middleName ? finalPayload.middleName + ' ' : ''}${finalPayload.lastName}`;
-      const fullName = `${finalPayload.firstName.trim()}${finalPayload.middleName ? ' ' + finalPayload.middleName.trim() : ''} ${finalPayload.lastName.trim()}`;
+      const fullName = `${finalPayload.firstName.trim()}${
+        finalPayload.middleName ? ' ' + finalPayload.middleName.trim() : ''
+      } ${finalPayload.lastName.trim()}`;
 
       //console.log('✅ FINAL PAYLOAD', finalRequestPayload);
       //setShowVerificationModal(false);
@@ -351,13 +353,16 @@ const handleConfirmSubmit = async () => {
     }
   };
 
-
   return (
-    <View style={{ flex: 1,paddingHorizontal:10 }}>
+    <View style={{ flex: 1, paddingHorizontal: 10 }}>
       {/* <PremiumText text="Discover if your house number is compatible with your married life. Enter both partners' details to analyze numerological harmony." /> */}
 
       <H2 text={'Complete Your Personal Details'} />
-      <Para text={'Please fill in your information to generate your comprehensive personal numerology report'}/>
+      <Para
+        text={
+          'Please fill in your information to generate your comprehensive personal numerology report'
+        }
+      />
 
       <Number_Input
         label="Full Name"
@@ -366,7 +371,7 @@ const handleConfirmSubmit = async () => {
         importent={true}
         error={errorFirstName}
         //onChangeNumber={setFirstName}
-        onChangeNumber={(v) => setFirstName(v.replace(/\s/g, ''))}
+        onChangeNumber={v => setFirstName(v.replace(/[^a-zA-Z]/g, ''))}
         value={firstName}
         ref={firstNameRef}
       />
@@ -377,7 +382,7 @@ const handleConfirmSubmit = async () => {
         importent={true}
         error={errorMiddleName}
         //onChangeNumber={setMiddleName}
-        onChangeNumber={(v) => setMiddleName(v.replace(/\s/g, ''))}
+        onChangeNumber={v => setMiddleName(v.replace(/[^a-zA-Z]/g, ''))}
         value={middleName}
         ref={middleNameRef}
       />
@@ -388,7 +393,7 @@ const handleConfirmSubmit = async () => {
         importent={true}
         error={errorLastName}
         //onChangeNumber={setLastName}
-        onChangeNumber={(v) => setLastName(v.replace(/\s/g, ''))}
+        onChangeNumber={v => setLastName(v.replace(/[^a-zA-Z]/g, ''))}
         value={lastName}
         ref={lastNameRef}
       />
@@ -634,98 +639,133 @@ const handleConfirmSubmit = async () => {
 
       <Button text="Submit" onPress={submit} />
 
-      <Modal visible={showVerificationModal} transparent animationType="fade"  statusBarTranslucent>
+      <Modal
+        visible={showVerificationModal}
+        transparent
+        animationType="fade"
+        statusBarTranslucent
+      >
         <View style={styles.overlay}>
           <View style={styles.container}>
-            <LinearGradient 
-            colors={[Colors.primary, Colors.secondary,]} 
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
+            <LinearGradient
+              colors={[Colors.primary, Colors.secondary]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
             >
-              <View style={{padding:20}}>
+              <View style={{ padding: 20 }}>
                 <Text style={styles.title}>Verify Your Details</Text>
-                <Text style={styles.subtitle}>Please review all information carefulluy</Text>
+                <Text style={styles.subtitle}>
+                  Please review all information carefully
+                </Text>
               </View>
             </LinearGradient>
-            
+
             <View style={styles.container2}>
-               <ScrollView style={{ maxHeight: 460 }} showsVerticalScrollIndicator={false}>
-              <Warning title={'⚠️ Important:'} titleColor={Colors.textBlue800} containerStyle={{marginTop: moderateScale(0),}} showIcon={false} borderColor={Colors.borderBlue300} backgroundColor={Colors.bgBlue50}  textColor={Colors.textBlue600} text={" Your numerology report will be generated based on the details below. Please check everything carefully before confirming."}/>
-              <CommonCard text="Required Information" backgroundColor={Colors.bgGray50}>
-          
+              <ScrollView
+                style={{ maxHeight: 460 }}
+                showsVerticalScrollIndicator={false}
+              >
+                <Warning
+                  title={'⚠️ Important:'}
+                  titleColor={Colors.textBlue800}
+                  containerStyle={{ marginTop: moderateScale(0) }}
+                  showIcon={false}
+                  borderColor={Colors.borderBlue300}
+                  backgroundColor={Colors.bgBlue50}
+                  textColor={Colors.textBlue600}
+                  text={
+                    ' Your numerology report will be generated based on the details below. Please check everything carefully before confirming.'
+                  }
+                />
+                <CommonCard
+                  text="Required Information"
+                  backgroundColor={Colors.bgGray50}
+                >
                   <View style={styles.column}>
-                      <Text style={styles.label}>Full Name</Text>
-                      <Text style={styles.value}>{finalPayload?.firstName} {finalPayload?.middleName} {finalPayload?.lastName}</Text>
+                    <Text style={styles.label}>Full Name</Text>
+                    <Text style={styles.value}>
+                      {finalPayload?.firstName} {finalPayload?.middleName}{' '}
+                      {finalPayload?.lastName}
+                    </Text>
                   </View>
                   <View style={styles.column}>
-                      <Text style={styles.label}>Phone Number</Text>
-                      <Text style={styles.value}>{finalPayload?.phone}</Text>
+                    <Text style={styles.label}>Phone Number</Text>
+                    <Text style={styles.value}>{finalPayload?.phone}</Text>
                   </View>
                   <View style={styles.column}>
-                      <Text style={styles.label}>Date of Birth</Text>
-                     <Text style={styles.value}>
+                    <Text style={styles.label}>Date of Birth</Text>
+                    <Text style={styles.value}>
                       {finalPayload?.dob ? formatDate(finalPayload.dob) : 'N/A'}
                     </Text>
 
-                      {/* <Text style={styles.value}>{formatDate(finalPayload?.dateOfBirth.apiDate)}</Text> */}
+                    {/* <Text style={styles.value}>{formatDate(finalPayload?.dateOfBirth.apiDate)}</Text> */}
                   </View>
                   <View style={styles.column}>
-                      <Text style={styles.label}>House Number</Text>
-                      <Text style={styles.value}>{finalPayload?.houseNumber} [{finalPayload?.housingStatus + ' House'}]</Text>
+                    <Text style={styles.label}>House Number</Text>
+                    <Text style={styles.value}>
+                      {finalPayload?.houseNumber} [
+                      {finalPayload?.housingStatus + ' House'}]
+                    </Text>
                   </View>
                   {/* <GradientButton style={{marginBottom:0,marginTop:ms(20)}} width="100%" icon={{ type: 'FontAwesome', name: 'pencil', }} size={15} text={"EDIT PROFILE"} onPress={handleAccessProfile}/> */}
-              </CommonCard>
+                </CommonCard>
 
-              {(finalPayload?.spouseDOB ||
-                finalPayload?.aadharNumber ||
-                finalPayload?.passportNumber ||
-                finalPayload?.drivingNumber ||
-                finalPayload?.bankNumber) && (
+                {(finalPayload?.spouseDOB ||
+                  finalPayload?.aadharNumber ||
+                  finalPayload?.passportNumber ||
+                  finalPayload?.drivingNumber ||
+                  finalPayload?.bankNumber) && (
+                  <CommonCard
+                    text="Additional Information (Optional)"
+                    backgroundColor={Colors.bgGray50}
+                  >
+                    {/* {finalPayload?.spouseDob && ( */}
+                    {finalPayload?.spouseDOB && (
+                      <View style={styles.column}>
+                        <Text style={styles.label}>Spouse Date of Birth</Text>
+                        <Text style={styles.value}>
+                          {/* {formatDate(finalPayload.spouseDob.apiDate)} */}
+                          {formatDate(finalPayload.spouseDOB)}
+                        </Text>
+                      </View>
+                    )}
 
-                <CommonCard text="Additional Information (Optional)" backgroundColor={Colors.bgGray50}>
+                    {finalPayload?.aadharNumber && (
+                      <View style={styles.column}>
+                        <Text style={styles.label}>Aadhar Number</Text>
+                        <Text style={styles.value}>
+                          {finalPayload.aadharNumber}
+                        </Text>
+                      </View>
+                    )}
 
-                  {/* {finalPayload?.spouseDob && ( */}
-                  {finalPayload?.spouseDOB && (
-                    <View style={styles.column}>
-                      <Text style={styles.label}>Spouse Date of Birth</Text>
-                      <Text style={styles.value}>
-                        {/* {formatDate(finalPayload.spouseDob.apiDate)} */}
-                        {formatDate(finalPayload.spouseDOB)}
-                      </Text>
-                    </View>
-                  )}
+                    {finalPayload?.passportNumber && (
+                      <View style={styles.column}>
+                        <Text style={styles.label}>Passport Number</Text>
+                        <Text style={styles.value}>
+                          {finalPayload.passportNumber}
+                        </Text>
+                      </View>
+                    )}
 
-                  {finalPayload?.aadharNumber && (
-                    <View style={styles.column}>
-                      <Text style={styles.label}>Aadhar Number</Text>
-                      <Text style={styles.value}>{finalPayload.aadharNumber}</Text>
-                    </View>
-                  )}
-
-                  {finalPayload?.passportNumber && (
-                    <View style={styles.column}>
-                      <Text style={styles.label}>Passport Number</Text>
-                      <Text style={styles.value}>{finalPayload.passportNumber}</Text>
-                    </View>
-                  )}
-
-                  {finalPayload?.drivingNumber && (
-                    <View style={styles.column}>
-                      <Text style={styles.label}>Driving License Number</Text>
-                      <Text style={styles.value}>{finalPayload.drivingNumber}</Text>
-                    </View>
-                  )}
-                  {/* 
+                    {finalPayload?.drivingNumber && (
+                      <View style={styles.column}>
+                        <Text style={styles.label}>Driving License Number</Text>
+                        <Text style={styles.value}>
+                          {finalPayload.drivingNumber}
+                        </Text>
+                      </View>
+                    )}
+                    {/* 
                   {finalPayload?.bankNumber && (
                     <View style={styles.column}>
                       <Text style={styles.label}>Bank Account</Text>
                       <Text style={styles.value}>{finalPayload.bankNumber}</Text>
                     </View>
                   )} */}
-
-                </CommonCard>
-              )}
-            </ScrollView>
+                  </CommonCard>
+                )}
+              </ScrollView>
 
               <View style={styles.checkboxRow}>
                 <TouchableOpacity
@@ -734,14 +774,16 @@ const handleConfirmSubmit = async () => {
                   activeOpacity={0.7}
                 >
                   <Icon
-                   type={"Ionicons"}
+                    type={'Ionicons'}
                     name={isConfirmed ? 'checkbox' : 'square-outline'}
                     size={20}
                     color={isConfirmed ? Colors.textPurple900 : Colors.text}
                   />
 
                   <Text style={styles.checkboxText}>
-                    I confirm that all the details above are correct. I understand that my report will be generated based on this information.
+                    I confirm that all the details above are correct. I
+                    understand that my report will be generated based on this
+                    information.
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -751,30 +793,31 @@ const handleConfirmSubmit = async () => {
                   style={styles.editBtn}
                   onPress={() => setShowVerificationModal(false)}
                 >
-                  <Text style={{ color:Colors.labelColor,fontSize:scale(12) }}>Edit Details</Text>
+                  <Text
+                    style={{ color: Colors.labelColor, fontSize: scale(12) }}
+                  >
+                    Edit Details
+                  </Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  style={[
-                    styles.confirmBtn,
-                    !isConfirmed && { opacity: 0.5 }
-                  ]}
+                  style={[styles.confirmBtn, !isConfirmed && { opacity: 0.5 }]}
                   disabled={!isConfirmed || isSubmitting}
                   onPress={handleConfirmSubmit}
                 >
-                  <Text style={{ color:Colors.white,fontSize:scale(12) }}>
-                    {isSubmitting ? 'Processing...' : 'Confirm & Generate Report'}
+                  <Text style={{ color: Colors.white, fontSize: scale(12) }}>
+                    {isSubmitting
+                      ? 'Processing...'
+                      : 'Confirm & Generate Report'}
                   </Text>
                 </TouchableOpacity>
               </View>
 
-
-            {/* </ScrollView> */}
-          </View>
+              {/* </ScrollView> */}
+            </View>
           </View>
         </View>
       </Modal>
-
     </View>
   );
 };
@@ -821,30 +864,30 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '700',
     marginBottom: 4,
-    color:Colors.white
+    color: Colors.white,
   },
   subtitle: {
     fontSize: 14,
     fontWeight: '600',
     marginTop: 5,
-    color:Colors.white
+    color: Colors.white,
   },
   checkboxRow: {
-  marginTop: ms(15),
-},
+    marginTop: ms(15),
+  },
 
-checkboxContainer: {
-  flexDirection: 'row',
-  //alignItems: 'center',
-},
+  checkboxContainer: {
+    flexDirection: 'row',
+    //alignItems: 'center',
+  },
 
-checkboxText: {
-  //marginLeft: ms(10),
-  fontSize: scale(10),
-  color: Colors.text,
-  fontWeight:'500',
-  paddingHorizontal:10
-},
+  checkboxText: {
+    //marginLeft: ms(10),
+    fontSize: scale(10),
+    color: Colors.text,
+    fontWeight: '500',
+    paddingHorizontal: 10,
+  },
 
   buttonRow: {
     flexDirection: 'row',
@@ -877,12 +920,12 @@ checkboxText: {
   label: {
     fontSize: scale(11),
     fontWeight: '500',
-    color: Colors.text // gray-600
+    color: Colors.text, // gray-600
   },
   value: {
     fontSize: scale(13),
     fontWeight: '500',
     color: Colors.black,
-    marginTop:5
+    marginTop: 5,
   },
 });

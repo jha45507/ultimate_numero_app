@@ -11,19 +11,44 @@ import { fs } from '../common/fontSize';
 import ProfileScreen from '../screens/profile/Profile';
 import NumerologyReports from '../screens/reportsSection/numerology_reports';
 import CoursePage from '../screens/courseSection/coursePage';
+import { Text } from 'react-native';
 
-const Iconstyle = (type, name, lebal) => {
-    return {
-        tabBarLabel: lebal,
-        tabBarIcon: () => <Icon type={type} name={name} size={ms(20)} color={Colors.primary} />,
-        tabBarLabelStyle: {
-            fontSize: fs.s,
-            color: Colors.primary,
-            fontWeight: 500,
-            marginTop: ms(5)
-        },
-    }
-}
+// const Iconstyle = (type, name, lebal) => {
+//     return {
+//         tabBarLabel: lebal,
+//         tabBarIcon: () => <Icon type={type} name={name} size={ms(20)} color={Colors.primary} />,
+//         tabBarLabelStyle: {
+//             fontSize: fs.s,
+//             color: Colors.primary,
+//             fontWeight: 500,
+//             marginTop: ms(5)
+//         },
+//     }
+// }
+const Iconstyle = (type, name, label) => {
+  return {
+    tabBarLabel: ({ focused }) => (
+      <Text
+        style={{
+          fontSize: fs.s,
+          color: focused ? Colors.primary : 'gray',
+          fontWeight: '500',
+          marginTop: ms(5),
+        }}>
+        {label}
+      </Text>
+    ),
+
+    tabBarIcon: ({ focused }) => (
+      <Icon
+        type={type}
+        name={name}
+        size={ms(20)}
+        color={focused ? Colors.primary : 'gray'}
+      />
+    ),
+  };
+};
 
 const Bottom = () => {
     const Tab = createBottomTabNavigator();
@@ -48,7 +73,7 @@ const Bottom = () => {
                     //borderTopColor: '#ccc',
                     //borderTopWidth: 0.5,
                 },
-                headerStyle: { height: ms(90) }
+                headerStyle: { height: ms(90) },
             })}
         >
             <Tab.Screen

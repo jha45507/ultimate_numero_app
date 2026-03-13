@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect,useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   Image,
   KeyboardAvoidingView,
@@ -11,11 +11,17 @@ import {
   Modal,
   BackHandler,
   ImageBackground,
-  Dimensions
+  Dimensions,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '../common/color';
-import { moderateScale, ms, scale, verticalScale } from 'react-native-size-matters';
+import {
+  moderateScale,
+  ms,
+  scale,
+  verticalScale,
+} from 'react-native-size-matters';
 import {
   bg1,
   user,
@@ -34,6 +40,18 @@ import {
   drivingLicense,
   luckyColor,
   nameCompatibility,
+  child,
+  house,
+  car,
+  merriage,
+  luckyName,
+  business,
+  vastuImg,
+  financeImg,
+  career,
+  mobile,
+  health,
+  BannerImage,
 } from '../common/images';
 // import CircularProgress from 'react-native-circular-progress-indicator';
 import { useDispatch, useSelector } from 'react-redux';
@@ -46,7 +64,7 @@ import { selectUser, setUser } from '../store/userSlice';
 // } from '../store/profileSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
-import { API } from '@env';
+import { API,VITE_PUBLIC_ASSET,VITE_AWS_S3_FOLDER_PATH } from '@env';
 import { fs } from '../common/fontSize';
 import { setNumeroInsights } from '../store/numeroInsightsSlice';
 import { setNumeroData } from '../store/numeroDataSlice';
@@ -54,7 +72,15 @@ import dayjs from 'dayjs';
 import ConfirmModal from '../common/confirmModal';
 import { useFocusEffect } from '@react-navigation/native';
 import CommonCard from '../common/commonCard';
+import Icon from '../common/icons';
+import VastuListCard from './premium/vastu/Common/vastuListCard';
+import { useAuthApi } from '../utils/api';
+import GradientButton from '../common/gradientBtn';
+import CourseCard from './courseSection/common/courseCard';
+import { formatDate } from '../utils/dateCalculationFunction';
 //const API =`https://staging.api.jcnumeroapp.org/api/v1/`
+
+const awsURL = VITE_PUBLIC_ASSET + VITE_AWS_S3_FOLDER_PATH;
 
 const HomeScreen = ({ navigation }) => {
   const [exitModalVisible, setExitModalVisible] = useState(false);
@@ -82,7 +108,7 @@ const HomeScreen = ({ navigation }) => {
         dispatch(setNumeroData(numeroData?.data?.data));
       }
     } catch (error) {
-      console.log(error.response)
+      console.log(error.response);
     }
   };
 
@@ -103,10 +129,10 @@ const HomeScreen = ({ navigation }) => {
   const authenticate = async () => {
     try {
       const token = await AsyncStorage.getItem('token');
-      console.log('token-chekkkkkk',token);
-      console.log('APII',API);
-      const {data} = await axios.post(API + 'user/auth', { token });
-      console.log('dataaaaa',data);
+      console.log('token-chekkkkkk', token);
+      console.log('APII', API);
+      const { data } = await axios.post(API + 'user/auth', { token });
+      console.log('dataaaaa', data);
       if (data?.success) {
         dispatch(setUser(data?.user));
       }
@@ -146,13 +172,12 @@ const HomeScreen = ({ navigation }) => {
 
       const subscription = BackHandler.addEventListener(
         'hardwareBackPress',
-        backAction
+        backAction,
       );
 
       return () => subscription.remove(); // remove when screen unfocus
-    }, [])
+    }, []),
   );
-
 
   const handleExitYes = () => {
     setExitModalVisible(false);
@@ -163,202 +188,663 @@ const HomeScreen = ({ navigation }) => {
     setExitModalVisible(false);
   };
 
+  //Premium Services
+  const activeSubscription = userData?.activeSubscription;
+  console.log('check-userData', userData);
+  console.log('chekkkk', activeSubscription);
 
+  const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
+  const isSubscribed = activeSubscription;
+  const [showAll, setShowAll] = useState(true);
+  // const [pendingRoute, setPendingRoute] = useState(null);
+
+  const SERVICES = [
+    {
+      id: 'child',
+      text: 'Child Numerology',
+      source: child,
+      route: 'ChildNumerology',
+    },
+    {
+      id: 'luckyName',
+      text: 'Lucky name',
+      source: luckyName,
+      route: 'LuckyNameInput',
+    },
+    {
+      id: 'nameCorrection',
+      text: 'Name Correction',
+      source: nameCompatibility,
+      route: 'NameCorrectionInput',
+    },
+    {
+      id: 'career',
+      text: 'Career Guidance',
+      source: career,
+      route: 'CareerGuidanceInput',
+    },
+    {
+      id: 'mobile',
+      text: 'Mobile Numerology',
+      source: mobile,
+      route: 'MobileNumerology',
+    },
+    {
+      id: 'house',
+      text: 'House Numerology',
+      source: house,
+      route: 'HouseNumerology',
+    },
+    {
+      id: 'vehicle',
+      text: 'Vehicle Numerology',
+      source: car,
+      route: 'VehicleNumerology',
+    },
+    {
+      id: 'marriage',
+      text: 'Marriage Numerology',
+      source: merriage,
+      route: 'MarriageNumerology',
+    },
+    {
+      id: 'business',
+      text: 'Business Numerology',
+      source: business,
+      route: 'BusinessNemerology',
+    },
+    {
+      id: 'financial',
+      text: 'Financial Numerology',
+      source: financeImg,
+      route: 'FinancialNumerology',
+    },
+    {
+      id: 'health',
+      text: 'Health Numerology',
+      source: health,
+      route: 'HealthNumerologyInput',
+    },
+    {
+      id: 'vastu',
+      text: 'Vastu',
+      source: vastuImg,
+      route: 'Vastu',
+    },
+  ];
+
+  const closeModal = () => {
+    setShowSubscriptionModal(false);
+    //setPendingRoute(null);
+  };
+  // const openModal = () => {
+  //     setShowSubscriptionModal(true);
+  //     //setPendingRoute(null);
+  // };
+
+  const handleServiceClick = service => {
+    if (!isSubscribed) {
+      setShowSubscriptionModal(true);
+      return;
+    }
+    navigation.navigate(service.route);
+  };
+  const handleSubscribeNow = () => {
+    setShowSubscriptionModal(false);
+    navigation.navigate('PricingPage');
+  };
+
+  // Display only 6 services initially or all services when showAll is true
+  const displayedServices = showAll ? SERVICES : SERVICES.slice(0, 9);
+
+  //Report Section
+  const [reports, setReports] = useState([]);
+  const { data, error, isLoading } = useAuthApi('/reports/active');
+
+  useEffect(() => {
+    if (data && data.success && !error) {
+      setReports(data?.data || []);
+    }
+  }, [data, error]);
+  const isIndian = String(userData?.countryCode) === '91';
+  const currency = isIndian ? 'INR' : 'USD';
+  const currencySymbol = isIndian ? '₹' : '$';
+  
+  const handleReportClick = (report) => {
+  navigation.navigate('ReportDetails', {
+    slug: report.slug,
+    reportId: report.id
+    });
+  };
+
+//course section
+// Courses Section
+const [courses, setCourses] = useState([]);
+const [courseLoading, setCourseLoading] = useState(false);
+const fetchCourses = async () => {
+  try {
+    setCourseLoading(true);
+
+    const token = await AsyncStorage.getItem('token');
+
+    const response = await axios.get(`${API}courses`, {
+      headers: {
+        authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (response?.data?.success) {
+      setCourses(response?.data?.data || []);
+    } else {
+      setCourses([]);
+    }
+
+  } catch (error) {
+    console.log("Course API Error", error?.response);
+    setCourses([]);
+  } finally {
+    setCourseLoading(false);
+  }
+};
+useEffect(() => {
+  fetchCourses();
+}, []);
+const handleCourseClick = (course) => {
+  navigation.navigate('CourseDetails', {
+    slug: course?.slug,
+    data: course,
+  });
+};
+const formatDuration = (minutes) => {
+    const hours = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+
+    if (hours > 0) {
+      return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+    }
+    return `${mins}m`;
+  };
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView
-        style={styles.safeArea}
-        edges={['left', 'right']}
-      >
+      <SafeAreaView style={styles.safeArea} edges={['left', 'right']}>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           keyboardVerticalOffset={verticalScale(-20)}
           style={{ flex: 1 }}
         >
-        {/* IOS Home Screen Design */} 
-         {Platform.OS === 'ios' && (
-          <ImageBackground source={IOSbg} resizeMode="cover" style={styles.headerBackground}>
-            {/* Logo */}
-            <ScrollView contentContainerStyle={[styles.scrollContainer,{paddingHorizontal:20,alignItems:'center'}]} bounces={false} >
-            <Image source={newLogo} style={styles.logo} resizeMode="contain"/>
-            <Text style={styles.greeting}>Hi, {userData?.fullName}</Text>
-            <Text style={styles.quote}>{`Take a deep breathe; let the right numbers\nshape your day with clarity and positivity`}</Text>
-            
-            <View style={styles.quoteCard}>  
-              <Text style={styles.quoteText}>Success is always for those persons who know they can achieve it.</Text>
-              <Text style={styles.author}>— Dr. J C Chaudhry</Text>
-            </View>
-            <CommonCard containerStyle={{paddingVertical: moderateScale(0),}}>
-              <View style={{alignItems:'center'}}>
-                <Image source={sunImage} style={styles.sunImage} resizeMode="contain"/>
-                <H2 text={"Daily Prediction"} style={{fontSize:scale(14)}}/>
-              </View>
-              <Para style={{fontSize:scale(10),lineHeight:15, marginVertical: moderateScale(5),}} text={"In today's prediction, we shall consider the date/single number of date for 2nd March prediction"}/>
-              <Para style={{fontSize:scale(10),lineHeight:15, marginVertical: moderateScale(5),}} text={"This number 2 is ruled by Moon"}/>
-              <Para style={{fontSize:scale(10),lineHeight:15, marginVertical: moderateScale(5),}} text={"People born on the 1, 10, 19, 28, 3, 12, 21, 30, 4, 13, 22, 31, 7, 16, 25, 8, 17, 26, 9, 18, 27 will have a good day today. Visiting a place of worship will bring you peace and clarity"}/>
-              <Para style={{fontSize:scale(10),lineHeight:15, marginVertical: moderateScale(5),}} text={"People born on the 2, 11, 20, 29, 5, 14, 23, 6, 15, 24 will have an average day today. Travel plans today may face unexpected obstacles"}/>
-            </CommonCard>
-            <CommonCard containerStyle={{paddingVertical: moderateScale(5),}}>
-              <Para style={{fontSize:scale(10),lineHeight:15, marginVertical: moderateScale(5),}} text={"Numerology, as taught by Dr. JC Chaudhry, is the study of how numbers influence human life. It explains how your date of birth and name carry specific vibrations that shape your personality, opportunities, and life direction. By understanding these numbers, you gain clarity,alignment, and better control over your decisions."}/>
-            </CommonCard>
-            </ScrollView>
-            </ImageBackground>
-         )}
-        {/* Android Home Screen Design */}
-        {Platform.OS === 'android' && (
-          <ScrollView contentContainerStyle={styles.scrollContainer} bounces={false}>
-            <Image
-              source={bg1}
+          {/* IOS Home Screen Design */}
+          {Platform.OS === 'ios' && (
+            <ImageBackground
+              source={IOSbg}
               resizeMode="cover"
-              style={{
-                width: '85%',
-                height: ms(180),
-                marginLeft: 'auto',
-                marginTop: -ms(40)
-              }}
-            />
-
-            <View style={[styles.innerView, { marginTop: verticalScale(-40) }]}>
-              <Text style={styles.helloText}>Hello,</Text>
-              <Text style={styles.nameText}>{userData?.fullName}</Text>
-            </View>
-
-            {/* {!profileCompletionPercentage === 100 && (
-              <TouchableOpacity
-                onPress={() => navigation.navigate('ProfileScreen')}
-                style={{ padding: moderateScale(15) }}
-              >
-                <View style={styles.profileContainer}>
-                  <Text style={styles.profileText}>
-                    Your Profile is completed
-                  </Text>
-                  <CircularProgress
-                    value={profileCompletionPercentage}
-                    activeStrokeColor={Colors.primary}
-                    activeStrokeSecondaryColor={Colors.secondary}
-                    activeStrokeWidth={moderateScale(10)}
-                    inActiveStrokeWidth={moderateScale(10)}
-                    inActiveStrokeOpacity={0.2}
-                    radius={moderateScale(30)}
-                  />
-                </View>
-              </TouchableOpacity>
-            )} */}
-
-            <View style={{ padding: moderateScale(15) }}>
-              <View style={styles.numberContainer1}>
-                <Text
-                  style={{
-                    fontSize: fs.sm,
-                    fontWeight: '600',
-                    color: Colors.primary,
-                  }}
-                >
-                  Your Date of Birth: {dayjs(userData?.userDetails.dob).format("DD-MM-YYYY")}
-                </Text>
-                <View style={styles.numberContainer}>
-                  <Number
-                    num={userData?.userDetails.psychicNumber}
-                    text={`Psychic\nNumber`}
-                  />
-                  <Number
-                    num={userData?.userDetails.destinyNumber}
-                    text={`Destiny\nNumber`}
-                  />
-                  <Number
-                    num={userData?.userDetails.nameNumber}
-                    text={`Name\nNumber`}
-                  />
-                </View>
-              </View>
-            </View>
-
-            <View
-              style={{
-                padding: moderateScale(15),
-                borderRadius: moderateScale(15),
-              }}
+              style={styles.headerBackground}
             >
-              <View style={styles.insightsContainer}>
-                <H2 text="Numerology Insights" />
-                <View style={styles.insightsGrid}>
-                  <ScreenButton
-                    onPress={() => navigation.navigate('Knowabout')}
-                    source={user}
-                    text={`Know about yourself`}
+              {/* Logo */}
+              <ScrollView
+                contentContainerStyle={[
+                  styles.scrollContainer,
+                  { paddingHorizontal: 20, alignItems: 'center' },
+                ]}
+                bounces={false}
+              >
+                <Image
+                  source={newLogo}
+                  style={styles.logo}
+                  resizeMode="contain"
+                />
+                <Text style={styles.greeting}>Hi, {userData?.fullName}</Text>
+                <Text
+                  style={styles.quote}
+                >{`Take a deep breathe; let the right numbers\nshape your day with clarity and positivity`}</Text>
+
+                <View style={styles.quoteCard}>
+                  <Text style={styles.quoteText}>
+                    Success is always for those persons who know they can
+                    achieve it.
+                  </Text>
+                  <Text style={styles.author}>— Dr. J C Chaudhry</Text>
+                </View>
+                <CommonCard
+                  containerStyle={{ paddingVertical: moderateScale(0) }}
+                >
+                  <View style={{ alignItems: 'center' }}>
+                    <Image
+                      source={sunImage}
+                      style={styles.sunImage}
+                      resizeMode="contain"
+                    />
+                    <H2
+                      text={'Daily Prediction'}
+                      style={{ fontSize: scale(14) }}
+                    />
+                  </View>
+                  <Para
+                    style={{
+                      fontSize: scale(10),
+                      lineHeight: 15,
+                      marginVertical: moderateScale(5),
+                    }}
+                    text={
+                      "In today's prediction, we shall consider the date/single number of date for 2nd March prediction"
+                    }
                   />
-                  <ScreenButton
-                    onPress={() => navigation.navigate('LuckyNumber')}
-                    source={numbers}
-                    text={`Know your lucky number and days`}
+                  <Para
+                    style={{
+                      fontSize: scale(10),
+                      lineHeight: 15,
+                      marginVertical: moderateScale(5),
+                    }}
+                    text={'This number 2 is ruled by Moon'}
                   />
-                  <ScreenButton
-                    onPress={() => navigation.navigate('LuckyColor')}
-                    source={luckyColor}
-                    text={`Know your lucky color`}
+                  <Para
+                    style={{
+                      fontSize: scale(10),
+                      lineHeight: 15,
+                      marginVertical: moderateScale(5),
+                    }}
+                    text={
+                      'People born on the 1, 10, 19, 28, 3, 12, 21, 30, 4, 13, 22, 31, 7, 16, 25, 8, 17, 26, 9, 18, 27 will have a good day today. Visiting a place of worship will bring you peace and clarity'
+                    }
                   />
-                  <ScreenButton
-                    onPress={() => navigation.navigate('LoshuGrid')}
-                    source={losu1}
-                    text={`Lo Shu grid`}
+                  <Para
+                    style={{
+                      fontSize: scale(10),
+                      lineHeight: 15,
+                      marginVertical: moderateScale(5),
+                    }}
+                    text={
+                      'People born on the 2, 11, 20, 29, 5, 14, 23, 6, 15, 24 will have an average day today. Travel plans today may face unexpected obstacles'
+                    }
                   />
-                  <ScreenButton
-                    onPress={() => navigation.navigate('NameComaptibility')}
-                    source={nameCompatibility}
-                    text={`Name Compatibility`}
+                </CommonCard>
+                <CommonCard
+                  containerStyle={{ paddingVertical: moderateScale(5) }}
+                >
+                  <Para
+                    style={{
+                      fontSize: scale(10),
+                      lineHeight: 15,
+                      marginVertical: moderateScale(5),
+                    }}
+                    text={
+                      'Numerology, as taught by Dr. JC Chaudhry, is the study of how numbers influence human life. It explains how your date of birth and name carry specific vibrations that shape your personality, opportunities, and life direction. By understanding these numbers, you gain clarity,alignment, and better control over your decisions.'
+                    }
                   />
-                  <ScreenButton
-                    onPress={() => navigation.navigate('TodayPrediction')}
-                    source={prediction}
-                    text={`Today's prediction`}
-                  />
-                  <ScreenButton
-                    onPress={() => navigation.navigate('MonthlyPrediction')}
-                    source={month}
-                    text={`This month prediction`}
-                  />
-                  <ScreenButton
-                    onPress={() => navigation.navigate('YearlyPrediction')}
-                    source={yearly}
-                    text={`This year prediction`}
-                  />
-                  <ScreenButton
-                    onPress={() => navigation.navigate('Karmic')}
-                    source={karmic}
-                    text={`Karmic Debt`}
-                  />
-                  <ScreenButton
-                    onPress={() => navigation.navigate('Adhar')}
-                    source={aadhar}
-                    text={`Aadhaar Card`}
-                  />
-                  <ScreenButton
-                    onPress={() => navigation.navigate('Passport')}
-                    source={passport}
-                    text={`Passport Number`}
-                  />
-                  <ScreenButton
-                    onPress={() => navigation.navigate('Driving')}
-                    source={drivingLicense}
-                    text={`Driving License`}
-                  />
+                </CommonCard>
+              </ScrollView>
+            </ImageBackground>
+          )}
+
+
+          {/* Android Home Screen Design */}
+          {Platform.OS === 'android' && (
+            <ScrollView
+              contentContainerStyle={styles.scrollContainer}
+              bounces={false}
+            >
+              <Image
+                source={bg1}
+                resizeMode="cover"
+                style={{
+                  width: '85%',
+                  height: ms(180),
+                  marginLeft: 'auto',
+                  marginTop: -ms(40),
+                }}
+              />
+
+              <View style={[styles.innerView, { marginTop: verticalScale(-40) }]}>
+                <Text style={styles.helloText}>Hello,</Text>
+                <Text style={styles.nameText}>{userData?.fullName}</Text>
+              </View>
+
+              <View style={{ padding: moderateScale(15) }}>
+                <View style={styles.numberContainer1}>
+                  <Text
+                    style={{
+                      fontSize: fs.sm,
+                      fontWeight: '600',
+                      color: Colors.primary,
+                    }}
+                  >
+                    Your Date of Birth:{' '}
+                    {dayjs(userData?.userDetails.dob).format('DD-MM-YYYY')}
+                  </Text>
+                  <View style={styles.numberContainer}>
+                    <Number
+                      num={userData?.userDetails.psychicNumber}
+                      text={`Psychic\nNumber`}
+                    />
+                    <Number
+                      num={userData?.userDetails.destinyNumber}
+                      text={`Destiny\nNumber`}
+                    />
+                    <Number
+                      num={userData?.userDetails.nameNumber}
+                      text={`Name\nNumber`}
+                    />
+                  </View>
                 </View>
               </View>
-            </View>
-          </ScrollView>
-        )} 
-        </KeyboardAvoidingView> 
+
+              <View style={{padding: moderateScale(15),borderRadius: moderateScale(0),}}>
+                 {/* Appointmnet Section */}
+                 <View style={{ flexDirection: 'row', marginTop: ms(-15),justifyContent:'space-between' }}>
+                    <GradientButton text="Book Appointment  " onPress={() => navigation.navigate('BookAppointment')}  icon={{ type: 'FontAwesome', name: 'handshake-o', }}   style={{ marginRight: ms(5) }} />
+                    <GradientButton text="Ask Your Question  " onPress={() => navigation.navigate('AskYourQuestion')} icon={{ type: 'FontAwesome6', name: 'person-circle-question', }}/>                       
+                </View>   
+                {/* Free Services Section */}
+                <View style={styles.insightsContainer}>
+                  {/* <H2 text="Numerology Insights" /> */}
+                     <View style={styles.headerRow}>
+                      <H2 text="Numerology Insights" />
+                        <View style={[styles.proBadge,{backgroundColor:Colors.bgGreen50}]}>
+                          <Text style={[styles.proText,{color:Colors.textGreen700}]}>Free</Text>
+                        </View>
+                    </View>
+                  <View style={styles.insightsGrid}>
+                    <ScreenButton
+                      onPress={() => navigation.navigate('Knowabout')}
+                      source={user}
+                      text={`Know about yourself`}
+                    />
+                    <ScreenButton
+                      onPress={() => navigation.navigate('LuckyNumber')}
+                      source={numbers}
+                      text={`Know your lucky number and days`}
+                    />
+                    <ScreenButton
+                      onPress={() => navigation.navigate('LuckyColor')}
+                      source={luckyColor}
+                      text={`Know your lucky color`}
+                    />
+                    <ScreenButton
+                      onPress={() => navigation.navigate('LoshuGrid')}
+                      source={losu1}
+                      text={`Lo Shu grid`}
+                    />
+                    <ScreenButton
+                      onPress={() => navigation.navigate('NameComaptibility')}
+                      source={nameCompatibility}
+                      text={`Name Compatibility`}
+                    />
+                    <ScreenButton
+                      onPress={() => navigation.navigate('TodayPrediction')}
+                      source={prediction}
+                      text={`Today's prediction`}
+                    />
+                    <ScreenButton
+                      onPress={() => navigation.navigate('MonthlyPrediction')}
+                      source={month}
+                      text={`This month prediction`}
+                    />
+                    <ScreenButton
+                      onPress={() => navigation.navigate('YearlyPrediction')}
+                      source={yearly}
+                      text={`This year prediction`}
+                    />
+                    <ScreenButton
+                      onPress={() => navigation.navigate('Karmic')}
+                      source={karmic}
+                      text={`Karmic Debt`}
+                    />
+                    <ScreenButton
+                      onPress={() => navigation.navigate('Adhar')}
+                      source={aadhar}
+                      text={`Aadhaar Card`}
+                    />
+                    <ScreenButton
+                      onPress={() => navigation.navigate('Passport')}
+                      source={passport}
+                      text={`Passport Number`}
+                    />
+                    <ScreenButton
+                      onPress={() => navigation.navigate('Driving')}
+                      source={drivingLicense}
+                      text={`Driving License`}
+                    />
+                  </View>
+                </View>
+
+                {/* Premium Services Section */}
+                <View style={styles.insightsContainer}>
+                  <>
+                    {/* <TouchableOpacity onPress={openModal}> */}
+                    {/* <H2 text="Premium Services" /> */}
+                    <View style={styles.headerRow}>
+                      <H2 text="Premium Services" />
+                      {!isSubscribed && (
+                        <View style={styles.proBadge}>
+                          <Text style={styles.proText}>PRO</Text>
+                        </View>
+                      )}
+                    </View>
+                    {/* </TouchableOpacity> */}
+                    <View style={styles.insightsGrid}>
+                      {displayedServices.map(service => (
+                        <ScreenButton
+                          key={service.id}
+                          onPress={() => handleServiceClick(service)}
+                          //onPress={() => navigation.navigate(item.route)}
+                          source={service.source}
+                          text={service.text}
+                        />
+                      ))}
+                    </View>
+                  </>
+                </View>
+
+                {/* Numerology reports Section */}
+
+                 <View style={styles.insightsContainer}>
+        
+                  <H2 text="Numerology Reports" />
+                  {isLoading ? (
+                      <ActivityIndicator size="small" color={Colors.primary} />
+                    ) : (
+                      // reports?.slice(0,3).map((report) => (
+                      // reports?.map((report) => (
+                        // <VastuListCard
+                        //   key={report.id}
+                        //   title={report.title}
+                        //   subtitle={`${currencySymbol}${report.price?.[currency] || "FREE"}`}
+                        //   leftText={report.title?.charAt(0)}
+                        //   onPress={() => handleReportClick(report)}
+                        //   subtitleStyle={{color:Colors.labelColor,fontWeight:'700'}}
+                        // />
+                        // ))
+                        <View style={[styles.insightsGrid,{justifyContent:'flex-start'}]}>
+                          {reports?.map((report) => (
+                            <ScreenButton
+                              key={report.id}
+                              //onPress={() => handleServiceClick(report)}
+                              onPress={() => handleReportClick(report)}
+                              source={business}
+                              text={report.title}
+                            />
+                          ))}
+                        </View>
+                      
+                    )}
+                 </View>
+                 {/* Numerology reports Section (Optional with view all) */}
+                 {/* <View style={styles.insightsContainer}>
+                    <H2 text="Numerology Reports" />
+
+                    {isLoading ? (
+                      <ActivityIndicator size="small" color={Colors.primary} />
+                    ) : (
+                      <>
+                        {reports?.slice(0, 3).map((report) => (
+                          <VastuListCard
+                            key={report.id}
+                            title={report.title}
+                            subtitle={`${currencySymbol}${report.price?.[currency] || "FREE"}`}
+                            leftText={report.title?.charAt(0)}
+                            onPress={() => handleReportClick(report)}
+                            subtitleStyle={{ color: Colors.labelColor, fontWeight: "700" }}
+                          />
+                        ))}
+
+               
+                        {reports.length > 3 && (
+                          <TouchableOpacity
+                            style={{ alignItems: "center", marginTop: ms(10) }}
+                            onPress={() => navigation.navigate("NumerologyReports")}
+                          >
+                            <Text
+                              style={{
+                                color: Colors.primary,
+                                fontWeight: "600",
+                                fontSize: ms(12),
+                              }}
+                            >
+                              View All Reports →
+                            </Text>
+                          </TouchableOpacity>
+                        )}
+                      </>
+                    )}
+                 </View> */}
+                 
+                {/* Appointmnet Section */}
+                 {/* <View style={{ flexDirection: 'row', marginTop: ms(5),justifyContent:'space-between' }}>
+                    <GradientButton text="Book Appointment" onPress={() => navigation.navigate('BookAppointment')}  icon={{ type: 'FontAwesome', name: 'handshake-o', }}   style={{ marginRight: ms(10) }} />
+                    <GradientButton text="Ask Your Question" onPress={() => navigation.navigate('AskYourQuestion')} icon={{ type: 'FontAwesome6', name: 'person-circle-question', }}/>                       
+                </View>  */}
+
+                {/* Course Section */}
+                 {/* <View style={styles.insightsContainer}>
+                  <H2 text="Numerology Courses" />
+                </View> */}
+
+                {/* Course Section */}
+                <View style={styles.insightsContainer}>
+                  <H2 text="Learn Numerology" />
+
+                  {courseLoading ? (
+                    <ActivityIndicator size="small" color={Colors.primary} />
+                  ) : (
+                    <>
+                      {courses?.length === 0 ? (
+                        <Para
+                          text="No courses available"
+                          style={{ textAlign: 'center', marginTop: ms(10) }}
+                        />
+                      ) : (
+                        // courses?.slice(0,3).map((course) => (
+                          // <VastuListCard
+                          //   key={course._id}
+                          //   title={course.title}
+                          //   subtitle={`${currencySymbol}${course.price?.[currency] || "FREE"}`}
+                          //   leftText={course.title?.charAt(0)}
+                          //   onPress={() => handleCourseClick(course)}
+                          //   subtitleStyle={{
+                          //     color: Colors.labelColor,
+                          //     fontWeight: '700',
+                          //   }}
+                          // />
+                          courses?.map((course) => (
+                            <CourseCard
+                                key={course?.slug || index}
+                                image={course?.thumbnailS3Key ? { uri: `${awsURL}/courses/loshugrid/${course.thumbnailS3Key}` } : {BannerImage}}
+                                duration={formatDuration(course.courseDuration)}
+                                title={course?.title || 'Untitled Course'}
+                                subtitle={course?.description || ''}
+                                author={course?.author || 'Admin'}
+                                updatedAt={course?.updatedAt ? `Updated ${formatDate(course.updatedAt)}` : ''}
+                                access={course?.validity ? `${course.validity} days access` : 'Lifetime access'}
+                                rating={course?.rating || 0}
+                                price={course.isEnrolled ? "Enrolled" : (`${currencySymbol}${course.price?.[currency]}` || 'FREE')}
+                                oldPrice={course.isEnrolled ? "" : (course?.originalPrice ? `${currencySymbol}${course.originalPrice?.[currency]}` : null)}
+                              onPress={() => handleCourseClick(course)}
+                              />
+                        ))
+                      )}
+                    </>
+                  )}
+                </View>
+                 
+              </View>
+            </ScrollView>
+          )}
+
+
+
+        </KeyboardAvoidingView>
+
         <ConfirmModal
-            visible={exitModalVisible}
-            title="Exit App"
-            subtitle="Are you sure you want to exit?"
-            onNo={() => setExitModalVisible(false)}
-            onYes={() => {
-                setExitModalVisible(false); 
-                handleExitYes();
-            }}
+          visible={exitModalVisible}
+          title="Exit App"
+          subtitle="Are you sure you want to exit?"
+          onNo={() => setExitModalVisible(false)}
+          onYes={() => {
+            setExitModalVisible(false);
+            handleExitYes();
+          }}
         />
+        {/* PREMIUM MODAL */}
+        <Modal
+          visible={showSubscriptionModal}
+          transparent
+          animationType="fade"
+          onRequestClose={closeModal}
+        >
+          <View style={styles.modalOverlay}>
+            <View style={styles.modalContainer}>
+              <TouchableOpacity style={styles.closeBtn} onPress={closeModal}>
+                <Icon
+                  color="#666"
+                  name="close-circle"
+                  size={ms(24)}
+                  type="Ionicons"
+                />
+              </TouchableOpacity>
+
+              <View style={styles.lockCircle}>
+                <Icon
+                  color={Colors.primary}
+                  name="lock-closed"
+                  size={ms(24)}
+                  type="Ionicons"
+                />
+              </View>
+
+              <Text style={styles.modalTitle}>Premium Feature</Text>
+
+              <Text style={styles.modalDesc}>
+                This service is available for premium subscribers only.
+                Subscribe now to unlock all numerology services and get
+                personalized insights.
+              </Text>
+
+              <View style={styles.benefitsBox}>
+                <Text style={styles.benefitsTitle}>Premium Benefits:</Text>
+                <Text style={styles.benefitItem}>
+                  ✓ Access to all numerology services
+                </Text>
+                <Text style={styles.benefitItem}>✓ Unlimited calculations</Text>
+                <Text style={styles.benefitItem}>✓ Personalized insights</Text>
+                <Text style={styles.benefitItem}>✓ Priority support</Text>
+              </View>
+
+              <View style={styles.modalButtons}>
+                <TouchableOpacity style={styles.laterBtn} onPress={closeModal}>
+                  <Text style={styles.laterText}>Maybe Later</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.subscribeBtn}
+                  onPress={handleSubscribeNow}
+                >
+                  <Text style={styles.subscribeText}>Subscribe Now</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </Modal>
+
       </SafeAreaView>
     </SafeAreaProvider>
   );
@@ -425,6 +911,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     // backgroundColor: 'ghostwhite',
     borderRadius: moderateScale(10),
+    marginBottom: 20,
   },
   insightsTitle: {
     fontSize: scale(16),
@@ -452,99 +939,210 @@ const styles = StyleSheet.create({
   },
 
   modalOverlay: {
-  flex: 1,
-  backgroundColor: 'rgba(0,0,0,0.5)',
-  justifyContent: 'center',
-  alignItems: 'center',
-},
-modalBox: {
-  width: '80%',
-  backgroundColor: 'white',
-  borderRadius: 10,
-  padding: 20,
-  alignItems: 'center',
-},
-modalTitle: {
-  fontSize: 18,
-  fontWeight: '700',
-  marginBottom: 10,
-},
-modalText: {
-  fontSize: 14,
-  color: '#555',
-  marginBottom: 20,
-  textAlign: 'center',
-},
-modalButtons: {
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  width: '100%',
-},
-modalBtn: {
-  flex: 1,
-  padding: 10,
-  borderRadius: 6,
-  alignItems: 'center',
-  marginHorizontal: 5,
-},
-headerBackground: {
-  flex: 1,
-  width: '100%',
-  justifyContent: 'flex-start',
-  alignItems: 'center',
-  paddingTop: verticalScale(15),
-},
-logo: {
-  width: scale(120),
-  height: verticalScale(80),
-},
-sunImage:{
-  width: scale(30),
-  height: verticalScale(30),
-},
-greeting: {
-  fontSize: scale(18),
-  fontWeight: '700',
-  color: 'white',
-  marginTop: verticalScale(8),
-},
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalBox: {
+    width: '80%',
+    backgroundColor: 'white',
+    borderRadius: 10,
+    padding: 20,
+    alignItems: 'center',
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    marginBottom: 10,
+  },
+  modalText: {
+    fontSize: 14,
+    color: '#555',
+    marginBottom: 20,
+    textAlign: 'center',
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  modalBtn: {
+    flex: 1,
+    padding: 10,
+    borderRadius: 6,
+    alignItems: 'center',
+    marginHorizontal: 5,
+  },
+  headerBackground: {
+    flex: 1,
+    width: '100%',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    paddingTop: verticalScale(15),
+  },
+  logo: {
+    width: scale(120),
+    height: verticalScale(80),
+  },
+  sunImage: {
+    width: scale(30),
+    height: verticalScale(30),
+  },
+  greeting: {
+    fontSize: scale(18),
+    fontWeight: '700',
+    color: 'white',
+    marginTop: verticalScale(8),
+  },
 
-quote: {
-  fontSize: scale(12),
-  textAlign: 'center',
-  color: 'white',
-  marginTop: verticalScale(5),
-  //paddingHorizontal: scale(20),
-  fontWeight:'500'
-},
+  quote: {
+    fontSize: scale(12),
+    textAlign: 'center',
+    color: 'white',
+    marginTop: verticalScale(5),
+    //paddingHorizontal: scale(20),
+    fontWeight: '500',
+  },
 
-quoteCard: {
-  borderWidth: 0.7,
-  borderColor: '#ffffff',
-  borderStyle: 'dashed',
-  borderTopRightRadius: 15,
-  borderBottomLeftRadius: 15,
-  paddingVertical: 5,
-  paddingHorizontal: 20,
-  marginTop:165,
-  backgroundColor:'transparant',
-  justifyContent:'center',
-  alignItems:'center',
-  width:'80%'
-},
+  quoteCard: {
+    borderWidth: 0.7,
+    borderColor: '#ffffff',
+    borderStyle: 'dashed',
+    borderTopRightRadius: 15,
+    borderBottomLeftRadius: 15,
+    paddingVertical: 5,
+    paddingHorizontal: 20,
+    marginTop: 165,
+    backgroundColor: 'transparant',
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '80%',
+  },
 
-quoteText: {
-  color:Colors.white,
-  fontSize: scale(12),
-  textAlign: 'center',
-  fontWeight: '700'
-},
+  quoteText: {
+    color: Colors.white,
+    fontSize: scale(12),
+    textAlign: 'center',
+    fontWeight: '700',
+  },
 
-author: {
-  marginTop: 5,
-  textAlign: 'center',
-  color: '#fff',
-  fontSize: scale(8),
-  fontWeight: '600'
-},
+  author: {
+    marginTop: 5,
+    textAlign: 'center',
+    color: '#fff',
+    fontSize: scale(8),
+    fontWeight: '600',
+  },
+
+  //Premium
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  modalContainer: {
+    width: '100%',
+    backgroundColor: 'white',
+    borderRadius: 16,
+    padding: 20,
+  },
+  closeBtn: {
+    position: 'absolute',
+    top: 12,
+    right: 12,
+    zIndex: 10,
+  },
+  lockCircle: {
+    height: 70,
+    width: 70,
+    borderRadius: 35,
+    backgroundColor: '#EDE9FE',
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    marginBottom: 10,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  modalDesc: {
+    textAlign: 'center',
+    color: Colors.text,
+    marginBottom: 15,
+    fontWeight: '500',
+  },
+  benefitsBox: {
+    backgroundColor: '#F5F5F5',
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 15,
+  },
+  benefitsTitle: {
+    fontWeight: '700',
+    marginBottom: 5,
+  },
+  benefitItem: {
+    fontSize: 14,
+    color: Colors.text,
+    marginVertical: 1,
+    fontWeight: '500',
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  laterBtn: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  laterText: {
+    color: '#444',
+    fontWeight: '600',
+  },
+  subscribeBtn: {
+    flex: 1,
+    backgroundColor: Colors.primary,
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  subscribeText: {
+    color: 'white',
+    fontWeight: '700',
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+
+  proBadge: {
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 50,
+    backgroundColor: Colors.textPurple900,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3,
+    elevation: 4,
+  },
+
+  proText: {
+    color: Colors.white,
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 1,
+  },
 });

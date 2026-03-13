@@ -195,7 +195,13 @@ const Services = ({ navigation }) => {
                                       </View>
                                     </View>
                                           <View style={styles.insightsContainer}>
-                                            <H2 text="Numerology Insights" />
+                                            {/* <H2 text="Numerology Insights" /> */}
+                                            <View style={styles.headerRow}>
+                                                <H2 text="Numerology Insights" />
+                                                <View style={[styles.proBadge,{backgroundColor:Colors.bgGreen50}]}>
+                                                    <Text style={[styles.proText,{color:Colors.textGreen700}]}>Free</Text>
+                                                </View>
+                                            </View>
                                             <View style={styles.insightsGrid}>
                                               <ScreenButton
                                                 onPress={() => navigation.navigate('Knowabout')}

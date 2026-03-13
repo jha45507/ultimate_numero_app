@@ -571,7 +571,7 @@ const CourseDetails = ({route,navigation}) => {
       
           {/* Video List Sidebar */}
           <CommonCard text={"Course Content"} textColor={{color:Colors.black}} containerStyle={{marginTop: moderateScale(5),paddingVertical: moderateScale(5),borderRadius: moderateScale(0),}}>
-            <View style={{marginTop:ms(20),marginBottom:30}}>
+            <View style={{marginTop:ms(20),marginBottom:40}}>
               {videos
                 ?.sort((a, b) => a.order - b.order)
                 ?.map((video) => (

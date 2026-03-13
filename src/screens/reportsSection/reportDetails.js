@@ -29,18 +29,24 @@ import { API } from '@env';
 
 import PersonalReportForm from "./reportsInputForms/personalReportForm";
 import { createOrderAndMakePayment } from "../../functions/Payment";
+import PredictionReportForm from "./reportsInputForms/predictionReportForm";
+import PartnerBusinessReportForm from "./reportsInputForms/partnerBusinessReportForm";
+import VastuOfficeReportForm from "./reportsInputForms/vastuOfficeReportForm";
+import SingleBusinessReportForm from "./reportsInputForms/singleBusinessReportForm";
+import ChildReportForm from "./reportsInputForms/childReportForm";
+import MarriageReportForm from "./reportsInputForms/marriageReportForm";
 
 const reportForms = {
   //basic: BasicReportForm,
   personal: PersonalReportForm,
-//   marriage: MarriageReportForm,
+  marriage: MarriageReportForm,
 //   business: BusinessReportForm,
-//   child: ChildReportForm,
-//   prediction: PredictionReportForm,
+     child: ChildReportForm,
+  prediction: PredictionReportForm,
 //   "vastu-house": VastuReportForm,
-//   "vastu-office": VastuOfficeReportForm,
-//   "single-business": SingleBusinessReportForm,
-//   "partnership-business": PartnerBusinessReportForm,
+     "vastu-office": VastuOfficeReportForm,
+     "single-business": SingleBusinessReportForm,
+     "partnership-business": PartnerBusinessReportForm,
 };
 
 

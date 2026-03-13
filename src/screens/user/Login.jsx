@@ -26,6 +26,7 @@ import { Number_Input } from '../../common/Number_Input';
 import dayjs from 'dayjs';
 import { ms, verticalScale } from 'react-native-size-matters';
 import CommonButton from '../../common/commonBtn';
+import { validatePhoneNumberIntl } from '../../utils/phoneValidator';
 
 const VALIDATION_PATTERNS = {
   fullName: {
@@ -39,6 +40,55 @@ const VALIDATION_PATTERNS = {
 };
 
 const RESEND_TIMEOUT = 60; // 60 seconds
+
+const ResendOtpButton = ({ onResend }) => {
+  const [seconds, setSeconds] = useState(RESEND_TIMEOUT);
+  const [timerStarted, setTimerStarted] = useState(false);
+
+  useEffect(() => {
+    if (!timerStarted) {
+      setTimerStarted(true);
+    }
+
+    let interval;
+    if (seconds > 0) {
+      interval = setInterval(() => {
+        setSeconds((prev) => prev - 1);
+      }, 1000);
+    }
+
+    return () => {
+      if (interval) {
+        clearInterval(interval);
+      }
+    };
+  }, [seconds, timerStarted]);
+
+  const buttonDisabled = seconds > 0;
+
+  return (
+    <TouchableOpacity
+      onPress={onResend}
+      disabled={buttonDisabled}
+      style={[
+        Styles.resendButton,
+        {
+          opacity: buttonDisabled ? 0.5 : 1,
+        }
+      ]}
+      activeOpacity={0.7}
+    >
+      <Text
+        style={[
+          Styles.resendText,
+          { color: buttonDisabled ? Colors.secondary : Colors.primary },
+        ]}
+      >
+        {buttonDisabled ? `RESEND OTP (${seconds}s)` : 'RESEND OTP'}
+      </Text>
+    </TouchableOpacity>
+  );
+};
 
 export default function Login({ navigation }) {
   const dispatch = useDispatch();
@@ -56,7 +106,7 @@ export default function Login({ navigation }) {
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
-    dob: null,
+    dob: '',
     password: '',
   });
 
@@ -67,6 +117,7 @@ export default function Login({ navigation }) {
   const [otpSent, setOtpSent] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [loginMode, setLoginMode] = useState('otp'); // 'otp' | 'password'
+  const [timerKey, setTimerKey] = useState(0);
 
 
   // Validation states
@@ -103,7 +154,10 @@ export default function Login({ navigation }) {
 
 
   const handlePasswordLogin = useCallback(async () => {
-  if (!validatePhoneNumber(phoneNumber)) return false;
+  // if (!validatePhoneNumber(phoneNumber)) return false;
+    if (!validatePhoneNumber(phoneNumber)) {
+    return false;
+  }
 
   if (!formData.password) {
     setFieldErrors(prev => ({
@@ -239,22 +293,65 @@ export default function Login({ navigation }) {
 
   // Validation functions
   const validatePhoneNumber = useCallback((phone) => {
-    if (!phone || phone.length < 7) {
-      setPhoneError('Phone number must be at least 7 digits');
-      return false;
-    }
-    if (phone.length > 15) {
-      setPhoneError('Phone number cannot exceed 15 digits');
-      return false;
-    }
-    // Additional validation for Indian mobile numbers if country code is +91
-    if (countryCode === '+91' && (!/^[6-9]\d{9}$/.test(phone))) {
-      setPhoneError('Please enter a valid Indian mobile number');
-      return false;
-    }
-    setPhoneError('');
-    return true;
-  }, [countryCode]);
+
+  const result = validatePhoneNumberIntl(
+    countryCode,
+    phone
+  );
+
+  if (!result.isValid) {
+
+    setPhoneError(
+      result.error ||
+      `Invalid phone number`
+    );
+
+    return false;
+  }
+
+  setPhoneError("");
+
+  return true;
+
+}, [countryCode]);
+  // const validatePhoneNumber = useCallback((phone) => {
+  //   const result = validatePhoneNumberIntl(
+  //     countryCode,
+  //         phone
+  //       );
+
+  //       if (!result.isValid) {
+
+  //         setPhoneError(
+  //           result.error ||
+  //           `Invalid phone number`
+  //         );
+
+  //         return false;
+  //       }
+
+  //       setPhoneError("");
+
+  //       return true;
+
+  // }, [countryCode]);
+  // const validatePhoneNumber = useCallback((phone) => {
+  //   if (!phone || phone.length < 7) {
+  //     setPhoneError('Phone number must be at least 7 digits');
+  //     return false;
+  //   }
+  //   if (phone.length > 15) {
+  //     setPhoneError('Phone number cannot exceed 15 digits');
+  //     return false;
+  //   }
+  //   // Additional validation for Indian mobile numbers if country code is +91
+  //   if (countryCode === '+91' && (!/^[6-9]\d{9}$/.test(phone))) {
+  //     setPhoneError('Please enter a valid Indian mobile number');
+  //     return false;
+  //   }
+  //   setPhoneError('');
+  //   return true;
+  // }, [countryCode]);
 
   // API functions
   const handleSendOtp = useCallback(async () => {
@@ -276,7 +373,8 @@ export default function Login({ navigation }) {
       if (response.data.success) {
         setUserType(response.data.type || 'login');
         setOtpSent(true);
-        setSeconds(RESEND_TIMEOUT);
+        setTimerKey(prev => prev + 1);   // Reset timer
+        //setSeconds(RESEND_TIMEOUT);
         Alert.alert('Success', 'OTP sent successfully!');
       } else {
         throw new Error(response.data.message || 'Failed to send OTP');
@@ -342,7 +440,9 @@ export default function Login({ navigation }) {
     }
 
     try {
-      const response = await axios.post(`${API}user/register`, {
+      const url = `${API}user/register`;
+      console.log("Check register-url",url);
+      const response = await axios.post(url, {
         fullName: formData.fullName.trim(),
         email: formData.email.trim(),
         countryCode,
@@ -476,7 +576,7 @@ export default function Login({ navigation }) {
     });
     setFieldErrors({});
     setUserType('');
-
+    setTimerKey(0);
     await authenticate();
     setRefreshing(false);
   }, [authenticate]);
@@ -495,6 +595,7 @@ export default function Login({ navigation }) {
     });
     setFieldErrors({});
     setUserType('');
+    setTimerKey(0);
   }, []);
 
   const handleOtpChange = useCallback((text) => {
@@ -528,15 +629,15 @@ export default function Login({ navigation }) {
   );
 
   // Effects
-  useEffect(() => {
-    let timer;
-    if (seconds > 0) {
-      timer = setInterval(() => {
-        setSeconds(prev => prev - 1);
-      }, 1000);
-    }
-    return () => clearInterval(timer);
-  }, [seconds]);
+  // useEffect(() => {
+  //   let timer;
+  //   if (seconds > 0) {
+  //     timer = setInterval(() => {
+  //       setSeconds(prev => prev - 1);
+  //     }, 1000);
+  //   }
+  //   return () => clearInterval(timer);
+  // }, [seconds]);
 
   useEffect(() => {
     authenticate();
@@ -603,14 +704,38 @@ export default function Login({ navigation }) {
         </View>
       )}
 
-      <Phone_Number
+      {/* <Phone_Number
         country={handleCountryCodeChange}
         onChangeNumber={handlePhoneChange}
         value={phoneNumber}
         error={phoneError}
         disabled={!otpSent}
         //disabled={otpSent ? false : true}
-      />
+      /> */}
+      <View>
+        <Phone_Number
+          country={handleCountryCodeChange}
+          onChangeNumber={handlePhoneChange}
+          value={phoneNumber}
+          error={''} // prevent internal error shifting
+          disabled={!otpSent}
+        />
+
+        {/* Fixed error space */}
+        <View >
+          {phoneError ? (
+            <Text
+              style={{
+                color: 'red',
+                fontSize: 12,
+                marginLeft: 5,
+              }}
+            >
+              {phoneError}
+            </Text>
+          ) : null}
+        </View>
+      </View>
 
       {loginMode === 'password' && (
       <>
@@ -676,8 +801,9 @@ export default function Login({ navigation }) {
           />
 
           {otpError && <Text style={Styles.errorText}>{otpError}</Text>}
+          <ResendOtpButton key={timerKey} onResend={handleSendOtp} />
 
-          <TouchableOpacity
+          {/* <TouchableOpacity
             onPress={handleSendOtp}
             disabled={buttonDisabled}
             style={[
@@ -696,7 +822,7 @@ export default function Login({ navigation }) {
             >
               {buttonDisabled ? `RESEND OTP (${seconds}s)` : 'RESEND OTP'}
             </Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
 
           {userType === 'register' && (
             <>

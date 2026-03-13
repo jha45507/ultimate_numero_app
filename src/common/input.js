@@ -275,7 +275,7 @@ export const ScreenButton = ({ source, text, onPress }) => {
       onPress={onPress}
       style={{
         alignItems: 'center',
-        width: '30%',
+        width: '33.33%',
         marginVertical: ms(10),
         // marginHorizontal: ms(5),
       }}
