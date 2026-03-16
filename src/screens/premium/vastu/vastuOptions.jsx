@@ -204,6 +204,7 @@ const styles = StyleSheet.create({
     borderColor: '#D1D5DB',
     borderRadius: 8,
     backgroundColor: '#fff',
+    maxHeight:550
   },
   text: {
     fontSize: 14,

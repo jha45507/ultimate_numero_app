@@ -9,9 +9,6 @@ import {
   Alert,
 } from 'react-native';
 import React, { useRef, useState } from 'react';
-import axios from 'axios';
-import { API } from '@env';
-import Wrapper from '../../Wrapper';
 import { Button, PremiumText } from '../../../common/input';
 import { H2, Para } from '../../../common/TestTag';
 import { Number_Input } from '../../../common/Number_Input';
@@ -95,12 +92,27 @@ const VastuOfficeReportForm = ({
     setSpaces({});
     setError('');
   };
+  // const handleSpaceChange = (category, value) => {
+  //   setSpaces(prev => ({
+  //     ...prev,
+  //     [category]: value,
+  //   }));
+  //   //setError('');
+  // };
   const handleSpaceChange = (category, value) => {
-    setSpaces(prev => ({
-      ...prev,
-      [category]: value,
-    }));
-    setError('');
+    setSpaces(prev => {
+      const updated = { ...prev };
+
+      if (!value) {
+        // ❌ remove space if "Select Direction"
+        delete updated[category];
+      } else {
+        // ✅ store selected direction
+        updated[category] = value;
+      }
+
+      return updated;
+    });
   };
 
   const getOptionsForSpace = category => {
@@ -166,13 +178,23 @@ const VastuOfficeReportForm = ({
       return;
     }
 
+    // ✅ NEW VALIDATION FOR SPACES
+    const totalSpaces = currentCategories.length;
+    const selectedSpaces = Object.values(spaces).filter(v => v).length;
+
+    if (selectedSpaces !== totalSpaces) {
+      Alert.alert(
+        'Incomplete Selection',
+        `Please select direction for all ${totalSpaces} spaces before submitting.`,
+      );
+      return;
+    }
+
     const payload = {
       firstName,
       middleName,
       lastName,
       dob: dateOfBirth.apiDate, // ✅ STRING
-      predictionStartYear: currentYear,
-      predictionEndYear: predictionEndYear,
     };
 
     console.log('Submitting payload:', payload);
@@ -194,9 +216,29 @@ const VastuOfficeReportForm = ({
         finalPayload.middleName ? ' ' + finalPayload.middleName.trim() : ''
       } ${finalPayload.lastName.trim()}`;
 
+      const spacesArray = Object.entries(spaces)
+        .filter(([_, value]) => value)
+        .map(([space, value]) => ({
+          category: space,
+          option: value,
+          tag:
+            currentCategories.find(cat => cat.category === space)?.entries?.[0]
+              ?.tag || 'direction',
+          section: locationType === 'house' ? 'house' : 'office',
+        }));
+
       //console.log('✅ FINAL PAYLOAD', finalRequestPayload);
       //setShowVerificationModal(false);
-      await handlePayment({ ...finalPayload, fullName });
+      // await handlePayment({ ...finalPayload, fullName });
+      const paymentPayload = {
+        reportId: report?._id,
+        locationType: locationType,
+        spacesArray: spacesArray,
+        fullName: fullName,
+        dob: finalPayload.dob,
+      };
+
+      await handlePayment(paymentPayload);
       setIsSubmitting(false);
       setShowVerificationModal(false);
       resetFields();
@@ -207,22 +249,40 @@ const VastuOfficeReportForm = ({
     }
   };
 
+  function camelCaseToTitle(str) {
+    if (!str) return '';
+    return str
+      .replace(/([A-Z])/g, ' $1')
+      .replace(/^./, match => match.toUpperCase())
+      .trim();
+  }
+
+  const [dropdownOpen, setDropdownOpen] = useState({});
+
+  const getDropdownItems = category => {
+    const options = getOptionsForSpace(category);
+
+    return [
+      { label: 'Select Direction', value: '' }, // ✅ default option
+      ...options.map(option => ({
+        label: option,
+        value: option,
+      })),
+    ];
+  };
+
+  const isFormComplete =
+    firstName &&
+    lastName &&
+    dateOfBirth?.apiDate &&
+    Object.values(spaces).filter(v => v).length === currentCategories.length;
   return (
     <View style={{ flex: 1, paddingHorizontal: 10 }}>
-      {/* <CommonCard text={`15-Year Prediction Report`} textStyle={{marginBottom: ms(0),}}>
-        <Para text={`Get comprehensive numerological predictions for the next 15 years based on your birth details.`}/>
-        <CommonBox heading={`📅 Prediction Period: ${currentYear} - ${predictionEndYear}`} titleColor={Colors.labelColor} titleStyle={{fontWeight:'600',fontSize:scale(12)}} containerStyle={{marginTop: ms(0),}}>
-            <Para style={{marginVertical:moderateScale(0),fontSize:scale(10),lineHeight:16}} text={`Your personalized prediction will cover all aspects of life including career, relationships, health, and finances for each year.`}/>
-
-        </CommonBox>
-    </CommonCard> */}
       <CommonBox containerStyle={{ alignItems: 'center' }}>
         <H2 text={`🏢`} />
         <H2 text={`Office`} style={{ marginTop: 5 }} />
         <Para text={`${officeCategories.length} spaces available`} />
       </CommonBox>
-
-      {/* <H2 text={'Personal Details'} style={{marginTop:20}} /> */}
 
       <Number_Input
         label="Full Name"
@@ -230,7 +290,6 @@ const VastuOfficeReportForm = ({
         type="text"
         importent={true}
         error={errorFirstName}
-        //onChangeNumber={setFirstName}
         onChangeNumber={v => setFirstName(v.replace(/[^a-zA-Z]/g, ''))}
         value={firstName}
         ref={firstNameRef}
@@ -297,8 +356,125 @@ const VastuOfficeReportForm = ({
         }}
         text={`Select the direction for each space you want to analyze`}
       />
+      {currentCategories.map((categoryData, index) => {
+        //const options = getOptionsForSpace(categoryData.category);
+        const options = getDropdownItems(categoryData.category);
+        const tag = getTagForSpace(categoryData.category);
+        const title =
+          categoryData?.entries?.[0]?.title || categoryData.category;
+        return (
+          <View
+            key={categoryData.category}
+            style={{
+              zIndex: dropdownOpen[categoryData.category] ? 5000 : 1000 - index,
+              elevation: dropdownOpen[categoryData.category] ? 2000 : 0,
+              marginBottom: 10,
+            }}
+            // style={{ zIndex: 1000 - index, marginBottom: 10 }}
+          >
+            <CommonBox key={categoryData.category} heading={title}>
+              <Para
+                style={{ marginVertical: moderateScale(0), lineHeight: 16 }}
+                text={`Select ${camelCaseToTitle(tag)}`}
+              />
+              <View style={[styles.dropdownWrapper]}>
+                <DropDownPicker
+                  open={dropdownOpen[categoryData.category] || false}
+                  value={spaces[categoryData.category] ?? ''}
+                  items={options}
+                  setOpen={isOpen => {
+                    setDropdownOpen(prev => {
+                      const newState = {};
+                      Object.keys(prev).forEach(key => {
+                        newState[key] = false;
+                      });
+                      newState[categoryData.category] = isOpen;
+                      return newState;
+                    });
+                  }}
+                  setValue={callback => {
+                    const value = callback(spaces[categoryData.category] ?? '');
+                    handleSpaceChange(categoryData.category, value);
+                  }}
+                  placeholder={`Select ${camelCaseToTitle(tag)}`}
+                  style={styles.dropdown}
+                  dropDownContainerStyle={styles.dropDownContainer}
+                  textStyle={styles.text}
+                  listMode="SCROLLVIEW"
+                  nestedScrollEnabled={true}
+                  scrollViewProps={{ nestedScrollEnabled: true }}
+                  dropDownDirection="Bottom"
+                  // zIndex={2000}
+                  // zIndexInverse={2000}
+                  autoScroll={false}
+                  keyboardShouldPersistTaps="handled"
+                />
+              </View>
+            </CommonBox>
+          </View>
+        );
+      })}
 
-      <Button text="Submit" onPress={submit} />
+      {/* {Object.keys(spaces).length > 0 && ( */}
+      {Object.values(spaces).filter(v => v).length > 0 && (
+        // <CommonBox heading={`Selected Spaces (${Object.keys(spaces).length})`}>
+        <CommonBox
+          heading={`Selected Spaces (${
+            Object.values(spaces).filter(v => v).length
+          })`}
+        >
+          {Object.entries(spaces).map(([space, value]) => {
+            if (!value) return null;
+
+            const title =
+              currentCategories.find(cat => cat.category === space)?.entries[0]
+                ?.title || space;
+
+            return (
+              // <View key={space} style={{ marginBottom: 6 }}>
+              //   <Text style={{ fontSize: 12 }}>
+              //     {title}: {value}
+              //   </Text>
+              // </View>
+              <View
+                key={space}
+                style={{
+                  marginBottom: 8,
+                  flexDirection: 'row',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <Text
+                  style={{
+                    fontSize: 14,
+                    color: '#000', // black
+                    fontWeight: '500',
+                  }}
+                >
+                  {title}:
+                </Text>
+
+                <Text
+                  style={{
+                    fontSize: 14,
+                    color: Colors.textPurple900, // purple
+                    fontWeight: '600',
+                    marginLeft: 4,
+                  }}
+                >
+                  {value}
+                </Text>
+              </View>
+            );
+          })}
+        </CommonBox>
+      )}
+
+      <Button
+        text="Submit"
+        onPress={submit}
+        //disabled={!isFormComplete}
+      />
 
       <Modal
         visible={showVerificationModal}
@@ -358,29 +534,35 @@ const VastuOfficeReportForm = ({
                 </CommonCard>
 
                 <CommonCard
-                  text="Prediction Period"
+                  text={`Configured Spaces (${
+                    Object.values(spaces).filter(v => v).length
+                  })`}
                   backgroundColor={Colors.bgGray50}
                 >
-                  <View style={styles.row}>
-                    <Text style={styles.label}>Start Year:</Text>
-                    <Text style={[styles.value, { marginTop: 0 }]}>
-                      {/* {currentYear} */}
-                    </Text>
-                  </View>
+                  {Object.entries(spaces)
+                    .filter(([_, value]) => value)
+                    .map(([space, value]) => {
+                      const title =
+                        currentCategories.find(cat => cat.category === space)
+                          ?.entries?.[0]?.title || space;
 
-                  <View style={styles.row}>
-                    <Text style={styles.label}>End Year:</Text>
-                    <Text style={[styles.value, { marginTop: 0 }]}>
-                      {/* {predictionEndYear} */}
-                    </Text>
-                  </View>
+                      const tag =
+                        currentCategories.find(cat => cat.category === space)
+                          ?.entries?.[0]?.tag || 'direction';
 
-                  <View style={styles.row}>
-                    <Text style={styles.label}>Total Duration:</Text>
-                    <Text style={[styles.value, { marginTop: 0 }]}>
-                      {`15 Years`}
-                    </Text>
-                  </View>
+                      return (
+                        <View key={space} style={styles.row}>
+                          <Text style={styles.label}>{title}</Text>
+
+                          <Text style={[styles.value, { marginTop: 0 }]}>
+                            {camelCaseToTitle(tag)}:{' '}
+                            <Text style={{ color: Colors.textPurple900 }}>
+                              {value}
+                            </Text>
+                          </Text>
+                        </View>
+                      );
+                    })}
                 </CommonCard>
               </ScrollView>
 
@@ -398,9 +580,9 @@ const VastuOfficeReportForm = ({
                   />
 
                   <Text style={styles.checkboxText}>
-                    I confirm that all the details above are correct. I
-                    understand that my report will be generated based on this
-                    information.
+                    I confirm that all the information provided above is correct
+                    and accurate. I understand that the Vastu report will be
+                    generated based on these details.
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -429,8 +611,6 @@ const VastuOfficeReportForm = ({
                   </Text>
                 </TouchableOpacity>
               </View>
-
-              {/* </ScrollView> */}
             </View>
           </View>
         </View>
@@ -457,6 +637,7 @@ const styles = StyleSheet.create({
     borderColor: '#D1D5DB',
     borderRadius: 8,
     backgroundColor: '#fff',
+    maxHeight: 600,
   },
   text: {
     fontSize: ms(14),

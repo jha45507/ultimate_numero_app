@@ -35,18 +35,19 @@ import VastuOfficeReportForm from "./reportsInputForms/vastuOfficeReportForm";
 import SingleBusinessReportForm from "./reportsInputForms/singleBusinessReportForm";
 import ChildReportForm from "./reportsInputForms/childReportForm";
 import MarriageReportForm from "./reportsInputForms/marriageReportForm";
+import VastuHouseReportForm from "./reportsInputForms/vastuHouseReportForm";
 
 const reportForms = {
   //basic: BasicReportForm,
   personal: PersonalReportForm,
   marriage: MarriageReportForm,
-//   business: BusinessReportForm,
-     child: ChildReportForm,
+  // business: BusinessReportForm,
+  child: ChildReportForm,
   prediction: PredictionReportForm,
-//   "vastu-house": VastuReportForm,
-     "vastu-office": VastuOfficeReportForm,
-     "single-business": SingleBusinessReportForm,
-     "partnership-business": PartnerBusinessReportForm,
+  "vastu-house": VastuHouseReportForm,
+  "vastu-office": VastuOfficeReportForm,
+  "single-business": SingleBusinessReportForm,
+  "partnership-business": PartnerBusinessReportForm,
 };
 
 
