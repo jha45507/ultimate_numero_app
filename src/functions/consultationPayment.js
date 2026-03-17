@@ -21,8 +21,8 @@ export const bookConsultationPayment = async (selectedDate, selectedSlot, timing
                 totalPrice: price,
                 category,
                 "destination": "MobileApp",
-                appointment_type_id: "android"
-                // appointment_type_id: Platform.OS === 'ios' ? 'ios' : 'android',
+                //appointment_type_id: "android"
+                 appointment_type_id: Platform.OS === 'ios' ? 'ios' : 'android',
             },
             { headers }
         );

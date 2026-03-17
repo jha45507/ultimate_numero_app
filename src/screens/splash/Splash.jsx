@@ -1,31 +1,39 @@
-import React, { useEffect } from 'react';
-import { Image, StyleSheet, Dimensions, StatusBar, View } from 'react-native';
+import React, { useContext, useEffect } from 'react';
+import { StyleSheet, Dimensions, StatusBar, View } from 'react-native';
+import FastImage from 'react-native-fast-image';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { selectIsAuthenticated } from '../../store/userSlice';
+import { AuthContext } from '../../functions/AuthContext';
+import { useSelector } from 'react-redux';
 
 const { width, height } = Dimensions.get('window');
 
 const logoGif = require('../../../assets/gif/GIF.gif');
 
 const SplashScreen = ({ navigation }) => {
+  // const isLoggedInWithUser = useSelector(selectIsAuthenticated);
+  // const { isLoggedIn } = useContext(AuthContext);
   useEffect(() => {
     const timer = setTimeout(() => {
       navigation.replace('Login');
-    }, 3000);
+    }, 2500);
 
     return () => clearTimeout(timer);
-  }, [navigation]);
+  }, []);
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* ✅ Status Bar Black */}
       <StatusBar
-        backgroundColor="black" // Android
-        barStyle="light-content" // iOS & Android
+        backgroundColor="black"
+        barStyle="light-content"
         translucent={false}
       />
 
-      {/* ✅ Full Screen GIF */}
-      <Image source={logoGif} style={styles.image} resizeMode="contain" />
+      <FastImage
+        source={logoGif}
+        style={styles.image}
+        resizeMode={FastImage.resizeMode.contain}
+      />
     </SafeAreaView>
   );
 };
@@ -38,7 +46,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'black',
   },
   image: {
-    width: width,
-    height: '100%',
+    width,
+   height: '100%',
   },
 });

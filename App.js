@@ -8,6 +8,7 @@ import store, { persistor } from './src/store';
 import { AuthProvider } from './src/functions/AuthContext';
 import { SocketProvider } from './src/socket/SocketProvider';
 import { PersistGate } from 'redux-persist/integration/react';
+import { Linking } from 'react-native';
 
 export default function App() {
   // useEffect(() => {
@@ -16,9 +17,30 @@ export default function App() {
   //   }, 3000);
   // }, []);
    useEffect(() => {
-    const timer = setTimeout(() => SplashScreen.hide(), 3000);
+    const timer = setTimeout(() => SplashScreen.hide(),100);
     return () => clearTimeout(timer);
   }, []);
+  //  const linking = {
+  //       prefixes: ['https://uat5.jcchaudhry.com/app'], // scheme you'll define in Android/iOS
+  //       // prefixes: ['http://localhost:5173/app'], // scheme you'll define in Android/iOS
+  //       config: {
+  //           screens: {
+  //               MyBookingScreen: 'ReportPay/:ReportPay',
+  //           },
+  //       },
+  //   };
+
+  const linking = {
+    prefixes: ['https://uat5.jcchaudhry.com/app'],
+
+    config: {
+      screens: {
+        ReportPay: {
+          path: "report-payment",
+        },
+      },
+    },
+  };
 
   return (
     <GestureHandlerRootView>
@@ -26,7 +48,7 @@ export default function App() {
         <PersistGate loading={null} persistor={persistor}>
         <SocketProvider>
         <AuthProvider>
-          <NavigationContainer>
+          <NavigationContainer linking={linking}>
             <Stack />
           </NavigationContainer>
         </AuthProvider>
