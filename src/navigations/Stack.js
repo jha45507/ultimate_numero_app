@@ -26,7 +26,7 @@ import NameCorrection from '../screens/premium/nameCorrection/Input';
 import MobileNumerology from '../screens/premium/mobileNumerology/MobileNumerology';
 import HouseNumerology from '../screens/premium/houseNumerology/HouseNumerology';
 import VehicleNumerology from '../screens/premium/vihicleNumerology/VehicleNumerology';
-import MerriageNumerology from '../screens/premium/merriageNumerology/MerriageNumerology';
+import MerriageNumerology from '../screens/premium/marriageNumerology/MerriageNumerology';
 import BusinessNemerology from '../screens/premium/bussinessNumerology/BusinessNemerology';
 import FinancialNumerology from '../screens/premium/FinancialNumerology/FinancialNumerology';
 //import HealthNumerology from '../screens/premium/healthNumerology/HealthNumerology';
@@ -63,18 +63,18 @@ import WithPartnerLauchDateAnalysis from '../screens/premium/bussinessNumerology
 import WithPartnerAddressResults from '../screens/premium/bussinessNumerology/results/partners/WithPartnerAddressResults';
 import WithPartnerBrandNameResults from '../screens/premium/bussinessNumerology/results/partners/WithPartnerBrandNameResults';
 import PartnersComaptibilityResult from '../screens/premium/bussinessNumerology/results/partners/PartnersComaptibilityResult';
-import Input from '../screens/premium/merriageNumerology/rightageofmarriage/Input';
-import Input1 from '../screens/premium/merriageNumerology/partnerscompatibility/Input';
-import Input2 from '../screens/premium/merriageNumerology/meetingdate/Input';
-import Input3 from '../screens/premium/merriageNumerology/marriagedate/Input';
-import Input4 from '../screens/premium/merriageNumerology/marriagename/Input';
-import Input5 from '../screens/premium/merriageNumerology/marriagehouse/Input';
-import Result from '../screens/premium/merriageNumerology/rightageofmarriage/Result';
-import Result1 from '../screens/premium/merriageNumerology/partnerscompatibility/Result';
-import Result2 from '../screens/premium/merriageNumerology/meetingdate/Result';
-import Result3 from '../screens/premium/merriageNumerology/marriagedate/Result';
-import Result4 from '../screens/premium/merriageNumerology/marriagename/Result';
-import Result5 from '../screens/premium/merriageNumerology/marriagehouse/Result';
+import Input from '../screens/premium/marriageNumerology/rightageofmarriage/Input';
+import Input1 from '../screens/premium/marriageNumerology/partnerscompatibility/Input';
+import Input2 from '../screens/premium/marriageNumerology/meetingdate/Input';
+import Input3 from '../screens/premium/marriageNumerology/marriagedate/Input';
+import Input4 from '../screens/premium/marriageNumerology/marriagename/Input';
+import Input5 from '../screens/premium/marriageNumerology/marriagehouse/Input';
+import Result from '../screens/premium/marriageNumerology/rightageofmarriage/Result';
+import Result1 from '../screens/premium/marriageNumerology/partnerscompatibility/Result';
+import Result2 from '../screens/premium/marriageNumerology/meetingdate/Result';
+import Result3 from '../screens/premium/marriageNumerology/marriagedate/Result';
+import Result4 from '../screens/premium/marriageNumerology/marriagename/Result';
+import Result5 from '../screens/premium/marriageNumerology/marriagehouse/Result';
 import MobileInput from '../screens/premium/mobileNumerology/existingNumber/Input';
 import MobileInput1 from '../screens/premium/mobileNumerology/newNumber/Input';
 import MobileExistingResult from '../screens/premium/mobileNumerology/existingNumber/Result';
@@ -235,7 +235,7 @@ const Stack = () => {
             />
 
             <StackNavigation.Screen
-              options={{ title: 'Karmic Dept' }}
+              options={{ title: 'Karmic Debt Insights' }}
               name="Karmic"
               component={Karmic}
             />
@@ -559,7 +559,7 @@ const Stack = () => {
           {/* marriage numerology result */}
           <>
             <StackNavigation.Screen
-              options={{ title: 'Marriage Timing Analysis' }}
+              options={{ title: 'Right Age for Marriage' }}
               name="RightAgeResult"
               component={Result}
             />
@@ -657,7 +657,7 @@ const Stack = () => {
           {/* Vehicle Numerology Input */}
           <>
             <StackNavigation.Screen
-              options={{ title: 'Analyze Vehicle Number' }}
+              options={{ title: 'Lucky Vehicle Number' }}
               name="VehicleNumberInput"
               component={VehicleNumberInput}
             />
@@ -702,7 +702,7 @@ const Stack = () => {
             />
 
             <StackNavigation.Screen
-              options={{ title: 'Bank Account Number Compatibilty' }}
+              options={{ title: 'Bank Account Number Analysis' }}
               name="BankAccountInput"
               component={BankAccountInput}
             />

@@ -131,6 +131,17 @@ export function formatTime(dateString) {
     return `${hours}:${formattedMinutes} ${ampm}`;
 }
 
+export const getTodayDate = () => {
+    const today = new Date().toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+
+    return today;
+}
+
 
 // // Example usage:
 // console.log(convertToIST("2024-09-02T04:30:05.020+00:00")); // Output: "10:00 AM"

@@ -82,7 +82,7 @@ const CareerGuidance = ({ navigation }) => {
   return (
     <Wrapper>
       <PremiumText
-        text={`The current name might benefit from a small adjustment to enhance their potential.\n\nEnter the name and birth date to discover simple corrections that can improve luck, academic success, and overall well-being.`}
+        text={`Wondering what career your child might thrive in? Enter their name and birth date to identify their natural strengths and suitable career paths.\n\nGet insights into the subjects and fields where your child is most likely to excel and find lasting success.`}
       />
 
       <PremiumForm

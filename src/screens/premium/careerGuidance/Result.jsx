@@ -79,8 +79,9 @@ const CareerGuidanceResult = ({route}) => {
                 style={{
                   flexDirection: 'row',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  paddingHorizontal: 10,
+                  width:'95%'
+                  //justifyContent: 'center',
+                  //paddingHorizontal: 10,
                 }}
               >
                 <Icon
@@ -104,7 +105,7 @@ const CareerGuidanceResult = ({route}) => {
         />
         {careerData?.careers?.map((career, index) => (
           <CommonCard key={index} backgroundColor={Colors.bgGreen50}>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center',width:'95%' }}>
               <View
                 style={{
                   width: moderateScale(12),
@@ -119,18 +120,18 @@ const CareerGuidanceResult = ({route}) => {
                 style={{ color: Colors.textGreen800, fontSize: fs.sm,fontWeight:'700' }}
               />
             </View>
-            <Para
+            {/* <Para
               style={{
                 color: Colors.textGreen700,
               }}
               text={`This career path aligns perfectly with your destiny number ${careerData?.destinyNumber} characteristics.`}
-            />
+            /> */}
           </CommonCard>
         ))}
       </CommonBox>
 
       <Warning
-        text={`${' '}Career guidance is based on numerological analysis of your destiny number.\n\nWhile Destiny Number provides incredible insights, these are suggestive options, not limitations. Your unique passions, talents, and personal experiences also shape his/her ideal career. Use this as a guide to explore paths that truly ignite your child&#39;s spirit!`}
+        text={`${' '}Career guidance is based on numerological analysis of your destiny number.\n\nWhile Destiny Number provides incredible insights, these are suggestive options, not limitations. Your unique passions, talents, and personal experiences also shape his/her ideal career. Use this as a guide to explore paths that truly ignite your spirit!`}
       />
     </Wrapper>
   );

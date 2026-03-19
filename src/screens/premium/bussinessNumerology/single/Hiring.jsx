@@ -97,7 +97,7 @@ const Hiring = ({ navigation }) => {
                 importent={true}
                 onChangeNumber={setName}
                 type='text'
-                placeholder="Enter your business or brand name"
+                placeholder="e.g., ABC Technologies, XYZ Solutions"
                 value={name}
                 ref={nameRef}
             />
@@ -107,7 +107,7 @@ const Hiring = ({ navigation }) => {
                 importent={true}
                 onChangeNumber={setAddress}
                 type='text'
-                placeholder="Enter your business address"
+                placeholder="e.g., 123 Main St, City, Country"
                 value={address}
                 ref={addressRef}
             />

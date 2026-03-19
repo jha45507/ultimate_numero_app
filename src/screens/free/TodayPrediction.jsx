@@ -10,18 +10,11 @@ import Wrapper from '../Wrapper'
 import CommonBox from '../../common/commonBox'
 import HealthCard from '../../common/healthCard'
 import Icon from '../../common/icons'
+import { getTodayDate } from '../../utils/dateCalculationFunction'
 
 const TodayPrediction = () => {
-    // const date = new Date().toString()?.split(' ')
-    // let formate = date[0] + " " + date[1] + " " + date[2] + " " + date[3]
-
     const insights = useSelector(selectNumeroInsights);
-    const today = new Date().toLocaleDateString('en-US', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-    });
+    const today = getTodayDate();
 
     // Extract today's predictions from Redux store
     const todayPredictions = insights?.todayPredictions || {
@@ -29,7 +22,8 @@ const TodayPrediction = () => {
         positivePoints: [],
         negativePoints: []
     };
-    const antiWithPsychic = todayPredictions.antiWithPsychic || false;
+    // const antiWithPsychic = todayPredictions.antiWithPsychic || false;
+    const isLuckyDay = todayPredictions.isLuckyDay || false;
 
     // Get personal day number, limit positive and negative points to 5
     const personalDayNumber = todayPredictions.number || 0;
@@ -37,7 +31,7 @@ const TodayPrediction = () => {
     //Points to show
     let predictionPoints;
     let shortDesc;
-    if (antiWithPsychic) {
+    if (!isLuckyDay) {
         predictionPoints = todayPredictions?.negativePoints?.slice(0, 5) || [];
         shortDesc = (<Para text={`Your Personal Day Number for ${today} is ${personalDayNumber}, which doesn’t match well with your Psychic Number. It may not be your lucky day—there could be delays or minor setbacks, so take things slow and stay mindful.`}/>);
 
@@ -57,12 +51,12 @@ const TodayPrediction = () => {
             </CommonBox>
 
             <CommonBox heading={`Today's Predictions`}>
-                {!predictionPoints.length > 0 ? (   
+                {predictionPoints.length > 0 ? (   
                     <>
                         {predictionPoints.map((point, index) => (
                             <View key={index} style={{flexDirection: 'row',alignItems: 'center',paddingHorizontal: 10,}}>
                                 <Icon type="Entypo" name="check" size={20} color={Colors.textGreen600} style={{ marginRight: 10 }}/>
-                                <Para text={point} />
+                                <Para text={point} style={{width:"95%"}} />
                             </View>
                         ))}
                     </>

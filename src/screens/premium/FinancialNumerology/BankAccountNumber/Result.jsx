@@ -53,7 +53,7 @@ const BankAccountResult = ({ route, navigation }) => {
   return (
     <Wrapper>
       <GradientInfoBox
-        text="Bank account compatibilty analysis for"
+        text="Bank account compatibility analysis for"
         highlightText={name}
       />
 

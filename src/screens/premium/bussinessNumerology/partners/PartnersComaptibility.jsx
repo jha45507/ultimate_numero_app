@@ -128,7 +128,7 @@ const PartnersComaptibility = ({ navigation }) => {
                 max={true}
                 ref={pDobRef}
             />
-            <Button text="Check Compatibilty" onPress={submit} />
+            <Button text="Check Compatibility" onPress={submit} />
         </Wrapper>
     )
 }

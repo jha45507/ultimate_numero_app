@@ -27,14 +27,6 @@ const Knowabout = () => {
     const fullName = user?.fullName || "John Doe"; // Placeholder
     const dateOfBirth = user?.userDetails?.dob || "1st Jan 1900";
 
-    // Hardcoded example data for demonstration
-    // const vitalNumbers = {
-    //     psychicNumber: insights?.psychicNumber || 1,
-    //     destinyNumber: insights?.destinyNumber || 4,
-    //     nameNumberChaldean: nameNumber || 5,
-    //     nameNumberPythagorean: 6,
-    // };
-
     return (
         <Wrapper>
             <CommonCard containerStyle={{marginTop: moderateScale(0),}}>

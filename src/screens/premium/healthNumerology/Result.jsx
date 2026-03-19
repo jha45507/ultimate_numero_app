@@ -31,13 +31,26 @@ const HealthNumerologyResult = ({ route, navigation }) => {
     ? data.healthProblem
     : [];
 
-  const formatDate = dateString => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    });
+  // const formatDate = dateString => {
+  //   return new Date(dateString).toLocaleDateString('en-US', {
+  //     day: 'numeric',
+  //     month: 'short',
+  //     year: 'numeric',
+  //   });
+  // };
+  const formatDate = (date) => {
+    date = new Date(date);
+    const options = { day: '2-digit', month: 'short', year: 'numeric' };
+    return date.toLocaleDateString('en-GB', options);
   };
+  const handleAccessDashboard = () => {
+    navigation.navigate('Drawer', {
+      screen: 'Bottom',
+      params: {
+        screen: 'Services',
+      },
+    });
+};
 
   return (
     <Wrapper>
@@ -88,6 +101,7 @@ const HealthNumerologyResult = ({ route, navigation }) => {
               iconType="Ionicons"
               iconName="checkmark-circle"
               iconColor={Colors.textGreen700}
+              iconSize={26}
               subtitleFontSize={moderateScale(14)}
               subtitleFontWeight="500"
               subtitle={remedy}
@@ -100,13 +114,13 @@ const HealthNumerologyResult = ({ route, navigation }) => {
 
       {/* Action Buttons */}
       <CommonButton
-          title="Analyze Another Person"
+          title="Analyse Another Person"
           onPress={() => navigation.navigate('HealthNumerologyInput')}
       />
 
       <GradientButton
         text="Explore More Insights"
-        onPress={() => navigation.navigate('HomeScreen')}
+        onPress={handleAccessDashboard}
         width={'100%'}
         //fontWeight="bold"
         //fontSize={fs.sl}

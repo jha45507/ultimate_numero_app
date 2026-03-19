@@ -9,6 +9,7 @@ import CategoryCard from './Common/categoryCard';
 import VastuListCard from './Common/vastuListCard';
 import { useSelector } from 'react-redux';
 import { selectNumeroInsights } from '../../../store/numeroInsightsSlice';
+import { VITE_PUBLIC_ASSET, VITE_AWS_S3_FOLDER_PATH } from '@env';
 
 const Vastu = ({ navigation }) => {
   const [selectedSpace, setSelectedSpace] = useState('home');
@@ -101,9 +102,10 @@ const Vastu = ({ navigation }) => {
                   camelCaseToTitle(categoryData?.category) || 'Vastu Category'
                 }
                 subtitle="Tap to explore details"
-                leftText={
-                  categoryData?.category?.charAt(0)?.toUpperCase() || 'V'
-                }
+                leftImage={{uri: `${VITE_PUBLIC_ASSET}${VITE_AWS_S3_FOLDER_PATH}/icons/${categoryData?.entries[0]?.iconUrl}` }}
+                // leftText={
+                //   categoryData?.category?.charAt(0)?.toUpperCase() || 'V'
+                // }
                 onPress={() => handleCategoryClick(categoryData)}
               />
             ))}

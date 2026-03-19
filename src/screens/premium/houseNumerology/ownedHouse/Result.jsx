@@ -115,7 +115,7 @@ const OwnedResult = ({ route, navigation }) => {
                 text={`${
                   selectedHouseType === 'existingHouse'
                     ? `This house has helped you through many important moments. It gives you peace, emotional balance, and protection. You may have felt lucky or stable here without realizing it. That's because your home is aligned with your deeper life journey.`
-                    :`This house is aligned with your future path. It will support your career, financial growth, and personal development. You'll feel motivated, clear, and supported in this space. It's not just a good home, it&apos;s a lucky one for your journey ahead.`
+                    :`This house is aligned with your future path. It will support your career, financial growth, and personal development. You'll feel motivated, clear, and supported in this space. It's not just a good home, it's a lucky one for your journey ahead.`
                 }`}
               />
             </>

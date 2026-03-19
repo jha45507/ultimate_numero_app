@@ -130,7 +130,7 @@ const Launch = ({ navigation }) => {
 
     return (
         <Wrapper>
-            <PremiumText text="Find the most auspicious launch dates foryour business based on your partner's numerological profile." />
+            <PremiumText text="Find the most auspicious launch dates for your business based on your partner's numerological profile." />
 
             {/* Launch Date */}
             <Number_Input

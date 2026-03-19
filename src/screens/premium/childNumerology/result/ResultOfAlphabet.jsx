@@ -103,7 +103,7 @@ const ResultOfAlphabet = ({ route }) => {
             <LuckyAndAvoid
               hc={Colors.textRed700}
               h="Why avoid these letters:"
-              i="x"
+              i="⚠"
               c={Colors.textRed700}
               t={[
                 'These letters may create energetic conflicts',

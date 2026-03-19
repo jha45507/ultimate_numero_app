@@ -100,11 +100,11 @@ const Input = ({ navigation }) => {
             <Number_Input ref={dobRef}label="Date of Birth" placeholder="DD-MM-YYYY" type='dob' importent={true} max={true} error={error2} value={dob} onChangeNumber={setDob} />
 
             <View style={{ marginVertical: ms(20) }}>
-                <Number_Input ref={name2Ref}label="Proposed Name After Marriage" placeholder="Enter Proposed Name After Marriage" type='text' importent={true} error={error3} value={name2} onChangeNumber={(v) => {const clean = v.replace(/[^a-zA-Z\s]/g, '');setName2(clean);}} />
+                <Number_Input ref={name2Ref}label="Proposed Name After Marriage" placeholder="Enter Full Name" type='text' importent={true} error={error3} value={name2} onChangeNumber={(v) => {const clean = v.replace(/[^a-zA-Z\s]/g, '');setName2(clean);}} />
                 <Text style={{ fontSize: fs.sm, fontWeight: 500, color: '#1875d1' }}>This is the name you're considering for after marriage</Text>
             </View>
 
-           <CommonBox titleColor={Colors.textBlue600} containerStyle={{paddingVertical: ms(10),}} heading={"Example formats:"} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
+           <CommonBox titleColor={Colors.textBlue600} containerStyle={{paddingVertical: ms(10),}} heading={"Analysis includes:"} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
                 {
                     ["Numerological compatibility analysis", "Name number harmony assessment", "Personalized name suggestions"].map((ele,index) => (
                         <View style={{ flexDirection: 'row', alignItems: 'center' }} key={index}>

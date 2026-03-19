@@ -59,8 +59,9 @@ const ResultOfCareerGuidance = ({ route }) => {
                 style={{
                   flexDirection: 'row',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  paddingHorizontal: 10,
+                  //justifyContent: 'center',
+                  //paddingHorizontal: 10,
+                  width:'95%'
                 }}
               >
                 <Icon
@@ -100,6 +101,7 @@ const ResultOfCareerGuidance = ({ route }) => {
                   color: Colors.textGreen800,
                   fontSize: fs.sm,
                   fontWeight: '700',
+                  width:'95%'
                 }}
               />
             </View>

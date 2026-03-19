@@ -81,7 +81,7 @@ const Karmic = () => {
                 <View key={index}>
                     {/* Description */}
                     <CommonBox heading={`Karmic Insight ${karmicDebtData.length > 1 ? `${index + 1}` : ''}`} >
-                        <Para text={debt.description} />
+                        <Para style={{marginVertical:moderateScale(0)}} text={debt.description} />
                     </CommonBox>
 
                     {/* Challenges */}

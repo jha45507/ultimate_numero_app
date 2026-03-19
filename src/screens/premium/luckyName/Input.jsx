@@ -18,6 +18,7 @@ import { Number_Input } from '../../../common/Number_Input';
 import { fs } from '../../../common/fontSize';
 import { Colors } from '../../../common/color';
 import CommonBox from '../../../common/commonBox';
+import CommonCard from '../../../common/commonCard';
 
 
 const LuckyNameInput = ({ navigation }) => {
@@ -187,7 +188,7 @@ const LuckyNameInput = ({ navigation }) => {
   return (
     <Wrapper>
       <PremiumText
-        text={`Discover the most auspicious starting letters for your name based on your date of birth.Enter potential names to see which ones align best with your numerological profile.`}
+        text={`Find out how well a name aligns with the given date of birth. Enter the birth details and the name you want to check, and we will analyse its connection with the Psychic Number and Destiny Number. This helps you choose a name that brings balance, support, and positive results.`}
       />
 
       {/* Date of Birth Input */}
@@ -250,8 +251,7 @@ const LuckyNameInput = ({ navigation }) => {
                 titleColor={Colors.textGreen700}
               >
                 <Text style={styles.luckyDesc}>
-                  These letters are particularly auspicious for your baby's
-                  first name:
+                  These letters are considered lucky based on the given date of birth. Names starting with these letters may bring positive energy and success.
                 </Text>
                 <View style={styles.letterWrap}>
                   {luckyLetters.map((l, i) => (
@@ -260,10 +260,13 @@ const LuckyNameInput = ({ navigation }) => {
                     </Text>
                   ))}
                 </View>
+                <CommonCard backgroundColor={Colors.bgGreen100} containerStyle={{paddingVertical: ms(10),}}>
                 <Text style={styles.tipText}>
-                  💡 Tip: Names starting with these letters will enhance your
-                  baby's natural strengths and bring positive energy.
+                  These letters are considered lucky based on the given date of birth. Names starting with these letters may bring positive energy and success.
+                  {/* 💡 Tip: Names starting with these letters will enhance your
+                  baby's natural strengths and bring positive energy. */}
                 </Text>
+                </CommonCard>
               </CommonBox>
             )}
 
@@ -271,12 +274,11 @@ const LuckyNameInput = ({ navigation }) => {
               <CommonBox
                 backgroundColor={Colors.bgRed50}
                 borderColor={Colors.borderRed200}
-                heading={'⚠️ Avoid These Starting Letters'}
+                heading={'⚠️ Unlucky Starting Letters'}
                 titleColor={Colors.textRed700}
               >
                 <Text style={styles.unluckyDesc}>
-                  Based on your baby's birth date, avoid starting names with
-                  these letters for better numerological harmony:
+                  According to numerology, names starting with these letters might not be the most favorable. Consider names with lucky starting letters for better harmony.
                 </Text>
                 <View style={styles.letterWrap}>
                   {unluckyLetters.map((l, i) => (
@@ -285,10 +287,13 @@ const LuckyNameInput = ({ navigation }) => {
                     </Text>
                   ))}
                 </View>
+                 <CommonCard backgroundColor={Colors.bgRed100} containerStyle={{paddingVertical: ms(10),}}>
                 <Text style={[styles.tipText, { color: Colors.textRed700 }]}>
-                  💡 Tip: Names starting with these letters may create energy
-                  conflicts with your baby's natural numerological vibrations.
+                  According to numerology, names starting with these letters might not be the most favorable. Consider names with lucky starting letters for better harmony.
+                  {/* 💡 Tip: Names starting with these letters may create energy
+                  conflicts with your baby's natural numerological vibrations. */}
                 </Text>
+                </CommonCard>
               </CommonBox>
             )}
           </ScrollView>
@@ -368,7 +373,7 @@ const styles = StyleSheet.create({
   letterWrap: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginTop: 8,
+    marginTop: 10,
   },
   luckyLetter: {
     backgroundColor: '#D1FAE5',
@@ -384,7 +389,7 @@ const styles = StyleSheet.create({
     fontSize: fs.xs,
     color: '#065F46',
     fontStyle: 'italic',
-    marginTop: 8,
+    //marginTop: 8,
   },
   unluckyDesc: {
     color: Colors.textRed700,

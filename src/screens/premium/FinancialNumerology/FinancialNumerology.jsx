@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import Wrapper from '../../Wrapper';
 import { PremiumText, Square } from '../../../common/input';
-import { career, finance, invest, user } from '../../../common/images';
+import { bankNumber, career, finance, invest, user } from '../../../common/images';
 
 const FinancialNumerology = ({ navigation }) => {
   return (
@@ -23,7 +23,7 @@ const FinancialNumerology = ({ navigation }) => {
         />
         <Square
           onPress={() => navigation.navigate('BankAccountInput')}
-          source={finance}
+          source={bankNumber}
           text="Bank Account Number"
         />
         <Square

@@ -45,12 +45,20 @@ const InvestmentResult = ({ route, navigation }) => {
       <GradientInfoBox
         text={`Investment timing analysis for`}
         highlightText={`${name}`}
-        text2={`based on your numerological profile${'\n'}Analysis valid until your next birthday (Age ${chronologicalAge} cycle)`}
+        text2={`based on your numerological profile Analysis valid until your next birthday (Age ${chronologicalAge} cycle)`}
       />
 
       {/* User Details */}
       <CommonCard text="Your Details">
-        <View style={styles.circleRow}>
+         <View style={styles.row}>
+            <Text style={styles.label}>Name</Text>
+            <Text style={styles.value}>{name || ""}</Text>
+        </View>
+        <View style={styles.row}>
+            <Text style={styles.label}>Date of Birth</Text>
+            <Text style={styles.value}>{formatDate(dateOfBirth) || ""}</Text>
+        </View>
+        {/* <View style={styles.circleRow}>
           <View style={[styles.circleBox,{width:'50%',}]}>
             <H2 text="Name" />
             <H2 text={name} style={{ color: Colors.black, fontSize: fs.m }} />
@@ -62,7 +70,7 @@ const InvestmentResult = ({ route, navigation }) => {
               style={{ color: Colors.black, fontSize: fs.m }}
             />
           </View>
-        </View>
+        </View> */}
       </CommonCard>
 
       {/* Numerological Profile */}
@@ -193,5 +201,23 @@ const styles = StyleSheet.create({
   },
   circleBox: {
     alignItems: 'center',
+  },
+   row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f1f1f1',
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: '500',
+    color: Colors.black, // gray-600
+  },
+  value: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: Colors.text,
   },
 });

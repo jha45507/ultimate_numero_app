@@ -219,7 +219,7 @@ const resetFields = () => {
 
        <Para text="You can add up to 5 partners. Enter the details of all business partners." />
       <CommonBox backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300} >
-         <Para text={`Your business name carries a specific vibration that can influence your business success, brand strength, and public response. The right alignment between your partners&apos; numbers and business name can support smoother growth and long-term achievements.`} style={{color:Colors.textBlue600,textAlign:'justify',fontSize:ms(14),fontWeight:'500'}}/>
+         <Para text={`Your business name carries a specific vibration that can influence your business success, brand strength, and public response. The right alignment between your partners' numbers and business name can support smoother growth and long-term achievements.`} style={{color:Colors.textBlue600,textAlign:'justify',fontSize:ms(14),fontWeight:'500'}}/>
       </CommonBox>
 
       <Button text="Check Brand Name Compatibility" onPress={submit} />

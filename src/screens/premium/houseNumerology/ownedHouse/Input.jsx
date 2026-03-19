@@ -82,13 +82,13 @@ const OwnedInput = ({ navigation }) => {
   const options = [
     {
       key: 'existingHouse',
-      title: 'Existing Rented House',
+      title: 'Existing Owned House',
       subtitle: "You've been living here for more than 2 years",
     },
     {
       key: 'newHouse',
-      title: 'New Rented House',
-      subtitle: 'If you are planning to move to a new rented house',
+      title: 'New Owned House',
+      subtitle: 'If you are planning to move to a new owned house',
     },
   ];
 

@@ -115,6 +115,7 @@ const Input = ({ navigation }) => {
                     dropDownContainerStyle={styles.dropDownContainer}
                     textStyle={styles.text}
                     listMode="SCROLLVIEW"
+                    dropDownDirection='BOTTOM'
                 />
                 </View>
                 {error3 ? (
@@ -126,7 +127,7 @@ const Input = ({ navigation }) => {
             </>
             
             {/* Example Box */}
-            <CommonBox titleColor={Colors.textBlue600} containerStyle={{paddingVertical: ms(10),}} heading={"Example formats:"} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
+            <CommonBox titleColor={Colors.textBlue600} containerStyle={{paddingVertical: ms(10),}} heading={"Example house number formats:"} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
                 <View style={styles.exampleTags}>
                     {['E22', 'A-45', '00B', '#456'].map((item, index) => (
                         <Text key={index} style={styles.exampleTag}>{item}</Text>

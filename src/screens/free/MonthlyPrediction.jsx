@@ -1,5 +1,5 @@
-import React from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import React, { useState } from 'react'
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { selectNumeroInsights } from '../../store/numeroInsightsSlice';
 import { moderateScale, scale, verticalScale } from 'react-native-size-matters'
 import { Colors } from '../../common/color'
@@ -8,6 +8,7 @@ import { useSelector } from 'react-redux'
 import Wrapper from '../Wrapper';
 import { Circle, Scircle } from '../../common/input';
 import CommonBox from '../../common/commonBox';
+import Icon from '../../common/icons';
 
 const MonthlyPrediction = () => {
     const insights = useSelector(selectNumeroInsights);
@@ -30,6 +31,7 @@ const MonthlyPrediction = () => {
     const universalMonth = monthPrediction?.universalMonth|| new Date().getMonth() + 1; // Months are 0-indexed in JS
     const universalMonthSum = monthPrediction.universalMonthSum || 0;
     const universalMonthAntiWithPsychic = monthPrediction.universalMonthAntiWithPsychic || false;
+    const personalMonthAntiWithPsychic = monthPrediction.personalMonthAntiWithPsychic || false;
     const psychicNumber = insights?.psychicNumber || 0;
 
     const title = isMonthUnlucky ? monthPrediction?.negativeTitle : monthPrediction?.positiveTitle;
@@ -39,21 +41,73 @@ const MonthlyPrediction = () => {
 
     const getVibrationText = (isAnti) => (isAnti ? 'unfavorably' : 'favorably');
 
+    const [activeIndex, setActiveIndex] = useState(null);
+
+    const toggleSection = (index) => {
+        setActiveIndex(activeIndex === index ? null : index);
+    };
+
+    const sections = [
+        {
+            title: "Personal & Relationships",
+            value: isMonthUnlucky
+            ? monthPrediction.relationship?.negative
+            : monthPrediction.relationship?.positive,
+        },
+        {
+            title: "Career & Work",
+            value: isMonthUnlucky
+            ? monthPrediction.career?.negative
+            : monthPrediction.career?.positive,
+        },
+        {
+            title: "Finance",
+            value: isMonthUnlucky
+            ? monthPrediction.finance?.negative
+            : monthPrediction.finance?.positive,
+        },
+        {
+            title: "Health & Wellbeing",
+            value: isMonthUnlucky
+            ? monthPrediction.health?.negative
+            : monthPrediction.health?.positive,
+        },
+        ];
+
     return (
         <Wrapper>
             <H2 text={currentMonth} style={{color:Colors.labelColor,textAlign:'right'}}/>
             <CommonBox heading="Your Personal Month Number" >
                 <Circle num={personalMonthNumber} style={styles.circleBox}/>
-                <ParaHighlight style={{marginVertical: moderateScale(0),}} textBefore={`Universal Month for ${currentMonth} come to ${universalMonthSum} (${universalMonth.toString().split('').join('+').replace(/\+$/, '')}=${universalMonthSum}), which vibrates ${getVibrationText(universalMonthAntiWithPsychic)} with your Psychic number `} highlight1={psychicNumber}/>
+                <ParaHighlight style={{marginVertical: moderateScale(0),}} textBefore={`The Universal Month for ${currentMonth} come to ${universalMonthSum} (${universalMonth.toString().split('').join('+').replace(/\+$/, '')}=${universalMonthSum}), which vibrates ${getVibrationText(universalMonthAntiWithPsychic)} with your Psychic number `} highlight1={psychicNumber}/>
                 <ParaHighlight 
                     textBefore={isMonthUnlucky ? `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which does not vibrate well with your Psychic Number ` : `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which vibrates nicely with your Psychic Number `}  
                     highlight1={psychicNumber}
-                    textAfter={isMonthUnlucky ? `. So, this month may bring some challenges or delays.` : `. So, overall, this month will be lucky for you.`}
+                    textAfter={isMonthUnlucky ? `. So, overall this month may bring some challenges or delays.` : `. So, overall, this month will be lucky for you.`}
                 />
                 {/* <Para text={shortDesc}/> */}
-                <Para text={title}/>
+                <ParaHighlight style={{marginVertical: moderateScale(0),}} textBefore={title}/>
             </CommonBox>
+            {sections.map((item, index) => {
+                const showAns = activeIndex === index;
 
+                return (
+                    <CommonBox key={index}>
+                        <TouchableOpacity activeOpacity={0.8} onPress={() => toggleSection(index)} style={styles.row}>
+                            <View style={{ flex: 1 }}>
+                                <H2 text={item.title} style={styles.title} />
+                            </View>
+                            <Icon name={showAns ? 'chevron-up' : 'chevron-down'} size={24} color={Colors.gray} type={"Feather"} />
+                        </TouchableOpacity>
+                        {showAns && (
+                            <View style={styles.content}>
+                                <Para text={item.value || "No prediction available"}/>
+                            </View>
+                        )}
+                    </CommonBox>
+                );
+                })}
+            {/* 
             <CommonBox heading="Personal & Relationships" >
                <Para style={{marginVertical: moderateScale(0),}} text={isMonthUnlucky ? monthPrediction.relationship?.negative || "No prediction available" : monthPrediction.relationship?.positive || "No prediction available"}/>
             </CommonBox>
@@ -68,7 +122,7 @@ const MonthlyPrediction = () => {
 
             <CommonBox heading="Health & Wellbeing" >
                <Para style={{marginVertical: moderateScale(0),}} text={isMonthUnlucky ? monthPrediction.health?.negative || "No prediction available" : monthPrediction.health?.positive || "No prediction available"}/>
-            </CommonBox>
+            </CommonBox> */}
         </Wrapper>
     )
 }
@@ -76,4 +130,9 @@ const MonthlyPrediction = () => {
 export default MonthlyPrediction
 const styles =StyleSheet.create({
        circleBox: { alignItems: "center" },
+       row: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between', // ⭐ IMPORTANT
+},
 })

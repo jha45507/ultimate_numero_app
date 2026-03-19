@@ -159,7 +159,7 @@ const HealthNumerologyInput = ({ navigation }) => {
       <Number_Input
         ref={dobRef}
         label="Date of Birth"
-        placeholder="YYYY-MM-DD"
+        placeholder="DD-MM-YYYY"
         type="dob"
         importent={true}
         max={true}

@@ -52,7 +52,7 @@ export const Para = ({ text, style }) => (
       fontWeight: "400",
       marginVertical: moderateScale(10),
       color: Colors.text,
-      lineHeight: 22,
+      lineHeight: 20,
       // textAlign: 'justify',
       textAlign: 'left',
       letterSpacing:moderateScale(0.5),

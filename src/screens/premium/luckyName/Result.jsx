@@ -25,7 +25,7 @@ const LuckyNameResult = ({ route }) => {
   return (
     <Wrapper>
       <PremiumText
-        text={`We've analyzed the names based on date of birth: ${formatDate(
+        text={`Based on the date of birth provided, we've analyzed the potential names against numerological compatibility: ${formatDate(
           dob,
         )}`}
       />
@@ -43,7 +43,7 @@ const LuckyNameResult = ({ route }) => {
       {/* Compatible Names */}
       {compatibleNames?.length > 0 ? (
         <CommonBox heading={'Compatible Names'}>
-          <Para text="These names are compatible with both the psychic and destiny numbers:" />
+          <Para style={{marginVertical:moderateScale(0)}} text="These names are compatible with both the psychic and destiny numbers:" />
           {compatibleNames?.map((ele, index) => (
             <HealthCard
               key={index}
@@ -73,7 +73,7 @@ const LuckyNameResult = ({ route }) => {
       {/* Not Compatible Names */}
       {semiCompatibleNames?.length > 0 && (
         <CommonBox heading={'Names with Unlucky Starting Letters'}>
-          <Para text="These names are compatible but start with letters that may not be ideal for your numerological profile:" />
+          <Para style={{marginVertical:moderateScale(0)}} text="These names are compatible but start with letters that may not be ideal for your numerological profile:" />
           {semiCompatibleNames?.map((ele, index) => (
             <HealthCard
               key={index}

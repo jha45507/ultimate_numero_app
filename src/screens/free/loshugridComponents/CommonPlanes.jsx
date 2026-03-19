@@ -68,7 +68,7 @@ const CommonPlanes = ({ horizontalPlanes = [], verticalPlanes = [], diagonalPlan
                     <>
                         <Sparac color={Colors.textGreen700}  text="Present Arrow" />
                         {plane.arrowData.present.map((desc, idx) => (
-                            <Para key={idx} text={desc} />
+                            <Para key={idx} text={desc} style={{width:"98%",textAlign:'justify',}} />
                         ))}
                     </>
                 )}
@@ -77,13 +77,13 @@ const CommonPlanes = ({ horizontalPlanes = [], verticalPlanes = [], diagonalPlan
                     <>
                         <Sparac color={Colors.textRed700} text={plane.arrowData.missingArrowName || 'Missing Arrow'} />
                         {plane.arrowData.absent.map((desc, idx) => (
-                            <Para key={idx} text={desc} />
+                            <Para style={{width:"98%",textAlign:'justify'}} key={idx} text={desc} />
                         ))}
                     </>
                 )}
 
                 {status === 'partial' && plane.arrowData?.partialPlaneDescription && (
-                    <Para style={{marginVertical:ms(0)}} text={plane.arrowData.partialPlaneDescription} />
+                    <Para style={{marginVertical:ms(0),width:"98%",textAlign:'justify'}} text={plane.arrowData.partialPlaneDescription} />
                 )}
             </CommonCard>
         );

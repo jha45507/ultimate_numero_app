@@ -40,12 +40,17 @@ const LuckyDateResult = ({ route, navigation }) => {
 
   //const isCompatible = isFriendlyWithPsychic;
 
-  const formatDate = dateString => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    });
+  // const formatDate = dateString => {
+  //   return new Date(dateString).toLocaleDateString('en-US', {
+  //     year: 'numeric',
+  //     month: 'long',
+  //     day: 'numeric',
+  //   });
+  // };
+  const formatDate = (date) => {
+    date = new Date(date);
+    const options = { day: '2-digit', month: 'short', year: 'numeric' };
+    return date.toLocaleDateString('en-GB', options);
   };
 
   return (

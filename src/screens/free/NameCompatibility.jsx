@@ -50,7 +50,7 @@ const NameCompatibility = () => {
                 </View>
                 {/* CIRCLE BOXES */}
                 <View style={styles.circleRow}>
-                     <Circle num={vitalNumbers.nameNumberChaldean} title="Name Number" />
+                    <Circle num={vitalNumbers.nameNumberChaldean} title="Name Number (Chaldean)" />
                     <Circle num={vitalNumbers.psychicNumber} title="Psychic Number" />
                     <Circle num={vitalNumbers.destinyNumber} title="Destiny Number" />
                 </View>
@@ -66,7 +66,7 @@ const NameCompatibility = () => {
             {/* Name Interpretation */}
             <CommonBox heading="Name Interpretation" >
                 {nameInterpretation?.content?.split("$").map((text, index) => (
-                  <ParaHighlight key={index}  style={{marginVertical: moderateScale(5),}} highlight1={index === 0 && fullName + ", "} textAfter={text}/>
+                  <ParaHighlight key={index}  style={{marginVertical: moderateScale(5),}} highlight1={index === 0 && fullName.split(' ')[0] + ", "} textAfter={text}/>
                 ))}
             </CommonBox>
 

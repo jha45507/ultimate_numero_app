@@ -33,26 +33,31 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
 
   const psychicNumber = data?.psychicNumber ?? '0';
 
-  const formatDate = dateString => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    });
+  // const formatDate = dateString => {
+  //   return new Date(dateString).toLocaleDateString('en-US', {
+  //     year: 'numeric',
+  //     month: 'long',
+  //     day: 'numeric',
+  //   });
+  // };
+  const formatDate = (date) => {
+    date = new Date(date);
+    const options = { day: '2-digit', month: 'short', year: 'numeric' };
+    return date.toLocaleDateString('en-GB', options);
   };
 
   const getColorStyle = colorName => {
     const colorMap = {
-      Red: { backgroundColor: '#ef4444' },
+      Red: { backgroundColor: '#FF0000' },
       White: {
         backgroundColor: '#FFFFFF',
         borderWidth: 2,
         borderColor: '#d1d5db',
       },
-      Yellow: { backgroundColor: '#facc15' },
-      Blue: { backgroundColor: '#3b82f6' },
-      Green: { backgroundColor: '#22c55e' },
-      Pink: { backgroundColor: '#F472B6' },
+      Yellow: { backgroundColor: '#FFFF00' },
+      Blue: { backgroundColor: '#0000FF' },
+      Green: { backgroundColor: '#008000' },
+      Pink: { backgroundColor: '#FFC0CB' },
       Purple: { backgroundColor: '#A855F7' },
       Black: { backgroundColor: '#000000' },
       Orange: { backgroundColor: '#F97316' },
@@ -216,10 +221,10 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
                         })}
                       </View>
 
-                      <H2
+                      {/* <H2
                         text={`From light to dark variations of ${color.toLowerCase()}, all shades will enhance your luck and prosperity.`}
                         style={styles.subTitle}
-                      />
+                      /> */}
                     </View>
                   );
                 })}
@@ -233,11 +238,11 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
               <H2
                 style={{
                   color: Colors.text,
-                  textAlign: 'center',
+                  //textAlign: 'center',
                   fontSize: ms(12),
                   fontWeight: '500',
                 }}
-                text="These colors also work well with your numerological profile and provide additional support"
+                text="These colours blend perfectly with your Psychic Number, surrounding you with calm, confidence, and smooth drives."
               />
 
               {luckyColors.secondary.map((color, index) => (
@@ -282,7 +287,7 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
                     </View>
 
                     {/* Description */}
-                    <Text style={styles.subText}>Supportive Choice</Text>
+                    {/* <Text style={styles.subText}>Supportive Choice</Text> */}
                     <Text style={styles.subText}>
                       Consider these {color.toLowerCase()} variations as
                       complementary options
@@ -306,7 +311,7 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
                   fontSize: ms(12),
                   fontWeight: '400',
                 }}
-                text="These colors may not align well with your energy and should be avoided if possible"
+                text="These shades clash with your Psychic Number."
               />
 
               {luckyColors.avoid.map((color, index) => (
@@ -378,16 +383,16 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
           )}
 
           {/* Recommendations */}
-          <CommonBox heading="Color Recommendations">
+          {/* <CommonBox heading="Color Recommendations">
             <CommonCard text="Best Practice:" textStyle={{ color: Colors.textBlue800 }} backgroundColor={Colors.bgBlue50}>
               <Para style={{color: Colors.textBlue600,}} text="Choose your primary lucky color for maximum positive energy and protection during your travels."/>
             </CommonCard>
             <CommonCard text="Alternative options:" textStyle={{ color: Colors.textOrange600 }} backgroundColor={Colors.bgOrange50}>
               <Para style={{color: Colors.textOrange600,}} text="If your primary color isn't available, any of the alternative colors will also bring good fortune."/>
             </CommonCard>
-          </CommonBox>
+          </CommonBox> */}
 
-          <Warning text={'Rented house compatibility is analyzed with your psychic number for short-term residence.\nWhile numerology provides guidance for optimal living conditions, practical factors like location, amenities, and budget should be your primary considerations for rental decisions.'}/>
+          <Warning text={' Lucky colors are based on numerological calculations from your birth date.'}/>
         </>
       )}
     </Wrapper>

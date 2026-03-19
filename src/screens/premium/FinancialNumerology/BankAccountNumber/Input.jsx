@@ -125,7 +125,7 @@ const BankAccountInput = ({ navigation }) => {
   return (
     <Wrapper>
       <PremiumText text="Discover how compatible your bank account number is with your numerological profile" />
-      <PremiumText text="Enter your details below to analyze your bank account number compatibility" />
+      {/* <PremiumText text="Enter your details below to analyze your bank account number compatibility" /> */}
 
       <Number_Input
         ref={nameRef}
@@ -171,7 +171,7 @@ const BankAccountInput = ({ navigation }) => {
         text="Enter your complete bank account number (9-18 digits)"
       />
 
-      <Button text="Analyze Compatibilty" onPress={getData} />
+      <Button text="Analyze Bank Account Number" onPress={getData} />
 
       <View
         style={{

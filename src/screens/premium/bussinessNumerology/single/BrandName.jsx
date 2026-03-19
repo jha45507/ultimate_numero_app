@@ -239,7 +239,7 @@ const BrandName = ({ navigation }) => {
       </CommonBox>
       {/* <RightResult text1="Your business name carries a specific vibration that can influence success, public trust, and long-term growth." /> */}
 
-      <Button text="Check Compatibility" onPress={submit} />
+      <Button text="Check Brand Name Compatibility" onPress={submit} />
     </Wrapper>
   );
 };

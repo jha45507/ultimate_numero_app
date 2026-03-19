@@ -100,12 +100,12 @@ const WithPartnerBrandNameResults = ({ route }) => {
                         <CommonCard text={'Numerological Compatibility:'} textStyle={{color:Colors.labelColor,fontSize:fs.sm}} backgroundColor={Colors.bgGray50} >
                               <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:"center",justifyContent:'center'}}>
                                     <CommonCard backgroundColor={isDestinyCompatible? Colors.bgGreen100 : Colors.bgRed50} containerStyle={{alignItems:'center',width:'48%'}}>
-                                        <Para text="Destiny Number" style={{ marginVertical: moderateScale(0),fontWeight:'700',fontSize:ms(12)}} />
+                                        <Para text="Destiny Number" style={{ marginVertical: moderateScale(0),fontWeight:'700',fontSize:ms(12),textAlign:'center'}} />
                                         <Para text={isDestinyCompatible? 'Compatible' : 'Not Compatible'} style={{ marginVertical: moderateScale(0),fontSize:ms(10)}} />  
 
                                     </CommonCard>
                                      <CommonCard backgroundColor={isNameCompatible ? Colors.bgGreen100 : Colors.bgRed50} containerStyle={{alignItems:'center',marginLeft:moderateScale(10),width:'48%'}}>
-                                        <Para text="Name Number" style={{fontWeight:'700',fontSize:ms(12), marginVertical: moderateScale(0),}}/>
+                                        <Para text="Name Number" style={{fontWeight:'700',fontSize:ms(12), marginVertical: moderateScale(0),textAlign:'center'}}/>
                                         <Para text={isNameCompatible ? 'Compatible' : 'Not Compatible'} style={{ marginVertical: moderateScale(0),fontSize:ms(10)}}  />      
                                     </CommonCard>
                               </View>

@@ -271,7 +271,7 @@ export const Warning = ({
         />
       )}
 
-      <View style={{ flex: 1 }}>
+      <View style={{ flex:1}}>
         <Text
           style={{
             fontSize: scale(12),

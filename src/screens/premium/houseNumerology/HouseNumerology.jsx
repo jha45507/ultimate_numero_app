@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import Wrapper from '../../Wrapper';
 import { PremiumText, Square } from '../../../common/input';
-import { house, user } from '../../../common/images';
+import { house, ownedHouse, rentHouse, user } from '../../../common/images';
 
 const HouseNumerology = ({ navigation }) => {
   return (
@@ -18,13 +18,13 @@ const HouseNumerology = ({ navigation }) => {
       >
         <Square
           onPress={() => navigation.navigate('HouseRentedInput')}
-          source={house}
-          text="Rented"
+          source={rentHouse}
+          text="Rented House"
         />
         <Square
           onPress={() => navigation.navigate('HouseOwnedInput')}
-          source={house}
-          text="Owned"
+          source={ownedHouse}
+          text="Owned House"
         />
         {/* </View> */}
       </View>

@@ -116,7 +116,7 @@ const InvestmentInput = ({ navigation }) => {
       <Number_Input
         ref={dobRef}
         label="Date of Birth"
-        placeholder="YYYY-MM-DD"
+        placeholder="DD-MM-YYYY"
         type="dob"
         importent={true}
         max={true}
@@ -125,7 +125,7 @@ const InvestmentInput = ({ navigation }) => {
         value={dateOfBirth}
       />
 
-      <Button text="Analyze investment" onPress={getData} />
+      <Button text="Analyze Investment" onPress={getData} />
     </Wrapper>
   );
 };

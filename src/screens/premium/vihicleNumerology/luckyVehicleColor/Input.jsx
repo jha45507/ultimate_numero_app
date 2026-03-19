@@ -91,7 +91,7 @@ const LuckyVehicleColorInput = ({ navigation }) => {
           </View>
         ))}
       </CommonBox>
-      <Button text="Get My Lucky Colors" onPress={submit} />
+      <Button text="Get My Lucky Vehicle Colors" onPress={submit} />
     </Wrapper>
   );
 };

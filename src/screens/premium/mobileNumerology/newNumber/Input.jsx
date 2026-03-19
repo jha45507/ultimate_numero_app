@@ -183,8 +183,8 @@ const MobileInput1 = ({ navigation }) => {
       ))}
 
       <Para
-        style={{ fontSize: scale(12) }}
-        text="  Enter your mobile number without country code (+91)"
+        style={{ fontSize: scale(12),marginVertical:moderateScale(5) }}
+        text="  Enter your mobile number without country code"
       />
       {numbers.length < 5 && (
          <CommonButton

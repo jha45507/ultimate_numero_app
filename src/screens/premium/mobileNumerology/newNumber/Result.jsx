@@ -43,7 +43,7 @@ const MobileNewResult = ({ route, navigation }) => {
 
       {/* Compatible Numbers */}
       {compatibleNumbers.length > 0 && (
-        <CommonBox heading="Compatibility Numbers">
+        <CommonBox heading="Compatible Numbers">
           <Para style={{marginVertical:ms(0)}} text={"These numbers are perfectly compatible with your psychic number and destiny number and will enhance your energy:"}/>
           {compatibleNumbers.map((result, index) => (
             <View
@@ -103,12 +103,16 @@ const MobileNewResult = ({ route, navigation }) => {
                   {'   '}
                   {result?.totalSum}
                 </Text>
+                <Para text={`Reduced to single digit  =  ${result?.singleDigitSum || 0}`} style={{textAlign: 'left',color:Colors.textGreen700,marginVertical:moderateScale(5)}}/>
 
                 <Para
                   text={`Sum ${result?.singleDigitSum} matches your psychic and destiny number`}
-                  style={{color:Colors.textGreen700,textAlign:'center',marginVertical:ms(0)}}
+                  style={{color:Colors.textGreen700,textAlign:'center',marginVertical:moderateScale(0)}}
                 />
               </View>
+               <CommonCard backgroundColor={Colors.bgGreen100}>
+                <Para style={{color:Colors.textGreen600}} text={`This number is fully aligned with your self (Psychic number) and your inner life (Destiny number). This perfect match brings a strong sense of balance and flow into your daily life. You may notice smoother communication, increased confidence, stronger relationships, and more positive results in both personal and professional areas. This number supports your journey of life and empowers you to move forward with clarity and purpose.`}/>
+            </CommonCard>
             </View>
           ))}
         </CommonBox>

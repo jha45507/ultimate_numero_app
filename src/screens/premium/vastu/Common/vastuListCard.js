@@ -1,9 +1,10 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { moderateScale } from 'react-native-size-matters';
 import { Colors } from '../../../../common/color';
+import { imgPlaceholder } from '../../../../common/images';
 
 const VastuListCard = ({
   title,
@@ -18,6 +19,7 @@ const VastuListCard = ({
 //leftBgColors = [Colors.primary, Colors.secondary],
   titleStyle,
   subtitleStyle,
+  leftImage, // ✅ NEW PROP
 }) => {
   return (
     <TouchableOpacity
@@ -25,14 +27,22 @@ const VastuListCard = ({
       onPress={onPress}
       style={[styles.container, { backgroundColor }]}
     >
-      {/* Left Icon */}
-      <LinearGradient colors={leftBgColors} style={styles.leftIcon}>
-        {leftIconName ? (
-          <Icon name={leftIconName} size={20} color={leftIconColor} />
-        ) : (
-          <Text style={styles.leftText}>{leftText}</Text>
-        )}
-      </LinearGradient>
+      {/* Left Section */}
+      {leftImage ? (
+        // <Image source={leftImage} style={styles.leftImage} />
+        <Image source={leftImage?.uri ? { uri: leftImage.uri } : imgPlaceholder}
+          style={styles.leftImage}
+          onError={(e) => {console.log('Image failed, using fallback');}}
+        />
+      ) : (
+        <LinearGradient colors={leftBgColors} style={styles.leftIcon}>
+          {leftIconName ? (
+            <Icon name={leftIconName} size={20} color={leftIconColor} />
+          ) : (
+            <Text style={styles.leftText}>{leftText}</Text>
+          )}
+        </LinearGradient>
+      )}
 
       {/* Title & Subtitle */}
       <View style={styles.textContainer}>
@@ -94,6 +104,12 @@ const styles = StyleSheet.create({
   },
   arrow: {
     marginLeft: moderateScale(8),
+  },
+   leftImage: {
+    width: moderateScale(46),
+    height: moderateScale(46),
+    borderRadius: moderateScale(23),
+    resizeMode: 'cover', // or 'contain' for flags
   },
 });
 

@@ -86,7 +86,7 @@ const PartnersComaptibilityResult = ({ route }) => {
                         containerBorderColor={Colors.borderGray200}
                         showIcon={false}
                         textStyle={{fontSize:ms(14)}}
-                        containerStyle={{ padding:ms(5),paddingHorizontal:ms(0),marginHorizontal: ms(100),marginTop: ms(0),}}
+                        containerStyle={{ padding:ms(5),paddingHorizontal:ms(0),marginHorizontal: ms(90),marginTop: ms(0),}}
                      />
                      <Para  style={{textAlign:'center',fontWeight:'500'}} text={nameNumberCompatibility ? `Name Number vibrate nicely with each other.` : `Name Number does not vibrate nicely, suggesting potential challenges.`}/>
                 </CommonCard>

@@ -81,7 +81,7 @@ const VehicleNumberResult = ({ route, navigation }) => {
       {/* COMPATIBILITY ANALYSIS BOX */}
          <CommonBox heading="Vehicle Number Luck Analysis" backgroundColor={isLucky ? Colors.bgGreen50 : Colors.bgRed50} borderColor={isLucky ? Colors.borderGreen200 : Colors.borderRed200}>
                   <StatusBox
-                    text={isLucky ? 'Lucky Vehicle Number' : 'Not Lucky for You'}
+                    text={isLucky ? 'Lucky for You' : 'Not Lucky for You'}
                     textColor={isLucky ? Colors.textGreen700 : Colors.textRed700}
                     containerBorderColor={isLucky ? Colors.borderGreen300 : Colors.borderRed300}
                     containerColor={isLucky ? Colors.bgGreen100 : Colors.bgRed100}

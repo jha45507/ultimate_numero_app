@@ -1,7 +1,7 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import Wrapper from '../../Wrapper'
-import { career, child, dates, days, name, numbers, relationship, user } from '../../../common/images'
+import { career, child, childLuckyDob, dates, days, luckyAlphabets, luckyName, name, nameCompatibility, numbers, relationship, user } from '../../../common/images'
 import { PremiumText, Square } from '../../../common/input'
 
 const ChildNumerology = ({ navigation }) => {
@@ -12,22 +12,22 @@ const ChildNumerology = ({ navigation }) => {
             <View style={{ flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                 <Square
                     onPress={() => navigation.navigate("DateOfBirth")}
-                    source={child}
+                    source={childLuckyDob}
                     text="Find Lucky Date of Birth"
                 />
                 <Square
                     onPress={() => navigation.navigate("Alphabets")}
-                    source={dates}
+                    source={luckyAlphabets}
                     text="Lucky Alphabets"
                 />
                 <Square
                     onPress={() => navigation.navigate("ChildLuckyName")}
-                    source={relationship}
-                    text="Name Suggestion"
+                    source={luckyName}
+                    text="Find Lucky Name"
                 />
                 <Square
                     onPress={() => navigation.navigate("NameCorrectionChild")}
-                    source={name}
+                    source={nameCompatibility}
                     text="Name Correction"
                 />
                 <Square

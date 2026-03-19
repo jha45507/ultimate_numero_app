@@ -109,12 +109,12 @@ const Address = ({ navigation }) => {
                         </Text>
                     ))}
                 </View>
-                <Para text={`Enter your business address — we'll automatically extract the numbers for analysis.`} style={{color:Colors.textBlue600}}/>
+                <Para text={`Enter your business address — we'll extract the numbers automatically for analysis`} style={{color:Colors.textBlue600}}/>
             </CommonBox>
 
             <Warning text=" Your business address energy affects success, prosperity, and growth. We'll analyze how well it aligns with your personal numerology." />
 
-            <Button text="Analyze Address" onPress={handleSubmit} />
+            <Button text="Analyze Business Address" onPress={handleSubmit} />
         </Wrapper>
     );
 };

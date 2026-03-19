@@ -44,6 +44,37 @@ export const financeImg = require("../images/finance.png")
 export const vastuImg = require("../images/vastu.png")
 export const luckyName = require("../images/luckyName.png")
 
+export const imgPlaceholder = require("../images/img_placeholder.png")
+
+export const bankNumber = require("../images/bank-number.png")
+
+export const brandName = require("../images/brandName.png")
+export const businessAddress = require("../images/businessAddress.png")
+export const hiring = require("../images/hiring.png")
+
+export const inPartnership = require("../images/inPartnership.png")
+export const buisnessLogoColor = require("../images/logoColor.png")
+export const partnerCompatibility = require("../images/partnerCompatibility.png")
+export const singlePerson = require("../images/singlePerson.png")
+
+export const houseNoAfterMarriage = require("../images/houseNoAfterMarriage.png")
+export const luckyDateMarriage = require("../images/luckyDateMarriage.png")
+export const luckyDateOfMeeting = require("../images/luckyDateOfMeeting.png")
+export const nameAfterMarriage = require("../images/nameAfterMarriage.png")
+export const rightAgeOfMarriage = require("../images/rightAgeOfMarriage.png")
+
+export const purchaseDate = require("../images/purchaseDate.png")
+export const vehicleNumber = require("../images/vehicleNumber.png")
+
+export const ownedHouse = require("../images/ownedHouse.png")
+export const rentHouse = require("../images/rentHouse.png")
+
+export const existingNumber = require("../images/existing.png")
+export const newNumber = require("../images/new.png")
+
+export const childLuckyDob = require("../images/luckyDate.png")
+export const luckyAlphabets = require("../images/luckyLetters.png")
+
 
 
 

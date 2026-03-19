@@ -38,7 +38,7 @@ const LuckyNumber = () => {
                 )) || <Para style={{fontSize:ms(14)}} text={`No lucky numbers available`} /> }
 
                 <Para style={{fontWeight:'700',}} text={`Use these dates freely for any purpose. They support your energy.`}/>
-                {['Schedule launches, interviews, investments, and travel on lucky dates.','Use lucky numbers for critical codes, IDs, and decisions.','Be observant - when the numbers appear unexpectedly, they often signal green lights from the universe.',`Numbers aren&apos;t random. They're codes - aligned or misaligned. When you operate within your numerical zone of power, resistance drops and results accelerate.`].map((tip, index) => (
+                {['Schedule launches, interviews, investments, and travel on lucky dates.','Use lucky numbers for critical codes, IDs, and decisions.','Be observant - when the numbers appear unexpectedly, they often signal green lights from the universe.',`Numbers aren't random. They're codes - aligned or misaligned. When you operate within your numerical zone of power, resistance drops and results accelerate.`].map((tip, index) => (
                 <View key={index} style={{flexDirection: 'row',alignItems: 'center',width:'90%'}}>
                     <Icon type="Entypo" name="check" size={20} color={Colors.textGreen600} style={{ marginRight: 10 }}/>
                     <Para style={{marginVertical:ms(5)}} text={tip} />

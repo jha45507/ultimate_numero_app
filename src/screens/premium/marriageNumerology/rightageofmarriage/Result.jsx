@@ -80,7 +80,7 @@ const Result = ({ route }) => {
             
             {/* Next 10 Years Analysis */}
             <CommonBox heading="Next 10 Years Marriage Timing Forecast">
-                <Para text={`Based on your numerological profile, here's your marriage timing forecast for the next 10 years`} style={{textAlign:'center'}}/>
+                <Para text={`Based on your numerological profile, here's your marriage timing forecast for the next 10 years`} style={{textAlign:'center',marginVertical:moderateScale(0)}}/>
                 {next10YearAgesResults.map((yearData, index) => (
                     <CommonBox key={index} backgroundColor={yearData.isFriendly === 1 ? Colors.bgGreen50 : Colors.bgRed50} borderColor={yearData.isFriendly === 1 ? Colors.borderGreen200 : Colors.borderRed200}>
                       <View style={{flexDirection:'row', justifyContent:'space-between',}}>
@@ -89,8 +89,8 @@ const Result = ({ route }) => {
                                     <Text style={[styles.leftText,{color: yearData.isFriendly === 1 ? Colors.textGreen700 : Colors.textRed700}]}>{yearData.age}</Text>
                                 </View>
                             <View style={styles.textContainer}>    
-                                <Text style={[styles.title, ]}>{`Age ${yearData.age}`}</Text>
-                                 <Text style={[styles.subtitle]}>{`Chronological: ${yearData.chronologicalAge}`}</Text>
+                                <Text style={[styles.title, ]}>{`Current Age: ${yearData.age}`}</Text>
+                                 <Text style={[styles.subtitle]}>{`Chronological Age: ${yearData.chronologicalAge}`}</Text>
                             </View>
                            </View>
                             <StatusBox

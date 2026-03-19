@@ -90,7 +90,7 @@ const NameCorrectionInput = ({ navigation }) => {
   return (
     <Wrapper>
       <PremiumText
-        text={`The current name might benefit from a small adjustment to enhance their potential.\n\nEnter the name and birth date to discover simple corrections that can improve luck, academic success, and overall well-being.`}
+        text={`Discover if your current name is in harmony with your date of birth. By analyzing the numerological vibrations of your name, we can determine whether it supports your life path and destiny numbers—or if a minor adjustment could unlock greater success and balance.\n\nEnter your details below to see if your name resonates positively with your birth date, and receive personalized suggestions if corrections are needed.`}
       />
 
       <PremiumForm

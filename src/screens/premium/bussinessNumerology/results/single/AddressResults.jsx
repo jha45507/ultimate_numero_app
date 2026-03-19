@@ -35,7 +35,7 @@ const AddressResults = ({ route }) => {
               text={`Here's the numerological analysis of your business address:`}
             /> 
             {/* Number Calculation */}
-            <CommonBox heading={"Number Calculation"}>
+            <CommonBox heading={"Address Number Calculation"}>
                     <CommonCard containerStyle={{justifyContent:'center',alignItems:'center'}} backgroundColor={Colors.bgGray50} >
                         <Para text={`Extracted numbers from "${businessAddress}":`} style={styles.centerText}/> 
                                   <View style={styles.row}>

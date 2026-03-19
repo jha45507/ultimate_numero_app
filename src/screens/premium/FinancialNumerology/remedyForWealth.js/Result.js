@@ -57,7 +57,7 @@ const RemedyForWealthResult = ({ route, navigation }) => {
       {/* Welcome Message */}
       <CommonBox style={{marginTop: ms(0),}} heading={`Hello ${userData?.fullName}!`}>
         <Text style={styles.centerText}>💰</Text>
-        <Para text={`Even if challenges exist, you can strengthen your financial energy with these powerful remedies. These time-tested practices can help attract wealth and remove financial obstacles from your life.`}/>
+        <Para text={`Even if challenges exist, you can strengthen your financial energy with these powerful remedies.`}/>
       </CommonBox>
 
       {/* Remedies Grid */}

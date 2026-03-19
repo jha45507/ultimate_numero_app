@@ -101,7 +101,7 @@ const MobileInput = ({ navigation }) => {
       <Number_Input
         ref={dobRef}
         label="Date of Birth"
-        placeholder="YYYY-MM-DD"
+        placeholder="DD-MM-YYYY"
         type="dob"
         importent={true}
         max={true}
@@ -124,7 +124,7 @@ const MobileInput = ({ navigation }) => {
 
       <Para
         style={{ marginVertical: moderateScale(1), fontSize: scale(12) }}
-        text="Enter your mobile number without country code (+91)"
+        text="Enter your mobile number without country code"
       />
 
       <Button text="Analyze Number" onPress={getData} />
