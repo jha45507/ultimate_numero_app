@@ -288,6 +288,7 @@ export const Number_Input = ({
         <DateTimePicker
           value={getCurrentDate()}
           mode={type === 'time' ? 'time' : 'date'}
+          minimumDate={new Date(1900, 0, 1)}  // 👈 Add this line
           maximumDate={
             max
               ? new Date()

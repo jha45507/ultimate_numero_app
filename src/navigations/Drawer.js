@@ -20,6 +20,7 @@ import { useSelector } from 'react-redux';
 import { selectUser } from '../store/userSlice';
 import { H2, Para } from '../common/TestTag';
 import ConfirmModal from '../common/confirmModal';
+import { CommonActions } from '@react-navigation/native';
 
 // Custom header with back arrow
 // const getScreenOptions = (navigation, route) => ({
@@ -78,6 +79,16 @@ const Drawer = ({navigation}) => {
     const capitalize = (text) => {
     if (!text) return '';
         return text.charAt(0).toUpperCase() + text.slice(1);
+    };
+
+    const handleLogout = async () => {
+    await logout();
+    navigation.dispatch(
+        CommonActions.reset({
+        index: 0,
+        routes: [{ name: 'Login' }],
+        })
+    );
     };
    
     return (
@@ -254,7 +265,8 @@ const Drawer = ({navigation}) => {
             onNo={() => setShowLogoutModal(false)}
             onYes={() => {
                 setShowLogoutModal(false);
-                logout();
+                handleLogout();
+               // logout();
             }}
         />
         </>

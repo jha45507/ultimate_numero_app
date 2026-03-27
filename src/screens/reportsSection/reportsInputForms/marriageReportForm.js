@@ -558,10 +558,10 @@ const MarriageReportForm = ({ navigation, report, onBack, handlePayment }) => {
       /> */}
         <Number_Input
           ref={houseRef}
-          label="House Number"
+          label="House Number (Optional)"
           placeholder="e.g., E22, A45, 123, B502"
           type="text"
-          importent={true}
+          //importent={true}
           error={errorHouse}
           value={house}
           onChangeNumber={v => {
@@ -611,7 +611,7 @@ const MarriageReportForm = ({ navigation, report, onBack, handlePayment }) => {
           </View>
           <Para
             style={{ fontSize: scale(10), fontWeight: '400', lineHeight: 15 }}
-            text="Select your current housing status for house numerology analysis"
+            text="Select your current housing status"
           />
           {errorHouseStatus ? (
             <Text style={{ color: 'red', marginTop: ms(0) }}>
@@ -641,7 +641,7 @@ const MarriageReportForm = ({ navigation, report, onBack, handlePayment }) => {
           </View>
           <Para
             style={{ fontSize: scale(10), fontWeight: '400', lineHeight: 15 }}
-            text="Select the type of your house for house numerology analysis"
+            text="Select the type of your house"
           />
           {errorHouseStatusType ? (
             <Text style={{ color: 'red', marginTop: ms(0) }}>

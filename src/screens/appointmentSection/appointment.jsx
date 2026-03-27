@@ -70,10 +70,10 @@ const BookAppointment = ({navigation }) => {
                             text: 'Online Consultation (30 min.)',
                             timing: '30 Minutes',
                         },
-                        {
-                            text: 'Online Consultation (15 min.)',
-                            timing: '15 Minutes',
-                        },
+                        // {
+                        //     text: 'Online Consultation (15 min.)',
+                        //     timing: '15 Minutes',
+                        // },
                     ].map((item, index) => (
                         <AppointmentCard
                             key={index}

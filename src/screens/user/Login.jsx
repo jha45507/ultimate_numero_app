@@ -418,6 +418,7 @@ export default function Login({ navigation }) {
 
       if (response.data.success) {
         await logedin(response.data.token);
+        navigation.replace('Drawer');  
         dispatch(setToken(response.data.token));
         dispatch(setUser(response.data.user));
         Alert.alert('Success', 'Login successful!');
