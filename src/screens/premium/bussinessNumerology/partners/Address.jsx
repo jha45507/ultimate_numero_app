@@ -31,6 +31,7 @@ const Address = ({ navigation }) => {
   const addressRef = useRef(null);
   const partnerNameRefs = useRef([]);
   const partnerDobRefs = useRef([]);
+  const [loading, setLoading] = useState(false);
 
   /** ✅ Partner Name Change */
   const handlePartnerNameChange = (index, value) => {
@@ -99,6 +100,7 @@ const Address = ({ navigation }) => {
 
   /** ✅ Submit (Reference-Style Validation) */
   const handleSubmit = async () => {
+    if (loading) return;
     setAddressError("");
     setPartnerNameErrors([...partnerNameErrors]);
     setPartnerDobErrors([...partnerDobErrors]);
@@ -129,6 +131,7 @@ const Address = ({ navigation }) => {
     if (hasError) return;
 
     try {
+      setLoading(true);
       const headers = await userToken();
 
       const payload = {
@@ -155,7 +158,9 @@ const Address = ({ navigation }) => {
     } catch (error) {
       console.log(error);
       Alert.alert("Something went wrong",);
-    }
+    } finally {
+    setLoading(false); // ✅ always stop loading
+  }
   };
 
   return (
@@ -234,7 +239,7 @@ const Address = ({ navigation }) => {
 
       <Warning text=" Your business address energy affects success, prosperity, and growth. We'll analyze how well it aligns with your partners's numerological profiles." />
 
-      <Button text="Analyze Business Address Compatibility" onPress={handleSubmit} />
+      <Button text="Analyze Business Address Compatibility" onPress={handleSubmit} loading={loading} disabled={loading} />
     </Wrapper>
   );
 };

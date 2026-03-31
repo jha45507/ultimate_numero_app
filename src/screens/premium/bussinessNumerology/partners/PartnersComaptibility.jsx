@@ -15,6 +15,7 @@ const PartnersComaptibility = ({ navigation }) => {
     const [dob, setDob] = useState()
     const [pName, setPName] = useState()
     const [pDob, setPdob] = useState()
+    const [loading, setLoading] = useState(false);
 
     const [error, setError] = useState()
     const [error1, setError1] = useState()
@@ -42,6 +43,7 @@ const PartnersComaptibility = ({ navigation }) => {
     };
 
     const submit = async () => {
+        if (loading) return;
         setError('');
         setError1('');
         setError2('');
@@ -55,8 +57,7 @@ const PartnersComaptibility = ({ navigation }) => {
         if (!validateFullName(pName)) {return setError2('Name must contain only letters and spaces (2-100 characters)');}
         if (!pDob || !pDob.apiDate) return setError3('Second Partner Date of Birth is Required')
         try {
-            
-
+            setLoading(true);
             const partner1 = { name: name.replace(/\s+/g, ' ').trim(), dateOfBirth: dob.apiDate }
             const partner2 = { name: pName.replace(/\s+/g, ' ').trim(), dateOfBirth: pDob.apiDate }
 
@@ -69,6 +70,8 @@ const PartnersComaptibility = ({ navigation }) => {
             }
         } catch (error) {
             console.log(error)
+        } finally {
+            setLoading(false); // ✅ always stop loading
         }
     }
 
@@ -128,7 +131,7 @@ const PartnersComaptibility = ({ navigation }) => {
                 max={true}
                 ref={pDobRef}
             />
-            <Button text="Check Compatibility" onPress={submit} />
+            <Button text="Check Compatibility" onPress={submit} loading={loading} disabled={loading} />
         </Wrapper>
     )
 }

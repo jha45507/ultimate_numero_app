@@ -17,7 +17,7 @@ import { Para } from '../../../../common/TestTag';
 const LaunchDate = ({ navigation }) => {
     const [dob, setDob] = useState('');
     const [dobList, setDobList] = useState(['']); // ✅ renamed dob1 → dobList for clarity
-
+    const [loading, setLoading] = useState(false);
     const [dobError, setDobError] = useState('');
     const [dateErrors, setDateErrors] = useState(['']);
 
@@ -73,6 +73,7 @@ const LaunchDate = ({ navigation }) => {
     };
 
     const submit = async () => {
+        if (loading) return;
         console.log('---- VALIDATION START ----');
 
         setDobError('');
@@ -121,6 +122,7 @@ const LaunchDate = ({ navigation }) => {
         console.log('📦 API PAYLOAD:', JSON.stringify(payload, null, 2));
 
         try {
+            setLoading(true);
             const headers = await userToken();
             const { data } = await axios.post(
                 `${API}business/launchDate`,
@@ -134,6 +136,8 @@ const LaunchDate = ({ navigation }) => {
             }
         } catch (err) {
             console.log(err);
+        } finally {
+            setLoading(false);
         }
     };
     return (
@@ -193,7 +197,7 @@ const LaunchDate = ({ navigation }) => {
                             />
                          </>
                         )}
-            <Button text="Find Lucky Launch Dates" onPress={submit} />
+            <Button text="Find Lucky Launch Dates" onPress={submit} loading={loading} disabled={loading} />
         </Wrapper>
     );
 };

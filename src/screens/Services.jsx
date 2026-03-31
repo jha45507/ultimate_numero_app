@@ -388,11 +388,11 @@ const Services = ({ navigation }) => {
                             </View>
 
                             <View style={styles.modalButtons}>
-                                <TouchableOpacity style={styles.laterBtn} onPress={closeModal}>
+                                <TouchableOpacity style={styles.laterBtn} onPress={closeModal} activeOpacity={0.8}>
                                     <Text style={styles.laterText}>Maybe Later</Text>
                                 </TouchableOpacity>
 
-                                <TouchableOpacity style={styles.subscribeBtn} onPress={handleSubscribeNow}>
+                                <TouchableOpacity style={styles.subscribeBtn} onPress={handleSubscribeNow} activeOpacity={0.8}>
                                     <Text style={styles.subscribeText}>Subscribe Now</Text>
                                 </TouchableOpacity>
                             </View>

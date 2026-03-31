@@ -23,6 +23,7 @@ const Input = ({ navigation }) => {
     const [error1, setError1] = useState("");
     const [error2, setError2] = useState("");
     const [error3, setError3] = useState("");
+    const [loading, setLoading] = useState(false);
 
 
     const hDobRef = useRef(null);
@@ -47,6 +48,7 @@ const Input = ({ navigation }) => {
     }
 
     const submit = async () => {
+        if (loading) return;
         setError('');
         setError1('');
         setError2('');
@@ -66,6 +68,7 @@ const Input = ({ navigation }) => {
         };
          console.log("Sending-Payload",payload)
         try {
+            setLoading(true);
             let headers = await userToken()
             const { data } = await axios.post(API + 'marriage/houseNumberAfterMarriage',
                 //{ husbandDob: hDob.apiDate, wifeDob: wDob.apiDate, houseNumber: house },
@@ -78,7 +81,9 @@ const Input = ({ navigation }) => {
             }
         } catch (error) {
             console.log(error)
-        }
+        } finally {
+        setLoading(false);
+    }
     }
 
     return (
@@ -136,7 +141,7 @@ const Input = ({ navigation }) => {
                 <Para style={{color:Colors.textBlue600,marginVertical:ms(0)}} text="Enter your house number in any format - we'll extract the numbers automatically"/>
             </CommonBox>
 
-            <Button text="Analyze House Compatibility" onPress={submit} />
+            <Button text="Analyze House Compatibility" onPress={submit} loading={loading} disabled={loading} />
         </Wrapper>
     )
 }

@@ -19,6 +19,7 @@ const BankAccountInput = ({ navigation }) => {
   const [errorDob, setErrorDob] = useState('');
   const [errorName, setErrorName] = useState('');
   const [errorBank, setErrorBank] = useState('');
+  const [loading, setLoading] = useState(false);
   const dobRef = useRef(null);
   const nameRef = useRef(null);
   const bankRef = useRef(null);
@@ -30,6 +31,7 @@ const BankAccountInput = ({ navigation }) => {
 
 
   const getData = async () => {
+    if (loading) return;
     console.log('---- VALIDATION START ----');
 
     setErrorName('');
@@ -57,7 +59,7 @@ const BankAccountInput = ({ navigation }) => {
       console.log('Validation Failed: DOB missing');
       return;
     }
-    if (!bankAccountNumber || !bankAccountNumber.trim) {
+    if (!bankAccountNumber || !bankAccountNumber.trim()) {
       setErrorBank('Bank Account Number is required');
       console.log('Validation Failed: Bank account number missing');
       return;
@@ -87,6 +89,7 @@ const BankAccountInput = ({ navigation }) => {
     console.log('📤 SENDING PAYLOAD:', payload);
 
     try {
+      setLoading(true);
       const headers = await userToken();
       console.log('🔑 TOKEN HEADERS:', headers);
 
@@ -117,7 +120,9 @@ const BankAccountInput = ({ navigation }) => {
       }
     } catch (err) {
       console.log('API ERROR:', err.response?.data || err.message);
-    }
+    } finally {
+    setLoading(false);
+  }
   };
 
   
@@ -171,7 +176,7 @@ const BankAccountInput = ({ navigation }) => {
         text="Enter your complete bank account number (9-18 digits)"
       />
 
-      <Button text="Analyze Bank Account Number" onPress={getData} />
+      <Button text="Analyze Bank Account Number" onPress={getData} loading={loading} disabled={loading} />
 
       <View
         style={{

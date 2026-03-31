@@ -20,6 +20,7 @@ const LuckyVehicleColorInput = ({ navigation }) => {
   const [selected, setSelected] = useState('newHouse'); // selected key
   const dobRef = useRef(null);
   const houseRef = useRef(null);
+  const [loading, setLoading] = useState(false);
 
   const resetFields = () => {
     setDateOfBirth('');
@@ -34,6 +35,7 @@ const LuckyVehicleColorInput = ({ navigation }) => {
   };
 
   const submit = async () => {
+    if (loading) return;
     if (!dateOfBirth || !dateOfBirth.apiDate) {
       setErrorDob('Date of Birth is required');
       return;
@@ -42,6 +44,7 @@ const LuckyVehicleColorInput = ({ navigation }) => {
     }
 
     try {
+      setLoading(true);
       let headers = await userToken();
       const { data } = await axios.post(
         API + 'vehicle/luckyColor',
@@ -59,6 +62,8 @@ const LuckyVehicleColorInput = ({ navigation }) => {
       }
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -91,7 +96,7 @@ const LuckyVehicleColorInput = ({ navigation }) => {
           </View>
         ))}
       </CommonBox>
-      <Button text="Get My Lucky Vehicle Colors" onPress={submit} />
+      <Button text="Get My Lucky Vehicle Colors" onPress={submit} loading={loading} disabled={loading} />
     </Wrapper>
   );
 };

@@ -16,6 +16,7 @@ const OwnedInput = ({ navigation }) => {
   const [errorDob, setErrorDob] = useState('');
   const [errorHouse, setErrorHouse] = useState('');
   const [selected, setSelected] = useState('newHouse'); // selected key
+  const [loading, setLoading] = useState(false);
 
   const handleHouseNumberChange = value => {
     const regex = /^[a-zA-Z0-9\s\-\/\\#.,]*$/;
@@ -40,7 +41,7 @@ const OwnedInput = ({ navigation }) => {
   };
 
   const submit = async () => {
-   
+    if (loading) return;
     if (!dateOfBirth || !dateOfBirth.apiDate) {
       setErrorDob('Date of Birth is required');
       return;
@@ -57,6 +58,7 @@ const OwnedInput = ({ navigation }) => {
    
 
     try {
+      setLoading(true);
       let headers = await userToken();
       const { data } = await axios.post(
         API + 'houseNumber',
@@ -77,7 +79,9 @@ const OwnedInput = ({ navigation }) => {
       }
     } catch (error) {
       console.log(error);
-    }
+    } finally {
+    setLoading(false); // ✅ always stop loading
+  }
   };
   const options = [
     {
@@ -149,7 +153,7 @@ const OwnedInput = ({ navigation }) => {
         ))}
       </View>
 
-      <Button text="Analyze House Number" onPress={submit} />
+      <Button text="Analyze House Number" onPress={submit} loading={loading} disabled={loading} />
     </Wrapper>
   );
 };

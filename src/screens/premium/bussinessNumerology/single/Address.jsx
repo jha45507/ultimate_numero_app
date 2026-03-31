@@ -18,6 +18,7 @@ const Address = ({ navigation }) => {
     const [address, setAddress] = useState('');
     const [errorDob, setErrorDob] = useState('');
     const [errorAddress, setErrorAddress] = useState('');
+    const [loading, setLoading] = useState(false);
 
      const handleBusinessAddressChange = value => {
         const regex = /^[a-zA-Z0-9\s\-\/\\#.,]*$/;
@@ -41,6 +42,7 @@ const Address = ({ navigation }) => {
   };
 
     const handleSubmit = async () => {
+        if (loading) return; 
         setErrorDob('');
         setErrorAddress('');
 
@@ -56,7 +58,7 @@ const Address = ({ navigation }) => {
             setErrorAddress('Please enter your business address');
             return;
             }
-
+            setLoading(true);
             let headers = await userToken()
 
             const res = await axios.post(API + 'business/businessAddress', { ownerDob: dob.apiDate, businessAddress: address }, { headers })
@@ -68,6 +70,8 @@ const Address = ({ navigation }) => {
 
         } catch (error) {
             console.log(error)
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -114,7 +118,7 @@ const Address = ({ navigation }) => {
 
             <Warning text=" Your business address energy affects success, prosperity, and growth. We'll analyze how well it aligns with your personal numerology." />
 
-            <Button text="Analyze Business Address" onPress={handleSubmit} />
+            <Button text="Analyze Business Address" onPress={handleSubmit} loading={loading} disabled={loading} />
         </Wrapper>
     );
 };

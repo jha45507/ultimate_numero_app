@@ -138,7 +138,32 @@ export const UserScreenImage1 = ({ source, text }) => {
   );
 };
 
-export const Button = ({ text, onPress, disabled = false,containerStyle }) => {
+export const Button = ({ text, onPress, disabled = false,loading = false,containerStyle }) => {
+  const isDisabled = disabled || loading;
+  const handlePress = () => {
+    if (loading) return; // 🔒 block click internally
+    onPress && onPress();
+  };
+  return (
+    <TouchableOpacity onPress={handlePress} disabled={isDisabled} activeOpacity={0.8}>
+      <LinearGradient
+        style={[Style.button, containerStyle]}
+        colors={[Colors.primary, Colors.secondary]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+      >
+        <Text style={Style.buttonText}>
+          {loading ? 'Loading...' : text}
+        </Text>
+        {/* <Text style={[Style.buttonText, { opacity: disabled ? 0.5 : 1 }]}>
+          {text}
+        </Text> */}
+      </LinearGradient>
+    </TouchableOpacity>
+  );
+};
+
+export const LoginButton = ({ text, onPress, disabled = false,containerStyle }) => {
   return (
     <TouchableOpacity onPress={onPress} disabled={disabled}>
       <LinearGradient
@@ -439,7 +464,8 @@ export const PremiumForm = ({ data, onPress, process,buttonText = 'Submit', }) =
           ref={ele.ref}
         />
       )}
-      {process ? <Loading /> : <Button text={buttonText} onPress={onPress} />}
+      <Button text={buttonText} onPress={onPress} loading={process} disabled={process}/>
+      {/* {process ? <Loading /> : <Button text={buttonText} onPress={onPress} />} */}
     </View>
   )
 }

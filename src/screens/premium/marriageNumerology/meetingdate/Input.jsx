@@ -19,6 +19,7 @@ const Input = ({ navigation }) => {
     const [dobList, setDobList] = useState(['']); //renamed dob1 → dobList for clarity
     const [dobError, setDobError] = useState('');
     const [dateErrors, setDateErrors] = useState(['']);
+    const [loading, setLoading] = useState(false);
 
 
     const dobRef = useRef(null);
@@ -72,6 +73,7 @@ const Input = ({ navigation }) => {
     };
 
     const submit = async () => {
+        if (loading) return;
         console.log('---- VALIDATION START ----');
 
         setDobError('');
@@ -120,6 +122,7 @@ const Input = ({ navigation }) => {
         console.log('📦 API PAYLOAD:', JSON.stringify(payload, null, 2));
 
         try {
+            setLoading(true);
             const headers = await userToken();
             const { data } = await axios.post(
                 `${API}marriage/meetingDate`,
@@ -133,6 +136,8 @@ const Input = ({ navigation }) => {
             }
         } catch (err) {
             console.log(err);
+        } finally {
+            setLoading(false);
         }
     };
     return (
@@ -202,7 +207,7 @@ const Input = ({ navigation }) => {
                 }
             </CommonBox>
 
-            <Button text="Find Lucky Meeting Dates" onPress={submit} />
+            <Button text="Find Lucky Meeting Dates" onPress={submit} loading={loading} disabled={loading} />
         </Wrapper>
     )
 }

@@ -16,6 +16,7 @@ const MobileInput = ({ navigation }) => {
   const [error1, setError1] = useState('');
   const dobRef = useRef(null);
   const phoneRef = useRef(null);
+  const [loading, setLoading] = useState(false);
 
   const handlePhoneNumberChange = value => {
     const regex = /^\d{0,10}$/;
@@ -25,6 +26,7 @@ const MobileInput = ({ navigation }) => {
   };
 
   const getData = async () => {
+    if (loading) return;
     console.log('---- VALIDATION START ----');
 
    
@@ -62,6 +64,7 @@ const MobileInput = ({ navigation }) => {
     console.log('📤 SENDING PAYLOAD:', payload);
 
     try {
+      setLoading(true);
       const headers = await userToken();
       console.log('🔑 TOKEN HEADERS:', headers);
 
@@ -91,6 +94,8 @@ const MobileInput = ({ navigation }) => {
       }
     } catch (err) {
       console.log('API ERROR:', err.response?.data || err.message);
+    } finally {
+      setLoading(false); // ✅ always stop loading
     }
   };
 
@@ -127,7 +132,7 @@ const MobileInput = ({ navigation }) => {
         text="Enter your mobile number without country code"
       />
 
-      <Button text="Analyze Number" onPress={getData} />
+      <Button text="Analyze Number" onPress={getData} loading={loading} disabled={loading} />
     </Wrapper>
   );
 };

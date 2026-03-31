@@ -12,6 +12,7 @@ const InvestmentInput = ({ navigation }) => {
   const [dateOfBirth, setDateOfBirth] = useState('');
   const [errorDob, setErrorDob] = useState('');
   const [errorName, setErrorName] = useState('');
+  const [loading, setLoading] = useState(false);
   const dobRef = useRef(null);
   const nameRef = useRef(null);
 
@@ -22,6 +23,7 @@ const InvestmentInput = ({ navigation }) => {
 
 
   const getData = async () => {
+    if (loading) return;
     console.log('---- VALIDATION START ----');
     
     setErrorName('');
@@ -64,6 +66,7 @@ const InvestmentInput = ({ navigation }) => {
     console.log('📤 SENDING PAYLOAD:', payload);
 
     try {
+      setLoading(true);
       const headers = await userToken();
       console.log('🔑 TOKEN HEADERS:', headers);
 
@@ -91,6 +94,8 @@ const InvestmentInput = ({ navigation }) => {
       }
     } catch (err) {
       console.log('API ERROR:', err.response?.data || err.message);
+    } finally {
+    setLoading(false); // ✅ always stop loading
     }
   };
 
@@ -125,7 +130,7 @@ const InvestmentInput = ({ navigation }) => {
         value={dateOfBirth}
       />
 
-      <Button text="Analyze Investment" onPress={getData} />
+      <Button text="Analyze Investment" onPress={getData} loading={loading} disabled={loading} />
     </Wrapper>
   );
 };

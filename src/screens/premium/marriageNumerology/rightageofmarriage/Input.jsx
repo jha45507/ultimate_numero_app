@@ -19,6 +19,7 @@ const Input = ({ navigation }) => {
     const [errorName, setErrorName] = useState('');
     const dobRef = useRef(null);
     const nameRef = useRef(null);
+    const [loading, setLoading] = useState(false);
 
     const validateFullName = (value, min = 2, max = 100) => {
     const regex = new RegExp(`^[a-zA-Z\\s]{${min},${max}}$`);
@@ -27,6 +28,7 @@ const Input = ({ navigation }) => {
 
 
     const submit = async () => {
+        if (loading) return;
         // Reset previous errors
         setErrorName('');
         setErrorDob('');
@@ -65,6 +67,7 @@ const Input = ({ navigation }) => {
         };
 
         try {
+            setLoading(true);
             // ✅ Get user token (assuming function returns headers)
             const headers = await userToken();
 
@@ -92,6 +95,8 @@ const Input = ({ navigation }) => {
         } catch (error) {
             console.log('Error submitting:', error);
             setErrorDob('Something went wrong. Please try again.');
+        } finally {
+            setLoading(false);
         }
     };
     return (
@@ -132,7 +137,7 @@ const Input = ({ navigation }) => {
                     ))
                 }
             </CommonBox>
-            <Button text="Discover My Marriage Ages" onPress={submit} />
+            <Button text="Discover My Marriage Ages" onPress={submit} loading={loading} disabled={loading} />
         </Wrapper>
     )
 }

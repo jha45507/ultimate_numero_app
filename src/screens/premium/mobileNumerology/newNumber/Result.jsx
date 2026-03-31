@@ -87,6 +87,7 @@ const MobileNewResult = ({ route, navigation }) => {
               </View>
 
               <View style={styles.row}>
+                <View style={{ flexDirection: 'row',flexWrap: 'wrap',justifyContent: 'center',}}>
                 {result?.digits.map((d, index) => (
                   <Text key={index} style={styles.number}>
                     {d}
@@ -103,7 +104,8 @@ const MobileNewResult = ({ route, navigation }) => {
                   {'   '}
                   {result?.totalSum}
                 </Text>
-                <Para text={`Reduced to single digit  =  ${result?.singleDigitSum || 0}`} style={{textAlign: 'left',color:Colors.textGreen700,marginVertical:moderateScale(5)}}/>
+                </View>
+                <Para text={`Reduced to single digit  =  ${result?.singleDigitSum || 0}`} style={{textAlign: 'center',color:Colors.textGreen700,marginVertical:moderateScale(5)}}/>
 
                 <Para
                   text={`Sum ${result?.singleDigitSum} matches your psychic and destiny number`}
@@ -157,6 +159,7 @@ const MobileNewResult = ({ route, navigation }) => {
               </View>
 
               <View style={[styles.row, { backgroundColor: '#fcf9f9ff' }]}>
+                <View style={{ flexDirection: 'row',flexWrap: 'wrap',justifyContent: 'center',}}>
                 {result?.digits.map((d, index) => (
                   <Text key={index} style={[styles.number, styles.statusRed]}>
                     {d}
@@ -173,7 +176,7 @@ const MobileNewResult = ({ route, navigation }) => {
                   {'   '}
                   {result?.totalSum}
                 </Text>
-
+              </View>
                 <Para
                   text={`Sum (${
                     result?.singleDigitSum
@@ -253,9 +256,9 @@ const styles = StyleSheet.create({
   },
   centerText: { textAlign: 'left' },
   row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
+    // flexDirection: 'row',
+    // flexWrap: 'wrap',
+    // justifyContent: 'center',
     marginTop: moderateScale(20),
     backgroundColor: '#f6fef8ff',
     elevation: 2,

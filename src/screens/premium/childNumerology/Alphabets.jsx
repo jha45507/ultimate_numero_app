@@ -15,6 +15,7 @@ const Alphabets = ({ navigation }) => {
 
   const getData = async () => {
     // if (!fromDate) setErrorDob("Select Date of Birth")
+    if (loading) return;
     console.log('---- VALIDATION START ----');
 
     setErrorDob('');
@@ -29,6 +30,8 @@ const Alphabets = ({ navigation }) => {
     const payload = {
       dateOfBirth: dob.apiDate,
     };
+    try {
+    setLoading(true);
     const { data } = await axios.post(API + 'name/lucky-letters', {
       dateOfBirth: dob?.apiDate,
     });
@@ -42,6 +45,11 @@ const Alphabets = ({ navigation }) => {
         dob: payload.dateOfBirth,
       });
       console.log(data.data);
+    }
+     } catch (error) {
+      console.log(error.response);
+    } finally {     
+       setLoading(false);
     }
   };
 

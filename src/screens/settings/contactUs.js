@@ -19,6 +19,7 @@ import axios from 'axios';
 import { API, } from '@env';
 import { useSelector } from 'react-redux';
 import { selectUser } from '../../store/userSlice';
+import { Button } from '../../common/input';
 
 const ContactUs = () => {
     const [name, setName] = useState('')
@@ -34,6 +35,7 @@ const ContactUs = () => {
     const emailRef = useRef(null);
     const subjectRef = useRef(null);
     const messageRef = useRef(null);
+    const [loading, setLoading] = useState(false);
 
     const user = useSelector(selectUser);
     //console.log("check-user",user);
@@ -70,6 +72,7 @@ const validateName = (value, min = 2, max = 50) => {
 
 
 const handleSubmit = async () => {
+  if (loading) return;
   console.log('---- VALIDATION START ----');
 
   // Clear errors
@@ -147,6 +150,7 @@ const handleSubmit = async () => {
   console.log('Validation passed. Payload:', payload);
 
   try {
+    setLoading(true);
     const res = await axios.post(API + 'contact-us', payload);
     console.log('API Response:', res.data);
 
@@ -168,6 +172,8 @@ const handleSubmit = async () => {
   } catch (err) {
     console.log('API ERROR:', err);
     Alert.alert('Error', 'Server error. Please try again later.');
+  } finally {
+    setLoading(false); 
   }
 };
 
@@ -263,8 +269,9 @@ const handleSubmit = async () => {
                   ref={messageRef}
                 />
                 <View style={{marginTop:90}}></View>
+                <Button containerStyle={{marginBottom:ms(90)}} text={"Send Message"} onPress={handleSubmit} loading={loading} disabled={loading}  />
 
-          <GradientButton style={{marginBottom:ms(90)}} text={"Send Message"} width={'100%'} onPress={handleSubmit}/>
+          {/* <GradientButton style={{marginBottom:ms(90)}} text={"Send Message"} width={'100%'} onPress={handleSubmit}/> */}
         
         </View>
       </View>

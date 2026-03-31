@@ -27,6 +27,7 @@ const BrandName = ({ navigation }) => {
   const [ownerError, setOwnerError] = useState('');
   const [dobError, setDobError] = useState('');
   const [brandNameErrors, setBrandNameErrors] = useState(['']);
+  const [loading, setLoading] = useState(false);
 
   const brandNameRefs = useRef([]);
   const dobRef = useRef(null);
@@ -90,6 +91,7 @@ const BrandName = ({ navigation }) => {
 
   // ✅ Submit with reference-style validation
   const submit = async () => {
+    if (loading) return;
     setOwnerError('');
     setDobError('');
     setBrandNameErrors([...brandNameErrors]);
@@ -146,6 +148,7 @@ const BrandName = ({ navigation }) => {
     console.log('📦 API PAYLOAD:', payload);
 
     try {
+      setLoading(true);
       const headers = await userToken();
       const res = await axios.post(
         `${API}business/brandNameCompatible`,
@@ -162,6 +165,8 @@ const BrandName = ({ navigation }) => {
     } catch (error) {
       console.log(error);
       Alert.alert("Something went wrong",);
+    } finally {
+      setLoading(false); // ✅ always stop loading
     }
   };
 
@@ -239,7 +244,7 @@ const BrandName = ({ navigation }) => {
       </CommonBox>
       {/* <RightResult text1="Your business name carries a specific vibration that can influence success, public trust, and long-term growth." /> */}
 
-      <Button text="Check Brand Name Compatibility" onPress={submit} />
+      <Button text="Check Brand Name Compatibility" onPress={submit} loading={loading} disabled={loading} />
     </Wrapper>
   );
 };

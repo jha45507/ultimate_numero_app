@@ -20,6 +20,7 @@ const MobileInput1 = ({ navigation }) => {
   const [error, setError] = useState('');
   const [error1, setError1] = useState('');
   const [numberErrors, setNumberErrors] = useState(['']);
+  const [loading, setLoading] = useState(false);
 
   const handlePhoneNumberChange = (index, value) => {
     const regex = /^\d{0,10}$/;
@@ -62,6 +63,7 @@ const MobileInput1 = ({ navigation }) => {
   };
 
   const getData = async () => {
+    if (loading) return;
     console.log('---- VALIDATION START ----');
 
     setError('');
@@ -110,6 +112,7 @@ const MobileInput1 = ({ navigation }) => {
     console.log('📤 SENDING PAYLOAD:', payload);
 
     try {
+      setLoading(true);
       const headers = await userToken();
       const response = await axios.post(`${API}mobileNumber/new`, payload, {
         headers,
@@ -129,6 +132,8 @@ const MobileInput1 = ({ navigation }) => {
       }
     } catch (err) {
       console.log('❌ API ERROR:', err.response?.data || err.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -192,13 +197,13 @@ const MobileInput1 = ({ navigation }) => {
           onPress={addPhoneField}
         />
       )}
-       <GradientButton
+       {/* <GradientButton
               text="Analyze Numbers"
               onPress={getData} 
               width={'100%'}
               //fontWeight="bold"
-            />
-      {/* <Button text="Analyze Numbers" onPress={getData} /> */}
+            /> */}
+      <Button text="Analyze Numbers" onPress={getData} loading={loading} disabled={loading} containerStyle={{ marginTop: ms(5),}} />
     </Wrapper>
   );
 };

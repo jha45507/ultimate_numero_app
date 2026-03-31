@@ -18,11 +18,12 @@ import { API } from '@env';
 import { Colors } from '../../../common/color';
 import CommonBox from '../../../common/commonBox';
 import { Para } from '../../../common/TestTag';
+import { set } from 'date-fns';
 
 const ChildLuckyName = ({ navigation }) => {
   const [dob, setDob] = useState('');
   const [names, setNames] = useState(['']);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  //const [isSubmitting, setIsSubmitting] = useState(false);
   const [luckyLetters, setLuckyLetters] = useState([]);
   const [unluckyLetters, setUnluckyLetters] = useState([]);
   const [isVisible, setIsVisible] = useState(false);
@@ -31,6 +32,7 @@ const ChildLuckyName = ({ navigation }) => {
   const [nameErrors, setNameErrors] = useState(['']);
   const dobRef = useRef(null);
   const nameRefs = useRef([]);
+  const [loading, setLoading] = useState(false);
 
   const handleNameChange = (index, value) => {
     const regex = /^[a-zA-Z\s]*$/;
@@ -99,6 +101,7 @@ const ChildLuckyName = ({ navigation }) => {
 
   // ✅ Submit Handler
   const handleSubmit = async () => {
+    if (loading) return;
     console.log('---- VALIDATION START ----');
 
     setDobError('');
@@ -148,8 +151,9 @@ const ChildLuckyName = ({ navigation }) => {
     };
     console.log('📦 API PAYLOAD:', JSON.stringify(payload, null, 2));
 
-    setIsSubmitting(true);
+    //setIsSubmitting(true);
     try {
+      setLoading(true);
       const { data } = await axios.post(`${API}name/lucky-name`, payload);
 
       if (data?.success) {
@@ -164,7 +168,8 @@ const ChildLuckyName = ({ navigation }) => {
     } catch (error) {
       console.log('Error submitting form:', error);
     } finally {
-      setIsSubmitting(false);
+      setLoading(false);
+      // setIsSubmitting(false);
     }
   };
 
@@ -330,7 +335,9 @@ const ChildLuckyName = ({ navigation }) => {
       <Button
         onPress={handleSubmit}
         text="Find Lucky Name"
-        disable={isSubmitting}
+        loading={loading}
+        disabled={loading}
+        // disable={isSubmitting}
       />
     </Wrapper>
   );

@@ -51,7 +51,7 @@ const LuckyNameResult = ({ route }) => {
               iconType="Ionicons"
               iconName="checkmark-circle"
               iconColor={Colors.textGreen600}
-              subtitleFontSize={moderateScale(10)}
+              subtitleFontSize={moderateScale(11)}
               subtitleFontWeight="400"
               title={ele.name}
               subtitle={
@@ -81,7 +81,7 @@ const LuckyNameResult = ({ route }) => {
               iconType="Ionicons"
               iconName="warning-outline"
               iconColor={Colors.textOrange600}
-              subtitleFontSize={moderateScale(10)}
+              subtitleFontSize={moderateScale(11)}
               subtitleFontWeight="400"
               title={ele.name}
               subtitle={

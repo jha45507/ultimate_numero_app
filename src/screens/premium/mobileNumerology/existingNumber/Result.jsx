@@ -236,6 +236,7 @@ const styles = StyleSheet.create({
     marginTop: ms(10),
     flexDirection: 'row',
     alignItems: 'center',
+    width: '95%',
   },
   checkIcon: { marginRight: 10 },
   benefitText: {

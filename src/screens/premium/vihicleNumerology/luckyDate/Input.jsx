@@ -18,6 +18,7 @@ const LuckyDateInput = ({ navigation }) => {
   const [purchaseDate, setPurchaseDate] = useState('');
   const [errorDob, setErrorDob] = useState('');
   const [errorPurchase, setErrorPurchase] = useState('');
+  const [loading, setLoading] = useState(false);
  
   const dobRef = useRef(null);
   const purchaseRef = useRef(null);
@@ -34,6 +35,7 @@ const LuckyDateInput = ({ navigation }) => {
   };
 
   const submit = async () => {
+    if (loading) return;
     if (!dateOfBirth || !dateOfBirth.apiDate) {
       setErrorDob('Date of Birth is required');
       return;
@@ -49,6 +51,7 @@ const LuckyDateInput = ({ navigation }) => {
     }
 
     try {
+      setLoading(true);
       let headers = await userToken();
       const { data } = await axios.post(
         API + 'vehicle/luckyDate',
@@ -67,6 +70,8 @@ const LuckyDateInput = ({ navigation }) => {
       }
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -122,7 +127,7 @@ const LuckyDateInput = ({ navigation }) => {
           </View>
         ))}
       </CommonBox>
-      <Button text="Find Lucky dates" onPress={submit} />
+      <Button text="Find Lucky dates" onPress={submit} loading={loading} disabled={loading} />
     </Wrapper>
   );
 };

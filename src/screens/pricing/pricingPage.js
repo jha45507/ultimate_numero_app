@@ -108,6 +108,7 @@ useEffect(() => {
 
   const handlePayment = async (planId) => {
     try {
+      setPaymentLoading(planId);
       const selectedPlan = plans.find((p) => p._id === planId);
 
       if (!selectedPlan) {
@@ -159,6 +160,7 @@ useEffect(() => {
       console.log(err);
       Alert.alert('Payment Error', 'Please try again.');
     } finally {
+      setPaymentLoading(null);
      // setPaymentLoading(false);
     }
   };
@@ -191,6 +193,7 @@ return (
     keyExtractor={(item) => item.planId}
     renderItem={({ item }) => <PricingCard {...item}
     handlePayment={handlePayment}
+    loading={paymentLoading === item.planId}
     //loading={paymentLoading}
     />
     }

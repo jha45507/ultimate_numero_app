@@ -14,6 +14,7 @@ import { Colors } from '../../../../common/color'
 const LogoColor = ({ navigation }) => {
     const [dob, setDob] = useState('')
     const [error, setError] = useState('')
+    const [loading, setLoading] = useState(false);
     const dobRef = useRef(null);
 
     const resetFields = () => {
@@ -23,6 +24,7 @@ const LogoColor = ({ navigation }) => {
     };  
 
     const submit = async () => {
+        if (loading) return;
         setError('')
         if (!dob || !dob.apiDate) {
             setError('Owner Date of Birth is required')
@@ -32,6 +34,7 @@ const LogoColor = ({ navigation }) => {
 
         try {
             //if (!dob) return setError('')
+            setLoading(true);
             let headers = await userToken()
             const res = await axios.post(API + 'business/businessLogoColor', { ownerDob: dob.apiDate }, { headers })
             if (res?.data.success) {
@@ -40,6 +43,8 @@ const LogoColor = ({ navigation }) => {
             }
         } catch (error) {
             console.log(error)
+        } finally {
+            setLoading(false); 
         }
     }
   
@@ -74,7 +79,7 @@ const LogoColor = ({ navigation }) => {
                 iconName='lightbulb'
                 iconType='Foundation'
             />
-            <Button text="Discover Lucky Colors" onPress={submit} />
+            <Button text="Discover Lucky Colors" onPress={submit} loading={loading} disabled={loading} />
         </Wrapper>
     )
 }

@@ -9,13 +9,14 @@ import { API } from '@env';
 const DateOfBirth = ({ navigation }) => {
   const [fromDate, setFromDate] = useState();
   const [toDate, setToDate] = useState();
-  const [loading, setLoading] = useState();
+  const [loading, setLoading] = useState(false);
   const [errorFromDate, setErrorFromDate] = useState('');
   const [errorToDate, setErrorToDate] = useState('');
   const fromRef = useRef(null);
   const toRef = useRef(null);
 
   const submit = async () => {
+    if (loading) return; 
     try {
       console.log('---- VALIDATION START ----');
 
@@ -59,9 +60,12 @@ const DateOfBirth = ({ navigation }) => {
         });
       }
     } catch (error) {
-      setLoading(false);
+      //setLoading(false);
       console.log(error.response);
-    }
+      Alert.alert('Error', 'Something went wrong');
+    } finally {
+    setLoading(false); // ✅ always stop loading
+  }
   };
 
   return (

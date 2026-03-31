@@ -18,6 +18,7 @@ const VehicleNumberInput = ({ navigation }) => {
   const [errorDob, setErrorDob] = useState('');
   const [errorVehicleNo, setErrorVehicleNo] = useState('');
   const [selected, setSelected] = useState('newHouse'); // selected key
+  const [loading, setLoading] = useState(false);
 
   const VehicleNumberChange = value => {
     const upperValue = value.toUpperCase(); // Convert to uppercase
@@ -44,6 +45,7 @@ const VehicleNumberInput = ({ navigation }) => {
   };
 
   const submit = async () => {
+    if (loading) return;
     if (!dateOfBirth || !dateOfBirth.apiDate) {
       setErrorDob('Date of Birth is required');
       return;
@@ -83,6 +85,7 @@ setErrorVehicleNo('');
     console.log('📤 SENDING PAYLOAD:', payload);
 
     try {
+      setLoading(true);
       let headers = await userToken();
       const { data } = await axios.post(
         API + 'vehicle/number',
@@ -103,6 +106,8 @@ setErrorVehicleNo('');
       }
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -159,7 +164,7 @@ setErrorVehicleNo('');
 
       <View style={{ marginTop: ms(20) }}></View>
 
-      <Button text="Analyze Vehicle Number" onPress={submit} />
+      <Button text="Analyze Vehicle Number" onPress={submit} loading={loading} disabled={loading} />
     </Wrapper>
   );
 };

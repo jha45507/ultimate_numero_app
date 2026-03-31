@@ -21,6 +21,7 @@ const CareerGuidance = ({ navigation }) => {
 
 
   const getData = async () => {
+    if (loading) return;
     console.log('---- VALIDATION START ----');
 
     setErrorName('');
@@ -62,6 +63,7 @@ const CareerGuidance = ({ navigation }) => {
 
     
     try {
+      setLoading(true);
       const { data } = await axios.get(API + 'careers/dob/' + dob?.apiDate);
       if (data?.success) {
         setName('');
@@ -76,6 +78,8 @@ const CareerGuidance = ({ navigation }) => {
       }
     } catch (error) {
       console.log(error.response);
+    } finally {     
+       setLoading(false);
     }
   };
 

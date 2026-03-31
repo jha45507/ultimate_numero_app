@@ -27,9 +27,10 @@ const BrandName = ({ navigation }) => {
   const [partnerNameErrors, setPartnerNameErrors] = useState([""]);
   const [partnerDobErrors, setPartnerDobErrors] = useState([""]);
 
-const brandNameRef = useRef(null);
-const partnerNameRefs = useRef([]);
-const partnerDobRefs = useRef([]);
+  const brandNameRef = useRef(null);
+  const partnerNameRefs = useRef([]);
+  const partnerDobRefs = useRef([]);
+  const [loading, setLoading] = useState(false);
 
 
   /** ✅ Partner Name Change */
@@ -100,6 +101,7 @@ const resetFields = () => {
 
   /** ✅ Submit (Reference-style Validation) */
   const submit = async () => {
+    if (loading) return;
     setBrandError("");
     setPartnerNameErrors([...partnerNameErrors]);
     setPartnerDobErrors([...partnerDobErrors]);
@@ -138,6 +140,7 @@ const resetFields = () => {
     };
 
     try {
+      setLoading(true);
       const headers = await userToken();
       const res = await axios.post(
         `${API}business/partner/brandNameCompatible`,
@@ -154,6 +157,8 @@ const resetFields = () => {
     } catch (error) {
       console.log(error);
       Alert.alert("Something went wrong",);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -222,7 +227,7 @@ const resetFields = () => {
          <Para text={`Your business name carries a specific vibration that can influence your business success, brand strength, and public response. The right alignment between your partners' numbers and business name can support smoother growth and long-term achievements.`} style={{color:Colors.textBlue600,textAlign:'justify',fontSize:ms(14),fontWeight:'500'}}/>
       </CommonBox>
 
-      <Button text="Check Brand Name Compatibility" onPress={submit} />
+      <Button text="Check Brand Name Compatibility" onPress={submit} loading={loading} disabled={loading} />
     </Wrapper>
   );
 };

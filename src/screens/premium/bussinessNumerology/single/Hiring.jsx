@@ -21,6 +21,7 @@ const Hiring = ({ navigation }) => {
     const [error1, setError1] = useState();
     const [error2, setError2] = useState();
     const [error3, setError3] = useState();
+    const [loading, setLoading] = useState(false);
 
     const dobRef = useRef(null);
     const eDobRef = useRef(null);
@@ -39,6 +40,7 @@ const Hiring = ({ navigation }) => {
     }
 
     const submit = async () => {
+        if (loading) return;
         setError('');
         setError1('');
         setError2('');
@@ -59,7 +61,7 @@ const Hiring = ({ navigation }) => {
         };
          console.log("Sending-Payload",payload)
         try {
-           
+            setLoading(true);
             const res = await axios.post(API + 'business/businessHiring',
                 payload,
                 //{ ownerDob: dob.apiDate, brandName: name, employeeDob: eDob.apiDate, businessAddress: address },
@@ -71,6 +73,8 @@ const Hiring = ({ navigation }) => {
             }
         } catch (error) {
             console.log(error)
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -131,7 +135,7 @@ const Hiring = ({ navigation }) => {
 
             <Warning text=" This analysis will evaluate the numerological compatibility between the employee, business owner, and the joining date to determine potential success and harmony in the workplace." />
 
-            <Button text="Analyze Employee Compatibility" onPress={submit} />
+            <Button text="Analyze Employee Compatibility" onPress={submit} loading={loading} disabled={loading} />
         </Wrapper>
     )
 }

@@ -21,6 +21,7 @@ const NameCorrectionInput = ({ navigation }) => {
 
 
   const getData = async () => {
+    if (loading) return;
     console.log('---- VALIDATION START ----');
 
     setErrorName('');
@@ -66,6 +67,7 @@ const NameCorrectionInput = ({ navigation }) => {
     console.log('📤 SENDING PAYLOAD:', payload);
 
     try {
+      setLoading(true);
       const response = await axios.post(API + 'name/correction', payload);
       console.log('📥 API RESPONSE:', response.data);
       if (response.data?.success) {
@@ -84,6 +86,8 @@ const NameCorrectionInput = ({ navigation }) => {
       }
     } catch (error) {
       console.log(error);
+    } finally {     
+       setLoading(false);
     }
   };
 

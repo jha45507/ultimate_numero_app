@@ -16,6 +16,7 @@ const Input = ({ navigation }) => {
     const [dob, setDob] = useState()
     const [dob1, setDob1] = useState()
     const [dob2, setDob2] = useState()
+    const [loading, setLoading] = useState(false);
 
     const [error, setError] = useState()
     const [error1, setError1] = useState()
@@ -35,6 +36,7 @@ const Input = ({ navigation }) => {
       }
 
     const submit = async () => {
+        if (loading) return;
         setError('');
         setError1('');
         setError2('');
@@ -51,6 +53,7 @@ const Input = ({ navigation }) => {
 
         console.log("Sending-Payload",payload)
         try {
+            setLoading(true);
             let headers = await userToken();
             const { data } = await axios.post(API + 'marriage/marriageDate',
                 //{ brideDOB: dob.apiDate, groomDOB: dob1.apiDate, marriageDate: dob2.apiDate },
@@ -64,6 +67,8 @@ const Input = ({ navigation }) => {
             }
         } catch (error) {
             console.log(error)
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -131,7 +136,7 @@ const Input = ({ navigation }) => {
 
             <Warning text=" This analysis considers both partners' numerological profiles to find the most harmonious date for your union." />
 
-            <Button text="Analyze Marriage Date" onPress={submit} />
+            <Button text="Analyze Marriage Date" onPress={submit} loading={loading} disabled={loading} />
         </Wrapper>
     )
 }

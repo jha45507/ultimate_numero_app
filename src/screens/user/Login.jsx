@@ -9,7 +9,7 @@ import {
   View,
   Linking,
 } from 'react-native';
-import { Button, Loading } from '../../common/input';
+import { Button, Loading, LoginButton } from '../../common/input';
 import Phone_Number from '../../common/Phone_Number';
 import Wrap from '../Wrap';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -459,7 +459,20 @@ export default function Login({ navigation }) {
         await logedin(response.data.token);
         dispatch(setToken(response.data.token));
         dispatch(setUser(response.data.user));
-        Alert.alert('Success', 'Registration successful!');
+       Alert.alert(
+        'Success',
+        'Registration successful!',
+        [
+          {
+            text: 'OK',
+            onPress: () => {
+              navigation.replace('Drawer'); // ✅ navigates to main app after registration
+            },
+          },
+        ],
+        { cancelable: false }
+      );
+        // Alert.alert('Success', 'Registration successful!');
         return true;
       } else {
         Alert.alert('Error', response.data.message || 'Registration failed');

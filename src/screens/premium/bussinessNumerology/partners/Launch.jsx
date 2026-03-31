@@ -23,6 +23,7 @@ const Launch = ({ navigation }) => {
 
     const [partnersDob, setPartnersDob] = useState([""]);
     const [partnerErrors, setPartnerErrors] = useState([""]);
+    const [loading, setLoading] = useState(false);
 
     const launchRef = useRef(null);
     const partnerRefs = useRef([]);
@@ -68,6 +69,7 @@ const Launch = ({ navigation }) => {
     };
 
     const submit = async () => {
+        if (loading) return;
         setLaunchDateError("");
         setPartnerErrors([...partnerErrors]);
 
@@ -109,6 +111,7 @@ const Launch = ({ navigation }) => {
         };
 
         try {
+            setLoading(true);
             const headers = await userToken();
             const { data } = await axios.post(
                 `${API}business/partner/launchDate`,
@@ -125,6 +128,8 @@ const Launch = ({ navigation }) => {
             }
         } catch (error) {
             console.log(error);
+        } finally {
+            setLoading(false); // ✅ always stop loading
         }
     };
 
@@ -193,7 +198,7 @@ const Launch = ({ navigation }) => {
          <Para text={`The analysis will determine if your chosen launch date aligns well with your business partners's numerological profiles,helping you identify the most favorable timing for your business venture.`} style={{color:Colors.textBlue600,textAlign:'justify',fontSize:ms(14),fontWeight:'500'}}/>
       </CommonBox>
 
-                <Button text="Analyze Launch Date Compatibility" onPress={submit} />
+                <Button text="Analyze Launch Date Compatibility" onPress={submit} loading={loading} disabled={loading} />
             </View>
         </Wrapper>
     );

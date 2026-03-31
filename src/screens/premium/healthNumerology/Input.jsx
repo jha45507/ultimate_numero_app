@@ -16,30 +16,9 @@ const HealthNumerologyInput = ({ navigation }) => {
   const [dateOfBirth, setDateOfBirth] = useState('');
   const [errorDob, setErrorDob] = useState('');
   const [errorName, setErrorName] = useState('');
+  const [loading, setLoading] = useState(false);
   const dobRef = useRef(null);
   const nameRef = useRef(null);
-
-  const handleInputChange = e => {
-    const { name, value } = e.target;
-
-    // Validate name input to allow only letters and spaces
-    if (name === 'name') {
-      const regex = /^[a-zA-Z\s]*$/;
-      if (!regex.test(value)) {
-        setError(
-          'Please enter a valid name containing only letters and spaces.',
-        );
-        return;
-      } else {
-        setError('');
-      }
-    }
-
-    setFormData(prev => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
 
   const validateFullName = (value, min = 2, max = 100) => {
     const regex = new RegExp(`^[a-zA-Z\\s]{${min},${max}}$`);
@@ -48,6 +27,7 @@ const HealthNumerologyInput = ({ navigation }) => {
 
 
   const getData = async () => {
+    if (loading) return;
     console.log('---- VALIDATION START ----');
 
     setErrorName('');
@@ -88,7 +68,7 @@ const HealthNumerologyInput = ({ navigation }) => {
     console.log('📤 SENDING PAYLOAD:', payload);
 
     try {
-
+      setLoading(true);
       const headers = await userToken();
       console.log('🔑 TOKEN HEADERS:', headers);
 
@@ -117,7 +97,9 @@ const HealthNumerologyInput = ({ navigation }) => {
       }
     } catch (err) {
       console.log('API ERROR:', err.response?.data || err.message);
-    }
+    } finally {
+    setLoading(false);
+  }
   };
 
   return (
@@ -173,7 +155,7 @@ const HealthNumerologyInput = ({ navigation }) => {
         text="Select your birth date for accurate numerological analysis"
       />
 
-      <Button text="Get Health Analysis" onPress={getData} />
+      <Button text="Get Health Analysis" onPress={getData} loading={loading} disabled={loading} />
 
       <Warning
         title="Disclaimer:"

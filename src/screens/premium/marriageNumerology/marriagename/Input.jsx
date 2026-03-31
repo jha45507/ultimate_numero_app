@@ -19,6 +19,7 @@ const Input = ({ navigation }) => {
     const [name1, setName1] = useState()
     const [name2, setName2] = useState()
     const [dob, setDob] = useState()
+    const [loading, setLoading] = useState(false);
 
     const [error, setError] = useState()
     const [error1, setError1] = useState()
@@ -47,7 +48,7 @@ const Input = ({ navigation }) => {
     };
   
     const submit = async () => {
-
+        if (loading) return;
         setError('');
         setError1('');
         setError2('');
@@ -73,6 +74,7 @@ const Input = ({ navigation }) => {
         };
         console.log("Sending-Payload",payload)
         try {
+            setLoading(true);
             let headers = await userToken();
             const { data } = await axios.post(API + 'marriage/nameAfterMarriage',
                 payload,
@@ -85,6 +87,8 @@ const Input = ({ navigation }) => {
             }
         } catch (error) {
             console.log(error)
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -115,7 +119,7 @@ const Input = ({ navigation }) => {
                 }
             </CommonBox>
 
-            <Button text="Analyze Name Compatibility" onPress={submit} />
+            <Button text="Analyze Name Compatibility" onPress={submit} loading={loading} disabled={loading} />
         </Wrapper>
     )
 }
