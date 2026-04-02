@@ -1,5 +1,5 @@
 // Login.js - Corrected and Optimized with proper state management and validation
-import React, { useContext, useEffect, useState, useCallback, useMemo } from 'react';
+import React, { useContext, useEffect, useState, useCallback, useMemo,useRef } from 'react';
 import {
   Text,
   TouchableOpacity,
@@ -93,7 +93,7 @@ const ResendOtpButton = ({ onResend }) => {
 export default function Login({ navigation }) {
   const dispatch = useDispatch();
   const { logedin } = useContext(AuthContext);
-
+  const otpRef = useRef(null);
   // Identity
   const [title] = useState('Login or Register Here!');
 
@@ -176,8 +176,10 @@ export default function Login({ navigation }) {
 
     if (response.data.success) {
       await logedin(response.data.token);
+      // navigation.replace('Drawer');
       dispatch(setToken(response.data.token));
       dispatch(setUser(response.data.user));
+      navigation.replace('Drawer');
       Alert.alert('Success', 'Login successful!');
       return true;
     } else {
@@ -418,9 +420,10 @@ export default function Login({ navigation }) {
 
       if (response.data.success) {
         await logedin(response.data.token);
-        navigation.replace('Drawer');  
+        // navigation.replace('Drawer');  
         dispatch(setToken(response.data.token));
         dispatch(setUser(response.data.user));
+        navigation.replace('Drawer');  
         Alert.alert('Success', 'Login successful!');
         return true;
       } else {
@@ -459,20 +462,21 @@ export default function Login({ navigation }) {
         await logedin(response.data.token);
         dispatch(setToken(response.data.token));
         dispatch(setUser(response.data.user));
-       Alert.alert(
-        'Success',
-        'Registration successful!',
-        [
-          {
-            text: 'OK',
-            onPress: () => {
-              navigation.replace('Drawer'); // ✅ navigates to main app after registration
-            },
-          },
-        ],
-        { cancelable: false }
-      );
-        // Alert.alert('Success', 'Registration successful!');
+        navigation.replace('Drawer');
+      //  Alert.alert(
+      //   'Success',
+      //   'Registration successful!',
+      //   [
+      //     {
+      //       text: 'OK',
+      //       onPress: () => {
+      //         navigation.replace('Drawer'); // ✅ navigates to main app after registration
+      //       },
+      //     },
+      //   ],
+      //   { cancelable: false }
+      // );
+        Alert.alert('Success', 'Registration successful!');
         return true;
       } else {
         Alert.alert('Error', response.data.message || 'Registration failed');
@@ -803,6 +807,7 @@ export default function Login({ navigation }) {
       {loginMode === 'otp' && otpSent && (
         <>
           <OtpInput
+            ref={otpRef}          //
             numberOfDigits={6}
             focusColor={Colors.primary}
             onTextChange={handleOtpChange}
@@ -815,7 +820,15 @@ export default function Login({ navigation }) {
           />
 
           {otpError && <Text style={Styles.errorText}>{otpError}</Text>}
-          <ResendOtpButton key={timerKey} onResend={handleSendOtp} />
+          {/* <ResendOtpButton key={timerKey} onResend={handleSendOtp} /> */}
+          <ResendOtpButton
+            key={timerKey}
+            onResend={() => {
+              setOtp('');
+              otpRef.current?.clear();   // ← visually clears the OTP boxes
+              handleSendOtp();
+            }}
+          />
 
           {/* <TouchableOpacity
             onPress={handleSendOtp}
@@ -995,6 +1008,7 @@ export default function Login({ navigation }) {
         text={userType === 'register' ? 'REGISTER' : 'LOGIN'}
         onPress={submit}
         disabled={isSubmitDisabled}
+        containerStyle={{marginBottom:20}}
       />
     ) : (
       <>

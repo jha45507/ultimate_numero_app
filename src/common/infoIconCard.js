@@ -140,12 +140,12 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontSize: scale(12),
+    fontSize: scale(10),
     fontWeight: '500',
   },
 
   subtitle: {
-    fontSize: scale(14),
+    fontSize: scale(12),
     fontWeight: 'bold',
     flexWrap: 'wrap',
     marginTop: moderateScale(2),

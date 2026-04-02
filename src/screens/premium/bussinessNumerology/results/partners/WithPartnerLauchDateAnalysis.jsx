@@ -70,11 +70,11 @@ const WithPartnerLaunchDateAnalysis = ({ route }) => {
              <CommonBox heading={"Launch Date Summary"}>
                       <CommonCard backgroundColor={Colors.bgBlue50} textStyle={{color:Colors.textBlue800,fontWeight:'600'}}  containerStyle={{alignItems:"center"}}>
                         <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:"center",justifyContent:'center'}}>
-                            <CommonCard backgroundColor={Colors.bgGreen100} containerStyle={{alignItems:'center',width:'49%', marginTop: moderateScale(0),}}>
+                            <CommonCard backgroundColor={Colors.bgGreen100} containerStyle={{alignItems:'center',width:'50%', marginTop: moderateScale(0),}}>
                                 <Para text={luckyPartners.length} style={{color:Colors.textGreen800,marginVertical: moderateScale(0),fontWeight:'700',textAlign:"center"}} />
                                 <Para text={"Compatible Partners"} style={{color:Colors.textGreen700,marginVertical: moderateScale(0),fontSize:ms(10),textAlign:"center"}} />  
                             </CommonCard>
-                            <CommonCard backgroundColor={Colors.bgRed50} containerStyle={{alignItems:'center',marginLeft:moderateScale(10),width:'49%', marginTop: moderateScale(0),}}>
+                            <CommonCard backgroundColor={Colors.bgRed50} containerStyle={{alignItems:'center',marginLeft:moderateScale(10),width:'50%', marginTop: moderateScale(0),}}>
                                 <Para text={unluckyPartners.length} style={{color:Colors.textRed800,fontWeight:'700',fontSize:ms(12),marginVertical: moderateScale(0),}}/>
                                 <Para text={"Incompatible Partners"} style={{color:Colors.textRed700, marginVertical: moderateScale(0),fontSize:ms(10),textAlign:"center"}}  />      
                             </CommonCard>              
@@ -106,5 +106,5 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginTop: moderateScale(0),
     },
-    summaryInfo: { textAlign: "justify", fontSize: ms(12),paddingTop:ms(10) },
+    summaryInfo: { textAlign: "left", fontSize: ms(12),paddingTop:ms(10) },
 });

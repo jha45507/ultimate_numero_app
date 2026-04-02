@@ -58,8 +58,9 @@ const BankAccountResult = ({ route, navigation }) => {
       />
 
       {/* NUMBER CALCULATION BOX */}
-      <CommonCard>
+      <CommonBox>
         <H2 text="Account Number Calculation" style={styles.centerText} />
+        <CommonCard containerStyle={{alignItems:'center',backgroundColor: '#f4f4f4ff',}}>
         <View style={styles.row}>
           {digits.map((d, index) => (
             <Text key={index} style={styles.number}>
@@ -72,7 +73,7 @@ const BankAccountResult = ({ route, navigation }) => {
 
           <Text style={styles.plus}> = </Text>
           <Text style={styles.number}>{total}</Text>
-
+        </View>
           <Para
             text={`Sum of all digits  =  ${bankAccountNumberSingleDigit}`}
             style={styles.h2Calc}
@@ -83,7 +84,7 @@ const BankAccountResult = ({ route, navigation }) => {
               style={styles.h2Calc}
             />
           )}
-        </View>
+       </CommonCard>
 
         {/* CIRCLE BOXES */}
         <View style={styles.circleRow}>
@@ -91,7 +92,7 @@ const BankAccountResult = ({ route, navigation }) => {
           <Circle num={destinyNumber} title="Destiny Number" />
           <Circle num={bankAccountNumberSingleDigit} title="Account Number" />
         </View>
-      </CommonCard>
+      </CommonBox>
       {/* Compatibility Analysis */}
       <CommonBox
         backgroundColor={isCompatible ? Colors.bgGreen50 : Colors.bgRed50}
@@ -116,9 +117,6 @@ const BankAccountResult = ({ route, navigation }) => {
             <Para
               style={{
                 color: isCompatible ? Colors.textGreen700 : Colors.textRed700,
-                //textAlign: 'justify',
-                //fontSize: 16,
-                //fontWeight: '400',
                 marginVertical:ms(0)
               }}
               text={
@@ -196,10 +194,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    marginTop: moderateScale(20),
-    backgroundColor: '#f4f4f4ff',
-    padding: ms(30),
-    borderRadius: ms(10),
+    // marginTop: moderateScale(20),
+    // backgroundColor: '#f4f4f4ff',
+    // padding: ms(30),
+    // borderRadius: ms(10),
   },
   number: {
     fontSize: scale(24),

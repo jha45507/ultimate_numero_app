@@ -137,7 +137,7 @@ const ReviewYourQuestion = ({ navigation, route }) => {
 
     const renderItem = ({ item }) => (
         <CommonCard containerStyle={styles.testimonialRow} backgroundColor={Colors.bgGray100}>
-            <Image style={styles.testimonialImage} source={item.image}  />
+            {/* <Image style={styles.testimonialImage} source={item.image}  /> */}
             <View style={styles.testimonialText}>
                  <H2 text={item.name} />
                 <Para style={{marginVertical:moderateScale(5)}} text={item.text} />

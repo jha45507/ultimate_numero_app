@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import axios from 'axios';
 import Modal from 'react-native-modal';
-import { moderateScale, ms } from 'react-native-size-matters';
+import { moderateScale, ms, scale } from 'react-native-size-matters';
 import Wrapper from '../../Wrapper';
 import { fs } from '../../../common/fontSize';
 import { Button, LuckyLatters, PremiumText } from '../../../common/input';
@@ -365,7 +365,7 @@ const styles = StyleSheet.create({
   },
   luckyDesc: {
     color: '#065F46',
-    fontSize: fs.s,
+    fontSize: scale(12),
     marginTop: 4,
   },
   letterWrap: {
@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
   },
   unluckyDesc: {
     color: Colors.textRed700,
-    fontSize: fs.s,
+    fontSize: scale(12),
     marginTop: 4,
   },
   unluckyLetter: {

@@ -49,7 +49,7 @@ export const Para = ({ text, style }) => (
       fontSize: scale(12),
       // flex: 1,                     // allow text to expand naturally
       // flexShrink: 1,               // prevent overflow in rows
-      fontWeight: "400",
+      fontWeight: "500",
       marginVertical: moderateScale(10),
       color: Colors.text,
       lineHeight: 20,

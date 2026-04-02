@@ -152,7 +152,8 @@ export const Button = ({ text, onPress, disabled = false,loading = false,contain
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
       >
-        <Text style={Style.buttonText}>
+        {/* <Text style={Style.buttonText}> */}
+        <Text style={[Style.buttonText, { opacity: disabled ? 0.5 : 1 }]}>
           {loading ? 'Loading...' : text}
         </Text>
         {/* <Text style={[Style.buttonText, { opacity: disabled ? 0.5 : 1 }]}>
@@ -375,6 +376,7 @@ export const Number = ({ num, text }) => {
 export const Square = ({ text, source, onPress }) => {
   return (
     <TouchableOpacity
+      activeOpacity={0.8}
       onPress={onPress}
       style={{
         alignItems: 'center',

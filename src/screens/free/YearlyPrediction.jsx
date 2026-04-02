@@ -174,7 +174,8 @@ const YearlyPrediction = () => {
                                 }
                               />
                             <View style={{ marginTop: moderateScale(5) }}>
-                              {generateNumberRange(item.data, 12)?.map((monthNum, i) => (
+                              {/* {generateNumberRange(item.data, 12)?.map((monthNum, i) => ( */}
+                              {(item.title === "Lucky Months" ? luckyMonths : unLuckyMonths)?.map((monthNum, i) => (
                                 <View
                                   key={i}
                                   style={{ flexDirection: 'row', alignItems: 'center' }}

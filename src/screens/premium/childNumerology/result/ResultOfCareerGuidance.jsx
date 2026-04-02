@@ -68,7 +68,7 @@ const ResultOfCareerGuidance = ({ route }) => {
                   type="FontAwesome"
                   name="check"
                   size={20}
-                  color={Colors.textGreen500}
+                  color={Colors.green}
                   style={{ marginRight: 10 }}
                 />
                 <Para text={point?.replace('He/She', formattedName)} />
@@ -91,7 +91,7 @@ const ResultOfCareerGuidance = ({ route }) => {
                   width: moderateScale(12),
                   height: moderateScale(12),
                   borderRadius: 40,
-                  backgroundColor: Colors.textGreen500,
+                  backgroundColor: Colors.green,
                   marginRight: ms(10),
                 }}
               ></View>

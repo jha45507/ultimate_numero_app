@@ -209,6 +209,11 @@ const Services = ({ navigation }) => {
                                                 text={`Know about yourself`}
                                               />
                                               <ScreenButton
+                                                onPress={() => navigation.navigate('NameComaptibility')}
+                                                source={nameCompatibility}
+                                                text={`Name Compatibility`}
+                                              />
+                                              <ScreenButton
                                                 onPress={() => navigation.navigate('LuckyNumber')}
                                                 source={numbers}
                                                 text={`Know your lucky number and days`}
@@ -222,11 +227,6 @@ const Services = ({ navigation }) => {
                                                 onPress={() => navigation.navigate('LoshuGrid')}
                                                 source={losu1}
                                                 text={`Lo Shu grid`}
-                                              />
-                                              <ScreenButton
-                                                onPress={() => navigation.navigate('NameComaptibility')}
-                                                source={nameCompatibility}
-                                                text={`Name Compatibility`}
                                               />
                                               <ScreenButton
                                                 onPress={() => navigation.navigate('TodayPrediction')}
@@ -244,24 +244,24 @@ const Services = ({ navigation }) => {
                                                 text={`This year prediction`}
                                               />
                                               <ScreenButton
-                                                onPress={() => navigation.navigate('Karmic')}
-                                                source={karmic}
-                                                text={`Karmic Debt`}
-                                              />
-                                              <ScreenButton
                                                 onPress={() => navigation.navigate('Adhar')}
                                                 source={aadhar}
-                                                text={`Aadhaar Card`}
+                                                text={`Aadhaar\nNumber`}
                                               />
                                               <ScreenButton
                                                 onPress={() => navigation.navigate('Passport')}
                                                 source={passport}
-                                                text={`Passport Number`}
+                                                text={`Passport\nNumber`}
                                               />
                                               <ScreenButton
                                                 onPress={() => navigation.navigate('Driving')}
                                                 source={drivingLicense}
-                                                text={`Driving License`}
+                                                text={`Driving\nLicense`}
+                                              />
+                                              <ScreenButton
+                                                onPress={() => navigation.navigate('Karmic')}
+                                                source={karmic}
+                                                text={`Karmic Debt`}
                                               />
                                             </View>
                                           </View>

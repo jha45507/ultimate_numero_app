@@ -80,14 +80,15 @@ const HealthNumerologyResult = ({ route, navigation }) => {
               iconName="warning"
               iconColor={Colors.textOrange600}
               title={problem}
-              subtitle="Monitor and take preventive measures"
+              //subtitle="Monitor and take preventive measures"
               titleColor={Colors.textOrange500}
+              titleFontSize={scale(12)}
               subtitleColor={Colors.textOrange500}
             />
           ))}
-          <Warning
+          {/* <Warning
             text={`These natural remedies and lifestyle adjustments are specifically aligned with your numerological profile to support optimal health:`}
-          />
+          /> */}
         </CommonBox>
       )}
       {/* Health Remedies */}
@@ -102,7 +103,7 @@ const HealthNumerologyResult = ({ route, navigation }) => {
               iconName="checkmark-circle"
               iconColor={Colors.textGreen700}
               iconSize={26}
-              subtitleFontSize={moderateScale(14)}
+              subtitleFontSize={scale(12)}
               subtitleFontWeight="500"
               subtitle={remedy}
               titleColor={Colors.textGreen700}

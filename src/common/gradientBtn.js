@@ -44,7 +44,7 @@ export default function GradientButton({
               name={icon.name}
               size={icon.size || 14}
               color={icon.color || '#fff'}
-              style={{ marginRight: 10 }}
+              style={{ marginRight: 5 }}
             />
           ) : null}
 

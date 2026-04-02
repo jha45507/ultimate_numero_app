@@ -13,6 +13,7 @@ const BusinessNemerology = ({ navigation }) => {
             <PremiumText text="Choose your business structure to get personalized numerological guidance." />
             <View style={{ alignItems: 'center', padding: ms(20) }}>
                 <TouchableOpacity
+                    activeOpacity={0.8}
                     onPress={() => navigation.navigate('Single')}
                     style={{ backgroundColor: 'white', elevation: 4, borderRadius: ms(10), padding: ms(20) }}
                 >
@@ -25,6 +26,7 @@ const BusinessNemerology = ({ navigation }) => {
                 </TouchableOpacity>
 
                 <TouchableOpacity
+                    activeOpacity={0.8}
                     onPress={() => navigation.navigate('Partners')}
                     style={{ backgroundColor: 'white', elevation: 4, borderRadius: ms(10), padding: ms(20), marginTop: ms(35) }}
                 >

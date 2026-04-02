@@ -86,7 +86,7 @@ const Karmic = () => {
 
                     {/* Challenges */}
                     {debt.challenges && debt.challenges.length > 0 && (
-                        <CommonBox heading={'Your Professional Profile'}>
+                        <CommonBox heading={'Life Challenges & Lessons'}>
                             {debt.challenges.map((challenge, challengeIndex) => (
                                 <View
                                     key={challengeIndex}

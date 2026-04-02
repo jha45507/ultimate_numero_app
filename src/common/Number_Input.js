@@ -315,7 +315,7 @@ const getMaxLength = (type) => {
   switch (type) {
     case 'number':
     case 'phone':
-      return 15;
+      return 18;
     case 'email':
       return 100;
     case 'multiline':

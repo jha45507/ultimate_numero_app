@@ -37,6 +37,7 @@ const VehicleNumberResult = ({ route, navigation }) => {
   const isFriendlyWithPsychic = data?.isFriendlyWithPsychic ?? false;
   const isFriendlyWithDestiny = data?.isFriendlyWithDestiny ?? false;
   const isFriendlyWithBoth = data?.isFriendlyWithBoth ?? false;
+  const friendlyCommonNumbers = data?.friendlyCommonNumbers || [];
 
   const isLucky = isFriendlyWithBoth;
 
@@ -96,7 +97,7 @@ const VehicleNumberResult = ({ route, navigation }) => {
           </>
         ) : (
           <>
-            <Para style={styles.badInfoText} text={'Your vehicle number does not align with your Psychic Number, which could invite avoidable stress, delays, or maintenance issues.'}/>
+            <Para style={styles.badInfoText} text={`Your vehicle number does not align with your Psychic Number, which could invite avoidable stress, delays, or maintenance issues. For the best results, choose a plate whose single-digit total equals one of your lucky numbers: ${friendlyCommonNumbers?.length ? friendlyCommonNumbers.join(", ") : ""}`}/>
           </>
         )}
       </CommonBox>

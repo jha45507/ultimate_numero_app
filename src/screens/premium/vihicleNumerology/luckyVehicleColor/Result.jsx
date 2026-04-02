@@ -51,8 +51,8 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
       Red: { backgroundColor: '#FF0000' },
       White: {
         backgroundColor: '#FFFFFF',
-        borderWidth: 2,
-        borderColor: '#d1d5db',
+        //borderWidth: 2,
+        //borderColor: '#d1d5db',
       },
       Yellow: { backgroundColor: '#FFFF00' },
       Blue: { backgroundColor: '#0000FF' },
@@ -73,7 +73,7 @@ const LuckyVehicleColorResult = ({ route, navigation }) => {
       Brown: { backgroundColor: '#92400E' },
       'Dark Colors': { backgroundColor: '#1F2937' },
       'Dark Green': { backgroundColor: '#166534' },
-      Beige: { backgroundColor: '#D6D3D1' },
+      Beige: { backgroundColor: '#f5f5f4' },
 
       // React Native doesn't support gradients directly
       'Bright Colors': { backgroundColor: '#EF4444' },

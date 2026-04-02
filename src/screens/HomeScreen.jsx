@@ -531,8 +531,8 @@ const formatDuration = (minutes) => {
               <View style={{padding: moderateScale(15),borderRadius: moderateScale(0),}}>
                  {/* Appointmnet Section */}
                  <View style={{ flexDirection: 'row', marginTop: ms(-15),justifyContent:'space-between' }}>
-                    <GradientButton text="Book Appointment  " onPress={() => navigation.navigate('BookAppointment')}  icon={{ type: 'FontAwesome', name: 'handshake-o', }}   style={{ marginRight: ms(5) }} />
-                    <GradientButton text="Ask Your Question  " onPress={() => navigation.navigate('AskYourQuestion')} icon={{ type: 'FontAwesome6', name: 'person-circle-question', }}/>                       
+                    <GradientButton text="Book Appointment" onPress={() => navigation.navigate('BookAppointment')}  icon={{ type: 'FontAwesome', name: 'handshake-o', }}   style={{ marginRight: ms(5),width:'49%' }} />
+                    <GradientButton text="Ask Your Question" onPress={() => navigation.navigate('AskYourQuestion')} icon={{ type: 'FontAwesome6', name: 'person-circle-question', }} style={{width:'49%'}}/>                       
                 </View>   
                 {/* Free Services Section */}
                 <View style={styles.insightsContainer}>
@@ -549,6 +549,11 @@ const formatDuration = (minutes) => {
                       source={user}
                       text={`Know about yourself`}
                     />
+                     <ScreenButton
+                      onPress={() => navigation.navigate('NameComaptibility')}
+                      source={nameCompatibility}
+                      text={`Name Compatibility`}
+                    />
                     <ScreenButton
                       onPress={() => navigation.navigate('LuckyNumber')}
                       source={numbers}
@@ -563,11 +568,6 @@ const formatDuration = (minutes) => {
                       onPress={() => navigation.navigate('LoshuGrid')}
                       source={losu1}
                       text={`Lo Shu grid`}
-                    />
-                    <ScreenButton
-                      onPress={() => navigation.navigate('NameComaptibility')}
-                      source={nameCompatibility}
-                      text={`Name Compatibility`}
                     />
                     <ScreenButton
                       onPress={() => navigation.navigate('TodayPrediction')}
@@ -592,17 +592,17 @@ const formatDuration = (minutes) => {
                     <ScreenButton
                       onPress={() => navigation.navigate('Adhar')}
                       source={aadhar}
-                      text={`Aadhaar Card`}
+                      text={`Aadhaar\nNumber`}
                     />
                     <ScreenButton
                       onPress={() => navigation.navigate('Passport')}
                       source={passport}
-                      text={`Passport Number`}
+                      text={`Passport\nNumber`}
                     />
                     <ScreenButton
                       onPress={() => navigation.navigate('Driving')}
                       source={drivingLicense}
-                      text={`Driving License`}
+                      text={`Driving\nLicense`}
                     />
                   </View>
                 </View>
@@ -868,6 +868,7 @@ const styles = StyleSheet.create({
     fontSize: fs.xxl,
     fontWeight: '900',
     color: Colors.heading,
+    marginTop:15
   },
   nameText: {
     fontSize: fs.xl,

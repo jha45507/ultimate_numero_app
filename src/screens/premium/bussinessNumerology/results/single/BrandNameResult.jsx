@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { moderateScale, ms } from 'react-native-size-matters';
+import { moderateScale, ms, scale } from 'react-native-size-matters';
 
 import Wrapper from '../../../../Wrapper';
 import { Circle } from '../../../../../common/input';
@@ -63,13 +63,13 @@ const BrandNameResult = ({ route }) => {
                     const isDestinyCompatible = result.isCompatibleWithDestinyNumber;
                     const isCompatibleWithBoth = result.isCompatibleWithBoth;
                     return (
-                    <CommonBox key={index} >
+                    <CommonBox key={index} heading={result.brandName} titleStyle={{fontSize:scale(16), color:Colors.primary}}>
                         {/* Brand Name Details */}
                         <View style={styles.brandRow}>
-                            <View style={[styles.brandBox,]}>
-                                <Text style={styles.brandName}>{result.brandName}</Text>
+                            {/* <View style={[styles.brandBox,]}> */}
+                                {/* <Text style={styles.brandName}>{result.brandName}</Text> */}
                                 <Circle num={result.brandNameNumber} title={`Brand Name Number`}/>
-                            </View>
+                            {/* </View> */}
                             {/* Compatibility Score */}
                             <StatusBox
                                 text={isCompatibleWithBoth ? 'Compatible' : isDestinyCompatible ? 'Compatible' : 'Not Compatible'}
@@ -78,19 +78,19 @@ const BrandNameResult = ({ route }) => {
                                 containerColor={isGoodBrandName ? Colors.bgGreen100 : Colors.bgRed100}
                                 showIcon={false}
                                 textStyle={{fontSize:fs.s}}
-                                containerStyle={{ padding:ms(10), }}
+                                containerStyle={{ padding:ms(10),marginTop: ms(0),marginBottom: ms(20) }}
                             />
                         </View>
 
                         {/* Compatibility Breakdown */}
                         <CommonCard text={'Numerological Compatibility:'} textStyle={{color:Colors.labelColor,fontSize:fs.sm}} backgroundColor={Colors.bgGray50} >
                               <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:"center",justifyContent:'center'}}>
-                                    <CommonCard backgroundColor={result.isCompatibleWithDestinyNumber ? Colors.bgGreen100 : Colors.bgRed50} containerStyle={{alignItems:'center',width:'48%'}}>
+                                    <CommonCard backgroundColor={result.isCompatibleWithDestinyNumber ? Colors.bgGreen100 : Colors.bgRed50} containerStyle={{alignItems:'center',width:'50%'}}>
                                         <Para text="Destiny Number" style={{marginVertical: moderateScale(0),fontWeight:'700',fontSize:ms(12),textAlign:'center'}} />
                                         <Para text={result.isCompatibleWithDestinyNumber ? 'Compatible' : 'Not Compatible'} style={{lineHeight: 20, marginVertical: moderateScale(0),fontSize:ms(10)}} />  
 
                                     </CommonCard>
-                                     <CommonCard backgroundColor={result.isCompatibleWithNameNumber ? Colors.bgGreen100 : Colors.bgRed50} containerStyle={{alignItems:'center',marginLeft:moderateScale(10),width:'48%'}}>
+                                     <CommonCard backgroundColor={result.isCompatibleWithNameNumber ? Colors.bgGreen100 : Colors.bgRed50} containerStyle={{alignItems:'center',marginLeft:moderateScale(10),width:'50%'}}>
                                         <Para text="Name Number" style={{fontWeight:'700',fontSize:ms(12),marginVertical: moderateScale(0),textAlign:'center'}}/>
                                         <Para text={result.isCompatibleWithNameNumber ? 'Compatible' : 'Not Compatible'} style={{marginVertical: moderateScale(0),fontSize:ms(10)}}  />      
                                     </CommonCard>
