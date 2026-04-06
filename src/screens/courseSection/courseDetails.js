@@ -296,7 +296,8 @@ const CourseDetails = ({route,navigation}) => {
             const initialVideo = freeVideos?.length > 0 ? freeVideos[0] : course.videos[0];
             setCurrentVideo(initialVideo);
           } else {
-            navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'CoursePage' } }); // Redirect to course list if course not found
+            navigation.navigate('CoursePage');
+            // navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'CoursePage' } }); // Redirect to course list if course not found
           }
       
         } catch (error) {
@@ -386,7 +387,8 @@ const CourseDetails = ({route,navigation}) => {
         <Wrapper backgroundColor="white">
           <View style={styles.centerContainer}>
             <H2 text={'Course Not Found'} />
-            <Button containerStyle={{width:200}} text={"Back to Courses"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'CoursePage' } })}/>
+            <Button containerStyle={{width:200}} text={"Back to Courses"} onPress={() => navigation.navigate('CoursePage')}/>
+            {/* <Button containerStyle={{width:200}} text={"Back to Courses"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'CoursePage' } })}/> */}
           </View>
         </Wrapper>
       );

@@ -170,6 +170,7 @@ const Drawer = ({navigation}) => {
                         {/* Menu Items */}
                         <DrawerRow title="Home" leftIcon="home-outline" onPress={() => goToTab('HomeScreen')}/>
                         <DrawerRow title="Services" leftIcon="cog-outline" onPress={() => goToTab('Services')} />
+                        <DrawerRow title="Course" leftIcon="play-circle" leftIconType='Ionicons' onPress={() => navigation.navigate('CoursePage')} />
                         {!activeSubscription && (<DrawerRow title="Pricing" leftIcon="currency-inr" onPress={() => navigation.navigate('PricingPage')} />)}
                         <DrawerRow title="My Profile" leftIcon="account-outline" onPress={() => goToTab('ProfileScreen')} />
                         <DrawerRow title="My Reports" leftIcon="book-open-page-variant"  onPress={() => navigation.navigate('AllUserReports')}/>
@@ -227,9 +228,12 @@ const Drawer = ({navigation}) => {
                         case 'NumerologyReports':
                             title = 'Numerology Reports';
                             break;
-                        case 'CoursePage':
-                            title = 'Course';
-                            break;        
+                        case 'ShopScreen':
+                            title = 'Shop';
+                            break;      
+                        // case 'CoursePage':
+                        //     title = 'Course';
+                        //     break;        
                         case 'ProfileScreen':
                             title = 'Profile';
                             break;

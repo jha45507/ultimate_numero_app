@@ -39,13 +39,15 @@ const VideoEnrollPaymentStatus = ({ route, navigation }) => {
     if (courseSlug) {
       navigation.navigate('CourseDetails', {slug: paymentData.course?.slug,data: paymentData.course,});
     } else {
-      navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'CoursePage' } })
+      navigation.navigate('CoursePage')
+      // navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'CoursePage' } })
     }
     // navigation.navigate('CourseDetails', {slug: paymentData.course?.slug,data: paymentData.course,});
   };
 
 const handleCoursePage = () =>{
-    navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'CoursePage' } })
+    navigation.navigate('CoursePage');
+    // navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'CoursePage' } })
 }  
 
 const goToHome = () => {

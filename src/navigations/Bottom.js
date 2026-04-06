@@ -12,6 +12,7 @@ import ProfileScreen from '../screens/profile/Profile';
 import NumerologyReports from '../screens/reportsSection/numerology_reports';
 import CoursePage from '../screens/courseSection/coursePage';
 import { Text } from 'react-native';
+import ShopScreen from '../screens/shopSection/shopScreen';
 
 // const Iconstyle = (type, name, lebal) => {
 //     return {
@@ -62,7 +63,8 @@ const Bottom = () => {
                         route.name === 'HomeScreen' ||
                             route.name === 'Services' ||
                             route.name === 'NumerologyReports' ||
-                            route.name === 'CoursePage' ||
+                            route.name === 'ShopScreen' ||
+                            // route.name === 'CoursePage' ||
                             route.name === 'ProfileScreen'
                             ? 'flex'
                             : 'none',
@@ -99,12 +101,17 @@ const Bottom = () => {
                 component={NumerologyReports}
                 options={Iconstyle('MaterialCommunityIcons', 'book-open-page-variant', 'Reports')}
             />
-
             <Tab.Screen
+                name="ShopScreen"
+                component={ShopScreen}
+                options={Iconstyle('Ionicons', 'bag-handle', 'Shop')}
+            />
+
+            {/* <Tab.Screen
                 name="CoursePage"
                 component={CoursePage}
                 options={Iconstyle('Ionicons', 'bag-handle', 'Course')}
-            />
+            /> */}
 
             <Tab.Screen
                 name="ProfileScreen"

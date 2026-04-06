@@ -129,6 +129,7 @@ import MyBookingScreen from '../screens/myBookings/myBookings';
 import ReportPay from '../screens/myBookings/reportPay';
 import ConsultationReportPaypal from '../functions/consultationReportPaypal';
 import ConsultationReportPayStatus from '../screens/paymentStatus/consultationReportPayStatus';
+import CoursePage from '../screens/courseSection/coursePage';
 const StackNavigation = createNativeStackNavigator();
 
 const Stack = () => {
@@ -358,15 +359,16 @@ const Stack = () => {
           <>
           {/* Name Correction Numerology Input */}
            <StackNavigation.Screen options={{ title: 'Know Lucky Name' }} name="LuckyNameInput" component={LuckyNameInput}/>
-           <StackNavigation.Screen options={{ title: 'Pricing Page' }} name="PricingPage" component={PricingPage}/>
+           <StackNavigation.Screen options={{ title: 'Name Compatibility Results' }} name="LuckyNameResult" component={LuckyNameResult}/>
           </>
 
-          <StackNavigation.Screen options={{ title: 'Name Compatibility Results' }} name="LuckyNameResult" component={LuckyNameResult}/>
+          <StackNavigation.Screen options={{ title: 'Pricing Page' }} name="PricingPage" component={PricingPage}/>
           <StackNavigation.Screen options={{ title: 'Subscription' }} name="SubscriptionStatusScreen" component={SubscriptionStatusScreen}/>
           <StackNavigation.Screen options={{ title: 'Account Setting' }} name="AccountSetting" component={AccountSetting}/>
           <StackNavigation.Screen options={{ title: 'Contact Us' }} name="ContactUs" component={ContactUs}/>
           <StackNavigation.Screen options={{ title: 'Report Details' }} name="ReportDetails" component={ReportDetails}/>
           <StackNavigation.Screen options={{ title: 'My Reports' }} name="AllUserReports" component={AllUserReports}/>
+          <StackNavigation.Screen options={{ title: 'Course' }} name="CoursePage" component={CoursePage}/>
           <StackNavigation.Screen options={{ title: 'Course Details' }} name="CourseDetails" component={CourseDetails}/>
           <StackNavigation.Screen name="SubscriptionStatus" component={SubscriptionStatus} options={{title: 'Subscription Status',headerBackVisible: false,}}/>
           <StackNavigation.Screen name="ReportPaymentStatus" component={ReportPaymentStatus} options={{title: 'Report Payment Status',headerBackVisible: false,}}/>
