@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react'
+import React, { useContext, useState,useEffect } from 'react'
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import ProfileScreen from '../screens/profile/Profile';
 import Contact from '../screens/profile/Contact';
@@ -16,11 +16,13 @@ import { AuthContext } from '../functions/AuthContext';
 import { fs } from '../common/fontSize';
 import HomeScreen from '../screens/HomeScreen';
 import DrawerRow from '../common/drawerRow';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { selectUser } from '../store/userSlice';
 import { H2, Para } from '../common/TestTag';
 import ConfirmModal from '../common/confirmModal';
 import { CommonActions } from '@react-navigation/native';
+import { selectCartItemCount,fetchCart } from '../store/shop/cartSlice';
+import { fetchWishlist } from '../store/shop/wishlistSlice';
 
 // Custom header with back arrow
 // const getScreenOptions = (navigation, route) => ({
@@ -75,6 +77,14 @@ const Drawer = ({navigation}) => {
     const [openSettings, setOpenSettings] = useState(false);
     const firstLetter = user?.fullName?.trim()?.charAt(0)?.toUpperCase() || 'N';
     const [showLogoutModal, setShowLogoutModal] = useState(false);
+    const [openMyShop, setOpenMy] = useState(false);
+    const cartCount = useSelector(selectCartItemCount);
+    const dispatch = useDispatch();  
+
+     useEffect(() => {
+        dispatch(fetchCart());
+        dispatch(fetchWishlist());   // ← add this
+    }, [dispatch]);
 
     const capitalize = (text) => {
     if (!text) return '';
@@ -122,6 +132,7 @@ const Drawer = ({navigation}) => {
                     },
                     headerTitleStyle: {fontSize: ms(16),color:Colors.textPurple900,fontWeight:'700'},
                     headerTitleAlign: 'left',
+                    headerTintColor: Colors.textPurple900,
                     drawerStyle:{
                         width:'75%'
                     }
@@ -179,9 +190,40 @@ const Drawer = ({navigation}) => {
                         <DrawerRow title="Contact Us" leftIcon="help-circle-outline"  onPress={() => navigation.navigate('ContactUs')}/>
                         <DrawerRow title="Book Appointment" leftIcon="handshake-o" leftIconType='FontAwesome'  onPress={() => navigation.navigate('BookAppointment')}/>
                         <DrawerRow title="Ask Your Question" leftIcon="person-circle-question" leftIconType='FontAwesome6'  onPress={() => navigation.navigate('AskYourQuestion')}/>
+                         {/* <DrawerRow title="Wishlist" leftIcon="heart" leftIconType='FontAwesome6'  onPress={() => navigation.navigate('WishlistScreen')}/> */}
                         {/* <DrawerRow title="Company" leftIcon="office-building-outline" />
                         <DrawerRow title="Chat" leftIcon="chat-outline" />
                         <DrawerRow title="My Reports" leftIcon="file-document-outline" /> */}
+                        {/* My Section Accordion */}
+                        <DrawerRow
+                        title="My Shop"
+                        leftIcon="cart"
+                        rightIcon={openMyShop ? 'chevron-up' : 'chevron-down'}
+                        onPress={() => setOpenMy(!openMyShop)}
+                        />
+
+                        {openMyShop && (
+                        <View style={styles.accordion}>
+                            <DrawerRow
+                            leftIcon="heart"
+                            leftIconType="FontAwesome"
+                            title="My Wishlist"
+                            onPress={() => navigation.navigate('WishlistScreen')}
+                            />
+                            <DrawerRow
+                            leftIcon="shopping-bag"
+                            leftIconType="Feather"
+                            title="My Orders"
+                            onPress={() => navigation.navigate('MyOrders')}
+                            />
+                            <DrawerRow
+                            leftIcon="map-marker"
+                            leftIconType="FontAwesome"
+                            title="My Address"
+                            onPress={() => navigation.navigate('MyAddressScreen')}
+                            />
+                        </View>
+                        )}
 
                         {/* Settings Accordion */}
                         <DrawerRow
@@ -240,9 +282,54 @@ const Drawer = ({navigation}) => {
                         default:
                             title = routeName; // fallback title
                     }
-                    return { title };
-                }}
-            />
+                    return { title,
+                         // ✅ ADD THIS
+                             headerRight: () =>
+                             routeName === 'ShopScreen' ? (
+                                <TouchableOpacity
+                                    onPress={() => navigation.navigate('CartScreen')}
+                                    style={{ marginRight: 15 }}
+                                >
+                                    <View style={{ position: 'relative' }}>
+                                        
+                                        {/* 🛒 Cart Icon */}
+                                        <Icon
+                                            name="shopping-cart"
+                                            type="Feather"
+                                            size={30}
+                                            color={Colors.textPurple900}
+                                        />
+
+                                        {/* 🔴 Badge */}
+                                        {cartCount > 0 && (
+                                            <View style={{
+                                                position: 'absolute',
+                                                right: -6,
+                                                top: -4,
+                                                backgroundColor: Colors.purple,
+                                                borderRadius: 10,
+                                                minWidth: 18,
+                                                height: 18,
+                                                justifyContent: 'center',
+                                                alignItems: 'center',
+                                                paddingHorizontal: 4,
+                                            }}>
+                                                <Text style={{
+                                                    color: '#fff',
+                                                    fontSize: 10,
+                                                    fontWeight: '600',
+                                                    textAlign:'center'
+                                                }}>
+                                                   {cartCount > 99 ? '99+' : cartCount}
+                                                </Text>
+                                            </View>
+                                        )}
+                                    </View>
+                                </TouchableOpacity>
+                            ) : null,
+                                    };
+                                }}
+                            />
 
             {/* <DrawerNavigation.Screen
                 name="ProfileScreen"

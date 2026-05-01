@@ -10,7 +10,6 @@ import { Colors } from '../../common/color';
 import { Button, PremiumText } from '../../common/input';
 import CommonButton from '../../common/commonBtn';
 import { API } from '@env';
-import { authApi } from '../../utils/api';
 import { userToken } from '../../utils/userToken';
 import axios from 'axios';
 import { formatDate, formatTime } from '../../utils/dateCalculationFunction';

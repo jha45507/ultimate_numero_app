@@ -189,6 +189,16 @@ const goToHome = () => {
                  onPress={handleCoursePage}
                  style={{ marginTop: moderateScale(5),marginBottom: 0,}}
                 />
+                 <CommonButton
+                  style={{ marginTop: moderateScale(15),}}
+                  title={'Go to Home'}
+                  onPress={() =>
+                    navigation.navigate('Drawer', {
+                      screen: 'Tabs',
+                      params: { screen: 'HomeScreen' },
+                    })
+                  }
+                />
                 </>
             ):(
                 <>

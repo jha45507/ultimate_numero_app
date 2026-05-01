@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
     View,
     Text,
@@ -26,10 +26,16 @@ const NumerologyReports  = ({navigation}) => {
     const { data, error, isLoading } = useAuthApi('/reports/active');
     const user = useSelector(selectUser);
 
+    useEffect(() => {
+        if (data && data.success && !error) {
+            setReports(data?.data || []);
+        }
+    }, [data, error]);
+
     // If API call to fetch reports was successful, update the reports state
-    if (data && data.success && !error && !isLoading && reports.length === 0) {
-        setReports(data?.data || []);
-    }
+    // if (data && data.success && !error && !isLoading && reports.length === 0) {
+    //     setReports(data?.data || []);
+    // }
 
     const handleOpenReport = useCallback((report) => {
         console.log("Clicked Report:", report);
@@ -59,6 +65,11 @@ const NumerologyReports  = ({navigation}) => {
                 <View style={styles.loaderContainer}>
                     <ActivityIndicator size="large" color={Colors.primary} />
                     <Text style={styles.loaderText}>Loading Reports...</Text>
+                </View>
+            // ) : (
+            ) : reports?.length === 0 ? (
+                <View style={styles.loaderContainer}>
+                    <Text style={styles.loaderText}>No Reports Found</Text>
                 </View>
             ) : (
             <>
@@ -167,12 +178,13 @@ const styles = StyleSheet.create({
     loaderContainer: {
     justifyContent: "center",
     alignItems: "center",
-    marginVertical: ms(40),
+    marginVertical: ms(20),
 },
 
 loaderText: {
     marginTop: ms(10),
-    fontSize: ms(14),
+    fontSize: ms(16),
     color: Colors.black,
+    fontWeight: "500",
 },
 });

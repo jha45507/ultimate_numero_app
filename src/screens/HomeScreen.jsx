@@ -513,15 +513,15 @@ const formatDuration = (minutes) => {
                   </Text>
                   <View style={styles.numberContainer}>
                     <Number
-                      num={userData?.userDetails.psychicNumber}
+                      num={userData?.userDetails.psychicNumber || 0}
                       text={`Psychic\nNumber`}
                     />
                     <Number
-                      num={userData?.userDetails.destinyNumber}
+                      num={userData?.userDetails.destinyNumber || 0}
                       text={`Destiny\nNumber`}
                     />
                     <Number
-                      num={userData?.userDetails.nameNumber}
+                      num={userData?.userDetails.nameNumber || 0}
                       text={`Name\nNumber`}
                     />
                   </View>

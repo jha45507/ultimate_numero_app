@@ -119,6 +119,16 @@ export const createOrderAndMakePayment = async (
           // paymentId: paymentResult.razorpay_payment_id,
         });
         }
+        //Order section
+        if(type === "orderPayment"){
+          navigation.navigate('OrderPaymentStatus', {
+          data: response.data.data,
+          // status: 'success',
+          // orderId: order.id,
+          // amount: order.amount,
+          // paymentId: paymentResult.razorpay_payment_id,
+        });
+        }
         //   navigation.navigate('SubscriptionStatus', {
         //   data: response.data.data,
         //   // status: 'success',

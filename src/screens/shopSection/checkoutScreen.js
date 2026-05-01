@@ -1,0 +1,808 @@
+import React, { useState, useCallback, useEffect, useMemo, memo } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  Image,
+  TextInput,
+  SafeAreaView,
+  ActivityIndicator,
+  FlatList,
+} from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import LinearGradient from 'react-native-linear-gradient';
+import { ms, scale } from 'react-native-size-matters';
+import { selectCart, fetchCart } from '../../store/shop/cartSlice';
+import { selectUser } from '../../store/userSlice';
+import { Colors } from '../../common/color';
+import { formatProductImageURL } from '../../utils/formatImageURL';
+import { imgPlaceholder } from '../../common/images';
+import Icon from '../../common/icons';
+import GradientButton from '../../common/gradientBtn';
+// import { addAddress, fetchAddresses } from '../../utils/shopApi';
+
+import { addAddress, fetchAddresses } from '../../utils/shopApi';
+import { createOrderAndMakePayment } from '../../functions/Payment';
+import BorderButton from '../../common/borderButton';
+//import Toast from 'react-native-toast-message'; // or your toast lib
+
+// ─────────────────────────────────────────────────────────────
+// Constants
+// ─────────────────────────────────────────────────────────────
+const STEPS = ['Address', 'Payment', 'Confirm'];
+
+const EMPTY_ADDRESS = {
+  fullName: '',
+  phone: '',
+  pincode: '',
+  city: '',
+  state: '',
+  fullAddress: '',
+};
+
+// ─────────────────────────────────────────────────────────────
+// Step Indicator
+// ─────────────────────────────────────────────────────────────
+const StepIndicator = memo(({ currentStep }) => (
+  <View style={si.row}>
+    {STEPS.map((label, i) => (
+      <React.Fragment key={label}>
+        <View style={si.stepWrap}>
+          <View
+            style={[
+              si.circle,
+              i < currentStep && si.circleCompleted,
+              i === currentStep && si.circleActive,
+            ]}
+          >
+            {i < currentStep ? (
+              <Icon type="Feather" name="check" size={13} color="#fff" />
+            ) : (
+              <Text style={[si.num, i === currentStep && { color: '#fff' }]}>
+                {i + 1}
+              </Text>
+            )}
+          </View>
+          <Text
+            style={[
+              si.label,
+              i <= currentStep && { color: Colors.primary, fontWeight: '600' },
+            ]}
+          >
+            {label}
+          </Text>
+        </View>
+        {i < STEPS.length - 1 && (
+          <View
+            style={[si.line, i < currentStep && { backgroundColor: Colors.primary }]}
+          />
+        )}
+      </React.Fragment>
+    ))}
+  </View>
+));
+
+const si = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 16,
+    paddingHorizontal: 12,
+  },
+  stepWrap: { alignItems: 'center' },
+  circle: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#e0e0e0',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  circleActive: { backgroundColor: Colors.primary },
+  circleCompleted: { backgroundColor: Colors.primary },
+  num: { fontSize: ms(13), fontWeight: '700', color: '#888' },
+  label: { fontSize: ms(10), color: '#aaa', marginTop: 4 },
+  line: {
+    flex: 1,
+    height: 2,
+    backgroundColor: '#e0e0e0',
+    marginHorizontal: 4,
+    marginBottom: 20,
+  },
+});
+
+// ─────────────────────────────────────────────────────────────
+// Address Card
+// ─────────────────────────────────────────────────────────────
+const AddressCard = memo(({ addr, selected, onSelect }) => (
+  <TouchableOpacity
+    activeOpacity={0.85}
+    style={[ac.card, selected && ac.cardSelected]}
+    onPress={() => onSelect(addr._id)}
+  >
+    <View style={ac.radio}>
+      <View style={[ac.radioInner, selected && ac.radioInnerSelected]} />
+    </View>
+    <View style={ac.info}>
+      <Text style={ac.name}>{addr.fullName}</Text>
+      <Text style={ac.meta}>{addr.phone}</Text>
+      <Text style={ac.meta}>
+        {addr.fullAddress}, {addr.city}, {addr.state} - {addr.pincode}
+      </Text>
+    </View>
+  </TouchableOpacity>
+));
+
+const ac = StyleSheet.create({
+  card: {
+    flexDirection: 'row',
+    borderWidth: 1,
+    borderColor: '#e5e5e5',
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 10,
+    backgroundColor: '#fff',
+  },
+  cardSelected: {
+    borderColor: Colors.primary,
+    backgroundColor: Colors.primary + '0D',
+  },
+  radio: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    borderWidth: 2,
+    borderColor: Colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 2,
+    marginRight: 12,
+  },
+  radioInner: { width: 8, height: 8, borderRadius: 4, backgroundColor: 'transparent' },
+  radioInnerSelected: { backgroundColor: Colors.primary },
+  info: { flex: 1 },
+  name: { fontSize: ms(13), fontWeight: '600', color: '#222' },
+  meta: { fontSize: ms(11), color: '#777', marginTop: 2 },
+});
+
+// ─────────────────────────────────────────────────────────────
+// Address Step
+// ─────────────────────────────────────────────────────────────
+const AddressStep = ({
+  addresses,
+  addressLoading,
+  selectedAddressId,
+  setSelectedAddressId,
+  showForm,
+  setShowForm,
+  addressForm,
+  setAddressForm,
+  onSaveAddress,
+  onContinue,
+}) => {
+  const fields = [
+    { name: 'fullName', label: 'Full Name' },
+    { name: 'phone', label: 'Phone' },
+    { name: 'pincode', label: 'Pincode' },
+    { name: 'city', label: 'City' },
+    { name: 'state', label: 'State' },
+    { name: 'fullAddress', label: 'Full Address' },
+  ];
+
+  return (
+    <View style={styles.stepCard}>
+      <Text style={styles.stepTitle}>Delivery Address</Text>
+
+      {addressLoading ? (
+        <ActivityIndicator color={Colors.primary} style={{ marginVertical: 20 }} />
+      ) : (
+        addresses.map(addr => (
+          <AddressCard
+            key={addr._id}
+            addr={addr}
+            selected={selectedAddressId === addr._id}
+            onSelect={setSelectedAddressId}
+          />
+        ))
+      )}
+
+      {!showForm ? (
+        <TouchableOpacity style={styles.addNewBtn} onPress={() => setShowForm(true)}>
+          <Text style={styles.addNewBtnText}>+ Add New Address</Text>
+        </TouchableOpacity>
+      ) : (
+        <View style={styles.formCard}>
+          <Text style={styles.formTitle}>New Address</Text>
+          {fields.map(f => (
+            <TextInput
+              key={f.name}
+              style={styles.input}
+              placeholder={f.label}
+              placeholderTextColor="#bbb"
+              value={addressForm[f.name]}
+              onChangeText={t => setAddressForm(prev => ({ ...prev, [f.name]: t }))}
+            />
+          ))}
+          <View style={styles.formBtns}>
+            <TouchableOpacity style={styles.saveAddrBtn} onPress={onSaveAddress}>
+              <Text style={styles.saveAddrBtnText}>Save Address</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => setShowForm(false)}>
+              <Text style={styles.cancelText}>Cancel</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      )}
+
+      <GradientButton
+        text="Continue to Payment"
+        style={{ width: '100%', marginTop: 16 }}
+        onPress={onContinue}
+      />
+    </View>
+  );
+};
+
+// ─────────────────────────────────────────────────────────────
+// Payment Step
+// ─────────────────────────────────────────────────────────────
+const PAYMENT_METHODS = [
+  {
+    value: 'online',
+    title: 'Online Payment',
+    desc: 'Pay securely via Razorpay (UPI, Cards, Netbanking)',
+    icon: '💳',
+    disabled: false,
+  },
+  {
+    value: 'cod',
+    title: 'Cash on Delivery',
+    desc: 'Currently unavailable',
+    icon: '📦',
+    disabled: true,
+  },
+];
+
+const PaymentStep = ({ paymentMethod, setPaymentMethod, onBack, onPlaceOrder, processing, total, symbol, fmt }) => (
+  <View style={styles.stepCard}>
+    <Text style={styles.stepTitle}>Payment Method</Text>
+    {PAYMENT_METHODS.map(method => (
+      <TouchableOpacity
+        key={method.value}
+        activeOpacity={method.disabled ? 1 : 0.85}
+        style={[
+          pm.card,
+          method.disabled && pm.cardDisabled,
+          paymentMethod === method.value && !method.disabled && pm.cardSelected,
+        ]}
+        onPress={() => !method.disabled && setPaymentMethod(method.value)}
+      >
+        <View style={pm.radioWrap}>
+          <View style={[pm.radio, paymentMethod === method.value && !method.disabled && pm.radioActive]}>
+            {paymentMethod === method.value && !method.disabled && (
+              <View style={pm.radioInner} />
+            )}
+          </View>
+        </View>
+        <Text style={pm.icon}>{method.icon}</Text>
+        <View style={pm.textWrap}>
+          <Text style={[pm.title, method.disabled && { color: '#aaa' }]}>{method.title}</Text>
+          <Text style={pm.desc}>{method.desc}</Text>
+        </View>
+      </TouchableOpacity>
+    ))}
+
+    <View style={pm.btnRow}>
+      <TouchableOpacity style={pm.backBtn} onPress={onBack}>
+        <Text style={pm.backText}>Back</Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        style={[pm.placeBtn, processing && { opacity: 0.6 }]}
+        onPress={onPlaceOrder}
+        disabled={processing}
+      >
+        <LinearGradient
+          colors={[Colors.primary, Colors.secondary]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={pm.placeGrad}
+        >
+          {processing ? (
+            <ActivityIndicator color="#fff" size="small" />
+          ) : (
+            <Text style={pm.placeText}>
+              {/* Place Order — {symbol}{fmt(total)} */}
+              Place Order — {symbol}{total.toLocaleString('en-IN')}
+            </Text>
+          )}
+        </LinearGradient>
+      </TouchableOpacity>
+    </View>
+  </View>
+);
+
+const pm = StyleSheet.create({
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#e5e5e5',
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 10,
+    backgroundColor: '#fff',
+  },
+  cardSelected: { borderColor: Colors.primary, backgroundColor: Colors.primary + '0D' },
+  cardDisabled: { opacity: 0.45, backgroundColor: '#fafafa' },
+  radioWrap: { marginRight: 10 },
+  radio: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    borderWidth: 2,
+    borderColor: Colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  radioActive: { borderColor: Colors.primary },
+  radioInner: { width: 8, height: 8, borderRadius: 4, backgroundColor: Colors.primary },
+  icon: { fontSize: 22, marginRight: 12 },
+  textWrap: { flex: 1 },
+  title: { fontSize: ms(13), fontWeight: '600', color: '#222' },
+  desc: { fontSize: ms(11), color: '#888', marginTop: 2 },
+  btnRow: { flexDirection: 'row', gap: 10, marginTop: 16 },
+  backBtn: {
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 12,
+    paddingHorizontal: 20,
+    paddingVertical: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  backText: { fontSize: ms(13), color: '#666', fontWeight: '500' },
+  // placeBtn: { flex: 1, borderRadius: 12, overflow: 'hidden' },
+  // placeGrad: { paddingVertical: 14, alignItems: 'center' },
+  placeBtn: { flex: 1, overflow: 'hidden' },
+  placeGrad: { alignItems: 'center',justifyContent:'center',borderRadius:12,height:48 },
+  placeText: { color: '#fff', fontWeight: '700', fontSize: ms(13) },
+});
+
+// ─────────────────────────────────────────────────────────────
+// Confirmation Step
+// ─────────────────────────────────────────────────────────────
+const ConfirmationStep = ({ orderId, navigation }) => (
+  <View style={[styles.stepCard, { alignItems: 'center', paddingVertical: 36 }]}>
+    <View style={cf.iconWrap}>
+      <Icon type="Feather" name="check" size={32} color="#16a34a" />
+    </View>
+    <Text style={cf.title}>Order Placed Successfully!</Text>
+    <Text style={cf.orderId}>
+      Order ID:{' '}
+      <Text style={cf.orderIdVal}>{orderId || 'ORD-DUMMY-999'}</Text>
+    </Text>
+    <Text style={cf.sub}>You will receive a confirmation soon.</Text>
+    <View style={cf.btnRow}>
+      <GradientButton
+        text="View Orders"
+        style={{ flex: 1 }}
+        onPress={() => navigation.navigate('MyOrders')}
+      />
+       <BorderButton
+            title="Go to Cart"
+            icon={{ type: 'MaterialIcons', name: 'shopping-cart' }}
+            style={{height:40,width:'50%' }}
+            onPress={() =>
+              navigation.navigate('Drawer', {
+              screen: 'Tabs',
+              params: { screen: 'ShopScreen' },
+          })
+        }
+          />
+      {/* <TouchableOpacity
+        style={cf.shopBtn}
+        onPress={() =>
+          navigation.navigate('Drawer', {
+            screen: 'Tabs',
+            params: { screen: 'ShopScreen' },
+          })
+        }
+      >
+        <Text style={cf.shopBtnText}>Continue Shopping</Text>
+      </TouchableOpacity> */}
+    </View>
+  </View>
+);
+
+const cf = StyleSheet.create({
+  iconWrap: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: '#dcfce7',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+  title: { fontSize: ms(17), fontWeight: '700', color: '#222', marginBottom: 6 },
+  orderId: { fontSize: ms(12), color: '#777' },
+  orderIdVal: { fontWeight: '600', color: '#444' },
+  sub: { fontSize: ms(12), color: '#aaa', marginTop: 4, marginBottom: 24, textAlign: 'center' },
+  btnRow: { flexDirection: 'row', gap: 10, width: '100%' },
+  shopBtn: {
+    flex: 1,
+    borderWidth: 1.5,
+    borderColor: Colors.primary,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 14,
+  },
+  shopBtnText: { color: Colors.primary, fontWeight: '600', fontSize: ms(13) },
+});
+
+// ─────────────────────────────────────────────────────────────
+// Order Summary Sidebar (inside scroll on mobile)
+// ─────────────────────────────────────────────────────────────
+const OrderSummary = memo(({ items, cart, symbol, fmt }) => {
+  const subtotal = cart?.cartTotal || 0;
+  const discount = subtotal - (cart?.cartDiscountTotal || 0);
+  const delivery = cart?.deliveryCharge || 0;
+  const total = subtotal - discount + delivery;
+  console.log("'items",items);
+
+  return (
+    <View style={os.card}>
+      <Text style={os.title}>Order Summary</Text>
+      {items.map(item => (
+        <View key={item._id} style={os.itemRow}>
+          <Image
+            source={
+              item.product?.images?.length
+                ? { uri: formatProductImageURL(item.product.images[0]) }
+                : imgPlaceholder
+            }
+            style={os.itemImg}
+            resizeMode="cover"
+          />
+          <View style={os.itemInfo}>
+            <Text numberOfLines={1} style={os.itemName}>
+              {item.product?.name}
+            </Text>
+            <Text style={os.itemMeta}>
+              Qty: {item.quantity}
+              {item.size ? ` • ${item.size}` : ''}
+            </Text>
+          </View>
+          <Text style={os.itemPrice}>
+            {symbol}
+            {fmt(
+              ((symbol === '₹'
+                ? item.product?.price?.INR
+                : item.product?.price?.USD) || 0) * item.quantity
+            )}
+            {/* {fmt((item.product?.price?.INR || 0) * item.quantity)} */}
+          </Text>
+        </View>
+      ))}
+
+      <View style={os.divider} />
+
+      <View style={os.row}>
+        <Text style={os.label}>Subtotal</Text>
+        <Text style={[os.val, { textDecorationLine: 'line-through', color: '#aaa' }]}>
+          {symbol}{fmt(subtotal)}
+        </Text>
+      </View>
+      {discount > 0 && (
+        <View style={os.row}>
+          <Text style={[os.label, { color: '#16a34a' }]}>Discount</Text>
+          <Text style={[os.val, { color: '#16a34a' }]}>
+            -{symbol}{discount?.toLocaleString('en-IN')}
+          </Text>
+        </View>
+      )}
+      <View style={os.row}>
+        <Text style={os.label}>Delivery</Text>
+        <Text style={os.val}>{delivery === 0 ? 'Free' : `${symbol}${fmt(delivery)}`}</Text>
+      </View>
+      <View style={os.divider} />
+      <View style={os.row}>
+        <Text style={os.totalLabel}>Total</Text>
+        <Text style={os.totalVal}>
+           {symbol}{total?.toLocaleString('en-IN')}
+          {/* {symbol}{fmt(total)} */}
+        </Text>
+      </View>
+    </View>
+  );
+});
+
+const os = StyleSheet.create({
+  card: {
+    backgroundColor: '#fff',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#eee',
+    padding: 16,
+    marginTop: 12,
+  },
+  title: { fontSize: ms(14), fontWeight: '700', color: '#222', marginBottom: 12 },
+  itemRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
+  itemImg: { width: 44, height: 44, borderRadius: 8, backgroundColor: '#f5f5f5' },
+  itemInfo: { flex: 1, marginHorizontal: 10 },
+  itemName: { fontSize: ms(11), fontWeight: '600', color: '#333' },
+  itemMeta: { fontSize: ms(10), color: '#999', marginTop: 2 },
+  itemPrice: { fontSize: ms(11), fontWeight: '700', color: '#222' },
+  divider: { height: 0.5, backgroundColor: '#eee', marginVertical: 10 },
+  row: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 },
+  label: { fontSize: ms(12), color: '#777' },
+  val: { fontSize: ms(12), color: '#444', fontWeight: '500' },
+  totalLabel: { fontSize: ms(13), fontWeight: '700', color: '#222' },
+  totalVal: { fontSize: ms(13), fontWeight: '700', color: '#222' },
+});
+
+// ─────────────────────────────────────────────────────────────
+// Main CheckoutScreen
+// ─────────────────────────────────────────────────────────────
+const CheckoutScreen = () => {
+  const dispatch = useDispatch();
+  const navigation = useNavigation();
+  const cart = useSelector(selectCart);
+  const user = useSelector(selectUser);
+
+  const [step, setStep] = useState(0);
+  const [addresses, setAddresses] = useState([]);
+  const [addressLoading, setAddressLoading] = useState(true);
+  const [selectedAddressId, setSelectedAddressId] = useState(null);
+  const [showForm, setShowForm] = useState(false);
+  const [addressForm, setAddressForm] = useState({ ...EMPTY_ADDRESS });
+  const [paymentMethod, setPaymentMethod] = useState('online');
+  const [processing, setProcessing] = useState(false);
+  const [orderId, setOrderId] = useState(null);
+
+  const { currency, symbol, items, total, delivery } = useMemo(() => {
+    const isIndian = String(user?.countryCode) === '91';
+    const currency = isIndian ? 'INR' : 'USD';
+    const symbol = currency === 'INR' ? '₹' : '$';
+    const items = cart?.items || [];
+    const subtotal = cart?.cartTotal || 0;
+    const discount = subtotal - (cart?.cartDiscountTotal || 0);
+    const delivery = cart?.deliveryCharge || 0;
+    const total = subtotal - discount + delivery;
+    return { currency, symbol, items, total, delivery };
+  }, [cart, user]);
+
+  const fmt = useCallback(
+    n => n?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','),
+    [],
+  );
+
+  useEffect(() => {
+    if (!cart || cart.items?.length === 0) dispatch(fetchCart());
+  }, []);
+
+  const loadAddresses = useCallback(async () => {
+    setAddressLoading(true);
+    try {
+      const { data } = await fetchAddresses();
+      const list = data.data || [];
+      setAddresses(list);
+      const def = list.find(a => a.isDefault) || list[0];
+      if (def) setSelectedAddressId(def._id);
+    } catch {
+     // Toast.show({ type: 'error', text1: 'Failed to load addresses' });
+    } finally {
+      setAddressLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadAddresses();
+  }, [loadAddresses]);
+
+  const handleSaveAddress = useCallback(async () => {
+    const { fullName, phone, pincode, city, state, fullAddress } = addressForm;
+    if (!fullName || !phone || !pincode || !city || !state || !fullAddress) {
+      //Toast.show({ type: 'error', text1: 'Fill all address fields' });
+      return;
+    }
+    try {
+      await addAddress(addressForm);
+      //Toast.show({ type: 'success', text1: 'Address saved' });
+      setShowForm(false);
+      setAddressForm({ ...EMPTY_ADDRESS });
+      await loadAddresses();
+    } catch (err) {
+      //Toast.show({ type: 'error', text1: err.response?.data?.message || 'Failed to save address' });
+    }
+  }, [addressForm, loadAddresses]);
+
+  const handleContinueToPayment = useCallback(() => {
+    if (!selectedAddressId) {
+      //Toast.show({ type: 'error', text1: 'Select an address' });
+      return;
+    }
+    setStep(1);
+  }, [selectedAddressId]);
+
+  const handlePlaceOrder = useCallback(async () => {
+    if (!user?._id) {
+      //Toast.show({ type: 'error', text1: 'Please login to proceed' });
+      return;
+    }
+    const selectedAddress = addresses.find(a => a._id === selectedAddressId);
+    if (!selectedAddress) {
+      ///Toast.show({ type: 'error', text1: 'Select a delivery address' });
+      setStep(0);
+      return;
+    }
+    setProcessing(true);
+    try {
+      const paymentData = { amount: total, notes: ['ecom'], platform: 'mobile' };
+      const userData = {
+        addressId: selectedAddress._id,
+        shippingCharge: delivery,
+        couponCode: cart?.coupon?.code || undefined,
+        notes: '',
+      };
+      const result = await createOrderAndMakePayment(paymentData, userData, user, "orderPayment",navigation);
+      setOrderId(result?.orderId);
+      setStep(2);
+    } catch (err) {
+      //Toast.show({ type: 'error', text1: 'Error processing payment. Please try again.' });
+    } finally {
+      setProcessing(false);
+    }
+  }, [addresses, selectedAddressId, user, total, delivery, cart]);
+
+  if (!cart || items.length === 0) {
+    return (
+      <SafeAreaView style={styles.flex}>
+        <View style={styles.emptyWrap}>
+          <Icon type="Feather" name="shopping-cart" size={60} color="#ccc" />
+          <Text style={styles.emptyTitle}>Your cart is empty</Text>
+          <GradientButton
+            text="Go to Shop"
+            style={{ marginTop: 16 }}
+            onPress={() =>
+              navigation.navigate('Drawer', {
+                screen: 'Tabs',
+                params: { screen: 'ShopScreen' },
+              })
+            }
+          />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  return (
+    <SafeAreaView style={styles.flex}>
+      <StepIndicator currentStep={step} />
+      <ScrollView
+        contentContainerStyle={{ padding: 12, paddingBottom: 40 }}
+        showsVerticalScrollIndicator={false}
+      >
+        {step === 0 && (
+          <AddressStep
+            addresses={addresses}
+            addressLoading={addressLoading}
+            selectedAddressId={selectedAddressId}
+            setSelectedAddressId={setSelectedAddressId}
+            showForm={showForm}
+            setShowForm={setShowForm}
+            addressForm={addressForm}
+            setAddressForm={setAddressForm}
+            onSaveAddress={handleSaveAddress}
+            onContinue={handleContinueToPayment}
+          />
+        )}
+
+        {step === 1 && (
+          <PaymentStep
+            paymentMethod={paymentMethod}
+            setPaymentMethod={setPaymentMethod}
+            onBack={() => setStep(0)}
+            onPlaceOrder={handlePlaceOrder}
+            processing={processing}
+            total={total}
+            symbol={symbol}
+            fmt={fmt}
+          />
+        )}
+
+        {step === 2 && (
+          <ConfirmationStep orderId={orderId} navigation={navigation} />
+        )}
+
+        {/* Order summary shown in steps 0 and 1 */}
+        {step < 2 && (
+          <OrderSummary items={items} cart={cart} symbol={symbol} fmt={fmt} />
+        )}
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+export default CheckoutScreen;
+
+// ─────────────────────────────────────────────────────────────
+// Shared styles
+// ─────────────────────────────────────────────────────────────
+const styles = StyleSheet.create({
+  flex: { flex: 1, backgroundColor: '#f7f7f7' },
+  emptyWrap: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 40,
+  },
+  emptyTitle: {
+    fontSize: ms(17),
+    fontWeight: '600',
+    color: '#444',
+    marginTop: 16,
+    marginBottom: 8,
+  },
+
+  /* Step card */
+  stepCard: {
+    backgroundColor: '#fff',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#eee',
+    padding: 16,
+  },
+  stepTitle: {
+    fontSize: ms(15),
+    fontWeight: '700',
+    color: '#222',
+    marginBottom: 14,
+  },
+
+  /* Add new address button */
+  addNewBtn: {
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: '#ccc',
+    borderRadius: 12,
+    paddingVertical: 14,
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  addNewBtnText: { fontSize: ms(13), color: '#888', fontWeight: '500' },
+
+  /* Address form */
+  formCard: {
+    backgroundColor: '#f9f9f9',
+    borderRadius: 12,
+    padding: 14,
+    marginTop: 10,
+  },
+  formTitle: { fontSize: ms(13), fontWeight: '600', color: '#555', marginBottom: 10 },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: ms(12),
+    color: '#333',
+    backgroundColor: '#fff',
+    marginBottom: 8,
+  },
+  formBtns: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 4 },
+  saveAddrBtn: {
+    backgroundColor: Colors.primary,
+    borderRadius: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  saveAddrBtnText: { color: '#fff', fontWeight: '700', fontSize: ms(12) },
+  cancelText: { color: '#888', fontSize: ms(12) },
+});
