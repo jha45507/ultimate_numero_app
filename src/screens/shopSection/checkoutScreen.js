@@ -22,12 +22,10 @@ import { formatProductImageURL } from '../../utils/formatImageURL';
 import { imgPlaceholder } from '../../common/images';
 import Icon from '../../common/icons';
 import GradientButton from '../../common/gradientBtn';
-// import { addAddress, fetchAddresses } from '../../utils/shopApi';
-
 import { addAddress, fetchAddresses } from '../../utils/shopApi';
 import { createOrderAndMakePayment } from '../../functions/Payment';
 import BorderButton from '../../common/borderButton';
-//import Toast from 'react-native-toast-message'; // or your toast lib
+import Toast from 'react-native-toast-message';
 
 // ─────────────────────────────────────────────────────────────
 // Constants
@@ -183,6 +181,8 @@ const AddressStep = ({
   setAddressForm,
   onSaveAddress,
   onContinue,
+  errors,
+  setErrors,
 }) => {
   const fields = [
     { name: 'fullName', label: 'Full Name' },
@@ -218,23 +218,66 @@ const AddressStep = ({
         <View style={styles.formCard}>
           <Text style={styles.formTitle}>New Address</Text>
           {fields.map(f => (
+            <View key={f.name} style={{ marginBottom: 10 }}>
+    
+            {/* ✅ Heading */}
+            <Text style={styles.inputLabel}>
+              {f.label}
+            </Text>
             <TextInput
               key={f.name}
-              style={styles.input}
+              //style={styles.input}
+              style={[styles.input,errors?.[f.name] && { borderColor: 'red' }]}
               placeholder={f.label}
               placeholderTextColor="#bbb"
               value={addressForm[f.name]}
-              onChangeText={t => setAddressForm(prev => ({ ...prev, [f.name]: t }))}
-            />
-          ))}
-          <View style={styles.formBtns}>
-            <TouchableOpacity style={styles.saveAddrBtn} onPress={onSaveAddress}>
-              <Text style={styles.saveAddrBtnText}>Save Address</Text>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => setShowForm(false)}>
-              <Text style={styles.cancelText}>Cancel</Text>
-            </TouchableOpacity>
-          </View>
+              // onChangeText={t => setAddressForm(prev => ({ ...prev, [f.name]: t }))}
+              // onChangeText={t => {
+              //   let value = t;
+
+              //     // ❌ block starting space
+              //     if (value.startsWith(' ')) return;
+              //     if (f.name === 'phone' || f.name === 'pincode') {
+              //       const numeric = t.replace(/[^0-9]/g, '');
+              //       setAddressForm(prev => ({ ...prev, [f.name]: numeric }));
+              //     } else {
+              //       setAddressForm(prev => ({ ...prev, [f.name]: t }));
+              //     }
+              //   }}
+               onChangeText={t => {
+                  if (t.startsWith(' ')) return;
+                  let value = t;
+                  if (f.name === 'phone' || f.name === 'pincode') { value = t.replace(/[^0-9]/g, '');}
+                  setAddressForm(prev => ({ ...prev, [f.name]: value }));
+                  // ✅ remove error when typing
+                  if (errors?.[f.name]) {setErrors(prev => ({ ...prev, [f.name]: '' }));}
+                }}
+                keyboardType={f.name === 'phone' || f.name === 'pincode' ? 'number-pad' : 'default'}
+                maxLength={f.name === 'phone' ? 10 : f.name === 'pincode' ? 6 : undefined}
+                />
+                {errors?.[f.name] ? (
+                  <Text style={styles.errorText}>{errors[f.name]}</Text>
+                ) : null}
+                </View>
+              ))}
+            <View style={styles.formBtns}>
+              <TouchableOpacity style={styles.saveAddrBtn} onPress={onSaveAddress}>
+                <Text style={styles.saveAddrBtnText}>Save Address</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.cancelBtn} 
+                  // onPress={() => setShowForm(false)}
+                  onPress={() => {
+                    setAddressForm({ ...EMPTY_ADDRESS }); // reset fields
+                    setErrors({});                        // clear errors
+                    setShowForm(false);                   // close form
+                  }}
+                  >
+                  <Text style={styles.cancelBtnText}>Cancel</Text>
+              </TouchableOpacity>
+              {/* <TouchableOpacity onPress={() => setShowForm(false)}>
+                <Text style={styles.cancelText}>Cancel</Text>
+              </TouchableOpacity> */}
+            </View>
         </View>
       )}
 
@@ -375,33 +418,39 @@ const pm = StyleSheet.create({
 // ─────────────────────────────────────────────────────────────
 // Confirmation Step
 // ─────────────────────────────────────────────────────────────
-const ConfirmationStep = ({ orderId, navigation }) => (
-  <View style={[styles.stepCard, { alignItems: 'center', paddingVertical: 36 }]}>
-    <View style={cf.iconWrap}>
-      <Icon type="Feather" name="check" size={32} color="#16a34a" />
+const ConfirmationStep = ({ orderId, navigation,onTryAgain }) => (
+  <View style={[styles.stepCard, { alignItems: 'center', paddingVertical: 26 }]}>
+    <View style={cf.iconWrapRed}>
+      <Icon type="FontAwesome" name="close" size={32} color={Colors.textRed700} />
+       {/* <Icon type="Feather" name="check" size={32} color="#16a34a" /> */}
     </View>
-    <Text style={cf.title}>Order Placed Successfully!</Text>
-    <Text style={cf.orderId}>
+    {/* <Text style={cf.title}>Order Placed Successfully!</Text> */}
+    <Text style={cf.title}>Order Not Placed</Text>
+    {/* <Text style={cf.orderId}>
       Order ID:{' '}
       <Text style={cf.orderIdVal}>{orderId || 'ORD-DUMMY-999'}</Text>
-    </Text>
-    <Text style={cf.sub}>You will receive a confirmation soon.</Text>
+    </Text> */}
+    {/* <Text style={cf.sub}>You will receive a confirmation soon.</Text> */}
+    <Text style={cf.sub}>Your order is not placed.</Text>
     <View style={cf.btnRow}>
       <GradientButton
-        text="View Orders"
+        text="Try Again"
         style={{ flex: 1 }}
-        onPress={() => navigation.navigate('MyOrders')}
+        onPress={onTryAgain}
+        //onPress={() => navigation.goBack()}
+        // onPress={() => navigation.navigate('MyOrders')}
       />
        <BorderButton
             title="Go to Cart"
             icon={{ type: 'MaterialIcons', name: 'shopping-cart' }}
             style={{height:40,width:'50%' }}
-            onPress={() =>
-              navigation.navigate('Drawer', {
-              screen: 'Tabs',
-              params: { screen: 'ShopScreen' },
-          })
-        }
+            onPress={() => navigation.navigate('CartScreen')}
+        //     onPress={() =>
+        //       navigation.navigate('Drawer', {
+        //       screen: 'Tabs',
+        //       params: { screen: 'ShopScreen' },
+        //   })
+        // }
           />
       {/* <TouchableOpacity
         style={cf.shopBtn}
@@ -424,6 +473,15 @@ const cf = StyleSheet.create({
     height: 64,
     borderRadius: 32,
     backgroundColor: '#dcfce7',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+  iconWrapRed: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: '#fee2e2',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 16,
@@ -495,7 +553,9 @@ const OrderSummary = memo(({ items, cart, symbol, fmt }) => {
       <View style={os.row}>
         <Text style={os.label}>Subtotal</Text>
         <Text style={[os.val, { textDecorationLine: 'line-through', color: '#aaa' }]}>
-          {symbol}{fmt(subtotal)}
+          {symbol}
+          {subtotal.toLocaleString('en-IN')}
+          {/* {fmt(subtotal)} */}
         </Text>
       </View>
       {discount > 0 && (
@@ -564,6 +624,55 @@ const CheckoutScreen = () => {
   const [paymentMethod, setPaymentMethod] = useState('online');
   const [processing, setProcessing] = useState(false);
   const [orderId, setOrderId] = useState(null);
+  const [errors, setErrors] = useState({});
+
+  const validateForm = () => {
+  let newErrors = {};
+
+  const { fullName, phone, pincode, city, state, fullAddress } = addressForm;
+
+  // Full Name
+  if (!fullName.trim()) {
+    newErrors.fullName = 'Full name is required';
+  } else if (!/^[A-Za-z ]+$/.test(fullName)) {
+    newErrors.fullName = 'Only letters allowed';
+  } else if (fullName.trim().length < 3) {
+    newErrors.fullName = 'Name too short';
+  }
+
+  // Phone
+  if (!phone) {
+    newErrors.phone = 'Phone is required';
+  } else if (!/^[6-9]\d{9}$/.test(phone)) {
+    newErrors.phone = 'Invalid phone number';
+  }
+
+  // Pincode
+  if (!pincode) {
+    newErrors.pincode = 'Pincode is required';
+  } else if (!/^\d{6}$/.test(pincode)) {
+    newErrors.pincode = 'Pincode must be 6 digits';
+  }
+
+  // City
+  if (!city.trim()) {
+    newErrors.city = 'City is required';
+  }
+
+  // State
+  if (!state.trim()) {
+    newErrors.state = 'State is required';
+  }
+
+  // Address
+  if (!fullAddress.trim()) {
+    newErrors.fullAddress = 'Address is required';
+  }
+
+  setErrors(newErrors);
+
+  return Object.keys(newErrors).length === 0;
+  };
 
   const { currency, symbol, items, total, delivery } = useMemo(() => {
     const isIndian = String(user?.countryCode) === '91';
@@ -595,7 +704,7 @@ const CheckoutScreen = () => {
       const def = list.find(a => a.isDefault) || list[0];
       if (def) setSelectedAddressId(def._id);
     } catch {
-     // Toast.show({ type: 'error', text1: 'Failed to load addresses' });
+     Toast.show({ type: 'error', text1: 'Failed to load addresses' });
     } finally {
       setAddressLoading(false);
     }
@@ -606,25 +715,82 @@ const CheckoutScreen = () => {
   }, [loadAddresses]);
 
   const handleSaveAddress = useCallback(async () => {
-    const { fullName, phone, pincode, city, state, fullAddress } = addressForm;
-    if (!fullName || !phone || !pincode || !city || !state || !fullAddress) {
-      //Toast.show({ type: 'error', text1: 'Fill all address fields' });
-      return;
-    }
+    if (!validateForm()) return;
+    //const { fullName, phone, pincode, city, state, fullAddress } = addressForm;
+    // if (!fullName || !phone || !pincode || !city || !state || !fullAddress) {
+    //   Toast.show({ type: 'error', text1: 'Fill all address fields' });
+    //   return;
+    // }
+     // Full Name
+    // if (!fullName.trim()) {
+    //   Toast.show({ type: 'error', text1: 'Enter full name' });
+    //   return;
+    // }
+
+    // if (!/^[A-Za-z ]+$/.test(fullName)) {
+    //   Toast.show({ type: 'error', text1: 'Name should contain only letters' });
+    //   return;
+    // }
+
+    // if (fullName.trim().length < 3) {
+    //   Toast.show({ type: 'error', text1: 'Name too short' });
+    //   return;
+    // }
+
+    // // Phone
+    // if (!phone) {
+    //   Toast.show({ type: 'error', text1: 'Enter phone number' });
+    //   return;
+    // }
+
+    // if (!/^[6-9]\d{9}$/.test(phone)) {
+    //   Toast.show({ type: 'error', text1: 'Enter valid 10-digit phone number' });
+    //   return;
+    // }
+
+    // // Pincode
+    // if (!pincode) {
+    //   Toast.show({ type: 'error', text1: 'Enter pincode' });
+    //   return;
+    // }
+
+    // if (!/^\d{6}$/.test(pincode)) {
+    //   Toast.show({ type: 'error', text1: 'Pincode must be 6 digits' });
+    //   return;
+    // }
+
+    // // City
+    // if (!city.trim()) {
+    //   Toast.show({ type: 'error', text1: 'Enter city' });
+    //   return;
+    // }
+
+    // // State
+    // if (!state.trim()) {
+    //   Toast.show({ type: 'error', text1: 'Enter state' });
+    //   return;
+    // }
+
+    // // Address
+    // if (!fullAddress.trim()) {
+    //   Toast.show({ type: 'error', text1: 'Enter full address' });
+    //   return;
+    // }
     try {
       await addAddress(addressForm);
-      //Toast.show({ type: 'success', text1: 'Address saved' });
+      Toast.show({ type: 'success', text1: 'Address saved' });
       setShowForm(false);
       setAddressForm({ ...EMPTY_ADDRESS });
+      setErrors({}); // clear errors
       await loadAddresses();
     } catch (err) {
-      //Toast.show({ type: 'error', text1: err.response?.data?.message || 'Failed to save address' });
+      Toast.show({ type: 'error', text1: err.response?.data?.message || 'Failed to save address' });
     }
   }, [addressForm, loadAddresses]);
 
   const handleContinueToPayment = useCallback(() => {
     if (!selectedAddressId) {
-      //Toast.show({ type: 'error', text1: 'Select an address' });
+      Toast.show({ type: 'error', text1: 'Select an address' });
       return;
     }
     setStep(1);
@@ -632,12 +798,12 @@ const CheckoutScreen = () => {
 
   const handlePlaceOrder = useCallback(async () => {
     if (!user?._id) {
-      //Toast.show({ type: 'error', text1: 'Please login to proceed' });
+      Toast.show({ type: 'error', text1: 'Please login to proceed' });
       return;
     }
     const selectedAddress = addresses.find(a => a._id === selectedAddressId);
     if (!selectedAddress) {
-      ///Toast.show({ type: 'error', text1: 'Select a delivery address' });
+      Toast.show({ type: 'error', text1: 'Select a delivery address' });
       setStep(0);
       return;
     }
@@ -654,7 +820,7 @@ const CheckoutScreen = () => {
       setOrderId(result?.orderId);
       setStep(2);
     } catch (err) {
-      //Toast.show({ type: 'error', text1: 'Error processing payment. Please try again.' });
+      Toast.show({ type: 'error', text1: 'Error processing payment. Please try again.' });
     } finally {
       setProcessing(false);
     }
@@ -700,6 +866,8 @@ const CheckoutScreen = () => {
             setAddressForm={setAddressForm}
             onSaveAddress={handleSaveAddress}
             onContinue={handleContinueToPayment}
+            errors={errors}
+            setErrors={setErrors}
           />
         )}
 
@@ -717,7 +885,7 @@ const CheckoutScreen = () => {
         )}
 
         {step === 2 && (
-          <ConfirmationStep orderId={orderId} navigation={navigation} />
+          <ConfirmationStep orderId={orderId} navigation={navigation} onTryAgain={() => setStep(0)}/>
         )}
 
         {/* Order summary shown in steps 0 and 1 */}
@@ -805,4 +973,26 @@ const styles = StyleSheet.create({
   },
   saveAddrBtnText: { color: '#fff', fontWeight: '700', fontSize: ms(12) },
   cancelText: { color: '#888', fontSize: ms(12) },
+  cancelBtn: {
+    flex: 1,
+    borderWidth: 0.5,
+    borderColor: '#C7C7CC',
+    borderRadius: 8,
+    paddingVertical: 8,
+    alignItems: 'center',
+  },
+  cancelBtnText: { color: '#6B6B6B', fontSize: 14 },
+    inputLabel: {
+    fontSize: ms(11),
+    color: '#555',
+    marginBottom: 4,
+    fontWeight: '500'
+  },
+
+  errorText: {
+  color: 'red',
+  fontSize: ms(10),
+  marginTop: 2,
+  marginLeft: 2,
+},
 });

@@ -8,6 +8,7 @@ import {
   BackHandler,
   View,
   Linking,
+  StyleSheet,
 } from 'react-native';
 import { Button, Loading, LoginButton } from '../../common/input';
 import Phone_Number from '../../common/Phone_Number';
@@ -24,9 +25,10 @@ import { Styles } from '../../styles/styles';
 import { fs } from '../../common/fontSize';
 import { Number_Input } from '../../common/Number_Input';
 import dayjs from 'dayjs';
-import { ms, verticalScale } from 'react-native-size-matters';
+import { moderateScale, ms, verticalScale } from 'react-native-size-matters';
 import CommonButton from '../../common/commonBtn';
 import { validatePhoneNumberIntl } from '../../utils/phoneValidator';
+import DropDownPicker from 'react-native-dropdown-picker';
 
 const VALIDATION_PATTERNS = {
   fullName: {
@@ -102,12 +104,25 @@ export default function Login({ navigation }) {
   const [countryCode, setCountryCode] = useState('+91');
   const [otp, setOtp] = useState('');
 
+  // const [heardAbout, setHeardAbout] = useState(null);
+  const [openHeardAbout, setOpenHeardAbout] = useState(false);
+
+  const [heardAboutItems, setHeardAboutItems] = useState([
+    { label: 'Google', value: 'google' },
+    { label: 'Customer Support', value: 'customer-support' },
+    { label: 'Social Media', value: 'social-media' },
+    { label: 'Friend', value: 'friend' },
+    { label: 'Family', value: 'family' },
+    { label: 'Other', value: 'other' },
+  ]);
+
   // Registration form data state
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
     dob: '',
     password: '',
+    hearAboutUs: '',
   });
 
   // UI states
@@ -197,7 +212,7 @@ export default function Login({ navigation }) {
 
   // Check if field is required
   const isRequiredField = useCallback((fieldName) => {
-    const required = ['fullName', 'email', 'dob', 'password'];
+    const required = ['fullName', 'email', 'dob', 'password','hearAboutUs'];
     return required.includes(fieldName);
   }, []);
 
@@ -208,6 +223,7 @@ export default function Login({ navigation }) {
       email: 'Email Address',
       dob: 'Date of Birth',
       password: 'Password',
+      hearAboutUs: 'Where did you hear about us',
     };
     return labels[fieldName] || fieldName;
   }, []);
@@ -217,6 +233,10 @@ export default function Login({ navigation }) {
     if (!value && isRequiredField(fieldName)) {
       return `${getFieldLabel(fieldName)} is required`;
     }
+
+    if (fieldName === 'hearAboutUs') {
+  if (!value || value === '') return 'Please select where you heard about us';
+}
 
      // 🔹 PASSWORD VALIDATION
   if (fieldName === 'password') {
@@ -454,6 +474,7 @@ export default function Login({ navigation }) {
         otp,
         dob: formData.dob?.apiDate,
         password: formData.password,
+        hearAboutUs: formData.hearAboutUs, 
         //dob: formData.dob?.apiDate || formData.dob,
       });
       console.log("Check register-payload",response);
@@ -591,6 +612,7 @@ export default function Login({ navigation }) {
       email: '',
       dob: null,
       password: '',
+      hearAboutUs: '',
     });
     setFieldErrors({});
     setUserType('');
@@ -636,7 +658,14 @@ export default function Login({ navigation }) {
   const isSubmitDisabled = useMemo(() => {
     if (otp.length !== 6) return true;
     if (userType === 'register') {
-      return !formData.fullName || !formData.email || !formData.dob;
+      return (
+      !formData.fullName ||
+      !formData.email ||
+      !formData.dob ||
+      !formData.password ||
+      !formData.hearAboutUs  // ← ADD THIS
+    );
+      //return !formData.fullName || !formData.email || !formData.dob;
     }
     return false;
   }, [otp, userType, formData]);
@@ -895,6 +924,40 @@ export default function Login({ navigation }) {
                 maxLength={25}
                 error={fieldErrors.password}
               />
+              <Text style={[Styles.label,{marginBottom:0,marginTop:10}]}>Where did you hear about us?</Text>
+              <View style={[styles.dropdownWrapper]}>
+              <DropDownPicker
+                open={openHeardAbout}
+                value={formData.hearAboutUs}
+                items={heardAboutItems}
+                setOpen={setOpenHeardAbout}
+                setValue={(callback) => {
+                  const val = typeof callback === 'function'
+                    ? callback(formData.hearAboutUs)
+                    : callback;
+                  handleFieldChange('hearAboutUs', val);
+                }}
+                setItems={setHeardAboutItems}
+                placeholder="Select an option"
+                style={[
+                  styles.dropdown,
+                  fieldErrors.hearAboutUs ? { borderColor: 'red' } : {},
+                ]}
+                dropDownContainerStyle={styles.dropDownContainer}
+                textStyle={styles.text}
+                listMode="SCROLLVIEW"
+                dropDownDirection="TOP"
+                zIndex={1000}
+                zIndexInverse={3000}
+                autoScroll={false}
+                keyboardShouldPersistTaps="handled"
+              />
+              {fieldErrors.hearAboutUs ? (
+            <Text style={{ color: 'red', fontSize: 12, marginLeft: 5, marginTop: 4 }}>
+              {fieldErrors.hearAboutUs}
+            </Text>
+          ) : null}
+            </View>
             </>
           )}
         </>
@@ -1092,3 +1155,26 @@ export default function Login({ navigation }) {
     </Wrap>
   );
 }
+
+const styles = StyleSheet.create({
+  dropdownWrapper: {
+    width: '100%',
+    marginTop: ms(12),
+  },
+  dropdown: {
+    borderColor: '#D1D5DB', // gray-300
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    backgroundColor: '#fff',
+    height: moderateScale(44),
+  },
+  dropDownContainer: {
+    borderColor: '#D1D5DB',
+    borderRadius: 8,
+    backgroundColor: '#fff',
+  },
+ text: {
+    fontSize: ms(14),
+    color: Colors.text,
+  },  
+});

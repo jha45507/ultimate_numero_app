@@ -12,8 +12,10 @@ import {
 import { Colors } from '../../common/color';
 import Icon from 'react-native-vector-icons/Feather';
 import ProductCard from './commonComponents/productCard';
-import { fetchProducts } from '../../utils/shopApi';
+import { fetchCategories, fetchProducts } from '../../utils/shopApi';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import GradientButton from '../../common/gradientBtn';
+import { ms } from 'react-native-size-matters';
 
 const ShopScreen = () => {
   // const [products, setProducts] = useState(dummyProducts);
@@ -26,6 +28,15 @@ const ShopScreen = () => {
   const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [isFetching, setIsFetching] = useState(false);
+
+  // ✅ ADD THESE STATES
+  const [categories, setCategories] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [minRating, setMinRating] = useState('');
+  const [inStock, setInStock] = useState(false);
+  const [sortType, setSortType] = useState('newest');
 
   const getPrice = item => item.discountPrice?.INR || item.price?.INR || 0;
   
@@ -70,8 +81,19 @@ const ShopScreen = () => {
 
   try {
     pageNumber === 1 ? setLoading(true) : setLoadingMore(true);
+    const params = {
+      page: pageNumber,
+      category: selectedCategory,
+      minPrice,
+      maxPrice,
+      minRating,
+      inStock,
+      search,
+      sort: sortType,
+    };
+    const res = await fetchProducts(params);
 
-    const res = await fetchProducts({ page: pageNumber });
+    // const res = await fetchProducts({ page: pageNumber });
 
     const newData = res?.data?.data || [];
 
@@ -91,12 +113,77 @@ const ShopScreen = () => {
   }
 };
 
+const loadCategories = async () => {
+  try {
+    const res = await fetchCategories();
+    setCategories(res?.data?.data || []);
+  } catch (error) {
+    console.log('Category Error:', error);
+  }
+};
+
   // useEffect(() => {
   //   fetchProducts(1);
   // }, []);
   useEffect(() => {
   fetchProductsData(1);
+  loadCategories();
 }, []);
+
+const applyFilters = () => {
+  setFilterVisible(false);
+  fetchProductsData(1);
+};
+
+// const resetAllFilters = () => {
+//   setSelectedCategory('');
+//   setMinPrice('');
+//   setMaxPrice('');
+//   setMinRating('');
+//   setInStock(false);
+//   setSearch('');
+
+//   setFilterVisible(false);
+
+//   setTimeout(() => {
+//     fetchProductsData(1);
+//   }, 100);
+// };
+const resetAllFilters = async () => {
+  setSelectedCategory('');
+  setMinPrice('');
+  setMaxPrice('');
+  setMinRating('');
+  setInStock(false);
+  setSortType('');
+  setSearch('');
+
+  setFilterVisible(false);
+
+  // direct fresh API call
+  try {
+    setLoading(true);
+
+    const res = await fetchProducts({
+      page: 1,
+      category: '',
+      minPrice: '',
+      maxPrice: '',
+      minRating: '',
+      inStock: false,
+      search: '',
+      sort: '', // ✅ reset sorting also
+    });
+
+    setProducts(res?.data?.data || []);
+    setPage(res?.data?.pagination?.page || 1);
+    setTotalPages(res?.data?.pagination?.totalPages || 1);
+  } catch (error) {
+    console.log(error);
+  } finally {
+    setLoading(false);
+  }
+};
 
   // ✅ LOAD MORE (scroll)
   // const loadMore = useCallback(() => {
@@ -121,9 +208,22 @@ const ShopScreen = () => {
       </View>
     );
   };
-  const filteredProducts = products.filter(item =>
-    item.name.toLowerCase().includes(search.toLowerCase()),
-  );
+const uniqueProducts = products.filter(
+  (item, index, self) =>
+    index ===
+    self.findIndex(
+      p =>
+        (p._id || p.id || index) ===
+        (item._id || item.id || index),
+    ),
+);
+
+const filteredProducts = uniqueProducts.filter(item =>
+  item?.name?.toLowerCase()?.includes(search.toLowerCase()),
+);  
+  // const filteredProducts = products.filter(item =>
+  //   item.name.toLowerCase().includes(search.toLowerCase()),
+  // );
 
   // ✅ WISHLIST FIX
   const toggleWishlist = id => {
@@ -135,19 +235,45 @@ const ShopScreen = () => {
   };
 
   // ✅ SORT FIX (INR based)
-  const sortData = type => {
-    let sorted = [...products];
+  // const sortData = type => {
+  //   let sorted = [...products];
 
-    if (type === 'low') {
-      sorted.sort((a, b) => getPrice(a) - getPrice(b));
-    } else if (type === 'high') {
-      sorted.sort((a, b) => getPrice(b) - getPrice(a));
-    }
+  //   if (type === 'low') {
+  //     sorted.sort((a, b) => getPrice(a) - getPrice(b));
+  //   } else if (type === 'high') {
+  //     sorted.sort((a, b) => getPrice(b) - getPrice(a));
+  //   }
 
-    setProducts(sorted);
-    setSortVisible(false);
-  };
+  //   setProducts(sorted);
+  //   setSortVisible(false);
+  // };
+const sortData = async type => {
+  setSortType(type);
+  setSortVisible(false);
 
+  try {
+    setLoading(true);
+
+    const res = await fetchProducts({
+      page: 1,
+      category: selectedCategory,
+      minPrice,
+      maxPrice,
+      minRating,
+      inStock,
+      search,
+      sort: type,
+    });
+
+    setProducts(res?.data?.data || []);
+    setPage(res?.data?.pagination?.page || 1);
+    setTotalPages(res?.data?.pagination?.totalPages || 1);
+  } catch (error) {
+    console.log('SORT ERROR:', error);
+  } finally {
+    setLoading(false);
+  }
+};
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: 'white'}} edges={['top', 'left', 'right', 'bottom']}>
       {/* 🔍 Search Bar */}
@@ -192,13 +318,88 @@ const ShopScreen = () => {
 
       {/* 🔽 Sort Dropdown */}
       {sortVisible && (
+        <TouchableOpacity
+            activeOpacity={1}
+            style={styles.overlay}
+            onPress={() => setSortVisible(false)}
+          >
         <View style={styles.dropdown}>
-          {/* <TouchableOpacity
-            style={styles.dropdownItem}
+           <TouchableOpacity
+              style={[
+                styles.dropdownItem,
+                sortType === 'newest' && styles.activeSortItem,
+              ]}
+              onPress={() => sortData('newest')}
+            >
+              <Text
+                style={[
+                  styles.dropdownText,
+                  sortType === 'newest' && styles.activeSortText,
+                ]}
+              >
+                Newest First
+              </Text>
+            </TouchableOpacity>
+
+          
+
+          <TouchableOpacity
+            style={[
+              styles.dropdownItem,
+              sortType === 'price_low' && styles.activeSortItem,
+            ]}
+            onPress={() => sortData('price_low')}
+          >
+            <Text
+              style={[
+                styles.dropdownText,
+                sortType === 'price_low' && styles.activeSortText,
+              ]}
+            >
+              Price: Low to High
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[
+              styles.dropdownItem,
+              sortType === 'price_high' && styles.activeSortItem,
+            ]}
+            onPress={() => sortData('price_high')}
+          >
+            <Text
+              style={[
+                styles.dropdownText,
+                sortType === 'price_high' && styles.activeSortText,
+              ]}
+            >
+              Price: High to Low
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[
+              styles.dropdownItem,
+              sortType === 'popular' && styles.activeSortItem,
+            ]}
             onPress={() => sortData('popular')}
           >
-            <Text style={styles.dropdownText}>Most Popular</Text>
-          </TouchableOpacity> */}
+            <Text
+              style={[
+                styles.dropdownText,
+                sortType === 'popular' && styles.activeSortText,
+              ]}
+            >
+              Most Popular
+            </Text>
+          </TouchableOpacity>
+         
+
+        </View>
+        </TouchableOpacity>
+      )}
+      {/* {sortVisible && (
+        <View style={styles.dropdown}>
+         
           <TouchableOpacity
             style={styles.dropdownItem}
             onPress={() => sortData('low')}
@@ -212,7 +413,7 @@ const ShopScreen = () => {
             <Text style={styles.dropdownText}>Price: High to Low</Text>
           </TouchableOpacity>
         </View>
-      )}
+      )} */}
 
       {/* 🛍 Product List */}
       {loading ? (
@@ -221,9 +422,15 @@ const ShopScreen = () => {
         <FlatList
           data={filteredProducts}
           numColumns={2}
-          keyExtractor={item => item._id}
-          // keyExtractor={(item, index) => (item.id || item._id || index).toString()}
-          // keyExtractor={(item) => item.id.toString()}
+          // keyExtractor={item => item._id}
+          key={'2-column'}
+  columnWrapperStyle={{
+    justifyContent: 'space-between',
+    paddingHorizontal: 2,
+  }}
+  keyExtractor={(item, index) =>
+    `${item?._id || item?.id || 'product'}-${index}`
+  }
           renderItem={({ item }) => (
             <ProductCard
               item={item}
@@ -239,11 +446,15 @@ const ShopScreen = () => {
           ListFooterComponent={renderFooter}
           showsVerticalScrollIndicator={false}
           ListFooterComponentStyle={{ marginBottom: 100 }}
+          removeClippedSubviews={false}
+          initialNumToRender={10}
+          maxToRenderPerBatch={10}
+          windowSize={10}
         />
       )}
      
       {/* 🧾 Filter Bottom Sheet */}
-      <Modal visible={filterVisible} transparent animationType="slide">
+      {/* <Modal visible={filterVisible} transparent animationType="slide">
         <View style={styles.modalContainer}>
           <View style={styles.sheet}>
             <Text style={styles.sheetTitle}>Filters</Text>
@@ -254,6 +465,166 @@ const ShopScreen = () => {
             >
               <Text style={{ color: 'white', fontWeight: '600' }}>Close</Text>
             </TouchableOpacity>
+          </View>
+        </View>
+      </Modal> */}
+      {/* 🧾 FILTER SHEET */}
+      <Modal visible={filterVisible} transparent animationType="slide">
+        <View style={styles.modalContainer}>
+          <View style={styles.filterSheet}>
+            
+            {/* HEADER */}
+            <View style={styles.filterHeader}>
+              <Text style={styles.filterTitle}>Filters</Text>
+
+              <TouchableOpacity onPress={() => setFilterVisible(false)}>
+                <Icon name="x" size={22} color="#222" />
+              </TouchableOpacity>
+            </View>
+
+            {/* CATEGORY */}
+            <View style={styles.filterBlock}>
+              <Text style={styles.label}>Category</Text>
+
+              <View style={styles.categoryWrap}>
+                <TouchableOpacity
+                  style={[
+                    styles.categoryChip,
+                    selectedCategory === '' && styles.activeChip,
+                  ]}
+                  onPress={() => setSelectedCategory('')}
+                >
+                  <Text
+                    style={[
+                      styles.chipText,
+                      selectedCategory === '' && styles.activeChipText,
+                    ]}
+                  >
+                    All
+                  </Text>
+                </TouchableOpacity>
+
+                {categories.map(item => (
+                  <TouchableOpacity
+                    key={item._id}
+                    style={[
+                      styles.categoryChip,
+                      selectedCategory === item.slug && styles.activeChip,
+                    ]}
+                    onPress={() => setSelectedCategory(item.slug)}
+                  >
+                    <Text
+                      style={[
+                        styles.chipText,
+                        selectedCategory === item.slug &&
+                          styles.activeChipText,
+                      ]}
+                    >
+                      {item.name}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+
+            {/* PRICE */}
+            <View style={styles.filterBlock}>
+              <Text style={styles.label}>Price Range</Text>
+
+              <View style={{ flexDirection: 'row', gap: 10 }}>
+                <TextInput
+                  placeholder="Min"
+                  keyboardType="numeric"
+                  value={minPrice}
+                  onChangeText={setMinPrice}
+                  style={styles.priceInput}
+                  placeholderTextColor="#999"
+                />
+
+                <TextInput
+                  placeholder="Max"
+                  keyboardType="numeric"
+                  value={maxPrice}
+                  onChangeText={setMaxPrice}
+                  style={styles.priceInput}
+                  placeholderTextColor="#999"
+                />
+              </View>
+            </View>
+
+            {/* RATING */}
+            <View style={styles.filterBlock}>
+              <Text style={styles.label}>Minimum Rating</Text>
+
+              <View style={styles.ratingWrap}>
+                {[4, 3, 2].map(item => (
+                  <TouchableOpacity
+                    key={item}
+                    style={[
+                      styles.ratingChip,
+                      minRating == item && styles.activeChip,
+                    ]}
+                    onPress={() => setMinRating(item)}
+                  >
+                    <Text
+                      style={[
+                        styles.chipText,
+                        minRating == item && styles.activeChipText,
+                      ]}
+                    >
+                      {item}★ & Above
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+
+            {/* STOCK */}
+            <TouchableOpacity
+              style={styles.stockRow}
+              onPress={() => setInStock(!inStock)}
+            >
+              <View
+                style={[
+                  styles.checkbox,
+                  inStock && styles.checkboxActive,
+                ]}
+              >
+                {inStock && (
+                  <Icon name="check" size={12} color="#fff" />
+                )}
+              </View>
+
+              <Text style={styles.stockText}>In Stock Only</Text>
+            </TouchableOpacity>
+
+            {/* BUTTONS */}
+            <View style={styles.bottomBtns}>
+               <TouchableOpacity activeOpacity={0.8} style={styles.buyBtn} onPress={resetAllFilters}>
+                  <Text style={[styles.btnText, { color: Colors.primary }]}>Reset</Text>
+               </TouchableOpacity>             
+                          
+                <GradientButton
+                  icon={{ type: 'FontAwesome', name: 'filter' }}
+                  text={"Apply Filters"}
+                  style={{ width: '50%' }}
+                  onPress={applyFilters}
+                />
+                         
+              {/* <TouchableOpacity
+                style={styles.resetBtn}
+                onPress={resetAllFilters}
+              >
+                <Text style={styles.resetText}>Reset</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.applyBtn}
+                onPress={applyFilters}
+              >
+                <Text style={styles.applyText}>Apply Filters</Text>
+              </TouchableOpacity> */}
+            </View>
           </View>
         </View>
       </Modal>
@@ -388,4 +759,188 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
   },
+
+  filterSheet: {
+  backgroundColor: '#fff',
+  borderTopLeftRadius: 28,
+  borderTopRightRadius: 28,
+  padding: 20,
+  paddingBottom: 35,
+},
+
+filterHeader: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  marginBottom: 24,
+},
+
+filterTitle: {
+  fontSize: 20,
+  fontWeight: '700',
+  color: '#111',
+},
+
+filterBlock: {
+  marginBottom: 24,
+},
+
+label: {
+  fontSize: 14,
+  fontWeight: '700',
+  color: '#222',
+  marginBottom: 12,
+},
+
+categoryWrap: {
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  gap: 10,
+},
+
+categoryChip: {
+  paddingHorizontal: 14,
+  paddingVertical: 10,
+  borderRadius: 12,
+  backgroundColor: '#f5f5f5',
+  borderWidth: 1,
+  borderColor: '#ececec',
+},
+
+activeChip: {
+  backgroundColor: Colors.primary,
+  borderColor: Colors.primary,
+},
+
+chipText: {
+  fontSize: 13,
+  color: '#555',
+  fontWeight: '500',
+},
+
+activeChipText: {
+  color: '#fff',
+  fontWeight: '700',
+},
+
+priceInput: {
+  flex: 1,
+  height: 48,
+  borderRadius: 12,
+  borderWidth: 1,
+  borderColor: '#ececec',
+  backgroundColor: '#fafafa',
+  paddingHorizontal: 14,
+  color: '#111',
+  fontSize: 14,
+},
+
+ratingWrap: {
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  gap: 10,
+},
+
+ratingChip: {
+  paddingHorizontal: 14,
+  paddingVertical: 10,
+  borderRadius: 12,
+  backgroundColor: '#f5f5f5',
+  borderWidth: 1,
+  borderColor: '#ececec',
+},
+
+stockRow: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  marginBottom: 28,
+},
+
+checkbox: {
+  width: 22,
+  height: 22,
+  borderRadius: 6,
+  borderWidth: 1.5,
+  borderColor: '#ccc',
+  alignItems: 'center',
+  justifyContent: 'center',
+  marginRight: 10,
+},
+
+checkboxActive: {
+  backgroundColor: Colors.primary,
+  borderColor: Colors.primary,
+},
+
+stockText: {
+  fontSize: 14,
+  color: '#333',
+  fontWeight: '500',
+},
+
+bottomBtns: {
+  flexDirection: 'row',
+  gap: 10,
+},
+
+resetBtn: {
+  flex: 1,
+  height: 50,
+  borderRadius: 14,
+  borderWidth: 1,
+  borderColor: Colors.primary,
+  alignItems: 'center',
+  justifyContent: 'center',
+},
+
+resetText: {
+  color: Colors.primary,
+  fontWeight: '700',
+  fontSize: 14,
+},
+
+applyBtn: {
+  flex: 1,
+  height: 50,
+  borderRadius: 14,
+  backgroundColor: Colors.primary,
+  alignItems: 'center',
+  justifyContent: 'center',
+},
+
+applyText: {
+  color: '#fff',
+  fontWeight: '700',
+  fontSize: 14,
+},
+
+  buyBtn: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 9,
+    paddingHorizontal: 8,
+    borderRadius: 8,
+    marginLeft: 6,
+    marginBottom: 15,
+    borderWidth: 1.5,
+    borderColor: Colors.primary,
+  },
+  btnText: { color: '#fff', fontWeight: '600', fontSize: ms(14) },
+  activeSortItem: {
+  backgroundColor: '#f5f5f5',
+  borderRadius: 8,
+},
+
+activeSortText: {
+  color: Colors.primary,
+  fontWeight: '700',
+},
+overlay: {
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  zIndex: 9,
+},
 });

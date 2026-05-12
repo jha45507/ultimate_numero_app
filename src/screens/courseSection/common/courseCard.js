@@ -23,10 +23,11 @@ const CourseCard = ({
   oldPrice,
   onPress,
   duration,
+  cardStyle,
   // isEnrolled 
 }) => {
   return (
-    <TouchableOpacity activeOpacity={0.8} onPress={onPress} style={styles.card}>
+    <TouchableOpacity activeOpacity={0.8} onPress={onPress} style={[styles.card, cardStyle]}>
       {/* Image */}
       {/* <Image source={image} style={styles.image} resizeMode='stretch' /> */}
        <View>
@@ -117,7 +118,7 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
 
   // Android shadow
-  elevation: 20,
+  elevation: 5,
 
   },
   image: {

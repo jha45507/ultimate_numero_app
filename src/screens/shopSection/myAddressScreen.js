@@ -13,20 +13,17 @@ import {
   StatusBar,
   RefreshControl,
 } from 'react-native';
-// import { authApi } from '../utils/apiRequest';
 import { addAddress, deleteAddress, updateAddress } from '../../utils/shopApi';
-import { authApi } from '../../utils/api';
 import axios from 'axios';
 import { API } from "@env";
 import { userToken } from '../../utils/userToken';
 import GradientButton from '../../common/gradientBtn';
-import { scale } from 'react-native-size-matters';
 import { Colors } from '../../common/color';
 
 
 // ── icons (replace with your icon library if needed) ──────────────────────────
 const PinIcon = () => (
-  <Text style={{ fontSize: 18, color: '#6C63FF' }}>📍</Text>
+  <Text style={{ fontSize: 18, color: Colors.primary }}>📍</Text>
 );
 
 const EMPTY_ADDRESS = {
@@ -46,6 +43,42 @@ const MyAddressScreen = ({ navigation }) => {
   const [form, setForm] = useState(EMPTY_ADDRESS);
   const [saving, setSaving] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [errors, setErrors] = useState({});
+
+  const validate = () => {
+  let err = {};
+
+  if (!form.fullName.trim()) {
+    err.fullName = 'Full name is required';
+  }
+
+  if (!form.phone.trim()) {
+    err.phone = 'Phone is required';
+  } else if (!/^[0-9]{10}$/.test(form.phone)) {
+    err.phone = 'Enter valid 10 digit number';
+  }
+
+  if (!form.pincode.trim()) {
+    err.pincode = 'Pincode is required';
+  } else if (!/^[0-9]{6}$/.test(form.pincode)) {
+    err.pincode = 'Invalid pincode';
+  }
+
+  if (!form.city.trim()) {
+    err.city = 'City is required';
+  }
+
+  if (!form.state.trim()) {
+    err.state = 'State is required';
+  }
+
+  if (!form.fullAddress.trim()) {
+    err.fullAddress = 'Address is required';
+  }
+
+  setErrors(err);
+  return Object.keys(err).length === 0;
+};
   
 
   // ── load ───────────────────────────────────────────────────────────────────
@@ -84,6 +117,7 @@ const MyAddressScreen = ({ navigation }) => {
   // ── form helpers ───────────────────────────────────────────────────────────
   const handleInput = (key, value) => {
     setForm(prev => ({ ...prev, [key]: value }));
+    setErrors(prev => ({ ...prev, [key]: '' }));
   };
 
   const openAdd = () => {
@@ -113,11 +147,12 @@ const MyAddressScreen = ({ navigation }) => {
 
   // ── save ───────────────────────────────────────────────────────────────────
   const handleSave = async () => {
-    const { fullName, phone, pincode, city, state, fullAddress } = form;
-    if (!fullName || !phone || !pincode || !city || !state || !fullAddress) {
-      Alert.alert('Validation', 'Please fill all fields');
-      return;
-    }
+   // const { fullName, phone, pincode, city, state, fullAddress } = form;
+    // if (!fullName || !phone || !pincode || !city || !state || !fullAddress) {
+    //   Alert.alert('Validation', 'Please fill all fields');
+    //   return;
+    // }
+    if (!validate()) return;
     setSaving(true);
     try {
       if (editingId) {
@@ -221,23 +256,32 @@ const MyAddressScreen = ({ navigation }) => {
               <View style={[styles.fieldWrap, styles.halfField]}>
                 <Text style={styles.label}>Full Name</Text>
                 <TextInput
-                  style={styles.input}
+                  //style={styles.input}
+                  style={[
+                    styles.input,
+                    errors.fullName && { borderColor: 'red' }
+                  ]}
                   placeholder="Rahul Gupta"
                   placeholderTextColor="#B0B0B0"
                   value={form.fullName}
                   onChangeText={v => handleInput('fullName', v)}
                 />
+                {errors.fullName && (
+                  <Text style={styles.errorText}>{errors.fullName}</Text>
+                )}
               </View>
               <View style={[styles.fieldWrap, styles.halfField]}>
                 <Text style={styles.label}>Phone</Text>
                 <TextInput
-                  style={styles.input}
+                  //style={styles.input}
+                  style={[styles.input, errors.phone && { borderColor: 'red' }]}
                   placeholder="+91 98989 95954"
                   placeholderTextColor="#B0B0B0"
                   keyboardType="phone-pad"
                   value={form.phone}
                   onChangeText={v => handleInput('phone', v)}
                 />
+                {errors.phone && <Text style={styles.errorText}>{errors.phone}</Text>}
               </View>
             </View>
 
@@ -245,7 +289,8 @@ const MyAddressScreen = ({ navigation }) => {
               <View style={[styles.fieldWrap, styles.halfField]}>
                 <Text style={styles.label}>Pincode</Text>
                 <TextInput
-                  style={styles.input}
+                  //style={styles.input}
+                  style={[styles.input, errors.pincode && { borderColor: 'red' }]}
                   placeholder="110001"
                   placeholderTextColor="#B0B0B0"
                   keyboardType="numeric"
@@ -253,34 +298,49 @@ const MyAddressScreen = ({ navigation }) => {
                   value={form.pincode}
                   onChangeText={v => handleInput('pincode', v)}
                 />
+                {errors.pincode && <Text style={styles.errorText}>{errors.pincode}</Text>}
               </View>
               <View style={[styles.fieldWrap, styles.halfField]}>
                 <Text style={styles.label}>City</Text>
                 <TextInput
-                  style={styles.input}
+                  // style={styles.input}
+                  style={[
+                    styles.input,
+                    errors.city && { borderColor: 'red' }
+                  ]}
                   placeholder="New Delhi"
                   placeholderTextColor="#B0B0B0"
                   value={form.city}
                   onChangeText={v => handleInput('city', v)}
                 />
+                 {errors.city && (
+                  <Text style={styles.errorText}>{errors.city}</Text>
+                )}
               </View>
             </View>
 
             <View style={styles.fieldWrap}>
               <Text style={styles.label}>State</Text>
               <TextInput
-                style={styles.input}
+                //style={styles.input}
+                 style={[
+                  styles.input,
+                  errors.state && { borderColor: 'red' }
+                ]}
                 placeholder="Delhi"
                 placeholderTextColor="#B0B0B0"
                 value={form.state}
                 onChangeText={v => handleInput('state', v)}
               />
+              {errors.state && (
+                <Text style={styles.errorText}>{errors.state}</Text>
+              )}
             </View>
 
             <View style={styles.fieldWrap}>
               <Text style={styles.label}>Full Address</Text>
               <TextInput
-                style={[styles.input, styles.textarea]}
+                style={[styles.input, styles.textarea,errors.fullAddress && { borderColor: 'red'}]}
                 placeholder="House no., street, area, landmark..."
                 placeholderTextColor="#B0B0B0"
                 multiline
@@ -289,6 +349,9 @@ const MyAddressScreen = ({ navigation }) => {
                 onChangeText={v => handleInput('fullAddress', v)}
                 textAlignVertical="top"
               />
+              {errors.fullAddress && (
+                <Text style={styles.errorText}>{errors.fullAddress}</Text>
+              )}
             </View>
 
             <View style={styles.formActions}>
@@ -464,7 +527,7 @@ const styles = StyleSheet.create({
   formActions: { flexDirection: 'row', gap: 10, marginTop: 4 },
   saveBtn: {
     flex: 1,
-    // backgroundColor: '#6C63FF',
+    // backgroundColor: Colors.primary,
      backgroundColor: Colors.primary,
     borderRadius: 8,
     paddingVertical: 11,
@@ -503,7 +566,7 @@ const styles = StyleSheet.create({
   emptyTitle: { fontSize: 17, fontWeight: '600', color: '#1C1C1E', marginBottom: 6 },
   emptySub: { fontSize: 13, color: '#8E8E93', marginBottom: 24 },
   emptyAddBtn: {
-    backgroundColor: '#6C63FF',
+    backgroundColor: Colors.primary,
     paddingHorizontal: 28,
     paddingVertical: 12,
     borderRadius: 10,
@@ -543,7 +606,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   editBtn: { borderColor: '#C4B5FD', backgroundColor: '#F5F3FF' },
-  editBtnText: { fontSize: 15, color: '#6C63FF' },
+  editBtnText: { fontSize: 15, color: Colors.primary },
   delBtn: { borderColor: '#FECACA', backgroundColor: '#FFF5F5' },
   delBtnText: { fontSize: 14 },
+  errorText: {
+  color: 'red',
+  fontSize: 11,
+  marginTop: 4,
+  marginLeft: 2,
+}
 });

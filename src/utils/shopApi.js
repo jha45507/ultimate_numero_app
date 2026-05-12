@@ -87,10 +87,15 @@ export const addReview = (productId, reviewData) =>
     authApi.post(`/shop/products/${productId}/reviews`, reviewData);
 
 // ─── Orders ─────────────────────────────────────────────────────────────────
+// export const fetchOrders = (params = {}) =>
+//     authApi.get('/order/my-orders', { params });
 export const fetchOrders = (params = {}) =>
-    authApi.get('/order/my-orders', { params });
+    authApi.get('/order/my-orders?limit=1000', { params });
 // export const fetchOrders = (params = {}) =>
 //     authApi.get(`/order/my-orders?page=${pageNumber}`, { params });
+
+export const cancelOrder = (orderId) =>
+    authApi.post(`/order/cancel/${orderId}`);
 
 export const fetchOrderById = (orderId) =>
     authApi.get(`/order/orderId/${orderId}`);

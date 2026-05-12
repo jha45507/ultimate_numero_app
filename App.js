@@ -9,6 +9,7 @@ import { AuthProvider } from './src/functions/AuthContext';
 import { SocketProvider } from './src/socket/SocketProvider';
 import { PersistGate } from 'redux-persist/integration/react';
 import { Linking } from 'react-native';
+import Toast from 'react-native-toast-message';
 
 export default function App() {
   // useEffect(() => {
@@ -51,6 +52,7 @@ export default function App() {
           <NavigationContainer linking={linking}>
             <Stack />
           </NavigationContainer>
+          <Toast />
         </AuthProvider>
         </SocketProvider>
         </PersistGate>

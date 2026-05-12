@@ -25,6 +25,7 @@ import { imgPlaceholder } from '../../common/images';
 import GradientButton from '../../common/gradientBtn';
 import { scale } from 'react-native-size-matters';
 import Icon from '../../common/icons';
+//import { SafeAreaView } from 'react-native-safe-area-context';
 
 /* ─────────────────────────────────────────
    Status style maps  (exact match to web)
@@ -69,6 +70,25 @@ const MyOrders = ({ navigation }) => {
   //const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => { dispatch(fetchOrders()); }, [dispatch]);
+
+//   const onRefresh = async () => {
+//     console.log('🔄 Pull-to-refresh STARTED');
+
+//     setRefreshing(true);
+
+//     try {
+//       const result = await dispatch(fetchOrders()).unwrap();
+
+//       console.log('✅ Refresh SUCCESS');
+//       console.log('📦 Fresh Orders Data:', result);
+
+//     } catch (err) {
+//       console.log('❌ Refresh FAILED:', err);
+//     } finally {
+//       setRefreshing(false);
+//       console.log('🏁 Pull-to-refresh ENDED');
+//     }
+// };
 
   // ── pull-to-refresh ──────────────────────────────────────────────────────
   // const onRefresh = async () => {
@@ -366,13 +386,15 @@ const MyOrders = ({ navigation }) => {
 
   /* ── Full list ── */
   return (
-    <Wrapper backgroundColor={Colors.white}>
+    <View style={{ flex: 1, backgroundColor: Colors.white,padding:15 }}>
       <FlatList
         data={orders}
         keyExtractor={(item) => item._id}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 24 }}
+        // refreshing={refreshing}
+        // onRefresh={onRefresh}
         // refreshControl={
         //   <RefreshControl
         //     refreshing={refreshing}
@@ -406,7 +428,7 @@ const MyOrders = ({ navigation }) => {
           </View>
         }
       />
-    </Wrapper>
+    </View>
   );
 };
 

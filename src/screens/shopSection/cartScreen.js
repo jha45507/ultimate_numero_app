@@ -291,7 +291,7 @@ const CartScreen = () => {
             <Text style={styles.summaryLabel}>Subtotal</Text>
             <Text style={[styles.summaryValue, styles.strikethrough]}>
               {symbol}
-              {fmt(subTotal)}
+              {subTotal.toLocaleString('en-IN')}
             </Text>
           </View>
 
@@ -518,7 +518,7 @@ const styles = StyleSheet.create({
     right: 0,
     backgroundColor: '#fff',
     padding: 12,
-    paddingBottom: 28,
+    paddingBottom: 40,
     borderTopWidth: 0.5,
     borderColor: '#eee',
   },

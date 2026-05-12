@@ -325,7 +325,7 @@ const goToHome = () => {
                 <>
                 <GradientButton style={{width:'100%'}} text={"🔄 Retry Payment"} onPress={() => navigation.navigate('Drawer', {screen: 'Tabs',params: { screen: 'ShopScreen' },})} />
                 <GradientButton style={{width:'100%'}} text={"Contact Support"} onPress={()=> navigation.navigate("ContactUs")}/>
-                <GradientButton style={{width:'100%'}} text={"Back to Reports"} onPress={() => navigation.navigate('Drawer', {screen: 'Tabs',params: { screen: 'ShopScreen' },})} />
+                <GradientButton style={{width:'100%'}} text={"Continue Shopping"} onPress={() => navigation.navigate('Drawer', {screen: 'Tabs',params: { screen: 'ShopScreen' },})} />
                 </>
             )}
                 

@@ -137,6 +137,8 @@ import CheckoutScreen from '../screens/shopSection/checkoutScreen';
 import OrderPaymentStatus from '../screens/paymentStatus/orderPaymentStatus';
 import MyOrders from '../screens/shopSection/myOrdersScreen';
 import MyAddressScreen from '../screens/shopSection/myAddressScreen';
+import FailedPaymentStatus from '../screens/paymentStatus/failedPaymentStatus';
+import ConsultAndAskPaymentFailed from '../screens/paymentStatus/consultAndAskPaymentFailed';
 const StackNavigation = createNativeStackNavigator();
 
 const Stack = () => {
@@ -394,7 +396,7 @@ const Stack = () => {
           <StackNavigation.Screen options={{ title: 'Payment with Paypal' }} name="ConsultationPaypal" component={ConsultationPaypal}/>
           <StackNavigation.Screen options={{ title: 'Payment with Paypal' }} name="ServicesPaypal" component={ServicesPaypal}/>
           <StackNavigation.Screen options={{ title: 'Payment with Paypal' }} name="ConsultationReportPaypal" component={ConsultationReportPaypal}/>
-
+          <StackNavigation.Screen name="FailedPaymentStatus" component={FailedPaymentStatus} options={{title: 'Failed Payment Status',headerBackVisible: false,}}/>
           {/* Shop Section */}
           <StackNavigation.Screen options={{ title: 'Product Details' }} name="ProductDetails" component={ProductDetails}/>
           <StackNavigation.Screen options={{ title: 'Wishlist' }} name="WishlistScreen" component={WishlistScreen}/>
@@ -402,6 +404,8 @@ const Stack = () => {
           <StackNavigation.Screen options={{ title: 'Checkout' }} name="CheckoutScreen" component={CheckoutScreen}/>
           <StackNavigation.Screen options={{ title: 'My Orders' }} name="MyOrders" component={MyOrders}/>
           <StackNavigation.Screen options={{ title: 'My Addresses' }} name="MyAddressScreen" component={MyAddressScreen} />
+
+          <StackNavigation.Screen name="ConsultAndAskPaymentFailed" component={ConsultAndAskPaymentFailed} options={{title: 'Payment Failed',headerBackVisible: false,}}/>
         </>
       {/* ) : ( */}
         <>
