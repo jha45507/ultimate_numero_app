@@ -8,7 +8,8 @@ import {
   Image,
   ScrollView,
   ActivityIndicator,
-  RefreshControl
+  RefreshControl,
+  Alert
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -25,6 +26,8 @@ import { imgPlaceholder } from '../../common/images';
 import GradientButton from '../../common/gradientBtn';
 import { scale } from 'react-native-size-matters';
 import Icon from '../../common/icons';
+import { cancelOrder } from '../../utils/shopApi';
+import Toast from 'react-native-toast-message';
 //import { SafeAreaView } from 'react-native-safe-area-context';
 
 /* ─────────────────────────────────────────
@@ -67,43 +70,70 @@ const MyOrders = ({ navigation }) => {
   const loading  = useSelector(selectOrdersLoading);
   const error    = useSelector(selectOrdersError);
   const [expandedOrder, setExpandedOrder] = useState(null);
-  //const [refreshing, setRefreshing] = useState(false);
+  const [cancellingOrderId, setCancellingOrderId] = useState(null);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => { dispatch(fetchOrders()); }, [dispatch]);
 
-//   const onRefresh = async () => {
-//     console.log('🔄 Pull-to-refresh STARTED');
+  const handleCancelOrder = (orderId) => {
+  Alert.alert(
+    'Cancel Order',
+    'Are you sure you want to cancel this order?',
+    [
+      {
+        text: 'No',
+        style: 'cancel',
+      },
+      {
+        text: 'Yes',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            setCancellingOrderId(orderId);
+            await cancelOrder(orderId);
+            Toast.show({
+              type: 'success',
+              text1: 'Order cancelled successfully',
+            });
+            // Alert.alert('Success', 'Order cancelled successfully');
+            dispatch(fetchOrders());
+          } catch (err) {
+            Alert.alert(
+              'Error',
+              err?.response?.data?.message || 'Failed to cancel order'
+            );
+          } finally {
+            setCancellingOrderId(null);
+          }
+        },
+      },
+    ]
+  );
+};
+const onRefresh = async () => {
+  console.log('🔄 Pull-to-refresh STARTED');
+  try {
+    setRefreshing(true);
 
-//     setRefreshing(true);
+   const result = await dispatch(fetchOrders()).unwrap();
+    console.log('✅ Orders refreshed successfully');
+    console.log('📦 Refreshed Orders Data:', result);
 
-//     try {
-//       const result = await dispatch(fetchOrders()).unwrap();
-
-//       console.log('✅ Refresh SUCCESS');
-//       console.log('📦 Fresh Orders Data:', result);
-
-//     } catch (err) {
-//       console.log('❌ Refresh FAILED:', err);
-//     } finally {
-//       setRefreshing(false);
-//       console.log('🏁 Pull-to-refresh ENDED');
-//     }
-// };
-
-  // ── pull-to-refresh ──────────────────────────────────────────────────────
-  // const onRefresh = async () => {
-  //   setRefreshing(true);
-  //   console.log('🔄 Pull-to-refresh triggered — fetching orders...');
-  //   try {
-  //     const result = await dispatch(fetchOrders()).unwrap();
-  //     console.log('✅ Orders refreshed successfully — data:', result);
-  //   } catch (err) {
-  //     console.log('❌ Orders refresh failed — error:', err);
-  //   } finally {
-  //     setRefreshing(false);
-  //     console.log('🏁 Orders refresh complete');
-  //   }
-  // };
+    // Toast.show({
+    //   type: 'success',
+    //   text1: 'Orders refreshed',
+    // });
+  } catch (err) {
+     console.log('❌ Refresh failed');
+    // Toast.show({
+    //   type: 'error',
+    //   text1: 'Failed to refresh orders',
+    // });
+  } finally {
+    setRefreshing(false);
+    console.log('🏁 Pull-to-refresh ENDED');
+  }
+};
 
   /* ── Loading: 3 skeleton cards ── */
   // if (loading) {
@@ -208,11 +238,11 @@ const MyOrders = ({ navigation }) => {
                 map={STATUS_STYLES}
                 value={order.orderStatus ?? 'PENDING'}
               />
-              <Badge
+              {/* <Badge
                 label="Payment"
                 map={PAYMENT_STATUS_STYLES}
                 value={order.paymentStatus ?? 'pending'}
-              />
+              /> */}
             </View>
 
             {/* date • items • total  (mirrors web meta line) */}
@@ -226,6 +256,21 @@ const MyOrders = ({ navigation }) => {
               {currencySymbol}
               {order.priceDetails?.finalAmount?.toLocaleString('en-IN')}
             </Text>
+             {order.orderStatus === 'CANCELLED' && order.cancelledAt && (
+                <Text style={styles.cancelledText}>
+                  Cancelled on{' '}
+                  {new Date(order.cancelledAt).toLocaleDateString('en-IN', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric',
+                  })}
+                  {' at '}
+                  {new Date(order.cancelledAt).toLocaleTimeString('en-IN', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}
+                </Text>
+              )}
           </View>
 
           {/* Chevron — rotates when expanded */}
@@ -318,6 +363,31 @@ const MyOrders = ({ navigation }) => {
               </View>
             )}
 
+            {/* Cancel Order Button */}
+              {order.paymentStatus === 'completed' &&
+                order.orderStatus !== 'CANCELLED' &&
+                order.orderStatus !== 'DELIVERED' && (
+                  <View style={styles.cancelBtnWrap}>
+                    <TouchableOpacity
+                      activeOpacity={0.8}
+                      disabled={cancellingOrderId === order._id}
+                      onPress={() => handleCancelOrder(order._id)}
+                      style={[
+                        styles.cancelBtn,
+                        cancellingOrderId === order._id && {
+                          opacity: 0.6,
+                        },
+                      ]}
+                    >
+                      <Text style={styles.cancelBtnText}>
+                        {cancellingOrderId === order._id
+                          ? 'Cancelling...'
+                          : 'Cancel Order'}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+              )}
+
             {/* Price breakdown */}
             <View style={styles.priceBlock}>
 
@@ -376,6 +446,13 @@ const MyOrders = ({ navigation }) => {
                   {order.priceDetails?.finalAmount?.toLocaleString('en-IN')}
                 </Text>
               </View>
+              <View style={{alignSelf: 'flex-start' }}>
+                <Badge
+                  label="Payment"
+                  map={PAYMENT_STATUS_STYLES}
+                  value={order.paymentStatus ?? 'pending'}
+                />
+              </View>
 
             </View>
           </View>
@@ -393,6 +470,14 @@ const MyOrders = ({ navigation }) => {
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 24 }}
+        refreshControl={
+        <RefreshControl
+          refreshing={refreshing}
+          onRefresh={onRefresh}
+          colors={[Colors.primary]} // Android
+          tintColor={Colors.primary} // iOS
+        />
+      }
         // refreshing={refreshing}
         // onRefresh={onRefresh}
         // refreshControl={
@@ -711,5 +796,32 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 14,
     fontWeight: '600',
+  },
+
+  cancelledText: {
+  fontSize: 11,
+  color: '#dc2626',
+  marginTop: 4,
+  },
+
+  cancelBtnWrap: {
+    alignItems: 'flex-end',
+    marginTop: 16,
+  },
+
+  cancelBtn: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#fca5a5',
+    //backgroundColor:Colors.white,
+     backgroundColor: '#fef2f2',
+  },
+
+  cancelBtnText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: Colors.textRed700,
   },
 });

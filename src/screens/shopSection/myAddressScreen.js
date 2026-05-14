@@ -29,6 +29,7 @@ const PinIcon = () => (
 const EMPTY_ADDRESS = {
   fullName: '',
   phone: '',
+  alternatePhone: '',
   pincode: '',
   city: '',
   state: '',
@@ -56,6 +57,15 @@ const MyAddressScreen = ({ navigation }) => {
     err.phone = 'Phone is required';
   } else if (!/^[0-9]{10}$/.test(form.phone)) {
     err.phone = 'Enter valid 10 digit number';
+  }
+
+   // Alternate Phone validation
+  if (form.alternatePhone.trim()) {
+    if (!/^[0-9]{10}$/.test(form.alternatePhone)) {
+      err.alternatePhone = 'Enter valid 10 digit number';
+    } else if (form.phone === form.alternatePhone) {
+      err.alternatePhone = 'Phone and alternate phone cannot be same';
+    }
   }
 
   if (!form.pincode.trim()) {
@@ -123,6 +133,7 @@ const MyAddressScreen = ({ navigation }) => {
   const openAdd = () => {
     setEditingId(null);
     setForm(EMPTY_ADDRESS);
+    setErrors({});
     setShowForm(true);
   };
 
@@ -131,6 +142,7 @@ const MyAddressScreen = ({ navigation }) => {
     setForm({
       fullName: address.fullName || '',
       phone: address.phone || '',
+      alternatePhone: address.alternatePhone || '',
       pincode: address.pincode || '',
       city: address.city || '',
       state: address.state || '',
@@ -284,6 +296,27 @@ const MyAddressScreen = ({ navigation }) => {
                 {errors.phone && <Text style={styles.errorText}>{errors.phone}</Text>}
               </View>
             </View>
+            {/* Alternate Phone Full Width */}
+              <View style={styles.fieldWrap}>
+                <Text style={styles.label}>Alternate Phone (Optional)</Text>
+                <TextInput
+                  style={[
+                    styles.input,
+                    errors.alternatePhone && { borderColor: 'red' }
+                  ]}
+                  placeholder="+91 98989 95953"
+                  placeholderTextColor="#B0B0B0"
+                  keyboardType="phone-pad"
+                  maxLength={15}
+                  value={form.alternatePhone}
+                  onChangeText={v => handleInput('alternatePhone', v)}
+                />
+                {errors.alternatePhone && (
+                  <Text style={styles.errorText}>
+                    {errors.alternatePhone}
+                  </Text>
+                )}
+              </View>
 
             <View style={styles.formRow}>
               <View style={[styles.fieldWrap, styles.halfField]}>

@@ -35,6 +35,7 @@ const STEPS = ['Address', 'Payment', 'Confirm'];
 const EMPTY_ADDRESS = {
   fullName: '',
   phone: '',
+  alternatePhone: '',
   pincode: '',
   city: '',
   state: '',
@@ -187,6 +188,7 @@ const AddressStep = ({
   const fields = [
     { name: 'fullName', label: 'Full Name' },
     { name: 'phone', label: 'Phone' },
+    { name: 'alternatePhone', label: 'Alternate Phone (Optional)' },
     { name: 'pincode', label: 'Pincode' },
     { name: 'city', label: 'City' },
     { name: 'state', label: 'State' },
@@ -247,13 +249,13 @@ const AddressStep = ({
                onChangeText={t => {
                   if (t.startsWith(' ')) return;
                   let value = t;
-                  if (f.name === 'phone' || f.name === 'pincode') { value = t.replace(/[^0-9]/g, '');}
+                  if (f.name === 'phone' || f.name === 'alternatePhone' || f.name === 'pincode') { value = t.replace(/[^0-9]/g, '');}
                   setAddressForm(prev => ({ ...prev, [f.name]: value }));
                   // ✅ remove error when typing
                   if (errors?.[f.name]) {setErrors(prev => ({ ...prev, [f.name]: '' }));}
                 }}
-                keyboardType={f.name === 'phone' || f.name === 'pincode' ? 'number-pad' : 'default'}
-                maxLength={f.name === 'phone' ? 10 : f.name === 'pincode' ? 6 : undefined}
+                keyboardType={f.name === 'phone' || f.name === 'alternatePhone' || f.name === 'pincode' ? 'number-pad' : 'default'}
+                maxLength={f.name === 'phone' ? 10 : f.name === 'alternatePhone' ? 15 : f.name === 'pincode' ? 6 : undefined}
                 />
                 {errors?.[f.name] ? (
                   <Text style={styles.errorText}>{errors[f.name]}</Text>
@@ -590,6 +592,7 @@ const os = StyleSheet.create({
     borderColor: '#eee',
     padding: 16,
     marginTop: 12,
+    marginBottom: 30,
   },
   title: { fontSize: ms(14), fontWeight: '700', color: '#222', marginBottom: 12 },
   itemRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
@@ -629,7 +632,7 @@ const CheckoutScreen = () => {
   const validateForm = () => {
   let newErrors = {};
 
-  const { fullName, phone, pincode, city, state, fullAddress } = addressForm;
+  const { fullName, phone, alternatePhone, pincode, city, state, fullAddress } = addressForm;
 
   // Full Name
   if (!fullName.trim()) {
@@ -645,6 +648,15 @@ const CheckoutScreen = () => {
     newErrors.phone = 'Phone is required';
   } else if (!/^[6-9]\d{9}$/.test(phone)) {
     newErrors.phone = 'Invalid phone number';
+  }
+  // Alternate Phone
+  if (alternatePhone) {
+    if (!/^[6-9]\d{9}$/.test(alternatePhone)) {
+      newErrors.alternatePhone = 'Invalid alternate phone';
+    } else if (alternatePhone === phone) {
+      newErrors.alternatePhone =
+        'Phone and alternate phone cannot be same';
+    }
   }
 
   // Pincode
