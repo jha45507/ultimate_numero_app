@@ -1,8 +1,11 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import Wrapper from '../../Wrapper'
-import { PremiumText, Square } from '../../../common/input'
+import { Button, PremiumText, Square } from '../../../common/input'
 import { brandName, buisnessLogoColor, businessAddress, career, days, hiring, house, month, start, time, user } from '../../../common/images'
+import CommonBox from '../../../common/commonBox'
+import { Para } from '../../../common/TestTag'
+import { moderateScale, ms, scale } from 'react-native-size-matters'
 
 const Single = ({ navigation }) => {
     return (
@@ -35,6 +38,11 @@ const Single = ({ navigation }) => {
                     text="Hiring"
                 />
             </View>
+            <CommonBox backgroundColor='#faf5ff' borderColor="#c084fc">
+                <Para style={{textAlign:"center",fontSize: scale(13),marginVertical: moderateScale(0),}} text={`Need a complete business numerology report?`}/>
+                <Para style={{textAlign:"center",marginVertical: moderateScale(10),}}  text={`Get expert insights on brand name, launch timing, partnerships & financial prospects for your business.`}/>
+                <Button containerStyle={{marginTop: ms(10),}} text="Get Business Report" onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/>
+            </CommonBox>
         </Wrapper>
     )
 }

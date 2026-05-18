@@ -172,6 +172,12 @@ export const formatNameByPart = (fullName, partNumber = 3) => {
     return '';
 };
 
+export const formatOddEvenNumbers = (numbers) => {
+    const oddNumbers = numbers.filter(num => num % 2 !== 0);
+    const evenNumbers = numbers.filter(num => num % 2 === 0);
+    return [...oddNumbers, ...evenNumbers];
+}
+
 // // Example usage:
 // console.log(findAddedLetters("Mohd Azkar", "moohd Azkarr"));
 // // Expected output: { first: ['o'], last: ['r'] }

@@ -13,7 +13,7 @@ authApi.interceptors.request.use(
     // console.log('✅ Token added:', token);
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
-      console.log('✅ Token added:', token);
+      //console.log('✅ Token added:', token);
     } else {
         console.log('⚠️ No token found');
     }

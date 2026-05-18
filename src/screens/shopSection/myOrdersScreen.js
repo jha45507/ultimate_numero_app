@@ -250,6 +250,11 @@ const onRefresh = async () => {
               {new Date(order.createdAt).toLocaleDateString('en-IN', {
                 day: 'numeric', month: 'short', year: 'numeric',
               })}
+              {' at '}
+                  {new Date(order.createdAt).toLocaleTimeString('en-IN', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}
               {' • '}
               {order.items?.length} item{order.items?.length > 1 ? 's' : ''}
               {' • '}

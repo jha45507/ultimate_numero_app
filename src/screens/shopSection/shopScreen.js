@@ -38,7 +38,7 @@ const ShopScreen = () => {
   const [inStock, setInStock] = useState(false);
   const [sortType, setSortType] = useState('newest');
 
-  const getPrice = item => item.discountPrice?.INR || item.price?.INR || 0;
+  // const getPrice = item => item.discountPrice?.INR || item.price?.INR || 0;
   
 
   // const fetchProducts = async (pageNumber = 1) => {

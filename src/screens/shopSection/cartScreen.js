@@ -9,6 +9,7 @@ import {
   TextInput,
   SafeAreaView,
   ActivityIndicator,
+  RefreshControl, // ADD THIS
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
@@ -119,6 +120,7 @@ const CartScreen = () => {
   const user = useSelector(selectUser);
 
   const [couponCode, setCouponCode] = useState('');
+  const [refreshing, setRefreshing] = useState(false);
 
  
   useEffect(() => {
@@ -126,6 +128,23 @@ const CartScreen = () => {
       dispatch(fetchCart());
     }
   }, []);
+
+  const onRefresh = async () => {
+  try {
+    setRefreshing(true);
+
+    console.log('Pull to refresh triggered');
+
+    const response =  await dispatch(fetchCart()).unwrap();;
+
+    console.log('Cart API Response =>', response);
+
+  } catch (error) {
+    console.log('Refresh Error =>', error);
+  } finally {
+    setRefreshing(false);
+  }
+};
 
   // ── Memoized derived values — no recalc on unrelated renders ──
   const { currency, symbol, items, subTotal, discount, delivery, total } =
@@ -217,6 +236,14 @@ const CartScreen = () => {
       <ScrollView
         contentContainerStyle={{ paddingBottom: 120 }}
         showsVerticalScrollIndicator={false}
+         refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              colors={[Colors.primary]} // Android
+              tintColor={Colors.primary} // iOS
+            />
+          }
       >
         {/* ── HEADER ── */}
         <View style={styles.headerRow}>

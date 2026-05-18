@@ -230,7 +230,7 @@ const Stack = () => {
             <StackNavigation.Screen options={{ title: 'Lucky Date Results' }} name="ResultOfDateOfBirth" component={ResultOfDateOfBirth}/>
             <StackNavigation.Screen options={{ title: 'Lucky Letters Results' }} name="ResultOfAlphabet" component={ResultOfAlphabet}/>
             <StackNavigation.Screen options={{ title: 'Career Guidance Results' }} name="ResultOfCareerGuidance" component={ResultOfCareerGuidance}/>
-            <StackNavigation.Screen options={{ title: 'Know Child Lucky Name' }} name="ResultOfNameCorrection" component={ResultOfNameCorrection}/>
+            <StackNavigation.Screen options={{ title: 'Name Correction Results' }} name="ResultOfNameCorrection" component={ResultOfNameCorrection}/>
             <StackNavigation.Screen options={{ title: 'Name Compatibility Results' }} name="ResultOfLuckyName" component={ResultOfLuckyName}/>
           </>
 

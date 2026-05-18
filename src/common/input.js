@@ -66,7 +66,7 @@ export const Dropdown_List = ({
           <Text style={{
             fontSize: fs.sl,
             flex: 1,
-            // color: Colors.gray || '#999'
+            color: Colors.gray || '#999'
           }}>
             {selectedValue || placeholder}
           </Text>

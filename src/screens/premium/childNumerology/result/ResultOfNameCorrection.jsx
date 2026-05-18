@@ -9,7 +9,7 @@ import Wrapper from '../../../Wrapper';
 import { Circle, PremiumText } from '../../../../common/input';
 import { fs } from '../../../../common/fontSize';
 import { H2, Para } from '../../../../common/TestTag';
-import { findAddedLetters } from '../../../../utils/helper';
+import { findAddedLetters, formatOddEvenNumbers } from '../../../../utils/helper';
 
 const ResultOfNameCorrection = ({ route }) => {
   const data = route?.params?.data || {};
@@ -93,11 +93,8 @@ const ResultOfNameCorrection = ({ route }) => {
             <Para
               style={{
                 color: Colors.textOrange500,
-                textAlign: 'justify',
-                fontSize: 15,
-                fontWeight: '400',
               }}
-              text={`Your name is not fully aligned with your numerological profile.\n\nThis misalignment may be causing subtle blockages or challenges in your life path. Consider the correction suggestions below.`}
+              text={`Your child's name is not fully aligned with your numerological profile.\n\nThis misalignment may be causing subtle blockages or challenges in your life path. Consider the correction suggestions below.`}
             />
           </CommonCard>
         )}
@@ -110,10 +107,14 @@ const ResultOfNameCorrection = ({ route }) => {
             style={{
               textAlign: 'justify',
               fontWeight: '500',
+              marginVertical: moderateScale(0),
             }}
             text={`Consider these name variations that better align with your numerological profile:`}
           />
-          {Object.entries(suggestions).map(([nameNumber, namesList]) => (
+          {/* {Object.entries(suggestions).map(([nameNumber, namesList]) => ( */}
+          {formatOddEvenNumbers(Object.keys(suggestions)).map((nameNumber) => {
+            const namesList = suggestions[nameNumber];
+            return (
             <View key={nameNumber}>
               <View
                 style={{
@@ -169,14 +170,14 @@ const ResultOfNameCorrection = ({ route }) => {
                 </CommonCard>
               ))}
             </View>
-          ))}
+            );
+          })}
 
           <Para
             style={{
-              textAlign: 'justify',
-              fontWeight: '500',
+              marginTop:20,
             }}
-            text={`These suggestions maintain the essence of your original name while creating better numerological harmony.`}
+            text={`These suggestions maintain the essence of your child's original name while creating better numerological harmony.`}
           />
         </CommonBox>
       )}

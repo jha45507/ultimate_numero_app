@@ -6,7 +6,7 @@ import { selectNumeroInsights } from '../../store/numeroInsightsSlice';
 import { useSelector } from 'react-redux';
 import { Colors } from '../../common/color';
 import { H2, Para, ParaHighlight } from '../../common/TestTag';
-import { Circle, Scircle } from '../../common/input';
+import { Button, Circle, Scircle } from '../../common/input';
 import { findNumeroDataByNumber, generateNumberRange, getMonthName } from '../../utils/helper';
 import CommonBox from '../../common/commonBox';
 import { Warning } from '../../common/UsingChaldeanSystemDisclaimer';
@@ -14,7 +14,7 @@ import CommonCard from '../../common/commonCard';
 import { selectNumeroData } from '../../store/numeroDataSlice';
 import Icon from '../../common/icons';
 
-const YearlyPrediction = () => {
+const YearlyPrediction = ({navigation}) => {
   const insights = useSelector(selectNumeroInsights);
   const currentYear = new Date().getFullYear();
   const numeroDatas = useSelector(selectNumeroData);
@@ -201,6 +201,11 @@ const YearlyPrediction = () => {
                 </CommonBox>
               );
             })}
+            <CommonBox backgroundColor='#faf5ff' borderColor="#c084fc">
+                <Para style={{textAlign:"center",fontSize: scale(13),marginVertical: moderateScale(0),}} text={`Want a complete 15-year numerology forecast?`}/>
+                <Para style={{textAlign:"center",marginVertical: moderateScale(10),}}  text={`Get a detailed report with year-by-year predictions for career, health, relationships & finances.`}/>
+                <Button containerStyle={{marginTop: ms(10),}} text="Get 15-Year Prediction Report" onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/>
+            </CommonBox>
 
             {/* <CommonBox heading="Lucky Months" >
                <Para

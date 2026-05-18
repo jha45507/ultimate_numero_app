@@ -189,12 +189,7 @@ const AskQuesPaymentStatus = ({ route, navigation }) => {
             <GradientButton
               style={{ width: '100%' }}
               text={'🔄 Retry Payment'}
-              onPress={() =>
-                navigation.navigate('Drawer', {
-                  screen: 'Tabs',
-                  params: { screen: 'NumerologyReports' },
-                })
-              }
+              onPress={() => navigation.navigate('AskYourQuestion')}
             />
             <GradientButton
               style={{ width: '100%' }}
@@ -203,13 +198,14 @@ const AskQuesPaymentStatus = ({ route, navigation }) => {
             />
             <GradientButton
               style={{ width: '100%' }}
-              text={'Back to Reports'}
-              onPress={() =>
-                navigation.navigate('Drawer', {
-                  screen: 'Tabs',
-                  params: { screen: 'NumerologyReports' },
-                })
-              }
+              text={'Back to Questions'}
+              onPress={() => navigation.navigate('AskYourQuestion')}
+              // onPress={() =>
+              //   navigation.navigate('Drawer', {
+              //     screen: 'Tabs',
+              //     params: { screen: 'NumerologyReports' },
+              //   })
+              // }
             />
           </>
         )}

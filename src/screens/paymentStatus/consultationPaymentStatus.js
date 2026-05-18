@@ -177,7 +177,7 @@ const ConsultationPaymentStatus = ({ route,navigation }) => {
                 </>
             ):(
                 <>
-                <GradientButton style={{width:'100%'}} text={"🔄 Retry Payment"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/>
+                {/* <GradientButton style={{width:'100%'}} text={"🔄 Retry Payment"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/> */}
                 <GradientButton style={{width:'100%'}} text={"Contact Support"} onPress={()=> navigation.navigate("ContactUs")}/>
                 <GradientButton style={{width:'100%'}} text={"Back to Consultation"} onPress={() => navigation.navigate("BookAppointment")}/>
                 {/* <GradientButton style={{width:'100%'}} text={"Back to Reports"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/> */}

@@ -26,6 +26,8 @@ import { addAddress, fetchAddresses } from '../../utils/shopApi';
 import { createOrderAndMakePayment } from '../../functions/Payment';
 import BorderButton from '../../common/borderButton';
 import Toast from 'react-native-toast-message';
+import DropDownPicker from 'react-native-dropdown-picker';
+import { useAddressForm } from '../../hooks/useAddressForm';
 
 // ─────────────────────────────────────────────────────────────
 // Constants
@@ -182,18 +184,26 @@ const AddressStep = ({
   setAddressForm,
   onSaveAddress,
   onContinue,
+  states,
+  cities,
+  loadingCities,
+  stateOpen,
+  setStateOpen,
+  cityOpen,
+  setCityOpen,
+  loadCitiesForStateName,
   errors,
   setErrors,
 }) => {
-  const fields = [
-    { name: 'fullName', label: 'Full Name' },
-    { name: 'phone', label: 'Phone' },
-    { name: 'alternatePhone', label: 'Alternate Phone (Optional)' },
-    { name: 'pincode', label: 'Pincode' },
-    { name: 'city', label: 'City' },
-    { name: 'state', label: 'State' },
-    { name: 'fullAddress', label: 'Full Address' },
-  ];
+  // const fields = [
+  //   { name: 'fullName', label: 'Full Name' },
+  //   { name: 'phone', label: 'Phone' },
+  //   { name: 'alternatePhone', label: 'Alternate Phone (Optional)' },
+  //   { name: 'pincode', label: 'Pincode' },
+  //   { name: 'city', label: 'City' },
+  //   { name: 'state', label: 'State' },
+  //   { name: 'fullAddress', label: 'Full Address' },
+  // ];
 
   return (
     <View style={styles.stepCard}>
@@ -219,10 +229,10 @@ const AddressStep = ({
       ) : (
         <View style={styles.formCard}>
           <Text style={styles.formTitle}>New Address</Text>
-          {fields.map(f => (
+          {/* {fields.map(f => (
             <View key={f.name} style={{ marginBottom: 10 }}>
     
-            {/* ✅ Heading */}
+           
             <Text style={styles.inputLabel}>
               {f.label}
             </Text>
@@ -261,7 +271,265 @@ const AddressStep = ({
                   <Text style={styles.errorText}>{errors[f.name]}</Text>
                 ) : null}
                 </View>
-              ))}
+              ))} */}
+              {/* Full Name */}
+              <View style={{ marginBottom: 10 }}>
+                <Text style={styles.inputLabel}>Full Name</Text>
+
+                <TextInput
+                  style={[styles.input, errors?.fullName && { borderColor: 'red' }]}
+                  placeholder="Full Name"
+                  placeholderTextColor="#bbb"
+                  value={addressForm.fullName}
+                  onChangeText={t => {
+                    if (t.startsWith(' ')) return;
+
+                    setAddressForm(prev => ({ ...prev, fullName: t }));
+
+                    if (errors?.fullName) {
+                      setErrors(prev => ({ ...prev, fullName: '' }));
+                    }
+                  }}
+                />
+
+                {errors?.fullName ? (
+                  <Text style={styles.errorText}>{errors.fullName}</Text>
+                ) : null}
+              </View>
+
+              {/* Phone */}
+              <View style={{ marginBottom: 10 }}>
+                <Text style={styles.inputLabel}>Phone</Text>
+
+                <TextInput
+                  style={[styles.input, errors?.phone && { borderColor: 'red' }]}
+                  placeholder="Phone"
+                  placeholderTextColor="#bbb"
+                  keyboardType="number-pad"
+                  maxLength={10}
+                  value={addressForm.phone}
+                  onChangeText={t => {
+                    const value = t.replace(/[^0-9]/g, '');
+
+                    setAddressForm(prev => ({ ...prev, phone: value }));
+
+                    if (errors?.phone) {
+                      setErrors(prev => ({ ...prev, phone: '' }));
+                    }
+                  }}
+                />
+
+                {errors?.phone ? (
+                  <Text style={styles.errorText}>{errors.phone}</Text>
+                ) : null}
+              </View>
+
+              {/* Alternate Phone */}
+              <View style={{ marginBottom: 10 }}>
+                <Text style={styles.inputLabel}>
+                  Alternate Phone (Optional)
+                </Text>
+
+                <TextInput
+                  style={[
+                    styles.input,
+                    errors?.alternatePhone && { borderColor: 'red' },
+                  ]}
+                  placeholder="Alternate Phone"
+                  placeholderTextColor="#bbb"
+                  keyboardType="number-pad"
+                  maxLength={10}
+                  value={addressForm.alternatePhone}
+                  onChangeText={t => {
+                    const value = t.replace(/[^0-9]/g, '');
+
+                    setAddressForm(prev => ({
+                      ...prev,
+                      alternatePhone: value,
+                    }));
+
+                    if (errors?.alternatePhone) {
+                      setErrors(prev => ({
+                        ...prev,
+                        alternatePhone: '',
+                      }));
+                    }
+                  }}
+                />
+
+                {errors?.alternatePhone ? (
+                  <Text style={styles.errorText}>
+                    {errors.alternatePhone}
+                  </Text>
+                ) : null}
+              </View>
+
+              {/* Pincode */}
+              <View style={{ marginBottom: 10 }}>
+                <Text style={styles.inputLabel}>Pincode</Text>
+
+                <TextInput
+                  style={[styles.input, errors?.pincode && { borderColor: 'red' }]}
+                  placeholder="Pincode"
+                  placeholderTextColor="#bbb"
+                  keyboardType="number-pad"
+                  maxLength={6}
+                  value={addressForm.pincode}
+                  onChangeText={t => {
+                    const value = t.replace(/[^0-9]/g, '');
+
+                    setAddressForm(prev => ({ ...prev, pincode: value }));
+
+                    if (errors?.pincode) {
+                      setErrors(prev => ({ ...prev, pincode: '' }));
+                    }
+                  }}
+                />
+
+                {errors?.pincode ? (
+                  <Text style={styles.errorText}>{errors.pincode}</Text>
+                ) : null}
+              </View>
+
+              {/* State Dropdown */}
+              <View style={{ marginBottom: 10 }}>
+                <Text style={styles.inputLabel}>State</Text>
+
+                <DropDownPicker
+                  open={stateOpen}
+                  value={addressForm.state}
+                  items={states.map(item => ({
+                    label: item?.name,
+                    value: item?.name,
+                  }))}
+                  setOpen={setStateOpen}
+                  setValue={() => {}}
+                  onSelectItem={(item) => {
+                    setAddressForm(prev => ({
+                      ...prev,
+                      state: item.value,
+                      city: '',
+                    }));
+
+                    loadCitiesForStateName(item.value);
+
+                    if (errors?.state) {
+                      setErrors(prev => ({ ...prev, state: '' }));
+                    }
+                  }}
+                  placeholder="Select State"
+                  listMode="SCROLLVIEW"
+                  dropDownDirection="BOTTOM"
+                  maxHeight={400}
+                  scrollViewProps={{
+                    nestedScrollEnabled: true,
+                    showsVerticalScrollIndicator: true,
+                    indicatorStyle: 'black', // ios
+                    persistentScrollbar: true, // android
+                   }}
+                  style={[
+                    styles.dropdown,
+                    errors?.state && { borderColor: 'red' },
+                  ]}
+                  dropDownContainerStyle={styles.dropdownContainer}
+                />
+
+                {errors?.state ? (
+                  <Text style={styles.errorText}>{errors.state}</Text>
+                ) : null}
+              </View>
+
+              {/* City Dropdown */}
+              <View style={{ marginBottom: 10,zIndex: 1000  }}>
+                <Text style={styles.inputLabel}>City</Text>
+
+                <DropDownPicker
+                  open={cityOpen}
+                  value={addressForm.city}
+                  items={cities.map(item => ({
+                    label: item.name,
+                    value: item.name,
+                  }))}
+                  setOpen={setCityOpen}
+                  setValue={() => {}}
+                  onSelectItem={(item) => {
+                    setAddressForm(prev => ({
+                      ...prev,
+                      city: item.value,
+                    }));
+
+                    if (errors?.city) {
+                      setErrors(prev => ({ ...prev, city: '' }));
+                    }
+                  }}
+                  placeholder={
+                    !addressForm.state
+                      ? 'Select state first'
+                      : loadingCities
+                      ? 'Loading cities...'
+                      : 'Select City'
+                  }
+                  listMode="SCROLLVIEW"
+                  dropDownDirection="BOTTOM"
+                  maxHeight={300}
+                  disabled={!addressForm.state || loadingCities}
+                  style={[
+                    styles.dropdown,
+                    !addressForm.state && styles.disabledDropdown,
+                    errors?.city && { borderColor: 'red' },
+                  ]}
+                  scrollViewProps={{
+                    nestedScrollEnabled: true,
+                    showsVerticalScrollIndicator: true,
+                    indicatorStyle: 'black', // ios
+                    persistentScrollbar: true, // android
+                  }}
+                  dropDownContainerStyle={styles.dropdownContainer}
+                />
+
+                {errors?.city ? (
+                  <Text style={styles.errorText}>{errors.city}</Text>
+                ) : null}
+              </View>
+
+              {/* Full Address */}
+              <View style={{ marginBottom: 10 ,}}>
+                <Text style={styles.inputLabel}>Full Address</Text>
+
+                <TextInput
+                  style={[
+                    styles.input,
+                    {
+                      height: 90,
+                      textAlignVertical: 'top',
+                    },
+                    errors?.fullAddress && { borderColor: 'red' },
+                  ]}
+                  placeholder="House no, street, area..."
+                  placeholderTextColor="#bbb"
+                  multiline
+                  value={addressForm.fullAddress}
+                  onChangeText={t => {
+                    setAddressForm(prev => ({
+                      ...prev,
+                      fullAddress: t,
+                    }));
+
+                    if (errors?.fullAddress) {
+                      setErrors(prev => ({
+                        ...prev,
+                        fullAddress: '',
+                      }));
+                    }
+                  }}
+                />
+
+                {errors?.fullAddress ? (
+                  <Text style={styles.errorText}>
+                    {errors.fullAddress}
+                  </Text>
+                ) : null}
+              </View>
             <View style={styles.formBtns}>
               <TouchableOpacity style={styles.saveAddrBtn} onPress={onSaveAddress}>
                 <Text style={styles.saveAddrBtnText}>Save Address</Text>
@@ -629,6 +897,10 @@ const CheckoutScreen = () => {
   const [orderId, setOrderId] = useState(null);
   const [errors, setErrors] = useState({});
 
+  const [stateOpen, setStateOpen] = useState(false);
+  const [cityOpen, setCityOpen] = useState(false);
+  const {states,cities,loadingCities,loadCitiesForStateName,} = useAddressForm();
+
   const validateForm = () => {
   let newErrors = {};
 
@@ -878,6 +1150,14 @@ const CheckoutScreen = () => {
             setAddressForm={setAddressForm}
             onSaveAddress={handleSaveAddress}
             onContinue={handleContinueToPayment}
+            states={states}
+            cities={cities}
+            loadingCities={loadingCities}
+            stateOpen={stateOpen}
+            setStateOpen={setStateOpen}
+            cityOpen={cityOpen}
+            setCityOpen={setCityOpen}
+            loadCitiesForStateName={loadCitiesForStateName}
             errors={errors}
             setErrors={setErrors}
           />
@@ -1006,5 +1286,24 @@ const styles = StyleSheet.create({
   fontSize: ms(10),
   marginTop: 2,
   marginLeft: 2,
+},
+
+dropdown: {
+  borderWidth: 1,
+  borderColor: '#ddd',
+  borderRadius: 8,
+  minHeight: 40,
+  backgroundColor: '#fff',
+},
+
+dropdownContainer: {
+  borderWidth: 1,
+  borderColor: '#ddd',
+  borderRadius: 8,
+},
+
+disabledDropdown: {
+  backgroundColor: '#eeeeee',
+  opacity: 0.7,
 },
 });

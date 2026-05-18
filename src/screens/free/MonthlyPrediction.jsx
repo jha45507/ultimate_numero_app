@@ -1,16 +1,16 @@
 import React, { useState } from 'react'
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { selectNumeroInsights } from '../../store/numeroInsightsSlice';
-import { moderateScale, scale, verticalScale } from 'react-native-size-matters'
+import { moderateScale, ms, scale, verticalScale } from 'react-native-size-matters'
 import { Colors } from '../../common/color'
 import { H2, Para, ParaHighlight } from '../../common/TestTag'
 import { useSelector } from 'react-redux'
 import Wrapper from '../Wrapper';
-import { Circle, Scircle } from '../../common/input';
+import { Button, Circle, Scircle } from '../../common/input';
 import CommonBox from '../../common/commonBox';
 import Icon from '../../common/icons';
 
-const MonthlyPrediction = () => {
+const MonthlyPrediction = ({navigation}) => {
     const insights = useSelector(selectNumeroInsights);
 
     const currentMonth = new Date().toLocaleDateString('en-US', {
@@ -107,6 +107,11 @@ const MonthlyPrediction = () => {
                     </CommonBox>
                 );
                 })}
+            <CommonBox backgroundColor='#faf5ff' borderColor="#c084fc">
+                <Para style={{textAlign:"center",fontSize: scale(13),marginVertical: moderateScale(0),}} text={`Want to see your complete future roadmap?`}/>
+                <Para style={{textAlign:"center",marginVertical: moderateScale(10),}}  text={`Get a detailed 15-year prediction report covering every key area of your life.`}/>
+                <Button containerStyle={{marginTop: ms(10),}} text="Get 15-Year Prediction Report" onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/>
+            </CommonBox>    
             {/* 
             <CommonBox heading="Personal & Relationships" >
                <Para style={{marginVertical: moderateScale(0),}} text={isMonthUnlucky ? monthPrediction.relationship?.negative || "No prediction available" : monthPrediction.relationship?.positive || "No prediction available"}/>

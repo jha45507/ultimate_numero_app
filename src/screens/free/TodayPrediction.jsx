@@ -2,7 +2,7 @@ import React from 'react'
 import { Text, View, FlatList, StyleSheet } from 'react-native'
 import { moderateScale, ms, scale, verticalScale } from 'react-native-size-matters'
 import { Colors } from '../../common/color'
-import { Circle } from '../../common/input'
+import { Button, Circle } from '../../common/input'
 import { H2, Para } from '../../common/TestTag'
 import { useSelector } from 'react-redux'
 import { selectNumeroInsights } from '../../store/numeroInsightsSlice'
@@ -12,7 +12,7 @@ import HealthCard from '../../common/healthCard'
 import Icon from '../../common/icons'
 import { getTodayDate } from '../../utils/dateCalculationFunction'
 
-const TodayPrediction = () => {
+const TodayPrediction = ({navigation}) => {
     const insights = useSelector(selectNumeroInsights);
     const today = getTodayDate();
 
@@ -72,6 +72,11 @@ const TodayPrediction = () => {
                         title={`Positive predictions will appear here once your profile is complete.`}
                     />  
                 )}
+            </CommonBox>
+            <CommonBox backgroundColor='#faf5ff' borderColor="#c084fc">
+                <Para style={{textAlign:"center",fontSize: scale(13),marginVertical: moderateScale(0),}} text={`Want to see your complete future roadmap?`}/>
+                <Para style={{textAlign:"center",marginVertical: moderateScale(10),}}  text={`Get a detailed 15-year prediction report covering every key area of your life.`}/>
+                <Button containerStyle={{marginTop: ms(10),}} text="Get 15-Year Prediction Report" onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/>
             </CommonBox>
         </Wrapper>
     )

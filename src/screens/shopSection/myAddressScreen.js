@@ -19,6 +19,8 @@ import { API } from "@env";
 import { userToken } from '../../utils/userToken';
 import GradientButton from '../../common/gradientBtn';
 import { Colors } from '../../common/color';
+import { useAddressForm } from '../../hooks/useAddressForm';
+import DropDownPicker from 'react-native-dropdown-picker';
 
 
 // ── icons (replace with your icon library if needed) ──────────────────────────
@@ -41,10 +43,23 @@ const MyAddressScreen = ({ navigation }) => {
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
-  const [form, setForm] = useState(EMPTY_ADDRESS);
+  //const [form, setForm] = useState(EMPTY_ADDRESS);
   const [saving, setSaving] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [errors, setErrors] = useState({});
+  const [stateOpen, setStateOpen] = useState(false);
+  const [cityOpen, setCityOpen] = useState(false);
+
+  const {
+  form,
+  setForm,
+  states,
+  cities,
+  loadingCities,
+  handleInput,
+  resetForm,
+  loadCitiesForStateName,
+} = useAddressForm();
 
   const validate = () => {
   let err = {};
@@ -125,14 +140,20 @@ const MyAddressScreen = ({ navigation }) => {
   }, [loadAddresses]);
 
   // ── form helpers ───────────────────────────────────────────────────────────
-  const handleInput = (key, value) => {
-    setForm(prev => ({ ...prev, [key]: value }));
+  // const handleInput = (key, value) => {
+  //   setForm(prev => ({ ...prev, [key]: value }));
+  //   setErrors(prev => ({ ...prev, [key]: '' }));
+  // };
+  const onChangeField = (key, value) => {
+    handleInput(key, value);
     setErrors(prev => ({ ...prev, [key]: '' }));
   };
 
+
   const openAdd = () => {
     setEditingId(null);
-    setForm(EMPTY_ADDRESS);
+    //setForm(EMPTY_ADDRESS);
+    resetForm();
     setErrors({});
     setShowForm(true);
   };
@@ -148,13 +169,15 @@ const MyAddressScreen = ({ navigation }) => {
       state: address.state || '',
       fullAddress: address.fullAddress || address.address || '',
     });
+    loadCitiesForStateName(address.state || '');
     setShowForm(true);
   };
 
   const handleCancel = () => {
     setShowForm(false);
     setEditingId(null);
-    setForm(EMPTY_ADDRESS);
+    //setForm(EMPTY_ADDRESS);
+    resetForm();
   };
 
   // ── save ───────────────────────────────────────────────────────────────────
@@ -296,8 +319,10 @@ const MyAddressScreen = ({ navigation }) => {
                 {errors.phone && <Text style={styles.errorText}>{errors.phone}</Text>}
               </View>
             </View>
-            {/* Alternate Phone Full Width */}
-              <View style={styles.fieldWrap}>
+
+           
+            <View style={styles.formRow}>
+              <View style={[styles.fieldWrap, styles.halfField]}>
                 <Text style={styles.label}>Alternate Phone (Optional)</Text>
                 <TextInput
                   style={[
@@ -317,10 +342,8 @@ const MyAddressScreen = ({ navigation }) => {
                   </Text>
                 )}
               </View>
-
-            <View style={styles.formRow}>
               <View style={[styles.fieldWrap, styles.halfField]}>
-                <Text style={styles.label}>Pincode</Text>
+                 <Text style={styles.label}>Pincode</Text>
                 <TextInput
                   //style={styles.input}
                   style={[styles.input, errors.pincode && { borderColor: 'red' }]}
@@ -333,26 +356,78 @@ const MyAddressScreen = ({ navigation }) => {
                 />
                 {errors.pincode && <Text style={styles.errorText}>{errors.pincode}</Text>}
               </View>
-              <View style={[styles.fieldWrap, styles.halfField]}>
-                <Text style={styles.label}>City</Text>
-                <TextInput
-                  // style={styles.input}
-                  style={[
-                    styles.input,
-                    errors.city && { borderColor: 'red' }
-                  ]}
-                  placeholder="New Delhi"
-                  placeholderTextColor="#B0B0B0"
-                  value={form.city}
-                  onChangeText={v => handleInput('city', v)}
-                />
-                 {errors.city && (
-                  <Text style={styles.errorText}>{errors.city}</Text>
-                )}
-              </View>
             </View>
 
-            <View style={styles.fieldWrap}>
+            <View style={[styles.fieldWrap, ]}>
+              <Text style={styles.label}>State</Text>
+              <DropDownPicker
+                  open={stateOpen}
+                  value={form.state}
+                  items={states.map(item => ({
+                    label: item?.name,
+                    value: item?.name,
+                  }))}
+                  setOpen={setStateOpen}
+                  setValue={() => {}}
+                  onSelectItem={(item) => {
+                    onChangeField('state', item.value);
+                    onChangeField('city', '');
+                    loadCitiesForStateName(item.value);
+                  }}
+                  placeholder="Select State"
+                  listMode="SCROLLVIEW"
+                  dropDownDirection="BOTTOM" // always bottom
+                  maxHeight={350} // more height so more items visible
+                  scrollViewProps={{
+                    nestedScrollEnabled: true,
+                    showsVerticalScrollIndicator: true,
+                    indicatorStyle: 'black', // ios
+                    persistentScrollbar: true, // android
+                  }}
+                  style={[styles.dropdown,errors.state && { borderColor: 'red' }]}
+                  dropDownContainerStyle={styles.dropdownContainer}
+                />
+
+                {errors.state && (
+                  <Text style={styles.errorText}>{errors.state}</Text>
+                )}
+            </View>
+
+            <View style={[styles.fieldWrap, { zIndex: 1000 }]}>
+              <Text style={styles.label}>City</Text>
+              <DropDownPicker
+                open={cityOpen}
+                value={form.city}
+                items={cities.map(item => ({
+                  label: item.name,
+                  value: item.name,
+                }))}
+                setOpen={setCityOpen}
+                setValue={() => {}}
+                onSelectItem={(item) => {
+                  onChangeField('city', item.value);
+                }}
+                placeholder={!form.state ? 'Select state first' : loadingCities ? 'Loading cities...' : 'Select City'}
+                listMode="SCROLLVIEW"
+                dropDownDirection="BOTTOM" // always bottom
+                maxHeight={350} // more height so more items visible
+                scrollViewProps={{
+                  nestedScrollEnabled: true,
+                  showsVerticalScrollIndicator: true,
+                  indicatorStyle: 'black', // ios
+                  persistentScrollbar: true, // android
+                }}
+                disabled={!form.state || loadingCities}
+                style={[styles.dropdown,!form.state && styles.disabledDropdown,errors.city && { borderColor: 'red' }]} 
+                dropDownContainerStyle={styles.dropdownContainer}
+              />
+
+             {errors.city && (
+                <Text style={styles.errorText}>{errors.city}</Text>
+              )}
+            </View>
+
+            {/* <View style={styles.fieldWrap}>
               <Text style={styles.label}>State</Text>
               <TextInput
                 //style={styles.input}
@@ -369,6 +444,24 @@ const MyAddressScreen = ({ navigation }) => {
                 <Text style={styles.errorText}>{errors.state}</Text>
               )}
             </View>
+
+            <View style={[styles.fieldWrap,]}>
+                <Text style={styles.label}>City</Text>
+                <TextInput
+                  // style={styles.input}
+                  style={[
+                    styles.input,
+                    errors.city && { borderColor: 'red' }
+                  ]}
+                  placeholder="New Delhi"
+                  placeholderTextColor="#B0B0B0"
+                  value={form.city}
+                  onChangeText={v => handleInput('city', v)}
+                />
+                 {errors.city && (
+                  <Text style={styles.errorText}>{errors.city}</Text>
+                )}
+            </View> */}
 
             <View style={styles.fieldWrap}>
               <Text style={styles.label}>Full Address</Text>
@@ -455,6 +548,7 @@ const MyAddressScreen = ({ navigation }) => {
           ))
         )}
       </ScrollView>
+      
     </KeyboardAvoidingView>
   );
 };
@@ -647,5 +741,22 @@ const styles = StyleSheet.create({
   fontSize: 11,
   marginTop: 4,
   marginLeft: 2,
-}
+},
+dropdown: {
+  borderWidth: 0.5,
+  borderColor: '#C7C7CC',
+  borderRadius: 8,
+  minHeight: 46,
+},
+
+dropdownContainer: {
+  borderWidth: 0.5,
+  borderColor: '#C7C7CC',
+  borderRadius: 8,
+},
+
+disabledDropdown: {
+  backgroundColor: '#eeeeee',
+  opacity: 0.7,
+},
 });

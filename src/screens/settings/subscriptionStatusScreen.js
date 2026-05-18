@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import React, { useCallback, useState } from 'react'
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View,RefreshControl } from 'react-native'
 import { moderateScale, ms, scale, verticalScale } from 'react-native-size-matters'
 import { useSelector } from 'react-redux'
 import { selectNumeroInsights } from '../../store/numeroInsightsSlice'
@@ -24,6 +24,33 @@ const SubscriptionStatusScreen = ({navigation}) => {
     const isIndian = String(user?.countryCode) === '91';
     const currency = isIndian ? 'INR' : 'USD';
     const currencySymbol = isIndian ? '₹' : '$';
+
+    // Pull to Refresh State
+    const [refreshing, setRefreshing] = useState(false);
+
+    const onRefresh = useCallback(async () => {
+        console.log('🔄 Pull to refresh triggered');
+        console.log('User Data =>', user);
+        console.log('Active Subscription =>', activeSubscription);
+        console.log('Plan Data =>', plan);
+
+        setRefreshing(true);
+
+        try {
+        // API call / redux dispatch here if needed
+        // await dispatch(fetchUserProfile());
+
+        // Dummy delay
+        await new Promise(resolve => setTimeout(resolve, 500));
+
+        console.log('✅ Refresh completed');
+        } catch (error) {
+        console.log('❌ Refresh Error =>', error);
+        } finally {
+        setRefreshing(false);
+        }
+    }, [user, activeSubscription, plan]);
+
 
     // Format duration helper
     const formatDuration = (durationDays) => {
@@ -89,7 +116,19 @@ const SubscriptionStatusScreen = ({navigation}) => {
 
 
     return (
-        <Wrapper>
+        // <Wrapper>
+             <ScrollView
+              contentContainerStyle={{ padding: ms(15), paddingBottom: ms(30) }}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            colors={[Colors.primary]}
+            tintColor={Colors.primary}
+          />
+        }
+      >
             <H2 text={"Subscription Management"} style={{color:Colors.labelColor,textAlign:'left'}}/>
             <Para text={"Manage your subscription plan and billing preferences"}/>
              {/* Current Plan Card */}
@@ -158,7 +197,8 @@ const SubscriptionStatusScreen = ({navigation}) => {
 
             </CommonBox>
             )}
-        </Wrapper>
+            </ScrollView>
+        // </Wrapper>
     )
 }
 

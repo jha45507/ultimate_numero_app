@@ -76,7 +76,7 @@ const NameCorrection = ({ navigation }) => {
 
         dobRef.current?.blur();
         nameRef.current?.blur();
-        navigation.navigate('NameCorrectionResult', {
+        navigation.navigate('ResultOfNameCorrection', {
           data: response.data.data,
           name: payload.fullName,
           dob: payload.dateOfBirth,

@@ -5,8 +5,7 @@ import Wrapper from '../../Wrapper';
 import { Circle, PremiumText } from '../../../common/input';
 import { fs } from '../../../common/fontSize';
 import { H2, Para } from '../../../common/TestTag';
-import { findAddedLetters } from '../../../utils/helper';
-import { formatDate } from 'date-fns';
+import { findAddedLetters ,formatOddEvenNumbers} from '../../../utils/helper';
 import CommonCard from '../../../common/commonCard';
 import { Colors } from '../../../common/color';
 import CommonBox from '../../../common/commonBox';
@@ -81,7 +80,10 @@ const NameCorrectionResult = ({ route }) => {
       {!isCompatible && Object.keys(suggestions).length > 0 && (
         <CommonBox heading={'Name Correction Suggestions'}>
           <Para style={{marginVertical:(0)}} text={`Consider these name variations that better align with your numerological profile:`}/>
-          {Object.entries(suggestions).map(([nameNumber, namesList]) => (
+          {/* {Object.entries(suggestions).map(([nameNumber, namesList]) => ( */}
+          {formatOddEvenNumbers(Object.keys(suggestions)).map((nameNumber) => {
+          const namesList = suggestions[nameNumber];
+          return (
             <View key={nameNumber}>
               <View
                 style={{
@@ -113,7 +115,7 @@ const NameCorrectionResult = ({ route }) => {
                     }
                   />
                   {Object.keys(suggestion.addedLetters).map((part, idx) => (
-                    <Para style={{color: Colors.textBlue600,marginVertical:ms(0)}}
+                    <Para key={idx} style={{color: Colors.textBlue600,marginVertical:ms(0)}}
                       text={`Added Letters (in ${part} name): ${suggestion.addedLetters[
                         part
                       ].join(', ')}`}
@@ -122,9 +124,9 @@ const NameCorrectionResult = ({ route }) => {
                 </CommonCard>
               ))}
             </View>
-          ))}
-
-          <Para text={`These suggestions maintain the essence of your original name while creating better numerological harmony.`}/>
+          );
+          })}
+          <Para style={{marginTop:20}} text={`These suggestions maintain the essence of your original name while creating better numerological harmony.`}/>
         </CommonBox>
       )}
     </Wrapper>
