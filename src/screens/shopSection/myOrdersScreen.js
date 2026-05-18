@@ -28,6 +28,7 @@ import { scale } from 'react-native-size-matters';
 import Icon from '../../common/icons';
 import { cancelOrder } from '../../utils/shopApi';
 import Toast from 'react-native-toast-message';
+import CourierTracker from './commonComponents/courierTracker';
 //import { SafeAreaView } from 'react-native-safe-area-context';
 
 /* ─────────────────────────────────────────
@@ -428,6 +429,14 @@ const onRefresh = async () => {
                     {currencySymbol}
                     {order.priceDetails.shippingCharge?.toLocaleString('en-IN')}
                   </Text>
+                </View>
+              )}
+
+              {order.courierInfo && (
+                <View
+                 //style={{borderTopWidth: 1,borderTopColor: '#f3f4f6',marginTop: 16,paddingTop: 16,}}
+                >
+                  <CourierTracker courierInfo={order.courierInfo} />
                 </View>
               )}
 
