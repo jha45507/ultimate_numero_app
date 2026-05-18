@@ -393,7 +393,7 @@ const MyAddressScreen = ({ navigation }) => {
                 )}
             </View>
 
-            <View style={[styles.fieldWrap, { zIndex: 1000 }]}>
+            <View style={[styles.fieldWrap,]}>
               <Text style={styles.label}>City</Text>
               <DropDownPicker
                 open={cityOpen}
@@ -417,6 +417,10 @@ const MyAddressScreen = ({ navigation }) => {
                   indicatorStyle: 'black', // ios
                   persistentScrollbar: true, // android
                 }}
+                zIndex={1000}
+                zIndexInverse={1000}
+                autoScroll={false}
+                keyboardShouldPersistTaps="handled"
                 disabled={!form.state || loadingCities}
                 style={[styles.dropdown,!form.state && styles.disabledDropdown,errors.city && { borderColor: 'red' }]} 
                 dropDownContainerStyle={styles.dropdownContainer}
@@ -601,7 +605,7 @@ const styles = StyleSheet.create({
 
   scrollContent: {
     padding: 16,
-    paddingBottom: 40,
+    paddingBottom: 60,
     gap: 12,
     flexGrow: 1,
   },
@@ -610,7 +614,7 @@ const styles = StyleSheet.create({
   formCard: {
     backgroundColor: '#fff',
     borderRadius: 14,
-    padding: 16,
+    padding: 14,
     borderWidth: 0.5,
     borderColor: '#C7C7CC',
     marginBottom: 4,

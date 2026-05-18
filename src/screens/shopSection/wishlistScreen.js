@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     marginBottom: 16,
     overflow: 'hidden',
-    elevation: 5,
+    elevation: 2,
     shadowColor: '#000',
     shadowOpacity: 0.06,
     shadowRadius: 8,

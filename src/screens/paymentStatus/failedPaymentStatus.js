@@ -447,14 +447,14 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '500',
     color: '#6b7280',
-    width: '35%',
+    width: '40%',
   },
 
   value: {
     fontSize: 12,
     fontWeight: '700',
     color: Colors.text,
-    width: '65%',
+    width: '60%',
     textAlign: 'right',
   },
 

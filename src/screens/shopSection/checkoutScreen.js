@@ -440,7 +440,7 @@ const AddressStep = ({
               </View>
 
               {/* City Dropdown */}
-              <View style={{ marginBottom: 10,zIndex: 1000  }}>
+              <View style={{ marginBottom: 10,  }}>
                 <Text style={styles.inputLabel}>City</Text>
 
                 <DropDownPicker
@@ -471,7 +471,7 @@ const AddressStep = ({
                   }
                   listMode="SCROLLVIEW"
                   dropDownDirection="BOTTOM"
-                  maxHeight={300}
+                  maxHeight={350}
                   disabled={!addressForm.state || loadingCities}
                   style={[
                     styles.dropdown,
@@ -484,6 +484,10 @@ const AddressStep = ({
                     indicatorStyle: 'black', // ios
                     persistentScrollbar: true, // android
                   }}
+                  zIndex={1000}
+                  zIndexInverse={1000}
+                  autoScroll={false}
+                  keyboardShouldPersistTaps="handled"
                   dropDownContainerStyle={styles.dropdownContainer}
                 />
 
