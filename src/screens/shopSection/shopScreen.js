@@ -8,6 +8,7 @@ import {
   Text,
   Modal,
   ActivityIndicator,
+  RefreshControl,
 } from 'react-native';
 import { Colors } from '../../common/color';
 import Icon from 'react-native-vector-icons/Feather';
@@ -37,6 +38,7 @@ const ShopScreen = () => {
   const [minRating, setMinRating] = useState('');
   const [inStock, setInStock] = useState(false);
   const [sortType, setSortType] = useState('newest');
+  const [refreshing, setRefreshing] = useState(false);
 
   // const getPrice = item => item.discountPrice?.INR || item.price?.INR || 0;
   
@@ -74,13 +76,18 @@ const ShopScreen = () => {
   //     setIsFetching(false);
   //   }
   // };
-  const fetchProductsData = async (pageNumber = 1) => {
+  const fetchProductsData = async (pageNumber = 1,isRefresh = false) => {
   if (isFetching) return;
 
   setIsFetching(true);
 
   try {
-    pageNumber === 1 ? setLoading(true) : setLoadingMore(true);
+     if (isRefresh) {
+      setRefreshing(true);
+    } else {
+      pageNumber === 1 ? setLoading(true) : setLoadingMore(true);
+    }
+    //pageNumber === 1 ? setLoading(true) : setLoadingMore(true);
     const params = {
       page: pageNumber,
       category: selectedCategory,
@@ -96,6 +103,8 @@ const ShopScreen = () => {
     // const res = await fetchProducts({ page: pageNumber });
 
     const newData = res?.data?.data || [];
+    console.log('🛒 PRODUCTS LENGTH:', newData.length);
+    console.log('🛒 PRODUCTS DATA:', newData);
 
     setProducts(prev =>
       pageNumber === 1 ? newData : [...prev, ...newData]
@@ -109,6 +118,7 @@ const ShopScreen = () => {
   } finally {
     setLoading(false);
     setLoadingMore(false);
+    setRefreshing(false);
     setIsFetching(false);
   }
 };
@@ -134,6 +144,11 @@ const applyFilters = () => {
   setFilterVisible(false);
   fetchProductsData(1);
 };
+
+const onRefresh = useCallback(() => {
+  console.log('🔄 Pull To Refresh Triggered');
+  fetchProductsData(1, true);
+}, []);
 
 // const resetAllFilters = () => {
 //   setSelectedCategory('');
@@ -423,14 +438,14 @@ const sortData = async type => {
           data={filteredProducts}
           numColumns={2}
           // keyExtractor={item => item._id}
-          key={'2-column'}
-  columnWrapperStyle={{
-    justifyContent: 'space-between',
-    paddingHorizontal: 2,
-  }}
-  keyExtractor={(item, index) =>
-    `${item?._id || item?.id || 'product'}-${index}`
-  }
+          key={'2-column'}       
+          columnWrapperStyle={{
+            justifyContent: 'space-between',
+            paddingHorizontal: 2,
+          }}
+          keyExtractor={(item, index) =>
+            `${item?._id || item?.id || 'product'}-${index}`
+          }
           renderItem={({ item }) => (
             <ProductCard
               item={item}
@@ -441,6 +456,14 @@ const sortData = async type => {
             />
             // <ProductCard item={item} onWishlist={toggleWishlist} />
           )}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              colors={[Colors.primary]} // Android
+              tintColor={Colors.primary} // iOS
+            />
+          }
           onEndReached={loadMore}
           onEndReachedThreshold={0.2}
           ListFooterComponent={renderFooter}

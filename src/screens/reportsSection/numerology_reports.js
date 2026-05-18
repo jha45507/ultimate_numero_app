@@ -3,7 +3,10 @@ import {
     View,
     Text,
     StyleSheet,
-    ActivityIndicator
+    ActivityIndicator,
+    RefreshControl,
+    SafeAreaView,
+    ScrollView
 } from "react-native";
 import Wrapper from "../Wrapper";
 import CommonBox from "../../common/commonBox";
@@ -21,9 +24,9 @@ import { useSelector } from "react-redux";
 
 
 const NumerologyReports  = ({navigation}) => {
-
+    const [refreshing, setRefreshing] = useState(false);
     const [reports, setReports] = useState([]);
-    const { data, error, isLoading } = useAuthApi('/reports/active');
+    const { data, error, isLoading, refetch } = useAuthApi('/reports/active');
     const user = useSelector(selectUser);
 
     useEffect(() => {
@@ -31,6 +34,21 @@ const NumerologyReports  = ({navigation}) => {
             setReports(data?.data || []);
         }
     }, [data, error]);
+
+     // Pull To Refresh
+    const onRefresh = useCallback(async () => {
+        try {
+            setRefreshing(true);
+            console.log("Refreshing Reports...");
+            if (refetch) {
+                await refetch();
+            }
+        } catch (err) {
+            console.log("Refresh Error:", err);
+        } finally {
+            setRefreshing(false);
+        }
+    }, [refetch]);
 
     // If API call to fetch reports was successful, update the reports state
     // if (data && data.success && !error && !isLoading && reports.length === 0) {
@@ -52,7 +70,20 @@ const NumerologyReports  = ({navigation}) => {
     const currencySymbol = isIndian ? '₹' : '$';
 
     return (
-        <Wrapper>
+        // <Wrapper>
+     <SafeAreaView style={styles.flex}>
+        <ScrollView
+                contentContainerStyle={{ paddingHorizontal: ms(15),paddingVertical:ms(15), }}
+                showsVerticalScrollIndicator={false}
+                 refreshControl={
+                    <RefreshControl
+                      refreshing={refreshing}
+                      onRefresh={onRefresh}
+                      colors={[Colors.primary]} // Android
+                      tintColor={Colors.primary} // iOS
+                    />
+                  }
+              >
             <PremiumText text={"Unlock the secrets of your numbers with comprehensive reports tailored to your life's journey. Get insights into personality, relationships, career, and more."}/>
 
              {/* Introduction */}
@@ -145,11 +176,14 @@ const NumerologyReports  = ({navigation}) => {
             </CommonCard>
 
             {/* Support Section */}
-            <CommonBox heading={"Need Help?"} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300}>
+            <CommonBox heading={"Need Help?"} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300} containerStyle={{marginBottom: 60, }}>
                 <Para text={"Have questions about our reports? Our support team is here to help you."}/>
                 <GradientButton style={{width:'100%', marginBottom:ms(0),}} text={"Contact Support"} onPress={()=> navigation.navigate("ContactUs")}/>
-            </CommonBox>    
-        </Wrapper>
+            </CommonBox>  
+        </ScrollView>
+     </SafeAreaView>  
+//    </Wrapper>
+
     );
 };
 
@@ -187,4 +221,8 @@ loaderText: {
     color: Colors.black,
     fontWeight: "500",
 },
+flex: {
+    flex: 1,    
+    backgroundColor:'ghostwhite',    
+}
 });
