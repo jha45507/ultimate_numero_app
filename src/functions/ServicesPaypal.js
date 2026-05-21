@@ -67,6 +67,10 @@ const ServicesPaypal = ({ route, navigation }) => {
             navigation.replace("OrderPaymentStatus",{ id,country });
           }
 
+          if(type === "remedyKit"){
+            navigation.replace("RemedyKitPaymentStatus",{ id,country });
+          }
+
         },500);
 
         return false;
@@ -114,6 +118,9 @@ const ServicesPaypal = ({ route, navigation }) => {
 
            if(type === "orderPayment"){
             navigation.replace("OrderPaymentStatus",{ data: response.data });
+          }
+          if(type === "remedyKit"){
+            navigation.replace("RemedyKitPaymentStatus",{ data: response.data  });
           }
 
         },500);

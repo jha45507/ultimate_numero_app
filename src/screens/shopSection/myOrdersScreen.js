@@ -235,6 +235,12 @@ const onRefresh = async () => {
             {/* order number + status badges */}
             <View style={styles.badgeRow}>
               <Text style={styles.orderNumber}>{order.orderNumber}</Text>
+
+              {order?.isRemedyKit && (
+                  <View style={styles.remedyKitBadge}>
+                    <Text style={styles.remedyKitBadgeText}>✨ Remedy Kit</Text>
+                  </View>
+                )}
               <Badge
                 map={STATUS_STYLES}
                 value={order.orderStatus ?? 'PENDING'}
@@ -837,5 +843,22 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     color: Colors.textRed700,
+  },
+  remedyKitBadge: {
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: '#c4b5fd',
+    backgroundColor: '#f5f3ff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  remedyKitBadgeText: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: Colors.primary,
+    letterSpacing: 0.3,
   },
 });

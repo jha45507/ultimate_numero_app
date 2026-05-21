@@ -118,7 +118,7 @@ const SubscriptionStatusScreen = ({navigation}) => {
     return (
         // <Wrapper>
              <ScrollView
-              contentContainerStyle={{ padding: ms(15), paddingBottom: ms(30) }}
+                      contentContainerStyle={{ padding: ms(15), paddingBottom: ms(120),backgroundColor:'ghostwhite' }}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl

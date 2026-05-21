@@ -131,6 +131,16 @@ export const createOrderAndMakePayment = async (
           // paymentId: paymentResult.razorpay_payment_id,
         });
         }
+        //remedyKit section
+        if(type === "remedyKit"){
+          navigation.navigate('RemedyKitPaymentStatus', {
+          data: response.data.data,
+          // status: 'success',
+          // orderId: order.id,
+          // amount: order.amount,
+          // paymentId: paymentResult.razorpay_payment_id,
+        });
+        }
         //   navigation.navigate('SubscriptionStatus', {
         //   data: response.data.data,
         //   // status: 'success',

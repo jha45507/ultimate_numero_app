@@ -24,6 +24,37 @@ const ConsultationPaymentStatus = ({ route,navigation }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
+    useFocusEffect(
+          useCallback(() => {
+            const onBackPress = () => {
+              goToHome();
+              return true;
+            };
+            BackHandler.addEventListener('hardwareBackPress', onBackPress);
+            }, [])
+        );
+    
+      const goToHome = () => {
+        navigation.reset({
+          index: 0,
+          routes: [
+            {
+              name: 'Drawer',
+              state: {
+                routes: [
+                  {
+                    name: 'Bottom',
+                    state: {
+                      routes: [{ name: 'HomeScreen' }],
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        });
+      };
+
     // const getAuthHeaders = async () => {
     //     try {
     //         const token = await AsyncStorage.getItem('token');

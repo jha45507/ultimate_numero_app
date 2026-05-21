@@ -139,6 +139,9 @@ import MyOrders from '../screens/shopSection/myOrdersScreen';
 import MyAddressScreen from '../screens/shopSection/myAddressScreen';
 import FailedPaymentStatus from '../screens/paymentStatus/failedPaymentStatus';
 import ConsultAndAskPaymentFailed from '../screens/paymentStatus/consultAndAskPaymentFailed';
+import RemedyKitDetails from '../screens/shopSection/remedyKit/remedyKItDetails';
+import RemedyKitCheckoutPage from '../screens/shopSection/remedyKit/remedyCheckoutPage';
+import RemedyKitPaymentStatus from '../screens/paymentStatus/remedyKitPaymentStatus';
 const StackNavigation = createNativeStackNavigator();
 
 const Stack = () => {
@@ -386,6 +389,7 @@ const Stack = () => {
           <StackNavigation.Screen name="AskQuesPaymentStatus" component={AskQuesPaymentStatus} options={{title: 'Ask Your Question Payment Status',headerBackVisible: false,}}/>
           <StackNavigation.Screen name="ConsultationReportPayStatus" component={ConsultationReportPayStatus} options={{title: 'Consulation Report Payment Status',headerBackVisible: false,}}/>
           <StackNavigation.Screen name="OrderPaymentStatus" component={OrderPaymentStatus} options={{title: 'Order Payment Status',headerBackVisible: false,}}/>
+          <StackNavigation.Screen name="RemedyKitPaymentStatus" component={RemedyKitPaymentStatus} options={{title: 'Remedy Kit Payment Status',headerBackVisible: false,}}/>
           <StackNavigation.Screen options={{ title: 'My Downloads' }} name="DownloadScreen" component={DownloadScreen}/>
           <StackNavigation.Screen options={{ title: 'My Bookings' }} name="MyBookingScreen" component={MyBookingScreen}/>
           <StackNavigation.Screen options={{ title: 'Consultation Report' }} name="ReportPay" component={ReportPay}/>
@@ -404,6 +408,9 @@ const Stack = () => {
           <StackNavigation.Screen options={{ title: 'Checkout' }} name="CheckoutScreen" component={CheckoutScreen}/>
           <StackNavigation.Screen options={{ title: 'My Orders' }} name="MyOrders" component={MyOrders}/>
           <StackNavigation.Screen options={{ title: 'My Addresses' }} name="MyAddressScreen" component={MyAddressScreen} />
+          <StackNavigation.Screen options={{ title: 'Remedy Kit Details' }} name="RemedyKitDetails" component={RemedyKitDetails} />
+
+          <StackNavigation.Screen options={{ title: 'Remedy Kit Checkout' }} name="RemedyKitCheckoutPage" component={RemedyKitCheckoutPage} />
 
           <StackNavigation.Screen name="ConsultAndAskPaymentFailed" component={ConsultAndAskPaymentFailed} options={{title: 'Payment Failed',headerBackVisible: false,}}/>
         </>

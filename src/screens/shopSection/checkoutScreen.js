@@ -795,7 +795,7 @@ const OrderSummary = memo(({ items, cart, symbol, fmt }) => {
           <Image
             source={
               item.product?.images?.length
-                ? { uri: formatProductImageURL(item.product.images[0]) }
+                ? { uri: formatProductImageURL(item.product.images?.[0]) }
                 : imgPlaceholder
             }
             style={os.itemImg}

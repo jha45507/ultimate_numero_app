@@ -79,6 +79,9 @@ import GradientButton from '../common/gradientBtn';
 import CourseCard from './courseSection/common/courseCard';
 import { formatDate, getTodayDate } from '../utils/dateCalculationFunction';
 import HealthCard from '../common/healthCard';
+import RemedyKitCard from './shopSection/remedyKit/remedyKitCard';
+import { fetchRemedyKit } from '../store/shop/remedyKitSlice';
+// import RemedyKitCard from './shopSection/remedyKit/remedyKitCard';
 
 const awsURL = VITE_PUBLIC_ASSET + VITE_AWS_S3_FOLDER_PATH;
 
@@ -127,13 +130,42 @@ const HomeScreen = ({ navigation }) => {
         await axios.get(`${API}numero-data`),
       ]);
 
-      if (response?.data.success) {
-        dispatch(setNumeroInsights(response?.data?.data));
+      // if (response?.data.success) {
+      //   dispatch(setNumeroInsights(response?.data?.data));
+      // }
+       if (response?.data?.success) {
+        const numeroInsights = response?.data?.data || {};
+        dispatch(setNumeroInsights(numeroInsights));
+        console.log('INSIGHT DATA =>', numeroInsights);
+        const missingNumbers = numeroInsights?.loShuGridData?.missingNumbers || [];
+        console.log('MISSING NUMBERS =>', missingNumbers);
+        if (missingNumbers && missingNumbers.length > 0) {
+          dispatch(fetchRemedyKit({ missingNumber: missingNumbers }));
+        } 
+        // // 🔥 Prevent Crash
+        // if (
+        //   Array.isArray(missingNumbers) &&
+        //   missingNumbers.length > 0
+        // ) {
+        //   dispatch(
+        //     fetchRemedyKit({
+        //       missingNumber: missingNumbers,
+        //     })
+        //   );
+        // } else {
+        //   console.log('NO MISSING NUMBERS FOUND');
+        // }
       }
 
       if (numeroData?.data.success) {
         dispatch(setNumeroData(numeroData?.data?.data));
       }
+      // const numeroInsights = response.data?.data;
+      // const missingNumbers = numeroInsights?.loShuGridData?.missingNumbers;
+      // if (missingNumbers && missingNumbers.length > 0) {
+      //     dispatch(fetchRemedyKit({ missingNumber: missingNumbers }));
+      // } 
+                    
     } catch (error) {
       console.log(error.response);
     }
@@ -585,7 +617,15 @@ const formatDuration = (minutes) => {
                       text={'Numerology, as taught by Dr. JC Chaudhry, is the study of how numbers influence human life. It explains how your date of birth and name carry specific vibrations that shape your personality, opportunities, and life direction. By understanding these numbers, you gain clarity,alignment, and better control over your decisions.'}
                     />
                   </CommonCard>
-                </View>
+                  {/* Remedy Kit Section */}
+                  <View style={styles.insightsContainer}>
+                    <H2 text="Your Remedy Kit" />
+
+                    <View style={{ paddingVertical: moderateScale(10) }}>
+                      <RemedyKitCard />
+                    </View>
+                  </View>
+                  </View>
               </ScrollView>
           )}
 
@@ -993,6 +1033,15 @@ const formatDuration = (minutes) => {
                       )}
                     </>
                   )}
+                </View>
+                
+                {/* Remedy Kit Section */}
+                <View style={styles.insightsContainer}>
+                  <H2 text="Your Remedy Kit" />
+
+                  <View style={{ paddingVertical: moderateScale(10) }}>
+                    <RemedyKitCard />
+                  </View>
                 </View>
                  
               </View>

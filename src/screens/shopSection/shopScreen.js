@@ -148,6 +148,7 @@ const applyFilters = () => {
 const onRefresh = useCallback(() => {
   console.log('🔄 Pull To Refresh Triggered');
   fetchProductsData(1, true);
+  resetAllFilters();
 }, []);
 
 // const resetAllFilters = () => {

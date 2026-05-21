@@ -33,6 +33,37 @@ const AskQuesPaymentStatus = ({ route, navigation }) => {
   const [loading, setLoading] = useState(true);
   const userData = useSelector(selectUser);
 
+   useFocusEffect(
+      useCallback(() => {
+        const onBackPress = () => {
+          goToHome();
+          return true;
+        };
+        BackHandler.addEventListener('hardwareBackPress', onBackPress);
+        }, [])
+    );
+
+  const goToHome = () => {
+    navigation.reset({
+      index: 0,
+      routes: [
+        {
+          name: 'Drawer',
+          state: {
+            routes: [
+              {
+                name: 'Bottom',
+                state: {
+                  routes: [{ name: 'HomeScreen' }],
+                },
+              },
+            ],
+          },
+        },
+      ],
+    });
+  };
+
   const fetchPaymentAndConfirm = async () => {
     try {
       const token = await AsyncStorage.getItem('token');
