@@ -45,7 +45,7 @@ const YearlyPrediction = ({navigation}) => {
   const psychicNumber = insights?.psychicNumber || 0;
 
   // Determine vibration descriptions
-  const getVibrationText = (isAnti) => isAnti ? "unfavorably" : "nicely";
+  const getVibrationText = (isAnti) => isAnti ? 'does not vibrate well' : 'vibrates nicely';
   const getOverallText = (isAnti) => isAnti ? "not good" : "good";
 
   const { personalYear: personalYearData } = findNumeroDataByNumber(numeroDatas, personalYearNumber || 0) || {};
@@ -92,8 +92,8 @@ const YearlyPrediction = ({navigation}) => {
             
             <CommonBox heading="Your Personal Year Number" >
                 <Circle num={personalYearNumber} style={styles.circleBox}/>
-                <ParaHighlight style={{marginVertical: moderateScale(5),}} textBefore={`Your Personal Year for ${universalYear} comes to ${personalYearNumber}, which vibrates ${getVibrationText(isYearUnlucky)} with your Psychic number `} highlight1={psychicNumber}/>
-                <ParaHighlight style={{marginVertical: moderateScale(0),}} textBefore={`The Universal Year for ${universalYear} comes to ${universalYearSum} (${universalYear.toString().split('').join('+').replace(/\+$/, '')}=${universalYearSum}), which vibrate ${getVibrationText(universalYearAntiWithPsychic)} with your Psychic number `} highlight1={psychicNumber}/>
+                <ParaHighlight style={{marginVertical: moderateScale(5),}} textBefore={`Your Personal Year for ${universalYear} comes to ${personalYearNumber}, which ${getVibrationText(isYearUnlucky)} with your Psychic number `} highlight1={psychicNumber}/>
+                <ParaHighlight style={{marginVertical: moderateScale(0),}} textBefore={`The Universal Year for ${universalYear} comes to ${universalYearSum} (${universalYear.toString().split('').join('+').replace(/\+$/, '')}=${universalYearSum}), which ${getVibrationText(universalYearAntiWithPsychic)} with your Psychic number `} highlight1={psychicNumber+ "."}/>
                 {/* <Para style={{marginVertical: moderateScale(5),}} text={`Hence we can say that overall year ${universalYear} will be ${getOverallText(isYearUnlucky)} for you.`}/> */}
                  {yearlyPrediction.yearDescription && (
                   <CommonBox heading={yearlyPrediction.yearDescription?.replace('{{year}}', universalYear)} backgroundColor={Colors.bgBlue100} borderColor={Colors.borderBlue300} titleStyle={{fontSize:scale(12),marginBottom: ms(0),}}></CommonBox>

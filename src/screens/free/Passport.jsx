@@ -20,7 +20,8 @@ const Passport = ({ navigation, route }) => {
     const user = useSelector(selectUser);
 
     const passportAnalysis = insights?.passportNumberAnalysis || null;
-    const destinyNumber = user?.userDetails?.destinyNumber;
+    const destinyNumber = insights?.destinyNumber;
+    // const destinyNumber = user?.userDetails?.destinyNumber;
 
     const onRefresh = useCallback(() => {
         setRefreshing(true);

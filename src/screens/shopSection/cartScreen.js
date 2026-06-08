@@ -334,12 +334,12 @@ const CartScreen = () => {
             </View>
           )}
 
-          <View style={styles.summaryRow}>
+          {/* <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Delivery</Text>
             <Text style={styles.summaryValue}>
               {delivery === 0 ? 'Free' : `${symbol}${fmt(delivery)}`}
             </Text>
-          </View>
+          </View> */}
 
           <View style={styles.divider} />
 

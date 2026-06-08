@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState, memo } from 'react';
+import React, { useCallback, useEffect, useMemo, useState, memo, useRef } from 'react';
 
 import {
   View,
@@ -29,6 +29,8 @@ import { useAddressForm } from '../../../hooks/useAddressForm';
 import { imgPlaceholder } from '../../../common/images';
 import { formatProductImageURL } from '../../../utils/formatImageURL';
 import { fs } from '../../../common/fontSize';
+import axios from 'axios';
+import { API } from '@env';
 import useCurrency from '../../../hooks/useCurrency';
 
 const STEPS = ['Address', 'Payment', 'Confirm'];
@@ -179,7 +181,7 @@ const RemedyKitCheckoutPage = ({ navigation }) => {
 
   const { states, cities, loadingCities, loadCitiesForStateName } =
     useAddressForm();
-
+  const { currency, currencySymbol, getPrice, getDiscountPrice } = useCurrency();
   const [paymentMethod, setPaymentMethod] = useState('online');
 
   const [processing, setProcessing] = useState(false);
@@ -188,16 +190,99 @@ const RemedyKitCheckoutPage = ({ navigation }) => {
     return remedyKit?.items ? Object.values(remedyKit.items).flat() : [];
   }, [remedyKit]);
 
-  const itemTotal = remedyKit?.itemTotal || 0;
-  const total = remedyKit?.itemDiscountTotal || 0;
+  // const itemTotal = remedyKit?.itemTotal || 0;
+  // const total = remedyKit?.itemDiscountTotal || 0;
 
-  const totalSavings = itemTotal - total;
-  const { currency, currencySymbol, getPrice, getDiscountPrice } =
-      useCurrency();
+  // const totalSavings = itemTotal - total;
+  const [shippingRate, setShippingRate] = useState(null);
+  const [courierId, setCourierId] = useState(null);
+  const [courierName, setCourierName] = useState(null);
+  const [courierLogo, setCourierLogo] = useState(null);
+  const [shippingLoading, setShippingLoading] = useState(false);
+  const [shippingError, setShippingError] = useState(null);
+  const shippingAbortRef = useRef(null);
+
+  const itemTotal = getPrice(remedyKit?.itemTotal);
+  const kitDiscountTotal = getDiscountPrice(remedyKit?.itemDiscountTotal);
+  const deliveryCharge = shippingRate ?? null;
+  const total = kitDiscountTotal + (deliveryCharge ?? 0);
+  const totalSavings = itemTotal - kitDiscountTotal;
 
   // ─────────────────────────────────────────────────────────────
   // LOAD ADDRESSES
   // ─────────────────────────────────────────────────────────────
+
+  // ── Fetch shipping rate when address or remedyKit changes ─────
+  useEffect(() => {
+    const kitId = remedyKit?._id;
+    if (!selectedAddressId || !kitId) {
+      setShippingRate(null);
+      setCourierId(null);
+      setCourierName(null);
+      setCourierLogo(null);
+      setShippingError(null);
+      return;
+    }
+    if (shippingAbortRef.current) {
+      shippingAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    shippingAbortRef.current = controller;
+
+    const fetchRate = async () => {
+      setShippingLoading(true);
+      setShippingError(null);
+      try {
+        const { data } = await axios.post(API +
+          '/courier/shipping-rate',
+          { kitId, addressId: selectedAddressId },
+          { signal: controller.signal }
+        );
+        if (data.success) {
+          setShippingRate(Math.ceil(data.data.bestOption.total_charges));
+          setCourierId(data.data.bestOption.id);
+          setCourierName(data.data.bestOption.name);
+          setCourierLogo(data.data.bestOption.image);
+        } else {
+          setShippingError('Could not fetch shipping charges');
+        }
+      } catch (err) {
+        if (err.name !== 'CanceledError' && err.code !== 'ERR_CANCELED' && err.name !== 'AbortError') {
+          setShippingError(err.response?.data?.message || 'Failed to fetch shipping charges');
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setShippingLoading(false);
+        }
+      }
+    };
+
+    fetchRate();
+    return () => controller.abort();
+  }, [selectedAddressId, remedyKit?._id]);
+
+  // ── Pincode → auto-fill state & city ─────────────────────────
+  const handlePincodeChange = useCallback(
+    async (pincode) => {
+      try {
+        const res = await fetch(`https://api.postalpincode.in/pincode/${pincode}`);
+        const json = await res.json();
+        if (json?.[0]?.Status === 'Success') {
+          const postOffice = json[0].PostOffice?.[0];
+          if (postOffice) {
+            const stateName = postOffice.State;
+            const districtName = postOffice.District;
+            setAddressForm(prev => ({ ...prev, state: stateName, city: districtName }));
+            loadCitiesForStateName(stateName);
+            setErrors(prev => ({ ...prev, pincode: '', state: '', city: '' }));
+          }
+        }
+      } catch {
+        // silent fail — user can still select manually
+      }
+    },
+    [loadCitiesForStateName]
+  );
 
   const loadAddresses = useCallback(async () => {
     try {
@@ -351,6 +436,11 @@ const RemedyKitCheckoutPage = ({ navigation }) => {
       return;
     }
 
+    if (shippingRate === null || shippingLoading) {
+      Toast.show({ type: 'error', text1: 'Please wait for shipping charges to load' });
+      return;
+    }
+
     setProcessing(true);
 
     try {
@@ -362,7 +452,11 @@ const RemedyKitCheckoutPage = ({ navigation }) => {
 
       const userData = {
         addressId: selectedAddress._id,
-        shippingCharge: 0,
+        //shippingCharge: 0,
+        shippingCharge: shippingRate,
+        courier_id: courierId,
+        courier_name: courierName,
+        courier_logo: courierLogo,
         notes: '',
         isRemedyKit: true,
         missingNumber: remedyKit?.missingNumber || [],
@@ -383,7 +477,8 @@ const RemedyKitCheckoutPage = ({ navigation }) => {
 
       setProcessing(false);
     }
-  }, [addresses, selectedAddressId, user, total, remedyKit]);
+  }, [addresses, selectedAddressId, user, total, shippingRate, shippingLoading, courierId, courierName, courierLogo, remedyKit]);
+  // }, [addresses, selectedAddressId, user, total, remedyKit]);
 
   // ─────────────────────────────────────────────────────────────
   // EMPTY
@@ -596,18 +691,32 @@ const RemedyKitCheckoutPage = ({ navigation }) => {
                     onChangeText={t => {
                       const value = t.replace(/[^0-9]/g, '');
 
-                      setAddressForm(prev => ({
-                        ...prev,
-                        pincode: value,
-                      }));
+                      setAddressForm(prev => ({ ...prev, pincode: value }));
 
                       if (errors?.pincode) {
-                        setErrors(prev => ({
-                          ...prev,
-                          pincode: '',
-                        }));
+                        setErrors(prev => ({ ...prev, pincode: '' }));
+                      }
+
+                      // Auto-fill state & city when 6 digits entered
+                      if (value.length === 6) {
+                        handlePincodeChange(value);
                       }
                     }}
+                    // onChangeText={t => {
+                    //   const value = t.replace(/[^0-9]/g, '');
+
+                    //   setAddressForm(prev => ({
+                    //     ...prev,
+                    //     pincode: value,
+                    //   }));
+
+                    //   if (errors?.pincode) {
+                    //     setErrors(prev => ({
+                    //       ...prev,
+                    //       pincode: '',
+                    //     }));
+                    //   }
+                    // }}
                   />
 
                   {errors?.pincode ? (
@@ -809,8 +918,47 @@ const RemedyKitCheckoutPage = ({ navigation }) => {
                 </View>
               </View>
             )}
+            {/* Shipping status banner */}
+            {selectedAddressId && (
+              <View style={{ marginTop: 12 }}>
+                {shippingLoading ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <ActivityIndicator size="small" color={Colors.primary} />
+                    <Text style={{ fontSize: ms(12), color: '#888' }}>
+                      Calculating shipping charges…
+                    </Text>
+                  </View>
+                ) : shippingError ? (
+                  <Text style={{ fontSize: ms(12), color: '#dc2626' }}>{shippingError}</Text>
+                ) : null}
+              </View>
+            )}
 
             <GradientButton
+              text={shippingLoading ? 'Calculating shipping…' : 'Continue to Payment'}
+              style={{
+                width: '100%',
+                marginTop: 16,
+                opacity: shippingLoading || !!shippingError ? 0.55 : 1,
+              }}
+              disabled={shippingLoading || !!shippingError}
+              onPress={() => {
+                if (!selectedAddressId) {
+                  Toast.show({ type: 'error', text1: 'Select an address' });
+                  return;
+                }
+                if (shippingLoading) {
+                  Toast.show({ type: 'error', text1: 'Please wait while shipping charges are being calculated' });
+                  return;
+                }
+                if (shippingError || shippingRate === null) {
+                  Toast.show({ type: 'error', text1: 'Unable to calculate shipping. Please try again.' });
+                  return;
+                }
+                setStep(1);
+              }}
+            />
+            {/* <GradientButton
               text="Continue to Payment"
               style={{
                 width: '100%',
@@ -828,7 +976,7 @@ const RemedyKitCheckoutPage = ({ navigation }) => {
 
                 setStep(1);
               }}
-            />
+            /> */}
           </View>
         )}
 
@@ -971,15 +1119,17 @@ const RemedyKitCheckoutPage = ({ navigation }) => {
                   </Text>
 
                   <Text style={os.itemMeta}>
-                    No. {item.missingNumber} • {item.category?.name}
+                    No. {item.missingNumber?.join(', ')}
+                    {/* No. {item.missingNumber} • {item.category?.name} */}
                   </Text>
                 </View>
 
                 <Text style={os.itemPrice}>
-                 {currencySymbol}
+                  {currencySymbol}{getDiscountPrice(item.discountPrice || item.price).toLocaleString()}
+                 {/* {currencySymbol}
                                  {currencySymbol === '$'
                                   ? item?.discountPrice?.USD || item?.price?.USD || 0
-                                  : item?.discountPrice?.INR || item?.price?.INR || 0}
+                                  : item?.discountPrice?.INR || item?.price?.INR || 0} */}
                 </Text>
               </View>
             ))}
@@ -1032,8 +1182,27 @@ const RemedyKitCheckoutPage = ({ navigation }) => {
             )}
             <View style={os.row}>
               <Text style={os.label}>Delivery</Text>
-              <Text style={os.val}>Free</Text>
+              {!selectedAddressId ? (
+                <Text style={[os.val, { color: '#aaa', fontStyle: 'italic' }]}>
+                  Select address
+                </Text>
+              ) : shippingLoading ? (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                  <ActivityIndicator size="small" color={Colors.primary} />
+                  <Text style={[os.val, { color: '#aaa' }]}>Calculating…</Text>
+                </View>
+              ) : shippingError ? (
+                <Text style={[os.val, { color: '#dc2626' }]}>{shippingError}</Text>
+              ) : (
+                <Text style={os.val}>
+                  {deliveryCharge === 0 ? 'Free' : `${currencySymbol}${deliveryCharge?.toLocaleString('en-IN')}`}
+                </Text>
+              )}
             </View>
+            {/* <View style={os.row}>
+              <Text style={os.label}>Delivery</Text>
+              <Text style={os.val}>Free</Text>
+            </View> */}
             <View style={os.divider} />
 
             <View style={os.row}>

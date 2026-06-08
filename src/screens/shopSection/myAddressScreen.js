@@ -22,6 +22,16 @@ import { Colors } from '../../common/color';
 import { useAddressForm } from '../../hooks/useAddressForm';
 import DropDownPicker from 'react-native-dropdown-picker';
 
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  fetchAddressesThunk,
+  addAddressThunk,
+  updateAddressThunk,
+  deleteAddressThunk,
+  selectAddresses,
+  selectAddressesLoading,
+} from '../../store/shop/addressSlice';
+
 
 // ── icons (replace with your icon library if needed) ──────────────────────────
 const PinIcon = () => (
@@ -39,8 +49,8 @@ const EMPTY_ADDRESS = {
 };
 
 const MyAddressScreen = ({ navigation }) => {
-  const [addresses, setAddresses] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // const [addresses, setAddresses] = useState([]);
+  // const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
   //const [form, setForm] = useState(EMPTY_ADDRESS);
@@ -49,6 +59,10 @@ const MyAddressScreen = ({ navigation }) => {
   const [errors, setErrors] = useState({});
   const [stateOpen, setStateOpen] = useState(false);
   const [cityOpen, setCityOpen] = useState(false);
+
+  const dispatch = useDispatch();
+  const addresses = useSelector(selectAddresses);
+  const loading = useSelector(selectAddressesLoading);
 
   const {
   form,
@@ -105,39 +119,51 @@ const MyAddressScreen = ({ navigation }) => {
   return Object.keys(err).length === 0;
 };
   
+useEffect(() => {
+  dispatch(fetchAddressesThunk());
+}, [dispatch]);
+
+const onRefresh = useCallback(async () => {
+  setRefreshing(true);
+  //  const result = await dispatch(fetchAddressesThunk());
+  //  console.log('🔄 onRefresh result:', result);
+  //  console.log('🔄 onRefresh addresses payload:', result?.payload);
+  dispatch(fetchAddressesThunk());
+  setRefreshing(false);
+}, [dispatch]);
 
   // ── load ───────────────────────────────────────────────────────────────────
-  const loadAddresses = useCallback(async () => {
-    setLoading(true);
-    try {
-      const headers = await userToken();
-      const { data } = await axios.get(API +'/address',{headers});
-      setAddresses(data.data || []);
-    } catch {
-      Alert.alert('Error', 'Failed to load addresses');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  // const loadAddresses = useCallback(async () => {
+  //   setLoading(true);
+  //   try {
+  //     const headers = await userToken();
+  //     const { data } = await axios.get(API +'/address',{headers});
+  //     setAddresses(data.data || []);
+  //   } catch {
+  //     Alert.alert('Error', 'Failed to load addresses');
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // }, []);
 
-    // ── pull-to-refresh ────────────────────────────────────────────────────────
-  const onRefresh = useCallback(async () => {        // ← NEW
-    setRefreshing(true);
-    try {
-      const headers = await userToken();
-      const { data } = await axios.get(API + '/address', { headers });
-      console.log('✅ Refresh success — addresses received:', data.data);
-      setAddresses(data.data || []);
-    } catch {
-      Alert.alert('Error', 'Failed to refresh addresses');
-    } finally {
-      setRefreshing(false);
-    }
-  }, []);
+  //   // ── pull-to-refresh ────────────────────────────────────────────────────────
+  // const onRefresh = useCallback(async () => {        // ← NEW
+  //   setRefreshing(true);
+  //   try {
+  //     const headers = await userToken();
+  //     const { data } = await axios.get(API + '/address', { headers });
+  //     console.log('✅ Refresh success — addresses received:', data.data);
+  //     setAddresses(data.data || []);
+  //   } catch {
+  //     Alert.alert('Error', 'Failed to refresh addresses');
+  //   } finally {
+  //     setRefreshing(false);
+  //   }
+  // }, []);
 
-  useEffect(() => {
-    loadAddresses();
-  }, [loadAddresses]);
+  // useEffect(() => {
+  //   loadAddresses();
+  // }, [loadAddresses]);
 
   // ── form helpers ───────────────────────────────────────────────────────────
   // const handleInput = (key, value) => {
@@ -148,6 +174,33 @@ const MyAddressScreen = ({ navigation }) => {
     handleInput(key, value);
     setErrors(prev => ({ ...prev, [key]: '' }));
   };
+
+  // ── Pincode → auto-fill state & city ─────────────────────────
+  const handlePincodeChange = useCallback(
+    async (pincode) => {
+      try {
+        const res = await fetch(`https://api.postalpincode.in/pincode/${pincode}`);
+        const json = await res.json();
+        if (json?.[0]?.Status === 'Success') {
+          const postOffice = json[0].PostOffice?.[0];
+          if (postOffice) {
+            const stateName = postOffice.State;
+            const districtName = postOffice.District;
+            // Fill state and city in the form
+            handleInput('state', stateName);
+            handleInput('city', districtName);
+            // Load cities for the resolved state so dropdown is populated
+            loadCitiesForStateName(stateName);
+            // Clear errors for these fields
+            setErrors(prev => ({ ...prev, pincode: '', state: '', city: '' }));
+          }
+        }
+      } catch {
+        // silent fail — user can still select manually
+      }
+    },
+    [handleInput, loadCitiesForStateName]
+  );
 
 
   const openAdd = () => {
@@ -181,22 +234,76 @@ const MyAddressScreen = ({ navigation }) => {
   };
 
   // ── save ───────────────────────────────────────────────────────────────────
+  // const handleSave = async () => {
+  //  // const { fullName, phone, pincode, city, state, fullAddress } = form;
+  //   // if (!fullName || !phone || !pincode || !city || !state || !fullAddress) {
+  //   //   Alert.alert('Validation', 'Please fill all fields');
+  //   //   return;
+  //   // }
+  //   if (!validate()) return;
+  //   setSaving(true);
+  //   try {
+  //     if (editingId) {
+  //       await updateAddress(editingId, form);
+  //     } else {
+  //       await addAddress(form);
+  //     }
+  //     handleCancel();
+  //     loadAddresses();
+  //   } catch {
+  //     Alert.alert('Error', editingId ? 'Failed to update address' : 'Failed to add address');
+  //   } finally {
+  //     setSaving(false);
+  //   }
+  // };
+
+  // // ── delete ─────────────────────────────────────────────────────────────────
+  // const handleDelete = addressId => {
+  //   Alert.alert(
+  //     'Delete Address',
+  //     'Are you sure you want to delete this address?',
+  //     [
+  //       { text: 'Cancel', style: 'cancel' },
+  //       {
+  //         text: 'Delete',
+  //         style: 'destructive',
+  //         onPress: async () => {
+  //           try {
+  //             await deleteAddress(addressId);
+  //             loadAddresses();
+  //           } catch {
+  //             Alert.alert('Error', 'Failed to delete address');
+  //           }
+  //         },
+  //       },
+  //     ]
+  //   );
+  // };
+
+  // REMOVE the entire handleSave and replace with:
   const handleSave = async () => {
-   // const { fullName, phone, pincode, city, state, fullAddress } = form;
-    // if (!fullName || !phone || !pincode || !city || !state || !fullAddress) {
-    //   Alert.alert('Validation', 'Please fill all fields');
-    //   return;
-    // }
     if (!validate()) return;
     setSaving(true);
     try {
       if (editingId) {
-        await updateAddress(editingId, form);
+        const result = await dispatch(updateAddressThunk({ id: editingId, addressData: form }));
+        if (updateAddressThunk.fulfilled.match(result)) {
+          Alert.alert('Success', 'Address updated');
+        } else {
+          Alert.alert('Error', result.payload || 'Failed to update address');
+          return;
+        }
       } else {
-        await addAddress(form);
+        const result = await dispatch(addAddressThunk(form));
+        if (addAddressThunk.fulfilled.match(result)) {
+          Alert.alert('Success', 'Address added');
+          if (!result.payload) dispatch(fetchAddressesThunk());
+        } else {
+          Alert.alert('Error', result.payload || 'Failed to add address');
+          return;
+        }
       }
       handleCancel();
-      loadAddresses();
     } catch {
       Alert.alert('Error', editingId ? 'Failed to update address' : 'Failed to add address');
     } finally {
@@ -204,27 +311,23 @@ const MyAddressScreen = ({ navigation }) => {
     }
   };
 
-  // ── delete ─────────────────────────────────────────────────────────────────
-  const handleDelete = addressId => {
-    Alert.alert(
-      'Delete Address',
-      'Are you sure you want to delete this address?',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await deleteAddress(addressId);
-              loadAddresses();
-            } catch {
-              Alert.alert('Error', 'Failed to delete address');
-            }
-          },
+  // REMOVE the entire handleDelete and replace with:
+  const handleDelete = (addressId) => {
+    Alert.alert('Delete Address', 'Are you sure you want to delete this address?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: async () => {
+          const result = await dispatch(deleteAddressThunk(addressId));
+          if (deleteAddressThunk.fulfilled.match(result)) {
+            Alert.alert('Success', 'Address deleted');
+          } else {
+            Alert.alert('Error', result.payload || 'Failed to delete address');
+          }
         },
-      ]
-    );
+      },
+    ]);
   };
 
   // ── loading skeleton ───────────────────────────────────────────────────────
@@ -352,7 +455,15 @@ const MyAddressScreen = ({ navigation }) => {
                   keyboardType="numeric"
                   maxLength={6}
                   value={form.pincode}
-                  onChangeText={v => handleInput('pincode', v)}
+                  onChangeText={v => {
+                    handleInput('pincode', v);
+                    setErrors(prev => ({ ...prev, pincode: '' }));
+                    // Auto-fill state & city when 6 digits entered
+                    if (v.length === 6) {
+                      handlePincodeChange(v);
+                    }
+                  }}
+                  //onChangeText={v => handleInput('pincode', v)}
                 />
                 {errors.pincode && <Text style={styles.errorText}>{errors.pincode}</Text>}
               </View>

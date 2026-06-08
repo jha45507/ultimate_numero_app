@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useMemo, memo } from 'react';
+import React, { useState, useCallback, useEffect, useMemo, memo, useRef } from 'react';
 import {
   View,
   Text,
@@ -28,6 +28,9 @@ import BorderButton from '../../common/borderButton';
 import Toast from 'react-native-toast-message';
 import DropDownPicker from 'react-native-dropdown-picker';
 import { useAddressForm } from '../../hooks/useAddressForm';
+import axios from 'axios';
+import { API } from '@env';
+import useCurrency from '../../hooks/useCurrency';
 
 // ─────────────────────────────────────────────────────────────
 // Constants
@@ -194,6 +197,9 @@ const AddressStep = ({
   loadCitiesForStateName,
   errors,
   setErrors,
+  shippingLoading,   // ← add
+  shippingError,     // ← add
+  onPincodeChange,   // ← add
 }) => {
   // const fields = [
   //   { name: 'fullName', label: 'Full Name' },
@@ -376,14 +382,23 @@ const AddressStep = ({
                   maxLength={6}
                   value={addressForm.pincode}
                   onChangeText={t => {
-                    const value = t.replace(/[^0-9]/g, '');
-
+                  const value = t.replace(/[^0-9]/g, '');
                     setAddressForm(prev => ({ ...prev, pincode: value }));
-
-                    if (errors?.pincode) {
-                      setErrors(prev => ({ ...prev, pincode: '' }));
+                    if (errors?.pincode) setErrors(prev => ({ ...prev, pincode: '' }));
+                    // Auto-fill state & city when 6 digits entered
+                    if (value.length === 6) {
+                      onPincodeChange(value, setAddressForm, setErrors);
                     }
                   }}
+                  // onChangeText={t => {
+                  //   const value = t.replace(/[^0-9]/g, '');
+
+                  //   setAddressForm(prev => ({ ...prev, pincode: value }));
+
+                  //   if (errors?.pincode) {
+                  //     setErrors(prev => ({ ...prev, pincode: '' }));
+                  //   }
+                  // }}
                 />
 
                 {errors?.pincode ? (
@@ -554,12 +569,31 @@ const AddressStep = ({
             </View>
         </View>
       )}
+      {/* Shipping status banner */}
+        {selectedAddressId && (
+          <View style={{ marginTop: 12 }}>
+            {shippingLoading ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <ActivityIndicator size="small" color={Colors.primary} />
+                <Text style={{ fontSize: ms(12), color: '#888' }}>Calculating shipping charges…</Text>
+              </View>
+            ) : shippingError ? (
+              <Text style={{ fontSize: ms(12), color: '#dc2626' }}>{shippingError}</Text>
+            ) : null}
+          </View>
+        )}
 
-      <GradientButton
+        <GradientButton
+          text={shippingLoading ? 'Calculating shipping…' : 'Continue to Payment'}
+          style={{ width: '100%', marginTop: 16, opacity: shippingLoading || !!shippingError ? 0.55 : 1 }}
+          onPress={onContinue}
+          disabled={shippingLoading || !!shippingError}
+        />
+      {/* <GradientButton
         text="Continue to Payment"
         style={{ width: '100%', marginTop: 16 }}
         onPress={onContinue}
-      />
+      /> */}
     </View>
   );
 };
@@ -780,11 +814,14 @@ const cf = StyleSheet.create({
 // ─────────────────────────────────────────────────────────────
 // Order Summary Sidebar (inside scroll on mobile)
 // ─────────────────────────────────────────────────────────────
-const OrderSummary = memo(({ items, cart, symbol, fmt }) => {
+const OrderSummary = memo(({ items, cart, symbol, fmt,shippingRate, shippingLoading, shippingError, selectedAddressId }) => {
   const subtotal = cart?.cartTotal || 0;
   const discount = subtotal - (cart?.cartDiscountTotal || 0);
-  const delivery = cart?.deliveryCharge || 0;
-  const total = subtotal - discount + delivery;
+  const deliveryCharge = shippingRate ?? 0;
+  const total = subtotal - discount + deliveryCharge;
+  const { currency, currencySymbol,getDiscountPrice } = useCurrency();
+  // const delivery = cart?.deliveryCharge || 0;
+  // const total = subtotal - discount + delivery;
   console.log("'items",items);
 
   return (
@@ -811,12 +848,13 @@ const OrderSummary = memo(({ items, cart, symbol, fmt }) => {
             </Text>
           </View>
           <Text style={os.itemPrice}>
-            {symbol}
+            {currencySymbol}{(getDiscountPrice(item.product.discountPrice) * item.quantity).toLocaleString('en-IN')}
+            {/* {symbol}
             {fmt(
               ((symbol === '₹'
                 ? item.product?.price?.INR
                 : item.product?.price?.USD) || 0) * item.quantity
-            )}
+            )} */}
             {/* {fmt((item.product?.price?.INR || 0) * item.quantity)} */}
           </Text>
         </View>
@@ -827,7 +865,7 @@ const OrderSummary = memo(({ items, cart, symbol, fmt }) => {
       <View style={os.row}>
         <Text style={os.label}>Subtotal</Text>
         <Text style={[os.val, { textDecorationLine: 'line-through', color: '#aaa' }]}>
-          {symbol}
+          {currencySymbol}
           {subtotal.toLocaleString('en-IN')}
           {/* {fmt(subtotal)} */}
         </Text>
@@ -836,19 +874,36 @@ const OrderSummary = memo(({ items, cart, symbol, fmt }) => {
         <View style={os.row}>
           <Text style={[os.label, { color: '#16a34a' }]}>Discount</Text>
           <Text style={[os.val, { color: '#16a34a' }]}>
-            -{symbol}{discount?.toLocaleString('en-IN')}
+            -{currencySymbol}{discount?.toLocaleString('en-IN')}
           </Text>
         </View>
       )}
       <View style={os.row}>
         <Text style={os.label}>Delivery</Text>
-        <Text style={os.val}>{delivery === 0 ? 'Free' : `${symbol}${fmt(delivery)}`}</Text>
+        {!selectedAddressId ? (
+          <Text style={[os.val, { color: '#aaa', fontStyle: 'italic' }]}>Select address</Text>
+        ) : shippingLoading ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+            <ActivityIndicator size="small" color={Colors.primary} />
+            <Text style={[os.val, { color: '#aaa' }]}>Calculating…</Text>
+          </View>
+        ) : shippingError ? (
+          <Text style={[os.val, { color: '#dc2626' }]}>{shippingError}</Text>
+        ) : (
+          <Text style={os.val}>
+            {deliveryCharge === 0 ? 'Free' : `${currencySymbol}${deliveryCharge.toLocaleString('en-IN')}`}
+          </Text>
+        )}
       </View>
+      {/* <View style={os.row}>
+        <Text style={os.label}>Delivery</Text>
+        <Text style={os.val}>{delivery === 0 ? 'Free' : `${symbol}${fmt(delivery)}`}</Text>
+      </View> */}
       <View style={os.divider} />
       <View style={os.row}>
         <Text style={os.totalLabel}>Total</Text>
         <Text style={os.totalVal}>
-           {symbol}{total?.toLocaleString('en-IN')}
+           {currencySymbol}{total?.toLocaleString('en-IN')}
           {/* {symbol}{fmt(total)} */}
         </Text>
       </View>
@@ -904,6 +959,15 @@ const CheckoutScreen = () => {
   const [stateOpen, setStateOpen] = useState(false);
   const [cityOpen, setCityOpen] = useState(false);
   const {states,cities,loadingCities,loadCitiesForStateName,} = useAddressForm();
+  // ── Shipping rate state ───────────────────────────────────────
+  const [shippingRate, setShippingRate] = useState(null);
+  const [courierId, setCourierId] = useState(null);
+  const [courierName, setCourierName] = useState(null);
+  const [courierLogo, setCourierLogo] = useState(null);
+  const [shippingLoading, setShippingLoading] = useState(false);
+  const [shippingError, setShippingError] = useState(null);
+  const shippingAbortRef = useRef(null);
+
 
   const validateForm = () => {
   let newErrors = {};
@@ -962,17 +1026,19 @@ const CheckoutScreen = () => {
   return Object.keys(newErrors).length === 0;
   };
 
-  const { currency, symbol, items, total, delivery } = useMemo(() => {
+  const { currency, symbol, items, total } = useMemo(() => {
     const isIndian = String(user?.countryCode) === '91';
     const currency = isIndian ? 'INR' : 'USD';
     const symbol = currency === 'INR' ? '₹' : '$';
     const items = cart?.items || [];
     const subtotal = cart?.cartTotal || 0;
     const discount = subtotal - (cart?.cartDiscountTotal || 0);
-    const delivery = cart?.deliveryCharge || 0;
-    const total = subtotal - discount + delivery;
-    return { currency, symbol, items, total, delivery };
-  }, [cart, user]);
+    const deliveryCharge = shippingRate ?? 0;
+    const total = subtotal - discount + deliveryCharge;
+    // const delivery = cart?.deliveryCharge || 0;
+    // const total = subtotal - discount + delivery;
+    return { currency, symbol, items, total, };
+  }, [cart, user, shippingRate]);
 
   const fmt = useCallback(
     n => n?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','),
@@ -982,6 +1048,78 @@ const CheckoutScreen = () => {
   useEffect(() => {
     if (!cart || cart.items?.length === 0) dispatch(fetchCart());
   }, []);
+
+  // ── Fetch shipping rate when address or cart changes ──────────
+  useEffect(() => {
+    const cartId = cart?._id;
+    if (!selectedAddressId || !cartId) {
+      setShippingRate(null);
+      setCourierId(null);
+      setCourierName(null);
+      setCourierLogo(null);
+      setShippingError(null);
+      return;
+    }
+    if (shippingAbortRef.current) {
+      shippingAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    shippingAbortRef.current = controller;
+
+    const fetchRate = async () => {
+      setShippingLoading(true);
+      setShippingError(null);
+      try {
+        const { data } = await axios.post(API +
+          '/courier/shipping-rate',
+          { cartId, addressId: selectedAddressId },
+          { signal: controller.signal }
+        );
+        if (data.success) {
+          setShippingRate(Math.ceil(data.data.bestOption.total_charges));
+          setCourierId(data.data.bestOption.id);
+          setCourierName(data.data.bestOption.name);
+          setCourierLogo(data.data.bestOption.image);
+        } else {
+          setShippingError('Could not fetch shipping charges');
+        }
+      } catch (err) {
+        if (err.name !== 'CanceledError' && err.code !== 'ERR_CANCELED' && err.name !== 'AbortError') {
+          setShippingError(err.response?.data?.message || 'Failed to fetch shipping charges');
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setShippingLoading(false);
+        }
+      }
+    };
+
+    fetchRate();
+    return () => controller.abort();
+  }, [selectedAddressId, cart?._id]);
+
+  // ── Pincode → auto-fill state & city ─────────────────────────
+  const handlePincodeChange = useCallback(
+    async (pincode, setForm, setErr) => {
+      try {
+        const res = await fetch(`https://api.postalpincode.in/pincode/${pincode}`);
+        const json = await res.json();
+        if (json?.[0]?.Status === 'Success') {
+          const postOffice = json[0].PostOffice?.[0];
+          if (postOffice) {
+            const stateName = postOffice.State;
+            const districtName = postOffice.District;
+            setForm(prev => ({ ...prev, state: stateName, city: districtName }));
+            loadCitiesForStateName(stateName);
+            setErr(prev => ({ ...prev, pincode: '', state: '', city: '' }));
+          }
+        }
+      } catch {
+        // silent fail — user can still select manually
+      }
+    },
+    [loadCitiesForStateName]
+  );
 
   const loadAddresses = useCallback(async () => {
     setAddressLoading(true);
@@ -1076,13 +1214,28 @@ const CheckoutScreen = () => {
     }
   }, [addressForm, loadAddresses]);
 
+  // const handleContinueToPayment = useCallback(() => {
+  //   if (!selectedAddressId) {
+  //     Toast.show({ type: 'error', text1: 'Select an address' });
+  //     return;
+  //   }
+  //   setStep(1);
+  // }, [selectedAddressId]);
   const handleContinueToPayment = useCallback(() => {
     if (!selectedAddressId) {
       Toast.show({ type: 'error', text1: 'Select an address' });
       return;
     }
+    if (shippingLoading) {
+      Toast.show({ type: 'error', text1: 'Please wait while shipping charges are being calculated' });
+      return;
+    }
+    if (shippingError || shippingRate === null) {
+      Toast.show({ type: 'error', text1: 'Unable to calculate shipping. Please try again.' });
+      return;
+    }
     setStep(1);
-  }, [selectedAddressId]);
+  }, [selectedAddressId, shippingLoading, shippingError, shippingRate]);
 
   const handlePlaceOrder = useCallback(async () => {
     if (!user?._id) {
@@ -1098,9 +1251,18 @@ const CheckoutScreen = () => {
     setProcessing(true);
     try {
       const paymentData = { amount: total, notes: ['ecom'], platform: 'mobile' };
+      // const userData = {
+      //   addressId: selectedAddress._id,
+      //   shippingCharge: delivery,
+      //   couponCode: cart?.coupon?.code || undefined,
+      //   notes: '',
+      // };
       const userData = {
         addressId: selectedAddress._id,
-        shippingCharge: delivery,
+        shippingCharge: shippingRate,
+        courier_id: courierId,
+        courier_name: courierName,
+        courier_logo: courierLogo,
         couponCode: cart?.coupon?.code || undefined,
         notes: '',
       };
@@ -1112,7 +1274,8 @@ const CheckoutScreen = () => {
     } finally {
       setProcessing(false);
     }
-  }, [addresses, selectedAddressId, user, total, delivery, cart]);
+  }, [addresses, selectedAddressId, user, total, shippingRate, shippingLoading, courierId, courierName, courierLogo, cart]);
+  // }, [addresses, selectedAddressId, user, total, delivery, cart]);
 
   if (!cart || items.length === 0) {
     return (
@@ -1164,6 +1327,9 @@ const CheckoutScreen = () => {
             loadCitiesForStateName={loadCitiesForStateName}
             errors={errors}
             setErrors={setErrors}
+            shippingLoading={shippingLoading}
+            shippingError={shippingError}
+            onPincodeChange={handlePincodeChange}
           />
         )}
 
@@ -1186,8 +1352,20 @@ const CheckoutScreen = () => {
 
         {/* Order summary shown in steps 0 and 1 */}
         {step < 2 && (
-          <OrderSummary items={items} cart={cart} symbol={symbol} fmt={fmt} />
+          <OrderSummary
+            items={items}
+            cart={cart}
+            symbol={symbol}
+            fmt={fmt}
+            shippingRate={shippingRate}
+            shippingLoading={shippingLoading}
+            shippingError={shippingError}
+            selectedAddressId={selectedAddressId}
+          />
         )}
+        {/* {step < 2 && (
+          <OrderSummary items={items} cart={cart} symbol={symbol} fmt={fmt} />
+        )} */}
       </ScrollView>
     </SafeAreaView>
   );

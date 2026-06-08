@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { Colors } from '../../../common/color';
 import Icon from '../../../common/icons';
+import { Para } from '../../../common/TestTag';
 
 // import Icon from '../../common/icons';
 // import { Colors } from '../../common/color';
@@ -378,6 +379,9 @@ const CourierTracker = ({ courierInfo }) => {
           </View>
         </View>
       )}
+      {!current_status && !carrier && !awb_number && scans?.length === 0 && (
+        <Para style={styles.noTrackingText} text={"No tracking details available yet."}/>
+      )}
     </View>
   );
 };
@@ -392,6 +396,11 @@ const styles = StyleSheet.create({
 
 courierWrapper: {
   marginTop: 4,
+},
+noTrackingText: {
+  fontSize: 12,
+  color: '#9ca3af',
+  fontWeight: '400',
 },
 
 courierHeadingRow: {

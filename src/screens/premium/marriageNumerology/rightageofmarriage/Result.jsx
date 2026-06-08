@@ -52,7 +52,7 @@ const Result = ({ route }) => {
 
                    <Circle num={chronologicalAge} title="Chronological Age" />
                    <StatusBox
-                        text={isFriendly === 1 ? 'Perfect Time for Marriage' : 'Not the Right Time'}
+                        text={isFriendly === 1 ? 'Perfect Year for Marriage' : 'Not the Right Year'}
                         textColor={isFriendly === 1 ? Colors.textGreen700 : Colors.textRed700}
                         containerBorderColor={
                         isFriendly === 1 ? Colors.borderGreen300 : Colors.borderRed300

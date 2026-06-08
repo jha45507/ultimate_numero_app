@@ -39,7 +39,7 @@ const MonthlyPrediction = ({navigation}) => {
         ? `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which does not vibrate well with your Psychic Number ${psychicNumber}. So, this month may bring some challenges or delays.`
         : `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which vibrates nicely with your Psychic Number ${psychicNumber}. So, overall, this month will be lucky for you.`;
 
-    const getVibrationText = (isAnti) => (isAnti ? 'unfavorably' : 'favorably');
+    const getVibrationText = (isAnti) => (isAnti ? 'does not vibrate well' : 'vibrate nicely');
 
     const [activeIndex, setActiveIndex] = useState(null);
 
@@ -74,16 +74,19 @@ const MonthlyPrediction = ({navigation}) => {
         },
         ];
 
+    //     "personalDescFriendly": "Your personal month number for {{currentMonth}} comes to {{personalMonthNumber}}, which vibrate nicely with your Psychic Number {{psychicNumber}}.",
+    // "personalDescAnti": "Your personal month number for {{currentMonth}} comes to {{personalMonthNumber}}, which does not vibrate nicely with your Psychic Number {{psychicNumber}}.",
+
     return (
         <Wrapper>
             <H2 text={currentMonth} style={{color:Colors.labelColor,textAlign:'right'}}/>
             <CommonBox heading="Your Personal Month Number" >
                 <Circle num={personalMonthNumber} style={styles.circleBox}/>
-                <ParaHighlight style={{marginVertical: moderateScale(0),}} textBefore={`The Universal Month for ${currentMonth} come to ${universalMonthSum} (${universalMonth.toString().split('').join('+').replace(/\+$/, '')}=${universalMonthSum}), which vibrates ${getVibrationText(universalMonthAntiWithPsychic)} with your Psychic number `} highlight1={psychicNumber}/>
+                <ParaHighlight style={{marginVertical: moderateScale(0),}} textBefore={`The Universal Month for ${currentMonth} come to ${universalMonthSum} (${universalMonth.toString().split('').join('+').replace(/\+$/, '')}=${universalMonthSum}), which ${getVibrationText(universalMonthAntiWithPsychic)} with your Psychic number `} highlight1={psychicNumber + "."}/>
                 <ParaHighlight 
-                    textBefore={isMonthUnlucky ? `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which does not vibrate well with your Psychic Number ` : `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which vibrates nicely with your Psychic Number `}  
+                    textBefore={personalMonthAntiWithPsychic ? `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which does not vibrate well with your Psychic Number ` : `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which vibrates nicely with your Psychic Number `}  
                     highlight1={psychicNumber}
-                    textAfter={isMonthUnlucky ? `. So, overall this month may bring some challenges or delays.` : `. So, overall, this month will be lucky for you.`}
+                    textAfter={personalMonthAntiWithPsychic ? `. So, overall this month may bring some challenges or delays.` : `. So, overall, this month will be lucky for you.`}
                 />
                 {/* <Para text={shortDesc}/> */}
                 <ParaHighlight style={{marginVertical: moderateScale(0),}} textBefore={title}/>

@@ -121,6 +121,9 @@ export const addAddress = (addressData) =>
 export const updateAddress = (addressId, addressData) =>
     authApi.patch(`/address/${addressId}`, addressData);
 
+export const setDefaultAddress = (addressId) =>
+    authApi.patch(`/address/${addressId}/default`);
+
 export const deleteAddress = (addressId) =>
     authApi.delete(`/address/${addressId}`);
 

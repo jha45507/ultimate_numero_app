@@ -25,7 +25,8 @@ const Adhar = ({ navigation }) => {
     const user = useSelector(selectUser);
 
     const adharAnalysis = insights?.adharNumberAnalysis || null;
-    const destinyNumber = user?.userDetails?.destinyNumber;
+    const destinyNumber = insights?.destinyNumber;
+    // const destinyNumber = user?.userDetails?.destinyNumber;
 
     const {
         adhaarNumber,

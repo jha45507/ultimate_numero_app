@@ -19,10 +19,13 @@ const Knowabout = ({navigation}) => {
     const insights = useSelector(selectNumeroInsights);
     const user = useSelector(selectUser);
     const nameNumber = user?.userDetails?.nameNumber;
-    const psychicNumber = user?.userDetails?.psychicNumber;
-    const destinyNumber = user?.userDetails?.destinyNumber;
+    // const psychicNumber = user?.userDetails?.psychicNumber;
+    // const destinyNumber = user?.userDetails?.destinyNumber;
+    const psychicNumber = insights?.psychicNumber;
+    const destinyNumber = insights?.destinyNumber;
     const psychicNumberCharacteristics = insights?.psychicCharacteristics || {};
     const rulingPlanets = insights?.rulingPlanets || {};
+    const psychicDestinyRelationship = insights?.nameInterpretation?.psychicWithDestiny || {};
 
     const fullName = user?.fullName || "John Doe"; // Placeholder
     const dateOfBirth = user?.userDetails?.dob || "1st Jan 1900";
@@ -46,12 +49,13 @@ const Knowabout = ({navigation}) => {
             <CommonBox heading="Destiny Number/Life Path Number" >
                 <Para style={{marginVertical: moderateScale(0),}} text={`Destiny Number is sum total of single number of Date number, Month Number & Year Number. Destiny Number is responsible for long term planning, such as Marriage, Buying a Home, Starting a Business for long term, etc. Destiny Number is also known as Conductor Number or Bhagyank number or Life Path Number of a  person. Your moral strength, your innate characteristics, and your predominating states of mind are revealed in the Destiny Number. Destiny does not always work the way one wants. Because destiny is more powerful after the age of thirty-five, one has to start compromising what one wants to have and achieve.`}/>
                 <Circle num={destinyNumber}/>
-                <ParaHighlight  style={{marginVertical: moderateScale(5),}} textBefore='Your destiny number is ' highlight1={psychicNumber} textBetween={`, which is ruled by `} highlight2={rulingPlanets[destinyNumber]?.name}/>
+                <ParaHighlight  style={{marginVertical: moderateScale(5),}} textBefore='Your destiny number is ' highlight1={destinyNumber} textBetween={`, which is ruled by `} highlight2={rulingPlanets[destinyNumber]?.name}/>
                 <Para style={{marginVertical: moderateScale(0),}} text={rulingPlanets[destinyNumber]?.description}/>
             </CommonBox>
 
             <CommonBox heading="Relationship Between Your Psychic Number and Destiny Number" >
-                <Para style={{marginVertical: moderateScale(0),}} text={insights?.remarkForDOBRelationship}/>
+                {/* <Para style={{marginVertical: moderateScale(0),}} text={insights?.remarkForDOBRelationship}/> */}
+                <Para style={{marginVertical: moderateScale(0),}} text={psychicDestinyRelationship ? "You are born as a lucky child as your Psychic Number and Destiny numbers vibrates nicely with each other. Hence, you will have less struggle in your life. You will get more returns with less efforts." :"Your Psychic Number and Destiny numbers vibrates anti with each other. Hence, you will have struggle in your life. You will get less in return with more efforts."}/>
             </CommonBox>
 
             <CommonBox heading={'Your Strengths'}>

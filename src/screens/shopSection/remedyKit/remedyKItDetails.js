@@ -1,7 +1,7 @@
 // ── Remedy Details Screen ─────────────────────────────────────────────
 // src/screens/shop/RemedyKitDetails.jsx
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -10,6 +10,7 @@ import {
   TouchableOpacity,
   Image,
   FlatList,
+  ActivityIndicator,
 } from 'react-native';
 
 import { useRoute, useNavigation } from '@react-navigation/native';
@@ -24,6 +25,7 @@ import {
   selectRemedyKit,
   selectRemedyKitError,
   selectRemedyKitLoading,
+  fetchRemedyKit,
 } from '../../../store/shop/remedyKitSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import useCurrency from '../../../hooks/useCurrency';
@@ -32,13 +34,8 @@ import { Button } from '../../../common/input';
 import RatingStars from '../commonComponents/ratingStars';
 
 const RemedyKitDetails = ({ navigation, route }) => {
-  // const route = useRoute();
-  // const navigation = useNavigation();
-
-  // const { remedyKit } = route.params || {};
   const dispatch = useDispatch();
-  const { currency, currencySymbol, getPrice, getDiscountPrice } =
-    useCurrency();
+  const { currency, currencySymbol, getPrice, getDiscountPrice } = useCurrency();
 
   const remedyKit = useSelector(selectRemedyKit);
   const loading = useSelector(selectRemedyKitLoading);
@@ -53,6 +50,13 @@ const RemedyKitDetails = ({ navigation, route }) => {
 
   // const { currencySymbol } = useCurrency();
 
+  // ── ADD THIS: fetch on mount (missing in RN) ──
+  // useEffect(() => {
+  //   if (missingNumbers.length > 0) {
+  //     dispatch(fetchRemedyKit({ missingNumber: missingNumbers }));
+  //   }
+  // }, []);
+
   if (!remedyKit) {
     return (
       <View style={styles.emptyContainer}>
@@ -61,15 +65,95 @@ const RemedyKitDetails = ({ navigation, route }) => {
     );
   }
 
-  const categories = Object.keys(remedyKit.items || {});
+  // const categories = Object.keys(remedyKit.items || {});
+  const allItems = Array.isArray(remedyKit?.items)
+  ? remedyKit.items
+  : [];
+
+  // const totalSavings =
+  //   (remedyKit.itemTotal?.[currency] || 0) - (remedyKit.itemDiscountTotal?.[currency] || 0);
+  const itemTotalNum = getPrice(remedyKit.itemTotal);
+  const itemDiscountTotalNum =
+    getDiscountPrice(remedyKit.itemDiscountTotal);
 
   const totalSavings =
-    (remedyKit.itemTotal || 0) - (remedyKit.itemDiscountTotal || 0);
+    itemTotalNum - itemDiscountTotalNum;
 
   const savingsPercent =
     totalSavings > 0
-      ? Math.round((totalSavings / remedyKit.itemTotal) * 100)
+      ? Math.round((totalSavings / remedyKit.itemTotal?.[currency]) * 100)
       : 0;
+
+
+  // if (loading) {
+  //   return (
+  //     <View style={[styles.emptyContainer, { backgroundColor: '#F8FAFC' }]}>
+  //       <ActivityIndicator size="large" color={Colors.primary} />
+  //       <Text style={{ marginTop: ms(12), color: '#6B7280', fontSize: fs.sm }}>
+  //         Loading your remedy kit...
+  //       </Text>
+  //     </View>
+  //   );
+  // }
+
+  // // ── ADD THIS: Error state with retry (missing in RN) ──
+  // if (error) {
+  //   return (
+  //     <View style={[styles.emptyContainer, { backgroundColor: '#F8FAFC', paddingHorizontal: ms(24) }]}>
+  //       <Text style={{ fontSize: scale(40), marginBottom: ms(12) }}>⚠️</Text>
+  //       <Text style={{ fontSize: scale(16), fontWeight: '600', color: '#EF4444', marginBottom: ms(8) }}>
+  //         Failed to load remedy kit
+  //       </Text>
+  //       <Text style={{ color: '#6B7280', fontSize: fs.sm, textAlign: 'center', marginBottom: ms(20) }}>
+  //         {error}
+  //       </Text>
+  //       <TouchableOpacity
+  //         onPress={() => dispatch(fetchRemedyKit({ missingNumber: missingNumbers }))}
+  //         style={{
+  //           backgroundColor: Colors.primary,
+  //           paddingHorizontal: ms(24),
+  //           paddingVertical: ms(12),
+  //           borderRadius: ms(12),
+  //         }}
+  //       >
+  //         <Text style={{ color: '#fff', fontWeight: '700', fontSize: fs.sm }}>Retry</Text>
+  //       </TouchableOpacity>
+  //     </View>
+  //   );
+  // }
+
+  // // ── ADD THIS: Empty state with navigation (missing in RN, was only plain text before) ──
+  // const hasItems = Array.isArray(remedyKit?.items) && remedyKit.items.length > 0;
+  // if (!remedyKit || !hasItems) {
+  //   return (
+  //     <View style={[styles.emptyContainer, { backgroundColor: '#F8FAFC', paddingHorizontal: ms(24) }]}>
+  //       <Text style={{ fontSize: scale(48), marginBottom: ms(16) }}>📦</Text>
+  //       <Text style={{ fontSize: scale(18), fontWeight: '700', color: '#374151', marginBottom: ms(8) }}>
+  //         No Remedy Kit Found
+  //       </Text>
+  //       <Text style={{
+  //         color: '#6B7280',
+  //         fontSize: fs.sm,
+  //         textAlign: 'center',
+  //         lineHeight: ms(22),
+  //         marginBottom: ms(24),
+  //       }}>
+  //         Complete your Lo Shu Grid analysis first to generate a personalized remedy kit based on your missing numbers.
+  //       </Text>
+  //       <TouchableOpacity
+  //         onPress={() => navigation.navigate('LoShuGrid')} // update route name as per your navigator
+  //         style={{
+  //           backgroundColor: Colors.primary,
+  //           paddingHorizontal: ms(24),
+  //           paddingVertical: ms(12),
+  //           borderRadius: ms(12),
+  //         }}
+  //       >
+  //         <Text style={{ color: '#fff', fontWeight: '700', fontSize: fs.sm }}>View Lo Shu Grid</Text>
+  //       </TouchableOpacity>
+  //     </View>
+  //   );
+  // }
 
   return (
     <View style={styles.container}>
@@ -129,12 +213,12 @@ const RemedyKitDetails = ({ navigation, route }) => {
               >
                 <Text style={styles.discountPrice}>
                   {currencySymbol}
-                  {remedyKit.itemDiscountTotal?.toLocaleString()}
+                  {itemDiscountTotalNum?.toLocaleString('en-IN')}
                 </Text>
 
                 <Text style={styles.originalPrice}>
                   {currencySymbol}
-                  {remedyKit.itemTotal?.toLocaleString()}
+                 {itemTotalNum?.toLocaleString('en-IN')}
                 </Text>
               </View>
             </View>
@@ -147,7 +231,8 @@ const RemedyKitDetails = ({ navigation, route }) => {
               <Text style={styles.priceLabel}>Items</Text>
 
               <Text style={styles.itemsCount}>
-                {Object.values(remedyKit?.items || {})?.flat()?.length || 0}
+                {/* {Object.values(remedyKit?.items || {})?.flat()?.length || 0} */}
+                {allItems.length || 0}
 
                 <Text style={styles.itemsText}> items</Text>
               </Text>
@@ -165,22 +250,23 @@ const RemedyKitDetails = ({ navigation, route }) => {
         </View>
 
         {/* Categories */}
-        {categories.map(category => {
-          const items = remedyKit.items[category];
+        {/* {categories.map(category => {
+          const items = remedyKit.items[category]; */}
 
-          return (
-            <View key={category} style={styles.section}>
+          {/* return ( */}
+            <View  style={styles.section}>
               <View style={styles.sectionHeader}>
                 <View style={styles.sectionBar} />
 
-                <Text style={styles.sectionTitle}>{category}</Text>
+                <Text style={styles.sectionTitle}>Kit Items</Text>
 
                 <Text style={styles.sectionCount}>
-                  ({items?.length || 0} items)
+                  ({allItems?.length || 0} items)
                 </Text>
               </View>
-              {Array.isArray(items) &&
-                items.map((item, index) => {
+              {/* {Array.isArray(items) &&
+                items.map((item, index) => { */}
+              {allItems.map((item, index) => {
                   // prevent undefined/null item crash
                   if (!item) return null;
 
@@ -246,7 +332,7 @@ const RemedyKitDetails = ({ navigation, route }) => {
                         <View style={styles.topRow}>
                           <View style={{ flex: 1 }}>
                             <Text style={styles.categoryText}>
-                              {item?.category?.name || 'Category'}
+                              {item?.impact?.join(', ') || ''}
                             </Text>
 
                             <Text style={styles.productTitle}>
@@ -270,7 +356,8 @@ const RemedyKitDetails = ({ navigation, route }) => {
                               ]}
                             >
                               <Text style={styles.missingBadgeText}>
-                                {item?.missingNumber || '-'}
+                                {/* {item?.missingNumber || '-'} */}
+                                {item?.missingNumber?.toString() || '-'}
                               </Text>
                             </View>
 
@@ -316,18 +403,20 @@ const RemedyKitDetails = ({ navigation, route }) => {
                             <View style={styles.priceBottomRow}>
                               <Text style={styles.mainPrice}>
                                 {currencySymbol}
-                                 {currencySymbol === '$'
+                                {getDiscountPrice(item?.discountPrice)?.toLocaleString('en-IN')}
+                                 {/* {currencySymbol === '$'
                                   ? item?.discountPrice?.USD || item?.price?.USD || 0
-                                  : item?.discountPrice?.INR || item?.price?.INR || 0}
+                                  : item?.discountPrice?.INR || item?.price?.INR || 0} */}
                                 {/* {item?.discountPrice.INR || item?.price || 0} */}
                               </Text>
 
                               {!!item?.discountPrice && (
                                 <Text style={styles.cutPrice}>
                                   {currencySymbol}
-                                  {currencySymbol === '$'
+                                  {getPrice(item?.price)?.toLocaleString('en-IN')}
+                                  {/* {currencySymbol === '$'
                                     ? item?.price?.USD || 0
-                                    : item?.price?.INR || 0}
+                                    : item?.price?.INR || 0} */}
                                 </Text>
                               )}
                               <Text
@@ -350,8 +439,8 @@ const RemedyKitDetails = ({ navigation, route }) => {
                   );
                 })}
             </View>
-          );
-        })}
+          {/* ); */}
+        {/* })} */}
 
         <View style={styles.transformCard}>
           <Text style={styles.transformTitle}>
@@ -369,8 +458,7 @@ const RemedyKitDetails = ({ navigation, route }) => {
               <Text style={styles.summaryLabel}>Total Items</Text>
 
               <Text style={styles.summaryValue}>
-                {Object.values(remedyKit?.items || {})?.flat()?.length || 0}{' '}
-                items
+                {allItems?.length || 0} items
               </Text>
             </View>
 
@@ -390,12 +478,12 @@ const RemedyKitDetails = ({ navigation, route }) => {
 
               <Text style={styles.totalAmount}>
                 {currencySymbol}
-                {remedyKit?.itemDiscountTotal?.toLocaleString()}
+               {itemDiscountTotalNum?.toLocaleString('en-IN')}
               </Text>
 
               <Text style={styles.oldAmount}>
                 {currencySymbol}
-                {remedyKit?.itemTotal?.toLocaleString()}
+                {itemTotalNum?.toLocaleString('en-IN')}
               </Text>
             </View>
           </View>

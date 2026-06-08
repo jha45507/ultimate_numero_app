@@ -10,6 +10,7 @@ import orderReducer from './shop/orderSlice';
 import remedyKitReducer from './shop/remedyKitSlice';
 import shopReducer from './shop/shopSlice';
 import wishlistReducer from './shop/wishlistSlice';
+import addressReducer from './shop/addressSlice';
 
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -34,6 +35,7 @@ const rootReducer = combineReducers({
   remedyKit: remedyKitReducer,
   shop: shopReducer,
   wishlist: wishlistReducer,
+  addresses: addressReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
