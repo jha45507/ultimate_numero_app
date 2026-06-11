@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { Number_Input } from '../../common/Number_Input';
 import { Button, Dropdown_List } from '../../common/input';
-import { View, ActivityIndicator, ScrollView, KeyboardAvoidingView, StatusBar, Text, TouchableOpacity, Alert, Platform, Modal, Image } from 'react-native';
+import { View, ActivityIndicator, ScrollView, KeyboardAvoidingView, StatusBar, Text, TouchableOpacity, Alert, Platform, Modal, Image, RefreshControl } from 'react-native';
 import { moderateScale, ms, s, verticalScale } from 'react-native-size-matters';
 import { useSelector, useDispatch } from 'react-redux';
 import { selectUser, setUser } from '../../store/userSlice';
@@ -71,6 +71,7 @@ const ProfileScreen = ({ navigation, route }) => {
     const [verifyEmail, setVerifyEmail] = useState(false);
     const [status, setStatus] = useState(false);
     const [fieldErrors, setFieldErrors] = useState({});
+    const [refreshing, setRefreshing] = useState(false);
 
    // const [avatar, setAvatar] = useState(user?.avatar || null);
    const [avatar, setAvatar] = useState(
@@ -114,13 +115,38 @@ const ProfileScreen = ({ navigation, route }) => {
     mediaType: 'photo',
     quality: 0.8,
     includeBase64: false,
-    saveToPhotos: true,
+    saveToPhotos: false,
+    presentationStyle: 'pageSheet',
 };
+
+const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+        const token = await AsyncStorage.getItem('token');
+        const res = await axios.get(`${API}user/profile`, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+        if (res?.data?.success) {
+            dispatch(setUser(res.data.user));
+            setAvatar(
+                res.data.user.profileImage
+                    ? `${VITE_PUBLIC_ASSET}${res.data.user.profileImage}`
+                    : null
+            );
+        }
+        await getUserData();
+    } catch (error) {
+        console.log('Refresh error:', error?.response || error);
+    } finally {
+        setRefreshing(false);
+    }
+}, []);
 
 const handleLaunchGallery = async () => {
     if (!editMode) return;
     closeImageModal();
-
+    await new Promise(resolve => setTimeout(resolve, 300)); // ← added
+    
     console.log("🖼️ Opening gallery...");
 
     try {
@@ -158,6 +184,7 @@ const handleLaunchGallery = async () => {
 const handleLaunchCamera = async () => {
     if (!editMode) return;
     closeImageModal();
+    await new Promise(resolve => setTimeout(resolve, 300)); // ← added
 
     console.log("📸 Opening camera...");
 
@@ -224,15 +251,15 @@ const uploadProfileImageToS3 = async () => {
         console.log("✅ Presigned URL received:", url);
 
         // Step 2: Read file as binary blob
-        console.log("📖 Reading file as binary from URI:", selectedImage.uri);
+        // console.log("📖 Reading file as binary from URI:", selectedImage.uri);
         
         const fileResponse = await fetch(selectedImage.uri);
         const blob = await fileResponse.blob();
         
-        console.log("✅ Binary blob ready:", blob.size, "bytes", "type:", blob.type);
+        // console.log("✅ Binary blob ready:", blob.size, "bytes", "type:", blob.type);
 
         // Step 3: Upload binary to S3
-        console.log("⬆️ Uploading binary to S3...");
+        // console.log("⬆️ Uploading binary to S3...");
         
         const uploadResponse = await fetch(url, {
             method: 'PUT',
@@ -243,7 +270,7 @@ const uploadProfileImageToS3 = async () => {
         });
 
         console.log("📥 S3 Upload status:", uploadResponse.status);
-        console.log("📥 S3 Upload ok:", uploadResponse.ok);
+        // console.log("📥 S3 Upload ok:", uploadResponse.ok);
 
         if (!uploadResponse.ok) {
             const errText = await uploadResponse.text();
@@ -264,117 +291,6 @@ const uploadProfileImageToS3 = async () => {
         console.log("🏁 Upload process finished");
     }
 };
-
-// const uploadProfileImageToS3 = async () => {
-//     if (!selectedImage) {
-//         console.log("⚠️ No selected image to upload");
-//         return null;
-//     }
-
-    
-
-//     try {
-//         console.log("🚀 Starting image upload process...");
-//         console.log("📦 Selected image:", selectedImage);
-//         setUploadingImage(true);
-
-//         const token = await AsyncStorage.getItem('token');
-//         console.log("🔐 Token fetched");
-
-//         const fileName = `${VITE_AWS_S3_FOLDER_PATH}/profile-images/${Date.now()}-${selectedImage.name}`;
-//         const fileType = selectedImage.type;
-//         console.log("📝 File Image:", selectedImage);
-//         console.log("📝 S3 File Name:", fileName);
-//         console.log("📝 File Type:", fileType);
-
-//         // Step 1: Presigned URL
-//         console.log("🌐 Requesting presigned URL...");
-
-//         const urlRes = await axios.post(
-//             `${API}s3bucket/generate-put-url/siteuser`,
-//             { fileName, fileType },
-//             { headers: { Authorization: `Bearer ${token}` } }
-//         );
-
-//         console.log("🌐 Presigned URL response:", urlRes.data);
-
-//         const { url } = urlRes.data;
-
-//         if (!url) {
-//             console.log("❌ Presigned URL missing");
-//             throw new Error("Presigned URL not received");
-//         }
-
-//         console.log("✅ Presigned URL received");
-
-//         // Step 2: Upload to S3
-//         console.log("⬆️ Uploading image to S3...",selectedImage);
-
-//         await axios.put(url, selectedImage, {
-//             headers: { 'Content-Type': fileType },
-//         });
-        
-//         console.log("✅ Image uploaded to S3 successfully");
-
-//         setSelectedImage(null);
-//         console.log("🧹 Cleared selectedImage from state");
-
-//         return fileName;
-
-//     } catch (err) {
-//         console.log("❌ Image upload failed:", err?.response || err);
-//         Alert.alert('Upload Failed', 'Could not upload profile image');
-//         return null;
-//     } finally {
-//         setUploadingImage(false);
-//         console.log("🏁 Upload process finished");
-//     }
-// };
-
-
-
-// const handleLaunchCamera = async () => {
-//     // closeImageModal();
-//     if (!editMode) return;
-//     closeImageModal();
-//     try {
-//         const result = await launchCamera(imagePickerOptions);
-//          console.log("📸 Camera result:", result); 
-//         if (result?.assets && result.assets.length > 0) {
-//             const asset = result.assets[0];
-//             console.log("Selected camera image asset:", asset);
-//             console.log("Image URI from camera:", asset.uri);
-//             setAvatar(asset.uri);
-//             handleFieldChange('avatar', asset.uri); // keep image uri in formData if you want to submit it
-//             console.log("Avatar passed to API (formData):", asset.uri);
-//         }
-//     } catch (err) {
-//         console.log('Camera error', err);
-//         Alert.alert('Error', 'Unable to open camera');
-//     }
-// };
-
-// const handleLaunchGallery = async () => {
-//     //closeImageModal();
-//     if (!editMode) return;
-//     closeImageModal();
-//     try {
-//         const result = await launchImageLibrary(imagePickerOptions);
-//         console.log("🖼️ Gallery result:", result); 
-//         if (result?.assets && result.assets.length > 0) {
-//             const asset = result.assets[0];
-
-//              console.log("🖼️ Selected gallery image asset:", asset);
-//             console.log("🖼️ Image URI from gallery:", asset.uri);
-//             setAvatar(asset.uri);
-//             handleFieldChange('avatar', asset.uri); // keep image uri in formData if you want to submit it
-//             console.log("📤 Avatar passed to API (formData):", asset.uri);
-//         }
-//     } catch (err) {
-//         console.log('Gallery error', err);
-//         Alert.alert('Error', 'Unable to open gallery');
-//     }
-// };
 
     // Memoized dropdown options
     const dropdownOptions = useMemo(() => ({
@@ -675,7 +591,22 @@ const uploadProfileImageToS3 = async () => {
     }
 
     return (
-        <Wrap>
+        // <Wrap>
+        // <SafeAreaView style={{flex:1, backgroundColor:Colors.white}}>
+              <ScrollView
+                // contentContainerStyle={{ paddingBottom: 20, }}
+                style={{ flex: 1, backgroundColor: 'white',paddingHorizontal:20,paddingTop:20 }}
+                contentContainerStyle={{ paddingBottom: 130 }}
+                showsVerticalScrollIndicator={false}
+                 refreshControl={
+                    <RefreshControl
+                      refreshing={refreshing}
+                      onRefresh={onRefresh}
+                      colors={[Colors.primary]} // Android
+                      tintColor={Colors.primary} // iOS
+                    />
+                  }
+              >
             {status && (
                 <Text style={{
                     textAlign: 'center',
@@ -878,7 +809,9 @@ const uploadProfileImageToS3 = async () => {
                     </View>
                 </TouchableOpacity>
             </Modal>
-        </Wrap>
+                </ScrollView>
+                
+        // </SafeAreaView>
 
         
     );

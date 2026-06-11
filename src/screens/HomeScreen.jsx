@@ -13,6 +13,7 @@ import {
   ImageBackground,
   Dimensions,
   ActivityIndicator,
+  Share,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '../common/color';
@@ -116,6 +117,17 @@ const HomeScreen = ({ navigation }) => {
         predictionPoints = todayPredictions?.positivePoints?.slice(0, 5) || [];
         shortDesc = (<Para text={`Your Personal Day Number for ${today} is ${personalDayNumber}, which aligns well with your Psychic Number. It’s a lucky day for you—things are likely to go smoothly, and your efforts may bring good results.`} />);
     }  
+
+    const APP_LINK = Platform.OS === 'android' ? 'https://play.google.com/apps/internaltest/4701627266501713831' : 'https://apps.apple.com/in/app/jc-nummerro-app/id1529437444';
+    const handleShareApp = async () => {
+      try {
+        await Share.share({
+          message: `Download JC Numero App and discover your Psychic Number, Destiny Number, Daily Predictions, Lo Shu Grid, Numerology Reports and more.\n${APP_LINK}`,
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    };
 
   const getUserData = async () => {
     try {
@@ -625,6 +637,16 @@ const formatDuration = (minutes) => {
                       <RemedyKitCard />
                     </View>
                   </View>
+                   <GradientButton
+                      width={"100%"}
+                      text="Share App With Friends"
+                      onPress={handleShareApp}
+                      icon={{
+                        type: 'Ionicons',
+                        name: 'share-social-outline',
+                      }}
+                    style={{ marginTop: 10 }}
+                  />
                   </View>
               </ScrollView>
           )}
@@ -1043,6 +1065,16 @@ const formatDuration = (minutes) => {
                     <RemedyKitCard />
                   </View>
                 </View>
+                <GradientButton
+                  width={"100%"}
+                    text="Share App With Friends"
+                    onPress={handleShareApp}
+                    icon={{
+                      type: 'Ionicons',
+                      name: 'share-social-outline',
+                    }}
+                    style={{ marginTop: 10 }}
+                  />
                  
               </View>
             </ScrollView>
