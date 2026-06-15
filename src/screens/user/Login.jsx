@@ -1,5 +1,5 @@
 // Login.js - Corrected and Optimized with proper state management and validation
-import React, { useContext, useEffect, useState, useCallback, useMemo,useRef } from 'react';
+import React, { useContext, useEffect, useState, useCallback, useMemo,useRef, } from 'react';
 import {
   Text,
   TouchableOpacity,
@@ -9,6 +9,7 @@ import {
   View,
   Linking,
   StyleSheet,
+  PermissionsAndroid, Platform 
 } from 'react-native';
 import { Button, Loading, LoginButton } from '../../common/input';
 import Phone_Number from '../../common/Phone_Number';
@@ -29,6 +30,7 @@ import { moderateScale, ms, verticalScale } from 'react-native-size-matters';
 import CommonButton from '../../common/commonBtn';
 import { validatePhoneNumberIntl } from '../../utils/phoneValidator';
 import DropDownPicker from 'react-native-dropdown-picker';
+import messaging from '@react-native-firebase/messaging';
 
 const VALIDATION_PATTERNS = {
   fullName: {
@@ -140,6 +142,69 @@ export default function Login({ navigation }) {
   const [otpError, setOtpError] = useState('');
   const [userType, setUserType] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
+  
+ useEffect(() => {
+    requestUserPermission();
+  }, []);
+  const requestUserPermission = async () => {
+    try {
+      if (Platform.OS === 'android') {
+        // Android 13+ (API 33+)
+        if (Platform.Version >= 33) {
+          const granted = await PermissionsAndroid.request(
+            PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
+            {
+              title: 'Notification Permission',
+              message: 'Allow JC Numero App to send you notifications?',
+              buttonPositive: 'Allow',
+              buttonNegative: 'Deny',
+            }
+          );
+  
+          console.log('Android permission result:', granted);
+  
+          if (granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
+            // User ne permanently deny kiya — settings mein bhejna padega
+            Linking.openSettings();
+          }
+        }
+  
+        // Firebase ke liye bhi request karo
+        await messaging().requestPermission();
+  
+      } else if (Platform.OS === 'ios') {
+        // iOS permission
+        const authStatus = await messaging().requestPermission({
+          alert: true,       // Notification banner
+          badge: true,       // App icon badge
+          sound: true,       // Sound
+          announcement: false,
+          carPlay: false,
+          criticalAlert: false,
+          provisional: false, // true karo agar silently allow chahiye pehle
+        });
+  
+        console.log('iOS permission status:', authStatus);
+
+        const enabled =
+          authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+          authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+        if (!enabled) {
+          console.warn('Permission denied');
+          Linking.openSettings();
+        }
+  
+        // if (authStatus === messaging.AuthorizationStatus.DENIED) {
+        //   // iOS pe deny ke baad settings mein bhejna padega
+        //   Linking.openSettings();
+        // }
+      }
+  
+    } catch (error) {
+      console.error('Permission error:', error);
+    }
+  };
 
 
   const handleForgotPassword = useCallback(() => {

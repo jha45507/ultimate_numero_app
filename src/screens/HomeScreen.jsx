@@ -54,15 +54,10 @@ import {
   health,
   BannerImage,
 } from '../common/images';
-// import CircularProgress from 'react-native-circular-progress-indicator';
 import { useDispatch, useSelector } from 'react-redux';
 import { ScreenButton, Number, Circle } from '../common/input';
 import { H2, Para } from '../common/TestTag';
 import { selectUser, setUser } from '../store/userSlice';
-// import {
-//   calculateCompletionPercentage,
-//   updateProfileCompletionPercentage,
-// } from '../store/profileSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
 import { API,VITE_PUBLIC_ASSET,VITE_AWS_S3_FOLDER_PATH } from '@env';
@@ -82,7 +77,8 @@ import { formatDate, getTodayDate } from '../utils/dateCalculationFunction';
 import HealthCard from '../common/healthCard';
 import RemedyKitCard from './shopSection/remedyKit/remedyKitCard';
 import { fetchRemedyKit } from '../store/shop/remedyKitSlice';
-// import RemedyKitCard from './shopSection/remedyKit/remedyKitCard';
+import messaging from '@react-native-firebase/messaging';
+import notifee, { AndroidImportance } from '@notifee/react-native';
 
 const awsURL = VITE_PUBLIC_ASSET + VITE_AWS_S3_FOLDER_PATH;
 
@@ -90,6 +86,88 @@ const HomeScreen = ({ navigation }) => {
   const [exitModalVisible, setExitModalVisible] = useState(false);
   const dispatch = useDispatch();
   const { height } = Dimensions.get('window');
+
+  const getFcmToken = async () => {
+    const token = await AsyncStorage.getItem('token');
+    console.log('JWT Token from AsyncStorage:', token);
+      try {
+        if (Platform.OS === 'ios') {
+          await messaging().registerDeviceForRemoteMessages();
+          const apnsToken = await messaging().getAPNSToken();
+          console.log('APNS Token:', apnsToken);
+
+          if (!apnsToken) {
+            console.warn('APNS token nahi mila — real device use karo');
+            return;
+          }
+        }
+        const fcmToken = await messaging().getToken();
+        console.log('FCM Token:', fcmToken);
+        
+        // Send to backend
+        const response = await fetch(API +
+          'user/fcm-token',
+          {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ fcmToken: fcmToken }),
+          }
+        );
+        
+        const data = await response.json();
+        if (data.success) {
+          // console.log('Token updated successfully');
+          console.log('Server Response:', data);
+        }
+      } catch (error) {
+        console.error('Error updating FCM token:', error);
+      }
+  };
+
+  useEffect(() => {
+    getFcmToken();
+    // Foreground message handler
+    // const unsubscribe = messaging().onMessage(async remoteMessage => {
+    //   Alert.alert('A new FCM message arrived!', JSON.stringify(remoteMessage));
+    // });
+    const unsubscribe = messaging().onMessage(async remoteMessage => {
+    console.log('Foreground Message:', remoteMessage);
+
+    const channelId = await notifee.createChannel({
+      id: 'default',
+      name: 'Default Channel',
+      importance: AndroidImportance.HIGH,
+    });
+
+    await notifee.displayNotification({
+      title:
+        remoteMessage.notification?.title || 'New Notification',
+      body:
+        remoteMessage.notification?.body || '',
+      android: {
+        channelId,
+        // largeIcon: newLogo,
+        //smallIcon: 'ic_notification',
+        pressAction: {
+          id: 'default',
+        },
+      },
+      ios: {
+        foregroundPresentationOptions: {
+          badge: true,
+          sound: true,
+          banner: true,
+          list: true,
+        },
+      },
+    });
+  });
+
+    return unsubscribe;
+  }, []);
 
   const insights = useSelector(selectNumeroInsights);
     const today = getTodayDate();
