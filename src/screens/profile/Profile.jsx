@@ -6,7 +6,7 @@ import { moderateScale, ms, s, verticalScale } from 'react-native-size-matters';
 import { useSelector, useDispatch } from 'react-redux';
 import { selectUser, setUser } from '../../store/userSlice';
 import axios from 'axios';
-import { API } from '@env';
+import { API, VITE_AWS_S3_FOLDER_PATH, VITE_PUBLIC_ASSET } from '@env';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import dayjs from "dayjs";
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
@@ -20,6 +20,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { Information, Warning } from '../../common/UsingChaldeanSystemDisclaimer';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import GradientButton from '../../common/gradientBtn';
+import { userToken } from '../../utils/userToken';
 
 // Validation patterns using regex
 const VALIDATION_PATTERNS = {
@@ -71,10 +72,24 @@ const ProfileScreen = ({ navigation, route }) => {
     const [status, setStatus] = useState(false);
     const [fieldErrors, setFieldErrors] = useState({});
 
-    const [avatar, setAvatar] = useState(user?.avatar || null);
+    // const [avatar, setAvatar] = useState(user?.avatar || null);
+    const [avatar, setAvatar] = useState(
+        user?.profileImage ? `${VITE_PUBLIC_ASSET}${user.profileImage}` : null
+    );
     const [imageModalVisible, setImageModalVisible] = useState(false);
-    
-    const openImageModal = () => setImageModalVisible(true);
+
+    const [selectedImage, setSelectedImage] = useState(null);
+    const [uploadingImage, setUploadingImage] = useState(false);
+
+    //const openImageModal = () => setImageModalVisible(true);
+    const openImageModal = () => {
+        if (!editMode) {
+            Alert.alert('Edit Profile', 'Enable edit mode to change profile picture');
+            return;
+        }
+        setImageModalVisible(true);
+    };
+
     const closeImageModal = () => setImageModalVisible(false);
 
     const [formData, setFormData] = useState({
@@ -96,50 +111,199 @@ const ProfileScreen = ({ navigation, route }) => {
     });
 
     const imagePickerOptions = {
-    mediaType: 'photo',
-    quality: 0.8,
-    includeBase64: false,
-    saveToPhotos: true,
-};
+        mediaType: 'photo',
+        quality: 0.8,
+        includeBase64: false,
+        saveToPhotos: true,
+    };
 
-const handleLaunchCamera = async () => {
-    closeImageModal();
-    try {
-        const result = await launchCamera(imagePickerOptions);
-         console.log("📸 Camera result:", result); 
-        if (result?.assets && result.assets.length > 0) {
-            const asset = result.assets[0];
-            console.log("Selected camera image asset:", asset);
-            console.log("Image URI from camera:", asset.uri);
-            setAvatar(asset.uri);
-            handleFieldChange('avatar', asset.uri); // keep image uri in formData if you want to submit it
-            console.log("Avatar passed to API (formData):", asset.uri);
+    const handleLaunchGallery = async () => {
+        if (!editMode) return;
+        closeImageModal();
+
+        console.log("🖼️ Opening gallery...");
+
+        try {
+            const result = await launchImageLibrary(imagePickerOptions);
+            console.log("🖼️ Gallery result:", result);
+
+            if (result?.assets?.length) {
+                const asset = result.assets[0];
+
+                console.log("🖼️ Selected asset:", asset);
+
+                const file = {
+                    uri: asset.uri,
+                    type: asset.type || 'image/jpeg',
+                    name: asset.fileName || `gallery_${Date.now()}.jpg`,
+                };
+
+                console.log("🖼️ Prepared file object:", file);
+
+                setAvatar(asset.uri);
+                setSelectedImage(file);
+
+                console.log("🖼️ Avatar preview set");
+                console.log("🖼️ Selected image saved to state");
+
+            } else {
+                console.log("🖼️ No image selected from gallery");
+            }
+        } catch (err) {
+            console.log("❌ Gallery error:", err);
+            Alert.alert('Error', 'Unable to open gallery');
         }
-    } catch (err) {
-        console.log('Camera error', err);
-        Alert.alert('Error', 'Unable to open camera');
-    }
-};
+    };
 
-const handleLaunchGallery = async () => {
-    closeImageModal();
-    try {
-        const result = await launchImageLibrary(imagePickerOptions);
-        console.log("🖼️ Gallery result:", result); 
-        if (result?.assets && result.assets.length > 0) {
-            const asset = result.assets[0];
+    const handleLaunchCamera = async () => {
+        if (!editMode) return;
+        closeImageModal();
 
-             console.log("🖼️ Selected gallery image asset:", asset);
-            console.log("🖼️ Image URI from gallery:", asset.uri);
-            setAvatar(asset.uri);
-            handleFieldChange('avatar', asset.uri); // keep image uri in formData if you want to submit it
-            console.log("📤 Avatar passed to API (formData):", asset.uri);
+        console.log("📸 Opening camera...");
+
+        try {
+            const result = await launchCamera(imagePickerOptions);
+            console.log("📸 Camera result:", result);
+
+            if (result?.assets?.length) {
+                const asset = result.assets[0];
+
+                console.log("📸 Selected asset:", asset);
+
+                const file = {
+                    uri: asset.uri,
+                    type: asset.type || 'image/jpeg',
+                    name: asset.fileName || `camera_${Date.now()}.jpg`,
+                };
+
+                console.log("📸 Prepared file object:", file);
+
+                setAvatar(asset.uri);
+                setSelectedImage(file);
+
+                console.log("📸 Avatar preview set");
+                console.log("📸 Selected image saved to state");
+
+            } else {
+                console.log("📸 No image selected from camera");
+            }
+        } catch (err) {
+            console.log("❌ Camera error:", err);
+            Alert.alert('Error', 'Unable to open camera');
         }
-    } catch (err) {
-        console.log('Gallery error', err);
-        Alert.alert('Error', 'Unable to open gallery');
-    }
-};
+    };
+
+
+    const uploadProfileImageToS3 = async () => {
+        if (!selectedImage) {
+            console.log("⚠️ No selected image to upload");
+            return null;
+        }
+
+
+
+        try {
+            console.log("🚀 Starting image upload process...");
+            console.log("📦 Selected image:", selectedImage);
+            setUploadingImage(true);
+
+            const token = await AsyncStorage.getItem('token');
+            console.log("🔐 Token fetched");
+
+            const fileName = `${VITE_AWS_S3_FOLDER_PATH}/profile-images/${Date.now()}-${selectedImage.name}`;
+            const fileType = selectedImage.type;
+            console.log("📝 File Image:", selectedImage);
+            console.log("📝 S3 File Name:", fileName);
+            console.log("📝 File Type:", fileType);
+
+            // Step 1: Presigned URL
+            console.log("🌐 Requesting presigned URL...");
+
+            const urlRes = await axios.post(
+                `${API}s3bucket/generate-put-url/siteuser`,
+                { fileName, fileType },
+                { headers: { Authorization: `Bearer ${token}` } }
+            );
+
+            console.log("🌐 Presigned URL response:", urlRes.data);
+
+            const { url } = urlRes.data;
+
+            if (!url) {
+                console.log("❌ Presigned URL missing");
+                throw new Error("Presigned URL not received");
+            }
+
+            console.log("✅ Presigned URL received");
+
+            // Step 2: Upload to S3
+            console.log("⬆️ Uploading image to S3...", selectedImage);
+
+            await axios.put(url, selectedImage, {
+                headers: { 'Content-Type': fileType },
+            });
+
+            console.log("✅ Image uploaded to S3 successfully");
+
+            setSelectedImage(null);
+            console.log("🧹 Cleared selectedImage from state");
+
+            return fileName;
+
+        } catch (err) {
+            console.log("❌ Image upload failed:", err?.response || err);
+            Alert.alert('Upload Failed', 'Could not upload profile image');
+            return null;
+        } finally {
+            setUploadingImage(false);
+            console.log("🏁 Upload process finished");
+        }
+    };
+
+
+
+    // const handleLaunchCamera = async () => {
+    //     // closeImageModal();
+    //     if (!editMode) return;
+    //     closeImageModal();
+    //     try {
+    //         const result = await launchCamera(imagePickerOptions);
+    //          console.log("📸 Camera result:", result); 
+    //         if (result?.assets && result.assets.length > 0) {
+    //             const asset = result.assets[0];
+    //             console.log("Selected camera image asset:", asset);
+    //             console.log("Image URI from camera:", asset.uri);
+    //             setAvatar(asset.uri);
+    //             handleFieldChange('avatar', asset.uri); // keep image uri in formData if you want to submit it
+    //             console.log("Avatar passed to API (formData):", asset.uri);
+    //         }
+    //     } catch (err) {
+    //         console.log('Camera error', err);
+    //         Alert.alert('Error', 'Unable to open camera');
+    //     }
+    // };
+
+    // const handleLaunchGallery = async () => {
+    //     //closeImageModal();
+    //     if (!editMode) return;
+    //     closeImageModal();
+    //     try {
+    //         const result = await launchImageLibrary(imagePickerOptions);
+    //         console.log("🖼️ Gallery result:", result); 
+    //         if (result?.assets && result.assets.length > 0) {
+    //             const asset = result.assets[0];
+
+    //              console.log("🖼️ Selected gallery image asset:", asset);
+    //             console.log("🖼️ Image URI from gallery:", asset.uri);
+    //             setAvatar(asset.uri);
+    //             handleFieldChange('avatar', asset.uri); // keep image uri in formData if you want to submit it
+    //             console.log("📤 Avatar passed to API (formData):", asset.uri);
+    //         }
+    //     } catch (err) {
+    //         console.log('Gallery error', err);
+    //         Alert.alert('Error', 'Unable to open gallery');
+    //     }
+    // };
 
     // Memoized dropdown options
     const dropdownOptions = useMemo(() => ({
@@ -233,6 +397,8 @@ const handleLaunchGallery = async () => {
         const errors = {};
 
         Object.keys(formData).forEach(fieldName => {
+            // ❌ Skip phone validation because field is disabled
+            if (fieldName === 'phone') return;
             const error = validateField(fieldName, formData[fieldName]);
             if (error) {
                 errors[fieldName] = error;
@@ -289,15 +455,48 @@ const handleLaunchGallery = async () => {
         setLoading(true);
 
         try {
-            const token = await AsyncStorage.getItem('token');
 
-            const res = await axios.put(`${API}user/details/update`, formData, {
-                headers: { Authorization: `Bearer ${token}` },
+            console.log("💾 Save profile started");
+            console.log("📄 Current formData:", formData);
+            const headers = await userToken();
+            console.log('🔑 TOKEN HEADERS:', headers);
+
+            let profileImageKey = user?.profileImage || null;
+
+            if (selectedImage) {
+                console.log("🖼️ New image detected, uploading...");
+                const uploadedKey = await uploadProfileImageToS3();
+
+                if (uploadedKey) {
+                    profileImageKey = uploadedKey;
+                    console.log("✅ Image uploaded, key:", uploadedKey);
+                } else {
+                    console.log("⚠️ Image upload failed, keeping old image");
+                }
+            } else {
+                console.log("ℹ️ No new image selected, skipping upload");
+            }
+
+            console.log("📤 Sending profile update payload...");
+
+            const res = await axios.put(`${API}user/details/update`, {
+                ...formData,
+                profileImage: profileImageKey
+            }, {
+                headers,
             });
+
+            console.log("📥 Profile update response:", res.data);
+
+            const token = await AsyncStorage.getItem('token');
+            // const headers = await userToken();
+            // console.log('🔑 TOKEN HEADERS:', headers);
+            // const res = await axios.put(`${API}user/details/update`, formData, {
+            //     headers: { Authorization: `Bearer ${token}` },
+            // });
 
             if (res?.data.success) {
                 const updatedUser = res.data.user;
-
                 setFormData({
                     fullName: updatedUser?.fullName || '',
                     email: updatedUser?.email || '',
@@ -319,6 +518,7 @@ const handleLaunchGallery = async () => {
                 setEditMode(false);
                 setFieldErrors({});
                 getUserData()
+                setAvatar(res.data.user.profileImage);
                 setStatus("Profile updated successfully");
             }
         } catch (error) {
@@ -386,6 +586,10 @@ const handleLaunchGallery = async () => {
             })
             setEditMode(false)
             setFieldErrors({})
+            setAvatar(
+                user?.profileImage ? `${VITE_PUBLIC_ASSET}${user.profileImage}` : null
+            );
+
         }, [user, route.params])
     );
 
@@ -414,14 +618,15 @@ const handleLaunchGallery = async () => {
                     {status}
                 </Text>
             )}
-             <Warning containerStyle={{marginTop: moderateScale(0),}} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300} showIcon={false} textColor={Colors.text} title='Note: ' titleColor={Colors.text}  text="Fill all the available details for more accurate numerology insights and predictions." />
+            <Warning containerStyle={{ marginTop: moderateScale(0), }} backgroundColor={Colors.bgBlue50} borderColor={Colors.borderBlue300} showIcon={false} textColor={Colors.text} title='Note: ' titleColor={Colors.text} text="Fill all the available details for more accurate numerology insights and predictions." />
             {/* <Information text="Fill all the available details for more accurate numerology insights and predictions." /> */}
 
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' ,marginTop: moderateScale(10),}}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: moderateScale(10), }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <TouchableOpacity
-                        onPress={openImageModal}
+                        // onPress={openImageModal}
                         activeOpacity={0.8}
+                        //activeOpacity={editMode ? 0.8 : 1}
                         style={{
                             width: ms(80),
                             height: ms(80),
@@ -431,7 +636,8 @@ const handleLaunchGallery = async () => {
                             justifyContent: 'center',
                             alignItems: 'center',
                             overflow: 'hidden',
-                            backgroundColor: '#f8fafc'
+                            backgroundColor: '#f8fafc',
+                            //opacity: editMode ? 1 : 0.85,
                         }}
                     >
                         {avatar ? (
@@ -444,116 +650,37 @@ const handleLaunchGallery = async () => {
                     <View style={{ marginLeft: ms(15) }}>
                         <Text style={{ fontSize: ms(20), fontWeight: '700', color: '#0b1220' }}>My Profile</Text>
                         <Text style={{ color: 'gray', fontSize: fs.s, marginTop: ms(4) }}>Updated your personal information</Text>
-                     {!editMode ? (
-                        <View style={{flexDirection:'row',marginTop:ms(5)}}>
-                        <GradientButton
-                            text="Edit"
-                            width={85}
-                            onPress={() => setEditMode(true)}
-                            icon={{ type: 'Entypo', name: 'edit', }}
-                            />
-                        </View>
-                ) : (
-                    <View style={{ flexDirection: 'row', marginTop: ms(5), }}>
-                        <GradientButton
-                            text="Cancel"
-                            onPress={() => {
-                                setEditMode(false);
-                                setFieldErrors({});
-                            }}
-                            icon={{ type: 'MaterialIcons', name: 'cancel', }}
-                            style={{ marginRight: ms(10) }} 
-                            />
-                            <GradientButton
-                            text="Update"
-                            onPress={saveInfo}
-                            icon={{ type: 'MaterialIcons', name: 'save', }}
-                            />
-                      
-                    </View>
-                )}
-                    
-             </View>
+                        {!editMode ? (
+                            <View style={{ flexDirection: 'row', marginTop: ms(5) }}>
+                                {/* <Button text="📝 Edit" onPress={() => setEditMode(true)} containerStyle={{marginTop: ms(0),width:80, marginBottom:ms(10),height:40}} /> */}
+                                <GradientButton
+                                    text="Edit"
+                                    onPress={() => setEditMode(true)}
+                                    icon={{ type: 'MaterialIcons', name: 'edit', }}
+                                />
+                            </View>
+                        ) : (
+                            <View style={{ flexDirection: 'row', marginTop: ms(5), }}>
+                                <GradientButton
+                                    text="Cancel"
+                                    onPress={() => {
+                                        setEditMode(false);
+                                        setFieldErrors({});
+                                    }}
+                                    icon={{ type: 'MaterialIcons', name: 'cancel', }}
+                                    style={{ marginRight: ms(10) }}
+                                />
+                                <GradientButton
+                                    text="Update"
+                                    onPress={saveInfo}
+                                    icon={{ type: 'MaterialIcons', name: 'save', }}
+                                />
 
-                    
+                            </View>
+                        )}
+
+                    </View>
                 </View>
-               
-                {/* {!editMode ? (
-                    <TouchableOpacity
-                        onPress={() => setEditMode(true)}
-                        style={{
-                            paddingHorizontal: ms(15),
-                            paddingVertical: ms(7),
-                            borderRadius: ms(3),
-                            backgroundColor: Colors.primary,
-                            flexDirection: 'row',
-                            alignItems: 'center'
-                        }}
-                    >
-                        <Icon type="Entypo" name="edit" size={ms(15)} color="white" />
-                        <Text style={{
-                            color: 'white',
-                            fontSize: fs.m,
-                            fontWeight: '500',
-                            letterSpacing: 3,
-                            marginLeft: ms(15)
-                        }}>
-                            Edit
-                        </Text>
-                    </TouchableOpacity>
-                ) : (
-                    <View style={{ flexDirection: 'row' }}>
-                        <TouchableOpacity
-                            onPress={() => {
-                                setEditMode(false);
-                                setFieldErrors({});
-                            }}
-                            style={{
-                                paddingHorizontal: ms(15),
-                                paddingVertical: ms(7),
-                                borderRadius: ms(3),
-                                backgroundColor: Colors.primary,
-                                flexDirection: 'row',
-                                alignItems: 'center'
-                            }}
-                        >
-                            <Icon type="MaterialIcons" name="cancel" size={ms(15)} color="white" />
-                            <Text style={{
-                                color: 'white',
-                                fontSize: fs.m,
-                                fontWeight: '500',
-                                letterSpacing: 3,
-                                marginLeft: ms(15)
-                            }}>
-                                Cancel
-                            </Text>
-                        </TouchableOpacity>
-
-                        <TouchableOpacity
-                            onPress={saveInfo}
-                            style={{
-                                paddingHorizontal: ms(15),
-                                paddingVertical: ms(7),
-                                borderRadius: ms(3),
-                                backgroundColor: Colors.primary,
-                                flexDirection: 'row',
-                                alignItems: 'center',
-                                marginLeft: ms(15)
-                            }}
-                        >
-                            <Icon type="MaterialIcons" name="save" size={ms(15)} color="white" />
-                            <Text style={{
-                                color: 'white',
-                                fontSize: fs.m,
-                                fontWeight: '500',
-                                letterSpacing: 3,
-                                marginLeft: ms(15)
-                            }}>
-                                Update
-                            </Text>
-                        </TouchableOpacity>
-                    </View>
-                )} */}
             </View>
 
             <View>
@@ -605,7 +732,7 @@ const handleLaunchGallery = async () => {
                                 max={field.type === 'dob' && true}
                             />
 
-                            {field.type === 'email' && (
+                            {/* {field.type === 'email' && (
                                 <TouchableOpacity onPress={emailVerify}>
                                     <Text style={{
                                         textAlign: 'right',
@@ -616,7 +743,7 @@ const handleLaunchGallery = async () => {
                                         Verify Email
                                     </Text>
                                 </TouchableOpacity>
-                            )}
+                            )} */}
 
                             {field.key === 'phone' && (
                                 <Text style={{
@@ -633,11 +760,11 @@ const handleLaunchGallery = async () => {
                 ))}
             </View>
 
-            {/* {editMode && (
-                <View style={{ marginBottom: verticalScale(25) }}>
+            {editMode && (
+                <View style={{ marginBottom: verticalScale(90) }}>
                     <Button text="Update" onPress={saveInfo} />
                 </View>
-            )} */}
+            )}
 
             <Modal
                 visible={imageModalVisible}
@@ -681,7 +808,7 @@ const handleLaunchGallery = async () => {
             </Modal>
         </Wrap>
 
-        
+
     );
 };
 
@@ -692,7 +819,7 @@ const Wrap = ({ children, refreshControl }) => {
     return (
         <SafeAreaProvider>
             <SafeAreaView
-                style={[Styles.safeArea,{backgroundColor:Colors.white}]}
+                style={[Styles.safeArea, { backgroundColor: Colors.white }]}
                 edges={['left', 'right']}
             >
                 <StatusBar
@@ -712,6 +839,7 @@ const Wrap = ({ children, refreshControl }) => {
                         keyboardShouldPersistTaps="handled"
                         showsVerticalScrollIndicator={false}
                         refreshControl={refreshControl}
+                        bounces={false}
                     >
                         <View style={Styles.innerView}>{children}</View>
                     </ScrollView>
