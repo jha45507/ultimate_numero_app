@@ -53,57 +53,138 @@ const MyBookingScreen = ({ navigation }) => {
         }
       : {};
   };
-
   const fetchData = useCallback(
-    async (showRefreshing = false) => {
-      try {
-        if (showRefreshing) setRefreshing(true);
+  async (showRefreshing = false) => {
+    try {
+      if (showRefreshing) setRefreshing(true);
+      else setLoading(true);
 
-        const token = await AsyncStorage.getItem('token');
-        if (!token) {
-          navigation.navigate('Login');
-          return;
-        }
-
-        const storedNumber = userData.phone || '';
-        if (!storedNumber) return;
-
-        // const requestHeaders = await headers;
-        const requestHeaders = await headers();
-        const parsedNumber = JSON.parse(storedNumber);
-
-        const [userRes, reportRes, doneRep] = await Promise.all([
-          axios.get(`${BOOKAPI}userAppointment/user/${parsedNumber}`, {
-            headers: requestHeaders,
-          }),
-          axios.get(`${BOOKAPI}report/getreportsbynum/${parsedNumber}`),
-          axios.get(`${BOOKAPI}report/donereport/${parsedNumber}`),
-        ]);
-
-        if (userRes?.data?.success) {
-          setUser(userRes.data.userDetails);
-          setBookings(userRes.data.data || []);
-          console.log("check-bookings",bookings)
-        }
-
-        if (reportRes?.data?.success) {
-          setReqBookings(reportRes.data.reports || []);
-        }
-
-        if (doneRep?.data?.success) {
-          setDoneBookings(doneRep.data.data || []);
-        }
-      } catch (error) {
-        console.log('Error fetching data:', error);
-        Alert.alert('Error', 'Failed to load bookings. Please try again.');
-      } finally {
-        setLoading(false);
-        setRefreshing(false);
+      const token = await AsyncStorage.getItem('token');
+      if (!token) {
+        navigation.navigate('Login');
+        return;
       }
-    },
-    [navigation, userData.phone]
-    //[headers, navigation],
-  );
+
+      const storedNumber = userData?.phone || '';
+      if (!storedNumber) return;
+
+      const parsedNumber = JSON.parse(storedNumber);
+      const requestHeaders = await headers();
+
+      // ✅ SAFE API CALLS (independent + protected)
+      const results = await Promise.allSettled([
+        axios.get(`${BOOKAPI}userAppointment/user/${parsedNumber}`, {
+          headers: requestHeaders,
+          timeout: 10000, // ✅ prevent hanging
+        }),
+        axios.get(`${BOOKAPI}report/getreportsbynum/${parsedNumber}`, {
+          timeout: 10000,
+        }),
+        axios.get(`${BOOKAPI}report/donereport/${parsedNumber}`, {
+          timeout: 10000,
+        }),
+      ]);
+
+      const [userRes, reportRes, doneRep] = results;
+
+      // ✅ USER DATA
+      if (userRes.status === 'fulfilled' && userRes.value?.data?.success) {
+        setUser(userRes.value.data.userDetails || {});
+        setBookings(userRes.value.data.data || []);
+      } else {
+        setUser(null);
+        setBookings([]);
+      }
+
+      // ✅ REPORT DATA
+      if (reportRes.status === 'fulfilled' && reportRes.value?.data?.success) {
+        setReqBookings(reportRes.value.data.reports || []);
+      } else {
+        setReqBookings([]);
+      }
+
+      // ✅ DONE REPORT DATA
+      if (doneRep.status === 'fulfilled' && doneRep.value?.data?.success) {
+        setDoneBookings(doneRep.value.data.data || []);
+      } else {
+        setDoneBookings([]);
+      }
+
+    } catch (error) {
+      console.log('Error fetching data:', error?.message);
+
+      // ✅ Better error message
+      if (error?.message === 'Network Error') {
+        Alert.alert(
+          'Server Down',
+          'Unable to connect to server. Please try again later.'
+        );
+      } else {
+        Alert.alert('Error', 'Something went wrong.');
+      }
+
+      // ✅ Prevent crash by resetting state
+      setBookings([]);
+      setReqBookings([]);
+      setDoneBookings([]);
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  },
+  [navigation, userData?.phone]
+);
+
+  // const fetchData = useCallback(
+  //   async (showRefreshing = false) => {
+  //     try {
+  //       if (showRefreshing) setRefreshing(true);
+
+  //       const token = await AsyncStorage.getItem('token');
+  //       if (!token) {
+  //         navigation.navigate('Login');
+  //         return;
+  //       }
+
+  //       const storedNumber = userData.phone || '';
+  //       if (!storedNumber) return;
+
+  //       // const requestHeaders = await headers;
+  //       const requestHeaders = await headers();
+  //       const parsedNumber = JSON.parse(storedNumber);
+
+  //       const [userRes, reportRes, doneRep] = await Promise.all([
+  //         axios.get(`${BOOKAPI}userAppointment/user/${parsedNumber}`, {
+  //           headers: requestHeaders,
+  //         }),
+  //         axios.get(`${BOOKAPI}report/getreportsbynum/${parsedNumber}`),
+  //         axios.get(`${BOOKAPI}report/donereport/${parsedNumber}`),
+  //       ]);
+
+  //       if (userRes?.data?.success) {
+  //         setUser(userRes.data.userDetails);
+  //         setBookings(userRes.data.data || []);
+  //         console.log("check-bookings",bookings)
+  //       }
+
+  //       if (reportRes?.data?.success) {
+  //         setReqBookings(reportRes.data.reports || []);
+  //       }
+
+  //       if (doneRep?.data?.success) {
+  //         setDoneBookings(doneRep.data.data || []);
+  //       }
+  //     } catch (error) {
+  //       console.log('Error fetching data:', error);
+  //       Alert.alert('Error', 'Failed to load bookings. Please try again.');
+  //     } finally {
+  //       setLoading(false);
+  //       setRefreshing(false);
+  //     }
+  //   },
+  //   [navigation, userData.phone]
+  //   //[headers, navigation],
+  // );
 
   useEffect(() => {
     fetchData();

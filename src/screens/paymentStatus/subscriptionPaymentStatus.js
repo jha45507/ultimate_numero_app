@@ -223,6 +223,16 @@ const goToHome = () => {
             
                         )}
 
+                        {paymentData?.amount && (
+  <View style={styles.orderBox}>
+    <Text style={styles.orderLabel}>Amount</Text>
+    <Text style={styles.orderValue}>
+      {getCurrencySymbol(paymentData.currency)}
+      {paymentData.amount}
+    </Text>
+  </View>
+)}
+
             {/* End Date */}
              {(paymentData?.razorpay_payment_id ||
                             paymentData?.paypal_payment_id) && (

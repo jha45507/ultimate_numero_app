@@ -90,7 +90,7 @@ const LuckyColor = () => {
                         {['Align key activities with your lucky days.','Wear or carry your power colours during crucial engagements.','Avoid conflicting colours/days when clarity and confidence matter most.',].map((tip, index) => (
                             <View key={index} style={{flexDirection: 'row',alignItems: 'center',paddingHorizontal: 0,width:'90%'}}>
                                 <Icon type="Entypo" name="check" size={20} color={Colors.textGreen600} style={{ marginRight: 10 }}/>
-                                <Para text={tip} />
+                                <Para style={{marginVertical:6}} text={tip} />
                             </View>
                         ))}
             </CommonBox>

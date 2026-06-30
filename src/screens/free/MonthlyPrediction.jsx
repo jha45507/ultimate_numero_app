@@ -1,16 +1,16 @@
 import React, { useState } from 'react'
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { selectNumeroInsights } from '../../store/numeroInsightsSlice';
-import { moderateScale, scale, verticalScale } from 'react-native-size-matters'
+import { moderateScale, ms, scale, verticalScale } from 'react-native-size-matters'
 import { Colors } from '../../common/color'
 import { H2, Para, ParaHighlight } from '../../common/TestTag'
 import { useSelector } from 'react-redux'
 import Wrapper from '../Wrapper';
-import { Circle, Scircle } from '../../common/input';
+import { Button, Circle, Scircle } from '../../common/input';
 import CommonBox from '../../common/commonBox';
 import Icon from '../../common/icons';
 
-const MonthlyPrediction = () => {
+const MonthlyPrediction = ({navigation}) => {
     const insights = useSelector(selectNumeroInsights);
 
     const currentMonth = new Date().toLocaleDateString('en-US', {
@@ -39,7 +39,7 @@ const MonthlyPrediction = () => {
         ? `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which does not vibrate well with your Psychic Number ${psychicNumber}. So, this month may bring some challenges or delays.`
         : `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which vibrates nicely with your Psychic Number ${psychicNumber}. So, overall, this month will be lucky for you.`;
 
-    const getVibrationText = (isAnti) => (isAnti ? 'unfavorably' : 'favorably');
+    const getVibrationText = (isAnti) => (isAnti ? 'does not vibrate well' : 'vibrate nicely');
 
     const [activeIndex, setActiveIndex] = useState(null);
 
@@ -74,16 +74,19 @@ const MonthlyPrediction = () => {
         },
         ];
 
+    //     "personalDescFriendly": "Your personal month number for {{currentMonth}} comes to {{personalMonthNumber}}, which vibrate nicely with your Psychic Number {{psychicNumber}}.",
+    // "personalDescAnti": "Your personal month number for {{currentMonth}} comes to {{personalMonthNumber}}, which does not vibrate nicely with your Psychic Number {{psychicNumber}}.",
+
     return (
         <Wrapper>
             <H2 text={currentMonth} style={{color:Colors.labelColor,textAlign:'right'}}/>
             <CommonBox heading="Your Personal Month Number" >
                 <Circle num={personalMonthNumber} style={styles.circleBox}/>
-                <ParaHighlight style={{marginVertical: moderateScale(0),}} textBefore={`The Universal Month for ${currentMonth} come to ${universalMonthSum} (${universalMonth.toString().split('').join('+').replace(/\+$/, '')}=${universalMonthSum}), which vibrates ${getVibrationText(universalMonthAntiWithPsychic)} with your Psychic number `} highlight1={psychicNumber}/>
+                <ParaHighlight style={{marginVertical: moderateScale(0),}} textBefore={`The Universal Month for ${currentMonth} come to ${universalMonthSum} (${universalMonth.toString().split('').join('+').replace(/\+$/, '')}=${universalMonthSum}), which ${getVibrationText(universalMonthAntiWithPsychic)} with your Psychic number `} highlight1={psychicNumber + "."}/>
                 <ParaHighlight 
-                    textBefore={isMonthUnlucky ? `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which does not vibrate well with your Psychic Number ` : `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which vibrates nicely with your Psychic Number `}  
+                    textBefore={personalMonthAntiWithPsychic ? `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which does not vibrate well with your Psychic Number ` : `Your personal month number for ${currentMonth} comes to ${personalMonthNumber}, which vibrates nicely with your Psychic Number `}  
                     highlight1={psychicNumber}
-                    textAfter={isMonthUnlucky ? `. So, overall this month may bring some challenges or delays.` : `. So, overall, this month will be lucky for you.`}
+                    textAfter={personalMonthAntiWithPsychic ? `. So, overall this month may bring some challenges or delays.` : `. So, overall, this month will be lucky for you.`}
                 />
                 {/* <Para text={shortDesc}/> */}
                 <ParaHighlight style={{marginVertical: moderateScale(0),}} textBefore={title}/>
@@ -107,6 +110,11 @@ const MonthlyPrediction = () => {
                     </CommonBox>
                 );
                 })}
+            <CommonBox backgroundColor='#faf5ff' borderColor="#c084fc">
+                <Para style={{textAlign:"center",fontSize: scale(13),marginVertical: moderateScale(0),}} text={`Want to see your complete future roadmap?`}/>
+                <Para style={{textAlign:"center",marginVertical: moderateScale(10),}}  text={`Get a detailed 15-year prediction report covering every key area of your life.`}/>
+                <Button containerStyle={{marginTop: ms(10),}} text="Get 15-Year Prediction Report" onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/>
+            </CommonBox>    
             {/* 
             <CommonBox heading="Personal & Relationships" >
                <Para style={{marginVertical: moderateScale(0),}} text={isMonthUnlucky ? monthPrediction.relationship?.negative || "No prediction available" : monthPrediction.relationship?.positive || "No prediction available"}/>

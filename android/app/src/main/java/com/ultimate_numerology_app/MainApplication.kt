@@ -1,4 +1,4 @@
-package com.ultimate_numerology_app
+package com.jc_numero_app
 
 import android.app.Application
 import com.facebook.react.PackageList

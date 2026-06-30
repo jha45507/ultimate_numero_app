@@ -130,6 +130,18 @@ import ReportPay from '../screens/myBookings/reportPay';
 import ConsultationReportPaypal from '../functions/consultationReportPaypal';
 import ConsultationReportPayStatus from '../screens/paymentStatus/consultationReportPayStatus';
 import CoursePage from '../screens/courseSection/coursePage';
+import ProductDetails from '../screens/shopSection/productDetails';
+import WishlistScreen from '../screens/shopSection/wishlistScreen';
+import CartScreen from '../screens/shopSection/cartScreen';
+import CheckoutScreen from '../screens/shopSection/checkoutScreen';
+import OrderPaymentStatus from '../screens/paymentStatus/orderPaymentStatus';
+import MyOrders from '../screens/shopSection/myOrdersScreen';
+import MyAddressScreen from '../screens/shopSection/myAddressScreen';
+import FailedPaymentStatus from '../screens/paymentStatus/failedPaymentStatus';
+import ConsultAndAskPaymentFailed from '../screens/paymentStatus/consultAndAskPaymentFailed';
+import RemedyKitDetails from '../screens/shopSection/remedyKit/remedyKItDetails';
+import RemedyKitCheckoutPage from '../screens/shopSection/remedyKit/remedyCheckoutPage';
+import RemedyKitPaymentStatus from '../screens/paymentStatus/remedyKitPaymentStatus';
 const StackNavigation = createNativeStackNavigator();
 
 const Stack = () => {
@@ -221,7 +233,7 @@ const Stack = () => {
           <StackNavigation.Screen options={{ title: 'Lucky Date Results' }} name="ResultOfDateOfBirth" component={ResultOfDateOfBirth} />
           <StackNavigation.Screen options={{ title: 'Lucky Letters Results' }} name="ResultOfAlphabet" component={ResultOfAlphabet} />
           <StackNavigation.Screen options={{ title: 'Career Guidance Results' }} name="ResultOfCareerGuidance" component={ResultOfCareerGuidance} />
-          <StackNavigation.Screen options={{ title: 'Know Child Lucky Name' }} name="ResultOfNameCorrection" component={ResultOfNameCorrection} />
+          <StackNavigation.Screen options={{ title: 'Name Correction Results' }} name="ResultOfNameCorrection" component={ResultOfNameCorrection} />
           <StackNavigation.Screen options={{ title: 'Name Compatibility Results' }} name="ResultOfLuckyName" component={ResultOfLuckyName} />
         </>
 
@@ -376,6 +388,8 @@ const Stack = () => {
         <StackNavigation.Screen name="ConsultationPaymentStatus" component={ConsultationPaymentStatus} options={{ title: 'Consultation Payment Status', headerBackVisible: false, }} />
         <StackNavigation.Screen name="AskQuesPaymentStatus" component={AskQuesPaymentStatus} options={{ title: 'Ask Your Question Payment Status', headerBackVisible: false, }} />
         <StackNavigation.Screen name="ConsultationReportPayStatus" component={ConsultationReportPayStatus} options={{ title: 'Consulation Report Payment Status', headerBackVisible: false, }} />
+        <StackNavigation.Screen name="OrderPaymentStatus" component={OrderPaymentStatus} options={{ title: 'Order Payment Status', headerBackVisible: false, }} />
+        <StackNavigation.Screen name="RemedyKitPaymentStatus" component={RemedyKitPaymentStatus} options={{ title: 'Remedy Kit Payment Status', headerBackVisible: false, }} />
         <StackNavigation.Screen options={{ title: 'My Downloads' }} name="DownloadScreen" component={DownloadScreen} />
         <StackNavigation.Screen options={{ title: 'My Bookings' }} name="MyBookingScreen" component={MyBookingScreen} />
         <StackNavigation.Screen options={{ title: 'Consultation Report' }} name="ReportPay" component={ReportPay} />
@@ -386,6 +400,19 @@ const Stack = () => {
         <StackNavigation.Screen options={{ title: 'Payment with Paypal' }} name="ConsultationPaypal" component={ConsultationPaypal} />
         <StackNavigation.Screen options={{ title: 'Payment with Paypal' }} name="ServicesPaypal" component={ServicesPaypal} />
         <StackNavigation.Screen options={{ title: 'Payment with Paypal' }} name="ConsultationReportPaypal" component={ConsultationReportPaypal} />
+        <StackNavigation.Screen name="FailedPaymentStatus" component={FailedPaymentStatus} options={{ title: 'Failed Payment Status', headerBackVisible: false, }} />
+        {/* Shop Section */}
+        <StackNavigation.Screen options={{ title: 'Product Details' }} name="ProductDetails" component={ProductDetails} />
+        <StackNavigation.Screen options={{ title: 'Wishlist' }} name="WishlistScreen" component={WishlistScreen} />
+        <StackNavigation.Screen options={{ title: 'Shopping Cart' }} name="CartScreen" component={CartScreen} />
+        <StackNavigation.Screen options={{ title: 'Checkout' }} name="CheckoutScreen" component={CheckoutScreen} />
+        <StackNavigation.Screen options={{ title: 'My Orders' }} name="MyOrders" component={MyOrders} />
+        <StackNavigation.Screen options={{ title: 'My Addresses' }} name="MyAddressScreen" component={MyAddressScreen} />
+        <StackNavigation.Screen options={{ title: 'Remedy Kit Details' }} name="RemedyKitDetails" component={RemedyKitDetails} />
+
+        <StackNavigation.Screen options={{ title: 'Remedy Kit Checkout' }} name="RemedyKitCheckoutPage" component={RemedyKitCheckoutPage} />
+
+        <StackNavigation.Screen name="ConsultAndAskPaymentFailed" component={ConsultAndAskPaymentFailed} options={{ title: 'Payment Failed', headerBackVisible: false, }} />
       </>
       {/* ) : ( */}
       <>

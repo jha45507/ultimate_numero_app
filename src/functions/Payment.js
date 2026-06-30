@@ -3,7 +3,6 @@ import axios from 'axios';
 import { Alert, Linking } from 'react-native';
 import { API,AZKAR_VITE_RAZORPAY_KEY_ID,  } from '@env';
 import { userToken } from '../utils/userToken';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 //import { useNavigation } from '@react-navigation/native';
 
 
@@ -15,6 +14,7 @@ export const createOrderAndMakePayment = async (
   type,
   navigation
 ) => {
+  let order = null;
   try {
     // 1️⃣ Auth headers
     const headers = await userToken();
@@ -26,7 +26,8 @@ export const createOrderAndMakePayment = async (
       {headers}
     );
     console.log("check-res",response)
-    const order = response.data?.data;
+    // const order = response.data?.data;
+    order = response.data?.data;
     console.log("chec-order",order);
 
     const paymentGateway = response?.data?.paymentGateway;
@@ -69,7 +70,8 @@ export const createOrderAndMakePayment = async (
         contact: user?.phone || '',
         email: user?.email || '',
       },
-      theme: { color: '#4f46e5' },
+      theme: { color: '#53a20e' },
+      //cancel_url:`${API}payment-status/fallback/${order.id}`
     };
 
     console.log("Opening Razorpay...",options);
@@ -119,6 +121,26 @@ export const createOrderAndMakePayment = async (
           // paymentId: paymentResult.razorpay_payment_id,
         });
         }
+        //Order section
+        if(type === "orderPayment"){
+          navigation.navigate('OrderPaymentStatus', {
+          data: response.data.data,
+          // status: 'success',
+          // orderId: order.id,
+          // amount: order.amount,
+          // paymentId: paymentResult.razorpay_payment_id,
+        });
+        }
+        //remedyKit section
+        if(type === "remedyKit"){
+          navigation.navigate('RemedyKitPaymentStatus', {
+          data: response.data.data,
+          // status: 'success',
+          // orderId: order.id,
+          // amount: order.amount,
+          // paymentId: paymentResult.razorpay_payment_id,
+        });
+        }
         //   navigation.navigate('SubscriptionStatus', {
         //   data: response.data.data,
         //   // status: 'success',
@@ -135,6 +157,14 @@ export const createOrderAndMakePayment = async (
 
   } catch (error) {
     console.log("Razorpay / Axios error:", error);
+    const failedOrderId = order?.id || null;
+    console.log("Failed Order ID:", failedOrderId); // ✅ console check
+   // console.log("Full Order Object:", JSON.stringify(order, null, 2));
+
+    navigation.navigate('FailedPaymentStatus', {
+       data: order,
+      //data: { razorpay_order_id: failedOrderId },
+    });
 
     // if (error?.description) {
     //   Alert.alert('Payment Failedd', error.description);

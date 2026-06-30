@@ -22,7 +22,8 @@ const Driving = ({ navigation, route }) => {
     const insights = useSelector(selectNumeroInsights);
     const user = useSelector(selectUser);
     const drivingLicenseAnalysis = insights?.drivingLicenseNumberAnalysis || null;
-    const destinyNumber = user?.userDetails?.destinyNumber;
+    const destinyNumber = insights?.destinyNumber;
+    // const destinyNumber = user?.userDetails?.destinyNumber;
 
     if (!drivingLicenseAnalysis) {
         return (

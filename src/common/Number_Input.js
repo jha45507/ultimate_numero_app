@@ -304,6 +304,9 @@ export const Number_Input = ({
           display="default"
           onChange={handleDateChange}
           dateFormat="yyyy-MM-dd"
+          themeVariant="light"   // ✅ Forces light theme regardless of system dark mode
+          textColor="#000000"    // ✅ Ensures text is always visible
+          accentColor="#007AFF"  // ✅ Keeps your blue accent color
         />
       )}
     </View>

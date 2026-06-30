@@ -24,6 +24,37 @@ const ConsultationPaymentStatus = ({ route,navigation }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
+    useFocusEffect(
+          useCallback(() => {
+            const onBackPress = () => {
+              goToHome();
+              return true;
+            };
+            BackHandler.addEventListener('hardwareBackPress', onBackPress);
+            }, [])
+        );
+    
+      const goToHome = () => {
+        navigation.reset({
+          index: 0,
+          routes: [
+            {
+              name: 'Drawer',
+              state: {
+                routes: [
+                  {
+                    name: 'Bottom',
+                    state: {
+                      routes: [{ name: 'HomeScreen' }],
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        });
+      };
+
     // const getAuthHeaders = async () => {
     //     try {
     //         const token = await AsyncStorage.getItem('token');
@@ -177,7 +208,7 @@ const ConsultationPaymentStatus = ({ route,navigation }) => {
                 </>
             ):(
                 <>
-                <GradientButton style={{width:'100%'}} text={"🔄 Retry Payment"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/>
+                {/* <GradientButton style={{width:'100%'}} text={"🔄 Retry Payment"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/> */}
                 <GradientButton style={{width:'100%'}} text={"Contact Support"} onPress={()=> navigation.navigate("ContactUs")}/>
                 <GradientButton style={{width:'100%'}} text={"Back to Consultation"} onPress={() => navigation.navigate("BookAppointment")}/>
                 {/* <GradientButton style={{width:'100%'}} text={"Back to Reports"} onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/> */}

@@ -59,8 +59,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   text: {
-    fontSize: ms(18),
+    fontSize: ms(16),
     fontWeight: '600',
+    textAlign: 'center',
   },
   icon: {
     marginRight: ms(10),

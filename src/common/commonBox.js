@@ -34,7 +34,7 @@ const CommonBox = ({
 export default CommonBox;
 const styles = StyleSheet.create({
   container: {
-    elevation: 4,
+    elevation: 2,
     marginTop: ms(15),
     borderRadius: ms(8),
     borderWidth: 1,

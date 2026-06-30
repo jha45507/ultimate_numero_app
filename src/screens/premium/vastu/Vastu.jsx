@@ -1,15 +1,16 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React, { useState } from 'react';
 import Wrapper from '../../Wrapper';
-import { PremiumText } from '../../../common/input';
+import { Button, PremiumText } from '../../../common/input';
 import { Colors } from '../../../common/color';
-import { H2 } from '../../../common/TestTag';
-import { moderateScale, ms } from 'react-native-size-matters';
+import { H2, Para } from '../../../common/TestTag';
+import { moderateScale, ms,scale } from 'react-native-size-matters';
 import CategoryCard from './Common/categoryCard';
 import VastuListCard from './Common/vastuListCard';
 import { useSelector } from 'react-redux';
 import { selectNumeroInsights } from '../../../store/numeroInsightsSlice';
 import { VITE_PUBLIC_ASSET, VITE_AWS_S3_FOLDER_PATH } from '@env';
+import CommonBox from '../../../common/commonBox';
 
 const Vastu = ({ navigation }) => {
   const [selectedSpace, setSelectedSpace] = useState('home');
@@ -112,6 +113,11 @@ const Vastu = ({ navigation }) => {
           </View>
         )}
       </>
+      <CommonBox backgroundColor='#faf5ff' borderColor="#c084fc">
+        <Para style={{textAlign:"center",fontSize: scale(13),marginVertical: moderateScale(0),}} text={`Need a comprehensive vastu numerology report?`}/>
+        <Para style={{textAlign:"center",marginVertical: moderateScale(10),}}  text={`Get an expert report on how your home or office numbers affect your energy, prosperity, and well-being.`}/>
+        <Button containerStyle={{marginTop: ms(10),}} text="Get Vastu Report" onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/>
+      </CommonBox>
     </Wrapper>
   );
 };

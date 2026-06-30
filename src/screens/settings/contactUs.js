@@ -20,19 +20,20 @@ import { API, } from '@env';
 import { useSelector } from 'react-redux';
 import { selectUser } from '../../store/userSlice';
 import { Button } from '../../common/input';
+import { Para } from '../../common/TestTag';
 
 const ContactUs = () => {
-    const [name, setName] = useState('')
-    const [email, setEmail] = useState('')
+    // const [name, setName] = useState('')
+    // const [email, setEmail] = useState('')
     const [subject, setSubject] = useState('')
     const [message, setMessage] = useState('')
     
-    const [errorName, setErrorName] = useState()
-    const [errorEmail, setErrorEmail] = useState()
+    // const [errorName, setErrorName] = useState()
+    // const [errorEmail, setErrorEmail] = useState()
     const [errorSubject, setErrorSubject] = useState()
     const [errorMessage, setErrorMessage] = useState()
-    const nameRef = useRef(null);
-    const emailRef = useRef(null);
+    // const nameRef = useRef(null);
+    // const emailRef = useRef(null);
     const subjectRef = useRef(null);
     const messageRef = useRef(null);
     const [loading, setLoading] = useState(false);
@@ -44,14 +45,14 @@ const ContactUs = () => {
 
   const resetForm = () => {
   // Clear values
-  setName('');
-  setEmail('');
+  // setName('');
+  // setEmail('');
   setSubject('');
   setMessage('');
 
   // Clear errors
-  setErrorName('');
-  setErrorEmail('');
+  // setErrorName('');
+  // setErrorEmail('');
   setErrorSubject('');
   setErrorMessage('');
 
@@ -59,8 +60,8 @@ const ContactUs = () => {
   //setSubmitStatus(null);
 
   // Blur inputs
-  nameRef.current?.blur();
-  emailRef.current?.blur();
+  // nameRef.current?.blur();
+  // emailRef.current?.blur();
   subjectRef.current?.blur();
   messageRef.current?.blur();
 };
@@ -76,8 +77,8 @@ const handleSubmit = async () => {
   console.log('---- VALIDATION START ----');
 
   // Clear errors
-  setErrorName('');
-  setErrorEmail('');
+  // setErrorName('');
+  // setErrorEmail('');
   setErrorSubject('');
   setErrorMessage('');
   setSubmitStatus(null);
@@ -88,27 +89,27 @@ const handleSubmit = async () => {
   //   return;
   // }
   // ===== NAME VALIDATION =====
-  if (!name || !name.trim()) {
-    setErrorName('Name is required');
-    return;
-  }
+  // if (!name || !name.trim()) {
+  //   setErrorName('Name is required');
+  //   return;
+  // }
 
-  if (!validateName(name)) {
-    setErrorName('Name must contain only letters and spaces (2-50 characters)');
-    return;
-  }
+  // if (!validateName(name)) {
+  //   setErrorName('Name must contain only letters and spaces (2-50 characters)');
+  //   return;
+  // }
 
 
-  if (!email || !email.trim()) {
-    setErrorEmail('Email is required');
-    return;
-  }
+  // if (!email || !email.trim()) {
+  //   setErrorEmail('Email is required');
+  //   return;
+  // }
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email.trim())) {
-    setErrorEmail('Enter valid email address');
-    return;
-  }
+  // const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // if (!emailRegex.test(email.trim())) {
+  //   setErrorEmail('Enter valid email address');
+  //   return;
+  // }
 
   if (!subject || !subject.trim()) {
     setErrorSubject('Subject is required');
@@ -139,8 +140,9 @@ const handleSubmit = async () => {
 
   // ===== PREPARE PAYLOAD =====
   const payload = {
-    name: name.trim(),
-    email: email.trim(),
+    // name: name.trim(),
+    name: user?.fullName || '',
+    // email: email.trim(),
     subject: subject.trim(),
     message: message?.trim() || '',
     countryCode: user?.countryCode || '',
@@ -212,6 +214,7 @@ const handleSubmit = async () => {
         {/* Right Section */}
         <View style={styles.formSection}>
           <Text style={styles.formTitle}>Send us a message</Text>
+          <Para  text={"Fill in the form below and we'll get back to you shortly"}/>
 
           {submitStatus === 'success' && (
             <View style={styles.successBox}>
@@ -223,16 +226,23 @@ const handleSubmit = async () => {
 
           <Number_Input
                   label="Your Name"
-                  placeholder="Enter your name"
-                  type="text"
-                  importent={true}
-                  error={errorName}
-                  onChangeNumber={setName}
-                  value={name}
-                  ref={nameRef}
+                  // placeholder="Enter your name"
+                  value={user?.fullName || ''}
+                  editable={false}
+                  // type="text"
+                  // importent={true}
+                  // error={errorName}
+                  // onChangeNumber={setName}
+                  // //value={name}
+                  // ref={nameRef}
+                />
+                <Number_Input
+                  label="Phone"
+                  value={`+${user?.countryCode || ''} ${user?.phone || ''}`}
+                  editable={false}
                 />
 
-                <Number_Input
+                {/* <Number_Input
                   label="Email Address"
                   placeholder="Enter your name"
                   type="email"
@@ -241,11 +251,11 @@ const handleSubmit = async () => {
                   onChangeNumber={setEmail}
                   value={email}
                   ref={emailRef}
-                />
+                /> */}
 
                 <Number_Input
                   label="Subject"
-                  placeholder="Enter your name"
+                  placeholder="What is this about?"
                   type="text"
                   importent={true}
                   error={errorSubject}
@@ -256,7 +266,7 @@ const handleSubmit = async () => {
 
                 <Number_Input
                   label="Message"
-                  placeholder="Enter your message"
+                  placeholder="Write your message here..."
                   type="multiline"
                   importent={true}
                   error={errorMessage}

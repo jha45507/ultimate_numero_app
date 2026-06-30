@@ -307,7 +307,7 @@ const handlePayment =  () => {
                   borderWidth: 0.2,
                   borderColor: 'gray',
                   borderRadius: 5,
-                  height: ms(320),
+                  height: ms(340),
                 }}
                 onDayPress={({ dateString }) => {
                   if (allowedDates.includes(dateString)) {

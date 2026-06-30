@@ -1,5 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React from 'react'
+import { StyleSheet, Text, View,Modal,TouchableOpacity} from 'react-native'
+import React, { useState } from 'react'
 import Wrapper from '../Wrapper'
 import { selectUser } from '../../store/userSlice';
 import { useSelector } from 'react-redux';
@@ -7,7 +7,7 @@ import { selectNumeroInsights } from '../../store/numeroInsightsSlice';
 import Icon from '../../common/icons';
 import { moderateScale, ms, scale } from 'react-native-size-matters';
 import { Colors } from '../../common/color';
-import { Circle, Number } from '../../common/input';
+import { Button, Circle, Number } from '../../common/input';
 import { H2, Para, ParaHighlight } from '../../common/TestTag';
 import UsingChaldeanSystemDisclaimer, { Warning } from '../../common/UsingChaldeanSystemDisclaimer';
 import { fs } from '../../common/fontSize';
@@ -16,9 +16,31 @@ import CommonCard from '../../common/commonCard';
 import CommonBox from '../../common/commonBox';
 import InfoIconCard from '../../common/infoIconCard';
 
-const NameCompatibility = () => {
+const NameCompatibility = ({navigation}) => {
     const insights = useSelector(selectNumeroInsights);
     const user = useSelector(selectUser);
+
+    const activeSubscription = user?.activeSubscription;
+    // console.log("check-userData",user);
+    console.log('chekkkk',activeSubscription);
+
+    const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);    
+    const isSubscribed = activeSubscription;
+    const closeModal = () => {
+        setShowSubscriptionModal(false);
+    };
+    const handleSubscribeNow = () => {
+        closeModal();
+        navigation.navigate('PricingPage');
+    };
+
+    const handleNameCorrection = () => {
+        if (isSubscribed) {
+            navigation.navigate('NameCorrectionInput');
+        } else {
+            setShowSubscriptionModal(true);
+        }
+    };
 
     // Extract user details
     const psychicNumber = insights?.psychicNumber || 0;
@@ -84,6 +106,45 @@ const NameCompatibility = () => {
                 />
                 }
             />
+            <CommonBox backgroundColor='#faf5ff' borderColor="#c084fc">
+                <Para style={{textAlign:"center",fontSize: scale(13),marginVertical: moderateScale(0),}} text={`Is your name numerologically incompatible?`}/>
+                <Para style={{textAlign:"center",marginVertical: moderateScale(10),}}  text={`Our experts can suggest corrections to align your name with your psychic & destiny numbers for better harmony.`}/>
+                <Button containerStyle={{marginTop: ms(10),}} text="Make Your Name Compatible"  onPress={handleNameCorrection}/>
+            </CommonBox>
+
+            {/* PREMIUM MODAL */}
+            <Modal visible={showSubscriptionModal} transparent animationType="fade" onRequestClose={closeModal}>
+                <View style={styles.modalOverlay}>
+                    <View style={styles.modalContainer}>
+                        <TouchableOpacity style={styles.closeBtn} onPress={closeModal}>
+                            <Icon color="#666" name="close-circle" size={ms(24)} type="Ionicons"/>
+                        </TouchableOpacity>
+                        <View style={styles.lockCircle}>
+                            <Icon color={Colors.primary} name="lock-closed" size={ms(24)} type="Ionicons"/>
+                        </View>
+                        <Text style={styles.modalTitle}>Premium Feature</Text>
+                        <Text style={styles.modalDesc}>This service is available for premium subscribers only. Subscribe now to unlock all numerology services and get personalized insights.</Text>
+                
+                        <View style={styles.benefitsBox}>
+                            <Text style={styles.benefitsTitle}>Premium Benefits:</Text>
+                            <Text style={styles.benefitItem}>✓ Access to all numerology services</Text>
+                            <Text style={styles.benefitItem}>✓ Unlimited calculations</Text>
+                            <Text style={styles.benefitItem}>✓ Personalized insights</Text>
+                            <Text style={styles.benefitItem}>✓ Priority support</Text>
+                        </View>
+                
+                        <View style={styles.modalButtons}>
+                            <TouchableOpacity style={styles.laterBtn} onPress={closeModal} activeOpacity={0.8}>
+                                <Text style={styles.laterText}>Maybe Later</Text>
+                            </TouchableOpacity>
+                
+                            <TouchableOpacity style={styles.subscribeBtn} onPress={handleSubscribeNow} activeOpacity={0.8}>
+                                <Text style={styles.subscribeText}>Subscribe Now</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </View>
+            </Modal>
         </Wrapper>
     )
 }
@@ -95,4 +156,94 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: moderateScale(20),
   },
+  modalOverlay: {
+        flex: 1,
+        backgroundColor: 'rgba(0,0,0,0.5)',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 20,
+    },
+    modalContainer: {
+        width: '100%',
+        backgroundColor: 'white',
+        borderRadius: 16,
+        padding: 20,
+    },
+    closeBtn: {
+        position: 'absolute',
+        top: 12,
+        right: 12,
+        zIndex: 10,
+    },
+    lockCircle: {
+        height: 70,
+        width: 70,
+        borderRadius: 35,
+        backgroundColor: '#EDE9FE',
+        justifyContent: 'center',
+        alignItems: 'center',
+        alignSelf: 'center',
+        marginBottom: 10,
+    },
+    modalTitle: {
+        fontSize: 20,
+        fontWeight: '700',
+        textAlign: 'center',
+        marginBottom: 8,
+    },
+    modalDesc: {
+        textAlign: 'center',
+        color:Colors.text,
+        marginBottom: 15,
+        fontWeight:'500'
+    },
+    benefitsBox: {
+        backgroundColor: '#F5F5F5',
+        borderRadius: 10,
+        padding: 12,
+        marginBottom: 15,
+    },
+    benefitsTitle: {
+        fontWeight: '700',
+        marginBottom: 5,
+    },
+    benefitItem: {
+        fontSize: 14,
+        color: Colors.text,
+        marginVertical: 1,
+        fontWeight:'500'
+    },
+    modalButtons: {
+        flexDirection: 'row',
+        gap: 10,
+    },
+    laterBtn: {
+        flex: 1,
+        borderWidth: 1,
+        borderColor: '#ccc',
+        paddingVertical: 12,
+        borderRadius: 8,
+        alignItems: 'center',
+    },
+    laterText: {
+        color: '#444',
+        fontWeight: '600',
+    },
+    subscribeBtn: {
+        flex: 1,
+        backgroundColor: Colors.primary,
+        paddingVertical: 12,
+        borderRadius: 8,
+        alignItems: 'center',
+    },
+    subscribeText: {
+        color: 'white',
+        fontWeight: '700',
+    },
+    headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+    },
 });

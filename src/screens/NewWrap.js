@@ -37,7 +37,8 @@ const NewWrap = ({children, heading, indipent, onRefresh, refreshing}) => {
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.scrollContent}
           refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+             onRefresh ? ( <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />) : null
+            // <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
           }>
           {!indipent && <Banner source={BannerImage} text={heading} />}
 

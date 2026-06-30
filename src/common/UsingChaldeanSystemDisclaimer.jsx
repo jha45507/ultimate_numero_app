@@ -311,7 +311,7 @@ export const LuckyAndAvoid = ({ h, i, t, c,hc }) => {
             {i}
           </Text>
           <View style={{ flex: 1, marginLeft: moderateScale(5) }}>
-            <Para text={ele} />
+            <Para style={{marginVertical:8}} text={ele} />
           </View>
         </View>
       ))}

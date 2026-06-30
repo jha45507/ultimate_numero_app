@@ -16,6 +16,7 @@ import { selectUser } from '../../store/userSlice'
 import { formatDate } from '../../utils/dateCalculationFunction'
 import GradientButton from '../../common/gradientBtn'
 import CommonBox from '../../common/commonBox'
+import RemedyKitCard from '../shopSection/remedyKit/remedyKitCard'
 
 const LoshuGrid = ({ navigation }) => {
     const insights = useSelector(selectNumeroInsights);
@@ -180,6 +181,9 @@ const LoshuGrid = ({ navigation }) => {
                         </View>
                     </View>
                 )}
+            </CommonBox>
+            <CommonBox heading={"Your Remedy Kit"}>     
+             <RemedyKitCard/>
             </CommonBox>
 
             <View>

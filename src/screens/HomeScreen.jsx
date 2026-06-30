@@ -13,6 +13,7 @@ import {
   ImageBackground,
   Dimensions,
   ActivityIndicator,
+  Share,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '../common/color';
@@ -53,20 +54,15 @@ import {
   health,
   BannerImage,
 } from '../common/images';
-// import CircularProgress from 'react-native-circular-progress-indicator';
 import { useDispatch, useSelector } from 'react-redux';
-import { ScreenButton, Number } from '../common/input';
+import { ScreenButton, Number, Circle } from '../common/input';
 import { H2, Para } from '../common/TestTag';
 import { selectUser, setUser } from '../store/userSlice';
-// import {
-//   calculateCompletionPercentage,
-//   updateProfileCompletionPercentage,
-// } from '../store/profileSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
 import { API,VITE_PUBLIC_ASSET,VITE_AWS_S3_FOLDER_PATH } from '@env';
 import { fs } from '../common/fontSize';
-import { setNumeroInsights } from '../store/numeroInsightsSlice';
+import { selectNumeroInsights, setNumeroInsights } from '../store/numeroInsightsSlice';
 import { setNumeroData } from '../store/numeroDataSlice';
 import dayjs from 'dayjs';
 import ConfirmModal from '../common/confirmModal';
@@ -77,8 +73,12 @@ import VastuListCard from './premium/vastu/Common/vastuListCard';
 import { useAuthApi } from '../utils/api';
 import GradientButton from '../common/gradientBtn';
 import CourseCard from './courseSection/common/courseCard';
-import { formatDate } from '../utils/dateCalculationFunction';
-//const API =`https://staging.api.jcnumeroapp.org/api/v1/`
+import { formatDate, getTodayDate } from '../utils/dateCalculationFunction';
+import HealthCard from '../common/healthCard';
+import RemedyKitCard from './shopSection/remedyKit/remedyKitCard';
+import { fetchRemedyKit } from '../store/shop/remedyKitSlice';
+import messaging from '@react-native-firebase/messaging';
+import notifee, { AndroidImportance } from '@notifee/react-native';
 
 const awsURL = VITE_PUBLIC_ASSET + VITE_AWS_S3_FOLDER_PATH;
 
@@ -86,6 +86,126 @@ const HomeScreen = ({ navigation }) => {
   const [exitModalVisible, setExitModalVisible] = useState(false);
   const dispatch = useDispatch();
   const { height } = Dimensions.get('window');
+
+  const getFcmToken = async () => {
+    const token = await AsyncStorage.getItem('token');
+    console.log('JWT Token from AsyncStorage:', token);
+      try {
+        if (Platform.OS === 'ios') {
+          await messaging().registerDeviceForRemoteMessages();
+          const apnsToken = await messaging().getAPNSToken();
+          console.log('APNS Token:', apnsToken);
+
+          if (!apnsToken) {
+            console.warn('APNS token nahi mila — real device use karo');
+            return;
+          }
+        }
+        const fcmToken = await messaging().getToken();
+        console.log('FCM Token:', fcmToken);
+        
+        // Send to backend
+        const response = await fetch(API +
+          'user/fcm-token',
+          {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ fcmToken: fcmToken }),
+          }
+        );
+        
+        const data = await response.json();
+        if (data.success) {
+          // console.log('Token updated successfully');
+          console.log('Server Response:', data);
+        }
+      } catch (error) {
+        console.error('Error updating FCM token:', error);
+      }
+  };
+
+  useEffect(() => {
+    getFcmToken();
+    // Foreground message handler
+    // const unsubscribe = messaging().onMessage(async remoteMessage => {
+    //   Alert.alert('A new FCM message arrived!', JSON.stringify(remoteMessage));
+    // });
+    const unsubscribe = messaging().onMessage(async remoteMessage => {
+    console.log('Foreground Message:', remoteMessage);
+
+    const channelId = await notifee.createChannel({
+      id: 'default',
+      name: 'Default Channel',
+      importance: AndroidImportance.HIGH,
+    });
+
+    await notifee.displayNotification({
+      title:
+        remoteMessage.notification?.title || 'New Notification',
+      body:
+        remoteMessage.notification?.body || '',
+      android: {
+        channelId,
+        // largeIcon: newLogo,
+        //smallIcon: 'ic_notification',
+        pressAction: {
+          id: 'default',
+        },
+      },
+      ios: {
+        foregroundPresentationOptions: {
+          badge: true,
+          sound: true,
+          banner: true,
+          list: true,
+        },
+      },
+    });
+  });
+
+    return unsubscribe;
+  }, []);
+
+  const insights = useSelector(selectNumeroInsights);
+    const today = getTodayDate();
+
+    // Extract today's predictions from Redux store
+    const todayPredictions = insights?.todayPredictions || {
+        number: 0,
+        positivePoints: [],
+        negativePoints: []
+    };
+    // const antiWithPsychic = todayPredictions.antiWithPsychic || false;
+    const isLuckyDay = todayPredictions.isLuckyDay || false;
+
+    // Get personal day number, limit positive and negative points to 5
+    const personalDayNumber = todayPredictions.number || 0;
+
+    //Points to show
+    let predictionPoints;
+    let shortDesc;
+    if (!isLuckyDay) {
+        predictionPoints = todayPredictions?.negativePoints?.slice(0, 5) || [];
+        shortDesc = (<Para text={`Your Personal Day Number for ${today} is ${personalDayNumber}, which doesn’t match well with your Psychic Number. It may not be your lucky day—there could be delays or minor setbacks, so take things slow and stay mindful.`}/>);
+
+    } else {
+        predictionPoints = todayPredictions?.positivePoints?.slice(0, 5) || [];
+        shortDesc = (<Para text={`Your Personal Day Number for ${today} is ${personalDayNumber}, which aligns well with your Psychic Number. It’s a lucky day for you—things are likely to go smoothly, and your efforts may bring good results.`} />);
+    }  
+
+    const APP_LINK = Platform.OS === 'android' ? 'https://play.google.com/apps/internaltest/4701627266501713831' : 'https://apps.apple.com/in/app/jc-nummerro-app/id1529437444';
+    const handleShareApp = async () => {
+      try {
+        await Share.share({
+          message: `Download JC Numero App and discover your Psychic Number, Destiny Number, Daily Predictions, Lo Shu Grid, Numerology Reports and more.\n${APP_LINK}`,
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    };
 
   const getUserData = async () => {
     try {
@@ -100,13 +220,42 @@ const HomeScreen = ({ navigation }) => {
         await axios.get(`${API}numero-data`),
       ]);
 
-      if (response?.data.success) {
-        dispatch(setNumeroInsights(response?.data?.data));
+      // if (response?.data.success) {
+      //   dispatch(setNumeroInsights(response?.data?.data));
+      // }
+       if (response?.data?.success) {
+        const numeroInsights = response?.data?.data || {};
+        dispatch(setNumeroInsights(numeroInsights));
+        console.log('INSIGHT DATA =>', numeroInsights);
+        const missingNumbers = numeroInsights?.loShuGridData?.missingNumbers || [];
+        console.log('MISSING NUMBERS =>', missingNumbers);
+        if (missingNumbers && missingNumbers.length > 0) {
+          dispatch(fetchRemedyKit({ missingNumber: missingNumbers }));
+        } 
+        // // 🔥 Prevent Crash
+        // if (
+        //   Array.isArray(missingNumbers) &&
+        //   missingNumbers.length > 0
+        // ) {
+        //   dispatch(
+        //     fetchRemedyKit({
+        //       missingNumber: missingNumbers,
+        //     })
+        //   );
+        // } else {
+        //   console.log('NO MISSING NUMBERS FOUND');
+        // }
       }
 
       if (numeroData?.data.success) {
         dispatch(setNumeroData(numeroData?.data?.data));
       }
+      // const numeroInsights = response.data?.data;
+      // const missingNumbers = numeroInsights?.loShuGridData?.missingNumbers;
+      // if (missingNumbers && missingNumbers.length > 0) {
+      //     dispatch(fetchRemedyKit({ missingNumber: missingNumbers }));
+      // } 
+                    
     } catch (error) {
       console.log(error.response);
     }
@@ -373,21 +522,39 @@ const formatDuration = (minutes) => {
           keyboardVerticalOffset={verticalScale(-20)}
           style={{ flex: 1 }}
         >
-          {/* IOS Home Screen Design */}
+
           {Platform.OS === 'ios' && (
-            <ImageBackground
-              source={IOSbg}
-              resizeMode="cover"
-              style={styles.headerBackground}
-            >
-              {/* Logo */}
-              <ScrollView
-                contentContainerStyle={[
-                  styles.scrollContainer,
-                  { paddingHorizontal: 20, alignItems: 'center' },
-                ]}
+            // <ImageBackground
+            //   source={IOSbg}
+            //   resizeMode="cover"
+            //   style={styles.headerBackground}
+            // >
+            
+            //   <ScrollView
+            //     contentContainerStyle={[
+            //       styles.scrollContainer,
+            //       { paddingHorizontal: 20, alignItems: 'center' },
+            //     ]}
+            //     bounces={false}
+            //   >
+             <ScrollView
+                contentContainerStyle={{ flexGrow: 1, }}
+                showsVerticalScrollIndicator={false}
                 bounces={false}
               >
+                {/* TOP IMAGE (35%) */}
+                <ImageBackground
+                  source={IOSbg}
+                  resizeMode="cover"
+                  style={{
+                    width: '100%',
+                    //height: height * 0.42, // ✅ 40% dynamic height
+                    justifyContent: 'flex-start',
+                    alignItems: 'center',
+                    paddingTop: verticalScale(15),
+                    paddingBottom: verticalScale(20),
+                  }}
+                >
                 <Image
                   source={newLogo}
                   style={styles.logo}
@@ -405,8 +572,263 @@ const formatDuration = (minutes) => {
                   </Text>
                   <Text style={styles.author}>— Dr. J C Chaudhry</Text>
                 </View>
+                </ImageBackground>
+                <View
+                    style={{
+                      backgroundColor: '#6981ec',
+                      borderTopLeftRadius: 16,
+                      borderTopRightRadius: 16,
+                      marginTop: -20, // overlap effect like Android
+                      marginBottom:0,
+                      paddingHorizontal:10,
+                    
+                    }}
+                  >
+
+                  <View style={{ paddingVertical: moderateScale(15) ,marginBottom:-10}}>
+                    <View style={styles.numberContainer1}>
+                      <Text
+                        style={{
+                          fontSize: fs.sm,
+                          fontWeight: '600',
+                          color: Colors.primary,
+                        }}
+                      >
+                        Your Date of Birth:{' '}
+                        {dayjs(userData?.userDetails.dob).format('DD-MM-YYYY')}
+                      </Text>
+                      <View style={styles.numberContainer}>
+                        <Number
+                          num={userData?.userDetails.psychicNumber || 0}
+                          text={`Psychic\nNumber`}
+                        />
+                        <Number
+                          num={userData?.userDetails.destinyNumber || 0}
+                          text={`Destiny\nNumber`}
+                        />
+                        <Number
+                          num={userData?.userDetails.nameNumber || 0}
+                          text={`Name\nNumber`}
+                        />
+                      </View>
+                    </View>
+                  </View>
+                  <CommonCard
+                    containerStyle={{ paddingVertical: moderateScale(5),marginTop: moderateScale(0), }}
+                  >
+                    <View style={{ alignItems: 'center' }}>
+                      <Image
+                        source={sunImage}
+                        style={styles.sunImage}
+                        resizeMode="contain"
+                      />
+                      <H2
+                        text={'Daily Prediction'}
+                        style={{ fontSize: scale(14) }}
+                      />
+                    </View>
+                    <Circle num={personalDayNumber} style={styles.circleBox} title={"Personal Day Number"}/>
+                    <Para style={{marginVertical: moderateScale(5),}} text={shortDesc}/>
+                    {/* <Para
+                      style={{
+                        fontSize: scale(10),
+                        lineHeight: 15,
+                        marginVertical: moderateScale(5),
+                      }}
+                      text={
+                        "In today's prediction, we shall consider the date/single number of date for 2nd March prediction"
+                      }
+                    />
+                    <Para
+                      style={{
+                        fontSize: scale(10),
+                        lineHeight: 15,
+                        marginVertical: moderateScale(5),
+                      }}
+                      text={'This number 2 is ruled by Moon'}
+                    />
+                    <Para
+                      style={{
+                        fontSize: scale(10),
+                        lineHeight: 15,
+                        marginVertical: moderateScale(5),
+                      }}
+                      text={
+                        'People born on the 1, 10, 19, 28, 3, 12, 21, 30, 4, 13, 22, 31, 7, 16, 25, 8, 17, 26, 9, 18, 27 will have a good day today. Visiting a place of worship will bring you peace and clarity'
+                      }
+                    />
+                    <Para
+                      style={{
+                        fontSize: scale(10),
+                        lineHeight: 15,
+                        marginVertical: moderateScale(5),
+                      }}
+                      text={
+                        'People born on the 2, 11, 20, 29, 5, 14, 23, 6, 15, 24 will have an average day today. Travel plans today may face unexpected obstacles'
+                      }
+                    /> */}
+                  </CommonCard>
+                  <CommonCard containerStyle={{ paddingVertical: moderateScale(5),marginTop: moderateScale(10), }}>
+                    {predictionPoints?.length > 0 ? (   
+                      <>
+                          {predictionPoints?.map((point, index) => (
+                              <View key={index} style={{flexDirection: 'row',alignItems: 'center',paddingHorizontal: 10,}}>
+                                  <Icon type="FontAwesome" name="check-circle" size={20} color={Colors.textGreen600} style={{ marginRight: 10 }}/>
+                                  <Para text={point} style={{width:"95%"}} />
+                              </View>
+                          ))}
+                      </>
+                  ):(
+                    <HealthCard
+                          backgroundColor={Colors.bgGray50}
+                          iconType="Ionicons"
+                          iconName="information-circle-outline"
+                          iconColor={Colors.textYellow500}
+                          titleColor={Colors.text}
+                          titleFontWeight='500'
+                          titleFontSize={ms(12)}
+                          title={`Positive predictions will appear here once your profile is complete.`}
+                      />  
+                  )}
+                    
+                    {/* <Para
+                      style={{
+                        fontSize: scale(10),
+                        lineHeight: 15,
+                        marginVertical: moderateScale(5),
+                      }}
+                      text={
+                        'Numerology, as taught by Dr. JC Chaudhry, is the study of how numbers influence human life. It explains how your date of birth and name carry specific vibrations that shape your personality, opportunities, and life direction. By understanding these numbers, you gain clarity,alignment, and better control over your decisions.'
+                      }
+                    /> */}
+                  </CommonCard>
+                  <CommonCard containerStyle={{mpaddingVertical: moderateScale(10),marginTop: moderateScale(10),marginBottom:20 }}>
+                    <Para style={{marginVertical: moderateScale(5),}}
+                      text={'Numerology, as taught by Dr. JC Chaudhry, is the study of how numbers influence human life. It explains how your date of birth and name carry specific vibrations that shape your personality, opportunities, and life direction. By understanding these numbers, you gain clarity,alignment, and better control over your decisions.'}
+                    />
+                  </CommonCard>
+                  {/* Remedy Kit Section */}
+                  <View style={styles.insightsContainer}>
+                    <H2 text="Your Remedy Kit" />
+
+                    <View style={{ paddingVertical: moderateScale(10) }}>
+                      <RemedyKitCard />
+                    </View>
+                  </View>
+                   <GradientButton
+                      width={"100%"}
+                      text="Share App With Friends"
+                      onPress={handleShareApp}
+                      icon={{
+                        type: 'Ionicons',
+                        name: 'share-social-outline',
+                      }}
+                    style={{ marginTop: 10 }}
+                  />
+                  </View>
+              </ScrollView>
+          )}
+
+
+          {/* Android Home Screen Design */}
+          {Platform.OS === 'android' && (
+            <ScrollView
+              contentContainerStyle={styles.scrollContainer}
+              bounces={false}
+            >
+              <Image
+                source={bg1}
+                resizeMode="cover"
+                style={{
+                  width: '85%',
+                  height: ms(180),
+                  marginLeft: 'auto',
+                  marginTop: -ms(40),
+                }}
+              />
+
+              <View style={[styles.innerView, { marginTop: verticalScale(-40) }]}>
+                <Text style={styles.helloText}>Hello,</Text>
+                <Text style={styles.nameText}>{userData?.fullName}</Text>
+              </View>
+
+              <View style={{ padding: moderateScale(15) }}>
+                <View style={styles.numberContainer1}>
+                  <Text
+                    style={{
+                      fontSize: fs.sm,
+                      fontWeight: '600',
+                      color: Colors.primary,
+                    }}
+                  >
+                    Your Date of Birth:{' '}
+                    {dayjs(userData?.userDetails.dob).format('DD-MM-YYYY')}
+                  </Text>
+                  <View style={styles.numberContainer}>
+                    <Number
+                      num={userData?.userDetails.psychicNumber || 0}
+                      text={`Psychic\nNumber`}
+                    />
+                    <Number
+                      num={userData?.userDetails.destinyNumber || 0}
+                      text={`Destiny\nNumber`}
+                    />
+                    <Number
+                      num={userData?.userDetails.nameNumber || 0}
+                      text={`Name\nNumber`}
+                    />
+                  </View>
+                </View>
+              </View>
+              <View style={{ backgroundColor: 'ghostwhite', paddingHorizontal:15}}>
                 <CommonCard
-                  containerStyle={{ paddingVertical: moderateScale(0) }}
+                  containerStyle={{ paddingVertical: moderateScale(5),marginTop: moderateScale(0), }}
+                >
+                  <View style={{ alignItems: 'center' }}>
+                    <Image
+                      source={sunImage}
+                      style={styles.sunImage}
+                      resizeMode="contain"
+                    />
+                    <H2
+                      text={'Daily Prediction'}
+                      style={{ fontSize: scale(14) }}
+                    />
+                  </View>
+                  <Circle num={personalDayNumber} style={styles.circleBox} title={"Personal Day Number"}/>
+                  <Para style={{marginVertical: moderateScale(5),}} text={shortDesc}/>
+                 
+                </CommonCard>
+                <CommonCard  containerStyle={{ paddingVertical: moderateScale(5),marginTop: moderateScale(10), }}>
+                  {predictionPoints?.length > 0 ? (   
+                    <>
+                        {predictionPoints?.map((point, index) => (
+                            <View key={index} style={{flexDirection: 'row',alignItems: 'center',paddingHorizontal: 10,}}>
+                                <Icon type="FontAwesome" name="check-circle" size={20} color={Colors.textGreen600} style={{ marginRight: 10 }}/>
+                                <Para text={point} style={{width:"95%"}} />
+                            </View>
+                        ))}
+                    </>
+                  ):(
+                   <HealthCard
+                        backgroundColor={Colors.bgGray50}
+                        iconType="Ionicons"
+                        iconName="information-circle-outline"
+                        iconColor={Colors.textYellow500}
+                        titleColor={Colors.text}
+                        titleFontWeight='500'
+                        titleFontSize={ms(12)}
+                        title={`Positive predictions will appear here once your profile is complete.`}
+                    />  
+                  )}
+                </CommonCard>
+                <CommonCard containerStyle={{paddingVertical: moderateScale(10),marginTop: moderateScale(10), }}>
+                  <Para style={{marginVertical: moderateScale(5),}}
+                    text={'Numerology, as taught by Dr. JC Chaudhry, is the study of how numbers influence human life. It explains how your date of birth and name carry specific vibrations that shape your personality, opportunities, and life direction. By understanding these numbers, you gain clarity,alignment, and better control over your decisions.'}
+                  />
+                </CommonCard>
+                {/* <CommonCard
+                  containerStyle={{ paddingVertical: moderateScale(0),marginTop: moderateScale(0), }}
                 >
                   <View style={{ alignItems: 'center' }}>
                     <Image
@@ -459,7 +881,7 @@ const formatDuration = (minutes) => {
                   />
                 </CommonCard>
                 <CommonCard
-                  containerStyle={{ paddingVertical: moderateScale(5) }}
+                  containerStyle={{ paddingVertical: moderateScale(5),marginTop: moderateScale(10), }}
                 >
                   <Para
                     style={{
@@ -471,66 +893,12 @@ const formatDuration = (minutes) => {
                       'Numerology, as taught by Dr. JC Chaudhry, is the study of how numbers influence human life. It explains how your date of birth and name carry specific vibrations that shape your personality, opportunities, and life direction. By understanding these numbers, you gain clarity,alignment, and better control over your decisions.'
                     }
                   />
-                </CommonCard>
-              </ScrollView>
-            </ImageBackground>
-          )}
-
-
-          {/* Android Home Screen Design */}
-          {Platform.OS === 'android' && (
-            <ScrollView
-              contentContainerStyle={styles.scrollContainer}
-              bounces={false}
-            >
-              <Image
-                source={bg1}
-                resizeMode="cover"
-                style={{
-                  width: '85%',
-                  height: ms(180),
-                  marginLeft: 'auto',
-                  marginTop: -ms(40),
-                }}
-              />
-
-              <View style={[styles.innerView, { marginTop: verticalScale(-40) }]}>
-                <Text style={styles.helloText}>Hello,</Text>
-                <Text style={styles.nameText}>{userData?.fullName}</Text>
-              </View>
-
-              <View style={{ padding: moderateScale(15) }}>
-                <View style={styles.numberContainer1}>
-                  <Text
-                    style={{
-                      fontSize: fs.sm,
-                      fontWeight: '600',
-                      color: Colors.primary,
-                    }}
-                  >
-                    Your Date of Birth:{' '}
-                    {dayjs(userData?.userDetails.dob).format('DD-MM-YYYY')}
-                  </Text>
-                  <View style={styles.numberContainer}>
-                    <Number
-                      num={userData?.userDetails.psychicNumber}
-                      text={`Psychic\nNumber`}
-                    />
-                    <Number
-                      num={userData?.userDetails.destinyNumber}
-                      text={`Destiny\nNumber`}
-                    />
-                    <Number
-                      num={userData?.userDetails.nameNumber}
-                      text={`Name\nNumber`}
-                    />
-                  </View>
-                </View>
+                </CommonCard> */}
               </View>
 
               <View style={{padding: moderateScale(15),borderRadius: moderateScale(0),}}>
                  {/* Appointmnet Section */}
-                 <View style={{ flexDirection: 'row', marginTop: ms(-15),justifyContent:'space-between' }}>
+                 <View style={{ flexDirection: 'row', marginTop: ms(0),justifyContent:'space-between' }}>
                     <GradientButton text="Book Appointment" onPress={() => navigation.navigate('BookAppointment')}  icon={{ type: 'FontAwesome', name: 'handshake-o', }}   style={{ marginRight: ms(5),width:'49%' }} />
                     <GradientButton text="Ask Your Question" onPress={() => navigation.navigate('AskYourQuestion')} icon={{ type: 'FontAwesome6', name: 'person-circle-question', }} style={{width:'49%'}}/>                       
                 </View>   
@@ -759,12 +1127,32 @@ const formatDuration = (minutes) => {
                                 price={course.isEnrolled ? "Enrolled" : (`${currencySymbol}${course.price?.[currency]}` || 'FREE')}
                                 oldPrice={course.isEnrolled ? "" : (course?.originalPrice ? `${currencySymbol}${course.originalPrice?.[currency]}` : null)}
                               onPress={() => handleCourseClick(course)}
+                              cardStyle={{elevation:2}}
                               />
                         ))
                       )}
                     </>
                   )}
                 </View>
+                
+                {/* Remedy Kit Section */}
+                <View style={styles.insightsContainer}>
+                  <H2 text="Your Remedy Kit" />
+
+                  <View style={{ paddingVertical: moderateScale(10) }}>
+                    <RemedyKitCard />
+                  </View>
+                </View>
+                <GradientButton
+                  width={"100%"}
+                    text="Share App With Friends"
+                    onPress={handleShareApp}
+                    icon={{
+                      type: 'Ionicons',
+                      name: 'share-social-outline',
+                    }}
+                    style={{ marginTop: 10 }}
+                  />
                  
               </View>
             </ScrollView>
@@ -981,10 +1369,11 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     paddingTop: verticalScale(15),
+    height:'44%'
   },
   logo: {
     width: scale(120),
-    height: verticalScale(80),
+    height: verticalScale(70),
   },
   sunImage: {
     width: scale(30),
@@ -994,7 +1383,8 @@ const styles = StyleSheet.create({
     fontSize: scale(18),
     fontWeight: '700',
     color: 'white',
-    marginTop: verticalScale(8),
+    marginTop: verticalScale(68),
+    textAlign:'center'
   },
 
   quote: {
@@ -1014,7 +1404,7 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 15,
     paddingVertical: 5,
     paddingHorizontal: 20,
-    marginTop: 165,
+    marginTop: 15,
     backgroundColor: 'transparant',
     justifyContent: 'center',
     alignItems: 'center',

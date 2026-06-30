@@ -33,6 +33,37 @@ const AskQuesPaymentStatus = ({ route, navigation }) => {
   const [loading, setLoading] = useState(true);
   const userData = useSelector(selectUser);
 
+   useFocusEffect(
+      useCallback(() => {
+        const onBackPress = () => {
+          goToHome();
+          return true;
+        };
+        BackHandler.addEventListener('hardwareBackPress', onBackPress);
+        }, [])
+    );
+
+  const goToHome = () => {
+    navigation.reset({
+      index: 0,
+      routes: [
+        {
+          name: 'Drawer',
+          state: {
+            routes: [
+              {
+                name: 'Bottom',
+                state: {
+                  routes: [{ name: 'HomeScreen' }],
+                },
+              },
+            ],
+          },
+        },
+      ],
+    });
+  };
+
   const fetchPaymentAndConfirm = async () => {
     try {
       const token = await AsyncStorage.getItem('token');
@@ -189,12 +220,7 @@ const AskQuesPaymentStatus = ({ route, navigation }) => {
             <GradientButton
               style={{ width: '100%' }}
               text={'🔄 Retry Payment'}
-              onPress={() =>
-                navigation.navigate('Drawer', {
-                  screen: 'Tabs',
-                  params: { screen: 'NumerologyReports' },
-                })
-              }
+              onPress={() => navigation.navigate('AskYourQuestion')}
             />
             <GradientButton
               style={{ width: '100%' }}
@@ -203,13 +229,14 @@ const AskQuesPaymentStatus = ({ route, navigation }) => {
             />
             <GradientButton
               style={{ width: '100%' }}
-              text={'Back to Reports'}
-              onPress={() =>
-                navigation.navigate('Drawer', {
-                  screen: 'Tabs',
-                  params: { screen: 'NumerologyReports' },
-                })
-              }
+              text={'Back to Questions'}
+              onPress={() => navigation.navigate('AskYourQuestion')}
+              // onPress={() =>
+              //   navigation.navigate('Drawer', {
+              //     screen: 'Tabs',
+              //     params: { screen: 'NumerologyReports' },
+              //   })
+              // }
             />
           </>
         )}

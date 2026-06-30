@@ -8,7 +8,7 @@ import store, { persistor } from './src/store';
 import { AuthProvider } from './src/functions/AuthContext';
 import { SocketProvider } from './src/socket/SocketProvider';
 import { PersistGate } from 'redux-persist/integration/react';
-import { Linking } from 'react-native';
+import Toast from 'react-native-toast-message';
 
 export default function App() {
   // useEffect(() => {
@@ -16,19 +16,10 @@ export default function App() {
   //     SplashScreen.hide();
   //   }, 3000);
   // }, []);
-   useEffect(() => {
+  useEffect(() => {
     const timer = setTimeout(() => SplashScreen.hide(),100);
     return () => clearTimeout(timer);
-  }, []);
-  //  const linking = {
-  //       prefixes: ['https://uat5.jcchaudhry.com/app'], // scheme you'll define in Android/iOS
-  //       // prefixes: ['http://localhost:5173/app'], // scheme you'll define in Android/iOS
-  //       config: {
-  //           screens: {
-  //               MyBookingScreen: 'ReportPay/:ReportPay',
-  //           },
-  //       },
-  //   };
+  }, []); 
 
   const linking = {
     prefixes: ['https://uat5.jcchaudhry.com/app'],
@@ -51,6 +42,7 @@ export default function App() {
           <NavigationContainer linking={linking}>
             <Stack />
           </NavigationContainer>
+          <Toast />
         </AuthProvider>
         </SocketProvider>
         </PersistGate>

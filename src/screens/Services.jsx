@@ -167,7 +167,7 @@ const Services = ({ navigation }) => {
                         <View style={{padding: moderateScale(15),borderRadius: moderateScale(15),}}>
                             {Platform.OS === 'ios' && (
                                 <>
-                                   <View style={{marginBottom:20}}>
+                                   {/* <View style={{marginBottom:20}}>
                                       <View style={styles.numberContainer1}>
                                         <Text
                                           style={{
@@ -193,7 +193,7 @@ const Services = ({ navigation }) => {
                                           />
                                         </View>
                                       </View>
-                                    </View>
+                                    </View> */}
                                           <View style={styles.insightsContainer}>
                                             {/* <H2 text="Numerology Insights" /> */}
                                             <View style={styles.headerRow}>

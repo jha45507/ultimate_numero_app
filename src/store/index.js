@@ -5,6 +5,13 @@ import numeroInsightsReducer from './numeroInsightsSlice';
 import numeroDataReducer from './numeroDataSlice';
 import videoPlayerReducer from './videoPlayerSlice';
 
+import cartReducer from './shop/cartSlice';
+import orderReducer from './shop/orderSlice';
+import remedyKitReducer from './shop/remedyKitSlice';
+import shopReducer from './shop/shopSlice';
+import wishlistReducer from './shop/wishlistSlice';
+import addressReducer from './shop/addressSlice';
+
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { persistReducer, persistStore } from 'redux-persist';
@@ -21,6 +28,14 @@ const rootReducer = combineReducers({
   numeroInsights: numeroInsightsReducer,
   numeroData: numeroDataReducer,
   videoPlayer: videoPlayerReducer,
+
+   // ✅ NEW (Shop Module)
+  cart: cartReducer,
+  orders: orderReducer,
+  remedyKit: remedyKitReducer,
+  shop: shopReducer,
+  wishlist: wishlistReducer,
+  addresses: addressReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

@@ -1,9 +1,11 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import Wrapper from '../../Wrapper'
-import { PremiumText, Square } from '../../../common/input'
+import { Button, PremiumText, Square } from '../../../common/input'
 import { dates, house, houseNoAfterMarriage, luckyDateMarriage, luckyDateOfMeeting, merriage, nameAfterMarriage, relationship, time, user } from '../../../common/images'
-
+import { moderateScale, ms, scale } from 'react-native-size-matters'
+import CommonBox from '../../../common/commonBox'
+import { Para } from '../../../common/TestTag'
 const MerriageNumerology = ({ navigation }) => {
     return (
         <Wrapper>
@@ -40,6 +42,11 @@ const MerriageNumerology = ({ navigation }) => {
                     text="House No After Marriage"
                 />
             </View>
+            <CommonBox backgroundColor='#faf5ff' borderColor="#c084fc">
+                <Para style={{textAlign:"center",fontSize: scale(13),marginVertical: moderateScale(0),}} text={`Want a detailed marriage numerology report?`}/>
+                <Para style={{textAlign:"center",marginVertical: moderateScale(10),}}  text={`Get expert insights on compatibility, lucky marriage dates, and post-marriage name guidance for a harmonious life.`}/>
+                <Button containerStyle={{marginTop: ms(10),}} text="Get Marriage Report" onPress={() => navigation.navigate('Drawer', { screen: 'Tabs', params: { screen: 'NumerologyReports' } })}/>
+            </CommonBox>
         </Wrapper>
     )
 }
